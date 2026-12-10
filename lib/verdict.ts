@@ -15,6 +15,7 @@ function weeksUntil(w: number, target: number): number {
  *   [1, pct, week] rain drops X% vs that week
  *   [2, n, _]      clear now, rain returns in n weeks
  *   [3, n, _]      dry and warm, n weeks before peak season
+ *   [4, %, _]      rain drops X% vs last week
  */
 export function verdictSegs(v: [number, number, number] | undefined, lang: Lang, year: number, rain: number): Verdict {
   const [code, a, b] = v ?? [0, 1, 0];
@@ -25,6 +26,14 @@ export function verdictSegs(v: [number, number, number] | undefined, lang: Lang,
       segs: lang === "ko"
         ? [{ text: `${weekLabel(b, lang, year)}보다 비 ` }, { text: `${a}%`, bold: true }, { text: " 줄어요" }]
         : [{ text: "Rain drops " }, { text: `${a}%`, bold: true }, { text: ` vs ${weekLabel(b, lang, year)}` }],
+    };
+  }
+  if (code === 4) {
+    return {
+      icon: "down",
+      segs: lang === "ko"
+        ? [{ text: "지난주보다 비 " }, { text: `${a}%`, bold: true }, { text: " 줄었어요" }]
+        : [{ text: "Rain drops " }, { text: `${a}%`, bold: true }, { text: " vs last week" }],
     };
   }
   if (code === 2) {

@@ -207,6 +207,7 @@ def verdicts(weeks: list[dict]) -> None:
     code 1 = rain drops vs the first week of the month (a = % drop, b = that week)
     code 2 = clear now, rain returns (a = weeks ahead)
     code 3 = dry and warm, N weeks before peak season (a = weeks ahead)
+    code 4 = rain drops vs last week (a = % drop, b = that week)
     """
     n = len(weeks)
     for k in weeks:
@@ -215,6 +216,11 @@ def verdicts(weeks: list[dict]) -> None:
         drop = round((first["rain"] - k["rain"]) / first["rain"] * 100) if first["rain"] > 0.4 else 0
         if drop >= 25 and k["rain"] <= first["rain"] - 0.3:
             k["v"] = [1, drop, k["monthFirst"]]
+            continue
+        prev = weeks[(i - 1) % n]
+        prev_drop = round((prev["rain"] - k["rain"]) / prev["rain"] * 100) if prev["rain"] > 0.4 else 0
+        if prev_drop >= 25 and k["rain"] <= prev["rain"] - 0.3:
+            k["v"] = [4, prev_drop, prev["w"]]
             continue
         if k["nextWet"] and k["nextWet"]["in"] <= 5:
             k["v"] = [2, k["nextWet"]["in"], 0]
