@@ -47,7 +47,7 @@ export default function About() {
           </li>
           <li>
             <b>Rainy days:</b> the share of days with at least 1.0 mm of precipitation, multiplied by 7 — “how many of
-            your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”), never “0.6 days”.
+            your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”), never decimals.
           </li>
           <li>
             <b>Weather fit (out of 100):</b> 60% dryness + 27% temperature comfort (best around 23.5°C, falls away
