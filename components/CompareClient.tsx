@@ -124,7 +124,8 @@ export function CompareClient({
               {winner ? s.compare.wins(lang === "ko" ? (winner === a ? a.ko : b.ko) : winner.en, label) : s.compare.onSame(label)}
             </div>
             <div className="mt-0.5 text-[12px] font-[600] text-[#8A6413]">
-              {s.compare.moreDry(diffRain)} · {s.compare.scoreVs(ka.score, kb.score)}
+              {Number(diffRain) >= 0.3 ? `${s.compare.moreDry(diffRain)} · ` : ""}
+              {s.compare.scoreVs(ka.score, kb.score)}
             </div>
           </div>
         </section>
