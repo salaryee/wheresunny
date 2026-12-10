@@ -1,0 +1,52 @@
+export type Badge = "" | "s" | "p"; // "" none · "s" shoulder · "p" peak
+
+export interface WeekCell {
+  w: number;
+  score: number;
+  rain: number; // expected rainy days in the 7-day week
+  rainProb: number; // probability a given day is rainy
+  tmax: number;
+  tmin: number;
+  rh: number;
+  beads: string; // 7 chars, 0 sun · 1 partly · 2 rain
+  badge: Badge;
+  vsPrev: number; // rain change vs previous week
+  monthFirst: number; // week number of the first week of this week's month
+  nextWet: { in: number; rain: number } | null;
+  next: { rain: number; score: number };
+  peakStart?: number;
+  peakLen?: number;
+  v?: [number, number, number];
+}
+
+export interface City {
+  slug: string;
+  en: string;
+  ko: string;
+  countryEn: string;
+  countryKo: string;
+  cc: string;
+  region: string;
+  lat: number;
+  lon: number;
+  elev: number | null;
+  weeks: WeekCell[];
+  best: [number, number, number][]; // [startWeek, endWeek, meanScore]
+  worstWeek: number;
+  bestWeek: number;
+}
+
+export interface WeekRow {
+  slug: string;
+  score: number;
+  rain: number;
+  tmax: number;
+  tmin: number;
+  rh: number;
+  beads: string;
+  badge: Badge;
+  v?: [number, number, number]; // precomputed verdict code
+}
+
+export type Lang = "en" | "ko";
+export type Unit = "c" | "f";

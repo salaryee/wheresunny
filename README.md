@@ -1,0 +1,116 @@
+# WhereSunny ☀️
+
+**Find your clearest week to travel.** Weekly weather, not monthly averages — 250 destinations, 52 weeks,
+10 years of real NASA weather data.
+
+Live target: **https://wheresunny.app**
+
+---
+
+## What it does
+
+Most weather sites answer “what is October like in Lisbon?”. WhereSunny answers the question travellers
+actually have: **which week of the year should I go?** The home screen runs the search in reverse — pick a
+week and a temperature/rain preference, and it ranks every destination by how clear that exact week is.
+City pages show the whole year as a 52-week heatmap, and any two cities can be compared week-for-week.
+
+- **52 weekly bins per destination** (week 1 = Jan 1–7 … week 52 = Dec 24–31), each averaged over 10 years (~70 samples).
+- **Rainy days, not millimetres** — “7일 중 비 오는 날 0.6일”: the share of days with ≥1.0 mm precipitation × 7.
+- **Clear Score (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort.
+- **Clear & Shoulder ✦** — the first/last three weeks of a city's dry window: clear skies *before* peak season.
+- **1:1 comparison** — same week, two cities, shareable URL (`/compare/chiang-mai-vs-bangkok/w43`).
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 14 (App Router, TypeScript, React 18) |
+| Styling | Tailwind CSS + a small design-token layer (`app/globals.css`) |
+| Data | Static JSON generated at build time — **no database**, ~2.7 MB source, one 25 KB file per week on the wire |
+| Language | English (`/`) + Korean (`/ko`) |
+| Fonts | Inter (latin) + Pretendard (Hangul) |
+| Hosting | Vercel Hobby (static pages + OG image route) |
+
+There is no Neon/Postgres dependency: the entire dataset is precomputed and shipped as static JSON, so
+there is no free-tier quota risk, no cold query, and TTFB is a CDN hit. Switching weeks on the finder fetches
+only that week's slice (`public/data/w43.json`, ≈25 KB / ≈6 KB gzipped).
+
+## Data pipeline
+
+```
+NASA POWER daily point API
+  └─ scripts/fetch_nasa_power.py   → data/raw/<slug>.json   (cached, resumable, 429-aware)
+       └─ scripts/build_weekly_data.py → data/weekly.json      (build-time dataset)
+                                        public/data/w01..w52.json (per-week slices)
+                                        public/data/cities.json   (picker index)
+```
+
+```bash
+python3 scripts/fetch_nasa_power.py            # 250 requests, ~2 min at 4 workers
+python3 scripts/build_weekly_data.py           # 52-week aggregation
+npm run data:fetch && npm run data:build       # same, via npm
+```
+
+**Source:** `https://power.larc.nasa.gov/api/temporal/daily/point` with `T2M_MAX`, `T2M_MIN`,
+`PRECTOTCORR`, `RH2M` for **2016–2025** (10 complete years), one request per destination.
+`data/raw/` is git-ignored — it is fully reproducible from the API.
+
+**Method notes**
+
+- Week bins are fixed 7-day windows from Jan 1, so a “week” is comparable across years and cities.
+- A day counts as rainy at **≥1.0 mm** of precipitation (NASA POWER daily corrected precipitation).
+- Temperature comfort peaks at 23.5 °C and falls off smoothly toward cold and heat; humidity is penalised
+  above 55 % RH.
+- The dry window is the longest circular run of weeks with ≤2 rainy days; its first and last three weeks are
+  “Clear & Shoulder”, the interior is “Peak season”.
+- NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km): neighbouring resorts can share a cell. This is regional
+  weather, not a hyper-local forecast, and it deliberately carries no air-quality or crowd data.
+
+## Pages
+
+| Route | What it is |
+|---|---|
+| `/` · `/ko` | Week finder: week picker, temperature + rain filters, ranked destination cards, ad slot |
+| `/city/[slug]` · `/ko/city/[slug]` | 52-week heatmap (tap to switch week), best 3 two-week windows, packing chips, compare CTA |
+| `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: score, rainy-day dots, high/low, humidity, season, copy-link |
+| `/about` · `/ko/about` | Method, data source and privacy |
+| `/api/og` | Dynamic 1200×630 OG card (`?city=…&w=43&lang=ko` or `?pair=…`) |
+| `/sitemap.xml` · `/robots.txt` | SEO |
+
+Week tokens accept `w43` or a human label such as `oct-w4`; `/c/:pair/:week` redirects to `/compare/...`
+(shape used by the original share-link mock).
+
+## Development
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run typecheck    # tsc --noEmit
+npm run build        # production build (509 pages)
+```
+
+Visual + interaction checks at 390 px (start a server first):
+
+```bash
+npx next start -p 3100
+python3 scripts/capture.py  http://127.0.0.1:3100     # screenshots → downloads/wheresunny-app/
+python3 scripts/interact.py http://127.0.0.1:3100     # 14 behaviour checks (week switch, filters, °F, compare flow)
+```
+
+## Deploy
+
+```bash
+vercel link --yes --project wheresunny
+vercel --prod
+vercel domains add wheresunny.app
+```
+
+No environment variables are required.
+
+## Credits
+
+- Weather data: **NASA POWER** (public domain) — <https://power.larc.nasa.gov/>
+- Fonts: Inter (OFL), Pretendard (OFL)
+- Destination list: curated 250 resort/travel cities across 93 countries
+
+WhereSunny is an independent project and is not affiliated with NASA.

@@ -1,0 +1,84 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "WhereSunny 소개",
+  description:
+    "NASA POWER 10년 데이터로 250개 여행지의 52주 주간 날씨 평균을 만드는 방법, Clear Score와 Clear & Shoulder의 정의, 수집하지 않는 정보.",
+  alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about" } },
+};
+
+export default function AboutKo() {
+  return (
+    <div className="page-bg min-h-screen">
+      <div className="mx-auto w-full max-w-screen px-5 pb-14">
+        <header className="flex h-[54px] items-center">
+          <a href="/ko" className="flex items-center gap-[7px] text-ink no-underline">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="#F7A11A" />
+              <g stroke="#F7A11A" strokeWidth="2.1" strokeLinecap="round">
+                <path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
+              </g>
+            </svg>
+            <span className="text-[16.5px] font-[780] tracking-[-0.035em]">
+              Where<em className="not-italic text-[#E8900C]">Sunny</em>
+            </span>
+          </a>
+        </header>
+
+        <h1 className="mt-4 text-[28px] font-[770] leading-[1.16] tracking-[-0.038em]">
+          월 평균이 아니라,
+          <br />
+          주 단위 날씨
+        </h1>
+        <p className="mt-3 text-[13.5px] leading-[1.65] text-ink2">
+          보통 날씨 사이트는 “10월 평균 21도”라고 알려줍니다. 그런데 10월 1주차와 4주차는 완전히 다른 여행이 되는 곳이
+          많아요. WhereSunny는 1년을 52주로 쪼개서, 비가 그치고 성수기 인파가 오기 전 딱 그 주간을 골라드립니다.
+        </p>
+
+        <h2 id="data" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
+          데이터와 계산 방식
+        </h2>
+        <ul className="mt-2 space-y-2 pl-4 text-[13px] leading-[1.65] text-ink2">
+          <li>
+            <b>출처:</b> NASA POWER 일별 포인트 API — 최고기온·최저기온·강수량·상대습도, 2016~2025년 10년, 250개
+            여행지.
+          </li>
+          <li>
+            <b>주 정의:</b> 1주차 = 1월 1~7일, 52주차 = 12월 24~31일. 각 주간 값은 10년 × 7일, 약 70일의 평균이에요.
+          </li>
+          <li>
+            <b>비 오는 날:</b> 일강수량 1.0mm 이상인 날의 비율 × 7 — “7일 중 며칠이 비로 날아갈지”.
+          </li>
+          <li>
+            <b>Clear Score(0~100):</b> 건조함 60% + 기온 쾌적도 27%(23.5도 부근이 최적) + 습도 쾌적도 13%(습도 55%
+            초과 시 감점).
+          </li>
+          <li>
+            <b>Clear &amp; Shoulder:</b> 그 도시의 건기(비 오는 날 2일 이하 주간) 앞뒤 3주 — 성수기 한복판이 아니라,
+            맑아지기 시작하는 어깨 시즌이에요. 건기 중간은 “성수기”로 표시합니다.
+          </li>
+          <li>
+            <b>격자 한계:</b> NASA POWER는 약 55×69km 격자예요. 가까운 휴양지끼리는 같은 격자에 들어갈 수 있어, 아주
+            좁은 지역의 미기후까지는 반영되지 않습니다.
+          </li>
+        </ul>
+
+        <h2 id="privacy" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
+          개인정보
+        </h2>
+        <p className="mt-2 text-[13px] leading-[1.65] text-ink2">
+          회원가입도, 쿠키도, 분석 프로필도 없습니다. 저장하는 설정은 °C/°F 하나뿐이고, 그것도 브라우저 로컬 저장소에만
+          남습니다. 광고가 표시될 경우에는 광고임을 분명히 알립니다.
+        </p>
+
+        <p className="mt-8 text-[11px] text-muted2">
+          데이터: NASA POWER(퍼블릭 도메인). WhereSunny는 NASA와 무관한 독립 프로젝트입니다.
+        </p>
+
+        <a href="/about" className="mt-4 inline-block text-[12.5px] font-semibold text-sky">
+          View in English →
+        </a>
+      </div>
+    </div>
+  );
+}

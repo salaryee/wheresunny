@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""Turn the cached NASA POWER daily series into WhereSunny's static week data.
+
+For every destination and every one of the 52 weeks of the year we average 10
+years (2016-2025) of daily values:
+
+  * rain probability  = share of days with PRECTOTCORR >= 1.0 mm
+  * rainy days        = rain probability x 7  ("how many of your 7 days will
+                        likely be rained out")
+  * tmax / tmin / rh  = 10-year mean of the daily maximum / minimum / humidity
+  * Clear Score       = 0-100 blend of dryness, temperature comfort, humidity
+  * Clear & Shoulder  = a clear week sitting on the edge of a dry season
+                        (the clear window before peak season crowds)
+  * beads             = per-day-of-trip outlook (sun / partly / rain)
+
+Nothing here is invented: every number is derived from the NASA POWER series.
+Outputs:
+
+  data/weekly.json           full dataset used at build time
+  public/data/w01..w52.json  one file per week, fetched by the home screen
+  public/data/cities.json    destination index for pickers / compare
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import statistics
+import sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from destinations import DESTINATIONS  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data"
+PUBLIC = ROOT / "public" / "data"
+YEARS = list(range(2016, 2026))  # 10 complete years of observations
+RAIN_MM = 1.0
+
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+# ---------------------------------------------------------------- week bins
+def week_window(year: int, w: int) -> tuple[date, date]:
+    start = date(year, 1, 1) + timedelta(days=7 * (w - 1))
+    end = min(start + timedelta(days=6), date(year, 12, 31))
+    return start, end
+
+
+def week_label_date(start: date) -> tuple[int, int]:
+    """(month 1-12, week-of-month 1-5) for a week start date."""
+    return start.month, 1 + (start.day - 1) // 7
+
+
+# ---------------------------------------------------------------- score
+def clear_score(rain_prob: float, tmean: float, rh: float) -> int:
+    dry = 1.0 - rain_prob
+    comfort = math.exp(-(((tmean - 23.5) / 9.5) ** 2))
+    humidity = 1.0 if rh <= 55 else math.exp(-(((rh - 55) / 26) ** 2))
+    raw = 100.0 * (0.60 * dry + 0.27 * comfort + 0.13 * humidity)
+    return max(1, min(100, round(raw)))
+
+
+def bead_of(prob: float) -> str:
+    if prob >= 0.5:
+        return "2"  # rain
+    if prob >= 0.25:
+        return "1"  # partly
+    return "0"  # sun
+
+
+# ---------------------------------------------------------------- aggregation
+def load_raw(slug: str) -> dict:
+    return json.loads((RAW / f"{slug}.json").read_text())
+
+
+def city_weeks(dest: dict) -> tuple[list[dict], float]:
+    raw = load_raw(dest["slug"])
+    params = raw["properties"]["parameter"]
+    tmax, tmin, prec, rh = (params["T2M_MAX"], params["T2M_MIN"], params["PRECTOTCORR"], params["RH2M"])
+    elev = raw.get("geometry", {}).get("coordinates", [None, None, None])[2]
+
+    weeks = []
+    for w in range(1, 53):
+        t_max, t_min, h_vals = [], [], []
+        rain_days = 0
+        day_total = 0
+        pos_rain = [0] * 7
+        pos_total = [0] * 7
+        for y in YEARS:
+            start, end = week_window(y, w)
+            d = start
+            i = 0
+            while d <= end:
+                key = d.strftime("%Y%m%d")
+                i += 1
+                v_max, v_min, v_p, v_h = tmax.get(key), tmin.get(key), prec.get(key), rh.get(key)
+                if None not in (v_max, v_min, v_p, v_h) and v_max > -900 and v_p > -900:
+                    t_max.append(v_max)
+                    t_min.append(v_min)
+                    h_vals.append(v_h)
+                    wet = 1 if v_p >= RAIN_MM else 0
+                    rain_days += wet
+                    day_total += 1
+                    idx = min(i - 1, 6)
+                    pos_rain[idx] += wet
+                    pos_total[idx] += 1
+                d += timedelta(days=1)
+        p = rain_days / day_total if day_total else 0.0
+        tm = statistics.fmean(t_max)
+        tn = statistics.fmean(t_min)
+        hh = statistics.fmean(h_vals)
+        beads = "".join(bead_of(pos_rain[i] / pos_total[i]) for i in range(7))
+        weeks.append(
+            {
+                "w": w,
+                "score": clear_score(p, (tm + tn) / 2, hh),
+                "rain": round(p * 7, 1),
+                "rainProb": round(p, 3),
+                "tmax": round(tm, 1),
+                "tmin": round(tn, 1),
+                "rh": round(hh),
+                "beads": beads,
+            }
+        )
+    return weeks, elev
+
+
+# ---------------------------------------------------------------- seasons
+def longest_dry_run(weeks: list[dict]) -> tuple[int, int]:
+    """Longest circular run of weeks with <= 2 rainy days. Returns (start index, length)."""
+    flags = [k["rain"] <= 2.0 for k in weeks]
+    n = len(flags)
+    if all(flags):
+        return 0, n
+    best = (0, 0)
+    k = 0
+    while k < n:
+        if flags[k]:
+            j = k
+            while j < n and flags[j]:
+                j += 1
+            if j - k > best[1]:
+                best = (k, j - k)
+            k = j
+        else:
+            k += 1
+    # wrap-around merge
+    if flags[0] and flags[-1]:
+        head = 0
+        while head < n and flags[head]:
+            head += 1
+        tail = 0
+        while tail < n and flags[n - 1 - tail]:
+            tail += 1
+        if head + tail > best[1]:
+            best = ((n - tail) % n, head + tail)
+    return best
+
+
+def assign_badges(weeks: list[dict]) -> None:
+    start, length = longest_dry_run(weeks)
+    n = len(weeks)
+    for k in weeks:
+        k["badge"] = ""
+    if length < 4:
+        return
+    for off in range(length):
+        idx = (start + off) % n
+        edge = min(off, length - 1 - off)
+        wk = weeks[idx]
+        if wk["score"] < 62:
+            continue
+        wk["badge"] = "s" if edge < 3 else "p"
+        wk["peakStart"] = start
+        wk["peakLen"] = length
+
+
+def best_windows(weeks: list[dict], count: int = 3) -> list[list[int]]:
+    """Top non-overlapping consecutive 2-week windows by mean Clear Score."""
+    n = len(weeks)
+    cands = []
+    for i in range(n):
+        a, b = weeks[i], weeks[(i + 1) % n]
+        cands.append((round((a["score"] + b["score"]) / 2), i))
+    cands.sort(reverse=True)
+    picked: list[tuple[int, int]] = []
+    out: list[list[int]] = []
+    for score, i in cands:
+        span = {i, (i + 1) % n}
+        if any(span & p for p in picked):
+            continue
+        picked.append(span)
+        out.append([i + 1, (i + 1) % n + 1, score])
+        if len(out) == count:
+            break
+    return out
+
+
+def verdicts(weeks: list[dict]) -> None:
+    """Pre-compute the one-line verdict the finder card shows for each week.
+
+    code 0 = just the rainy-day count (a = 0 clear / 1 mostly dry / 2 showers)
+    code 1 = rain drops vs the first week of the month (a = % drop, b = that week)
+    code 2 = clear now, rain returns (a = weeks ahead)
+    code 3 = dry and warm, N weeks before peak season (a = weeks ahead)
+    """
+    n = len(weeks)
+    for k in weeks:
+        i = k["w"] - 1
+        first = weeks[k["monthFirst"] - 1]
+        drop = round((first["rain"] - k["rain"]) / first["rain"] * 100) if first["rain"] > 0.4 else 0
+        if drop >= 25 and k["rain"] <= first["rain"] - 0.3:
+            k["v"] = [1, drop, k["monthFirst"]]
+            continue
+        if k["nextWet"] and k["nextWet"]["in"] <= 5:
+            k["v"] = [2, k["nextWet"]["in"], 0]
+            continue
+        if k["badge"] == "s" and "peakStart" in k:
+            ahead = (k["peakStart"] - i) % n
+            if 1 <= ahead <= 12:
+                k["v"] = [3, ahead, 0]
+                continue
+        level = 0 if k["rain"] <= 1 else 1 if k["rain"] <= 2.5 else 2
+        k["v"] = [0, level, 0]
+
+
+def week_extras(weeks: list[dict]) -> None:
+    n = len(weeks)
+    for k in weeks:
+        i = k["w"] - 1
+        prev = weeks[(i - 1) % n]
+        nxt = weeks[(i + 1) % n]
+        k["vsPrev"] = round(k["rain"] - prev["rain"], 1)
+        # first week of the same calendar month
+        start, _ = week_window(2026, k["w"])
+        month_first = k["w"]
+        for back in range(1, 6):
+            s2, _ = week_window(2026, (i - back) % n + 1)
+            if s2.month != start.month:
+                break
+            month_first = (i - back) % n + 1
+        k["monthFirst"] = month_first
+        # next noticeably wetter week within 10
+        nxt_wet = None
+        for step in range(1, 11):
+            cand = weeks[(i + step) % n]
+            if cand["rain"] >= max(k["rain"] + 1.5, 2.0):
+                nxt_wet = {"in": step, "rain": cand["rain"]}
+                break
+        k["nextWet"] = nxt_wet
+        k["next"] = {"rain": nxt["rain"], "score": nxt["score"]}
+
+
+def build_city(dest: dict) -> dict:
+    weeks, elev = city_weeks(dest)
+    assign_badges(weeks)
+    week_extras(weeks)
+    verdicts(weeks)
+    best = best_windows(weeks)
+    scored = sorted(weeks, key=lambda k: k["score"])
+    return {
+        "slug": dest["slug"],
+        "en": dest["en"],
+        "ko": dest["ko"],
+        "countryEn": dest["country_en"],
+        "countryKo": dest["country_ko"],
+        "cc": dest["cc"],
+        "region": dest["region"],
+        "lat": round(dest["lat"], 2),
+        "lon": round(dest["lon"], 2),
+        "elev": int(round(elev)) if isinstance(elev, (int, float)) else None,
+        "weeks": weeks,
+        "best": best,
+        "worstWeek": scored[-1]["w"] if scored else 1,
+        "bestWeek": scored[0]["w"] if scored else 1,
+    }
+
+
+def main() -> None:
+    cities = []
+    for i, dest in enumerate(DESTINATIONS, 1):
+        cities.append(build_city(dest))
+        if i % 25 == 0:
+            print(f"  built {i}/{len(DESTINATIONS)}")
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+
+    payload = {
+        "meta": {
+            "generated": date.today().isoformat(),
+            "source": "NASA POWER daily point API (T2M_MAX, T2M_MIN, PRECTOTCORR, RH2M)",
+            "years": YEARS,
+            "rainThresholdMm": RAIN_MM,
+            "weekDefinition": "week 1 = Jan 1-7, week 52 = Dec 24-31",
+        },
+        "cities": cities,
+    }
+    (OUT / "weekly.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+
+    # per-week slices for the finder screen
+    for w in range(1, 53):
+        rows = []
+        for c in cities:
+            k = c["weeks"][w - 1]
+            rows.append(
+                [c["slug"], k["score"], k["rain"], k["tmax"], k["tmin"], k["rh"], k["beads"], k["badge"], k["v"]]
+            )
+        (PUBLIC / f"w{w:02d}.json").write_text(json.dumps(rows, separators=(",", ":")))
+
+    index = [
+        {
+            "slug": c["slug"],
+            "en": c["en"],
+            "ko": c["ko"],
+            "cEn": c["countryEn"],
+            "cKo": c["countryKo"],
+            "r": c["region"],
+            "la": c["lat"],
+            "lo": c["lon"],
+            "best": c["best"][0][2],
+        }
+        for c in cities
+    ]
+    (PUBLIC / "cities.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+
+    size = (OUT / "weekly.json").stat().st_size
+    print(f"{len(cities)} cities · data/weekly.json {size / 1024:.0f} KB · per-week slices in public/data/")
+
+
+if __name__ == "__main__":
+    main()

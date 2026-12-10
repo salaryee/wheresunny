@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# build artifacts of the data pipeline (re-fetchable from NASA POWER)
+data/raw/
+
+.next-server.log

@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "InterVar";
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PretendardVar";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --ink: #0b1220;
+  --ink2: #2a3646;
+  --muted: #64748b;
+  --muted2: #8a97a8;
+  --line: #e8edf4;
+  --line-soft: #eff3f8;
+  --sky: #0b6fe8;
+  --amber: #f5a524;
+  --amber-deep: #b26a00;
+  --rain: #6e9bc7;
+  --good: #0e8a63;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "InterVar", "PretendardVar", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11" 1, "ss01" 1;
+}
+
+::selection {
+  background: #ffedc7;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ambient page wash: a soft sky and a soft sun above the list */
+.page-bg {
+  background:
+    radial-gradient(110% 30% at 8% -4%, #e9f2ff 0%, rgba(247, 249, 252, 0) 62%),
+    radial-gradient(80% 22% at 100% 0%, #fff6e6 0%, rgba(247, 249, 252, 0) 55%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line bg-card shadow-card;
+  }
+
+  .micro {
+    @apply text-[9px] font-semibold uppercase tracking-[0.1em] text-muted2;
+  }
+
+  /* 7-day trip beads */
+  .bead {
+    @apply block h-[30px] w-[30px] shrink-0 rounded-full bg-center bg-no-repeat;
+    background-size: 100% 100%, 15px 15px;
+  }
+  .bead.sun {
+    background-image: linear-gradient(180deg, #ffc763 0%, #f7a92c 100%);
+  }
+  .bead.part {
+    background-color: #f3c782;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M7.6 17.6h8.9a3.5 3.5 0 00.4-7 5.2 5.2 0 00-10 1.2 2.9 2.9 0 00.7 5.8z' fill='white'/></svg>"),
+      linear-gradient(180deg, #fbdcae 0%, #f1c078 100%);
+  }
+  .bead.rain {
+    background-color: #7096bf;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'><path d='M7.6 14.8h8.9a3.4 3.4 0 00.4-6.8 5.1 5.1 0 00-9.8 1.2 2.8 2.8 0 00.5 5.6z' fill='white' stroke='none'/><path d='M9.2 17.4l-.7 2.1M12.6 17.4l-.7 2.1M16 17.4l-.7 2.1'/></svg>"),
+      linear-gradient(180deg, #93b4d6 0%, #7096bf 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sheet-panel {
+  animation: sheet-up 180ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop-fade {
+  animation: fade-in 140ms ease-out;
+}

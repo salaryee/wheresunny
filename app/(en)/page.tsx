@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import { HomeClient } from "@/components/HomeClient";
+import { CITIES, weekRows } from "@/lib/data";
+import { currentWeek, weekLabel, weekYear } from "@/lib/format";
+
+export const metadata: Metadata = {
+  title: "WhereSunny — find your clearest week to travel",
+  description:
+    "Pick a week of the year and see the 250 destinations with the fewest rainy days. Weekly weather normals from 10 years of NASA data — not monthly averages.",
+  alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
+};
+
+export default function Page({ searchParams }: { searchParams: { w?: string } }) {
+  const now = new Date();
+  const cw = currentWeek(now);
+  const w = Math.min(52, Math.max(1, Number(searchParams.w) || cw));
+  const year = weekYear(w, now);
+  const rows = weekRows(CITIES, w);
+  const cityIndex = CITIES.map((c) => ({
+    slug: c.slug,
+    en: c.en,
+    ko: c.ko,
+    cEn: c.countryEn,
+    cKo: c.countryKo,
+    lat: c.lat,
+  }));
+
+  return (
+    <>
+      <HomeClient
+        lang="en"
+        year={year}
+        currentWeek={cw}
+        initialWeek={w}
+        cityIndex={cityIndex}
+        initialRows={rows}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "WhereSunny",
+            url: "https://wheresunny.app",
+            description: `Weekly weather for 250 destinations. ${weekLabel(w, "en", year)}: the clearest places to travel this week.`,
+          }),
+        }}
+      />
+    </>
+  );
+}
