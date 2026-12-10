@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
 import { weekLabel, weekYear } from "@/lib/format";
+import { rainShort } from "@/lib/rain";
 
 export function generateMetadata({
   params,
@@ -18,9 +19,9 @@ export function generateMetadata({
   const kb = b.weeks[w - 1];
   const label = weekLabel(w, "ko", year);
   const title = `${a.ko} vs ${b.ko} — ${label} 날씨 비교`;
-  const description = `같은 주간, 두 도시: ${a.ko} 비 오는 날 ${ka.rain.toFixed(1)}일(Clear Score ${ka.score}) vs ${
+  const description = `같은 주간, 두 도시: ${a.ko} 비는 ${rainShort(ka.rain, "ko")}(쾌적 ${ka.score}점) vs ${
     b.ko
-  } ${kb.rain.toFixed(1)}일(${kb.score}).`;
+  } 비는 ${rainShort(kb.rain, "ko")}(${kb.score}점). 100점 만점 여행 쾌적도.`;
   return {
     title,
     description,

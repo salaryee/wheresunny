@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
 import { weekLabel, weekYear } from "@/lib/format";
+import { rainShort } from "@/lib/rain";
 
 export function generateMetadata({
   params,
@@ -18,9 +19,9 @@ export function generateMetadata({
   const kb = b.weeks[w - 1];
   const label = weekLabel(w, "en", year);
   const title = `${a.en} vs ${b.en} — ${label} weather`;
-  const description = `Same week, two cities: ${a.en} ${ka.rain.toFixed(1)} rainy days (Clear Score ${ka.score}) vs ${
-    b.en
-  } ${kb.rain.toFixed(1)} (${kb.score}).`;
+  const description = `Same week, two cities: ${a.en} — ${rainShort(ka.rain, "en")} of rain (weather fit ${
+    ka.score
+  }/100) vs ${b.en} — ${rainShort(kb.rain, "en")} (${kb.score}/100).`;
   return {
     title,
     description,

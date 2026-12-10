@@ -16,7 +16,9 @@ City pages show the whole year as a 52-week heatmap, and any two cities can be c
 
 - **52 weekly bins per destination** (week 1 = Jan 1–7 … week 52 = Dec 24–31), each averaged over 10 years (~70 samples).
 - **Rainy days, not millimetres** — “7일 중 비 오는 날 0.6일”: the share of days with ≥1.0 mm precipitation × 7.
-- **Clear Score (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort.
+- **Weather fit (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort, shown as a plain state
+  first (☀️ 아주 맑음 / 🌤️ 대체로 맑음 / ⛅ 맑다 흐렸다 / 🌧️ 비 잦음) and the score second. Rainy days read as
+  everyday language ("7일 중 하루 정도"), never "0.6일".
 - **Clear & Shoulder ✦** — the first/last three weeks of a city's dry window: clear skies *before* peak season.
 - **1:1 comparison** — same week, two cities, shareable URL (`/compare/chiang-mai-vs-bangkok/w43`).
 
@@ -30,6 +32,7 @@ City pages show the whole year as a 52-week heatmap, and any two cities can be c
 | Language | English (`/`) + Korean (`/ko`) |
 | Fonts | Inter (latin) + Pretendard (Hangul) |
 | Hosting | Vercel Hobby (static pages + OG image route) |
+| Analytics | `@vercel/analytics` Web Analytics (cookieless page views) |
 
 There is no Neon/Postgres dependency: the entire dataset is precomputed and shipped as static JSON, so
 there is no free-tier quota risk, no cold query, and TTFB is a CDN hit. Switching weeks on the finder fetches
@@ -70,8 +73,9 @@ npm run data:fetch && npm run data:build       # same, via npm
 
 | Route | What it is |
 |---|---|
-| `/` · `/ko` | Week finder: week picker, temperature + rain filters, ranked destination cards, ad slot |
-| `/city/[slug]` · `/ko/city/[slug]` | 52-week heatmap (tap to switch week), best 3 two-week windows, packing chips, compare CTA |
+| `/` · `/ko` | Destination-first home: search with per-row previews, departure city, week or “not sure when yet”, then the ranked week list with temperature + rain filters |
+| `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
+| `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
 | `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: score, rainy-day dots, high/low, humidity, season, copy-link |
 | `/about` · `/ko/about` | Method, data source and privacy |
 | `/api/og` | Dynamic 1200×630 OG card (`?city=…&w=43&lang=ko` or `?pair=…`) |

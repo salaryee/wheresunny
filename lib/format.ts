@@ -64,6 +64,46 @@ export function weekRangeShort(w: number, lang: Lang, year: number): string {
   return `${MONTHS_EN[s.getUTCMonth()]} ${s.getUTCDate()} – ${MONTHS_EN[e.getUTCMonth()]} ${e.getUTCDate()}`;
 }
 
+export function dayLabel(d: Date, lang: Lang): string {
+  return lang === "ko"
+    ? `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일`
+    : `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
+export function monthDayShort(d: Date, lang: Lang): string {
+  return lang === "ko" ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : `${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCDate()}`;
+}
+
+/** the 14 days starting at week `a`: used by the best-time hero */
+export function fortnights(a: number, year: number, days = 14) {
+  const s = weekStart(a, year);
+  const e = new Date(s);
+  e.setUTCDate(e.getUTCDate() + days - 1);
+  return { start: s, end: e };
+}
+
+/** "Aug 20 – Sep 2" / "8/20–9/2" for an arbitrary pair of days */
+export function dayRangeText(start: Date, end: Date, lang: Lang): string {
+  if (lang === "ko") return `${start.getUTCMonth() + 1}/${start.getUTCDate()}–${end.getUTCMonth() + 1}/${end.getUTCDate()}`;
+  if (start.getUTCMonth() === end.getUTCMonth())
+    return `${MONTHS_EN[start.getUTCMonth()]} ${start.getUTCDate()} – ${end.getUTCDate()}`;
+  return `${MONTHS_EN[start.getUTCMonth()]} ${start.getUTCDate()} – ${MONTHS_EN[end.getUTCMonth()]} ${end.getUTCDate()}`;
+}
+
+/** compact two-week label: "Aug weeks 3–4" / "8월 3–4주차" */
+export function weekSpanLabel(a: number, b: number, lang: Lang, year: number): string {
+  const ma = monthIndex(a, year);
+  const mb = monthIndex(b, year);
+  const wa = weekOfMonth(a, year);
+  const wb = weekOfMonth(b, year);
+  if (lang === "ko") {
+    if (ma === mb) return `${MONTHS_KO[ma]} ${wa}–${wb}주차`;
+    return `${MONTHS_KO[ma]} ${wa}주차–${MONTHS_KO[mb]} ${wb}주차`;
+  }
+  if (ma === mb) return `${MONTHS_EN[ma]} weeks ${wa}–${wb}`;
+  return `${MONTHS_EN[ma]} W${wa} – ${MONTHS_EN[mb]} W${wb}`;
+}
+
 /** the year a week should be shown for: the first occurrence that is not in the past */
 export function weekYear(w: number, now: Date = new Date()): number {
   const currentWeek = Math.min(52, Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(now.getUTCFullYear(), 0, 1)) / 86400000 / 7) + 1);
@@ -120,4 +160,9 @@ function mix(a: string, b: string, t: number): string {
 
 export function beadClass(b: string): "sun" | "part" | "rain" {
   return b === "2" ? "rain" : b === "1" ? "part" : "sun";
+}
+
+/** sunny days (no rain symbol) across a run of week bead strings */
+export function sunnyDays(beads: string[]): number {
+  return beads.join("").split("").filter((b) => b === "0").length;
 }

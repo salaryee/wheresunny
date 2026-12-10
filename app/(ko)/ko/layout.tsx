@@ -1,5 +1,6 @@
 import "../../globals.css";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { UnitProvider } from "@/components/UnitProvider";
 import { baseMetadata } from "@/lib/metadata";
 
@@ -41,6 +42,7 @@ export default function KoLayout({ children }: { children: React.ReactNode }) {
     <html lang="ko">
       <body>
         <UnitProvider>{children}</UnitProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -50,3 +50,20 @@ export interface WeekRow {
 
 export type Lang = "en" | "ko";
 export type Unit = "c" | "f";
+
+/** identity of a city without its 52 weeks — used for the origin picker and links */
+export interface CityMetaLite {
+  slug: string;
+  en: string;
+  ko: string;
+  cEn: string;
+  cKo: string;
+}
+
+/** 52-week series of one city (index 0 = week 1), rounded for the wire */
+export interface Series {
+  tmax: number[];
+  tmin: number[];
+  rain: number[];
+  rh: number[];
+}

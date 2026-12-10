@@ -1,5 +1,6 @@
 import type { City, Lang } from "./types";
 import { weekLabel } from "./format";
+import { rainOf7, rainShort } from "./rain";
 
 export type Seg = { text: string; bold?: boolean };
 export type Verdict = { icon: "down" | "check"; segs: Seg[] };
@@ -53,12 +54,11 @@ export function verdictSegs(v: [number, number, number] | undefined, lang: Lang,
     };
   }
   const tail = a === 0 ? (lang === "ko" ? " — 맑은 한 주" : " — a clear week") : a === 1 ? (lang === "ko" ? " — 대체로 건조" : " — mostly dry") : lang === "ko" ? " — 소나기 가능" : " — expect showers";
-  const count = rain.toFixed(1);
   return {
     icon: "check",
     segs: [
       { text: "" },
-      { text: lang === "ko" ? `비 오는 날 ${count}일` : `${count} rainy days`, bold: true },
+      { text: lang === "ko" ? `비는 ${rainShort(rain, lang)}` : rainOf7(rain, lang), bold: true },
       { text: tail },
     ],
   };
@@ -67,7 +67,8 @@ export function verdictSegs(v: [number, number, number] | undefined, lang: Lang,
 /** the one-line story at the top of a city page */
 export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[] {
   const k = city.weeks[w - 1];
-  const rain = k.rain.toFixed(1);
+  const rain = rainShort(k.rain, lang);
+  const rain7 = rainOf7(k.rain, lang);
   const label = weekLabel(w, lang, year);
   const month = label.replace(/ Week \d+$/, "").replace(/\s\d주차$/, "");
   const bestW = city.best[0];
@@ -79,15 +80,15 @@ export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[
       ? [
           { text: `“${month}”로만 고르지 마세요. ` },
           { text: label, bold: true },
-          { text: "는 비가 " },
-          { text: `${rain}일`, bold: true },
+          { text: "는 비는 " },
+          { text: rain, bold: true },
           { text: `, ${weekLabel(b, lang, year)}보다 ${a}% 적어요.` },
         ]
       : [
           { text: `Don’t just pick “${month}”. ` },
           { text: label, bold: true },
           { text: " cuts rain to " },
-          { text: `${rain} days`, bold: true },
+          { text: rain7, bold: true },
           { text: `, ${a}% less than ${weekLabel(b, lang, year)}.` },
         ];
   }
@@ -96,12 +97,12 @@ export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[
     return lang === "ko"
       ? [
           { text: "지금이 어깨 시즌이에요 — " },
-          { text: `${rain}일 비`, bold: true },
+          { text: `비는 ${rain}`, bold: true },
           { text: `, 성수기 ${a}주 전.` },
         ]
       : [
           { text: "Shoulder season right now — " },
-          { text: `${rain} rainy days`, bold: true },
+          { text: rain7, bold: true },
           { text: `, ${a} weeks before peak season.` },
         ];
   }
@@ -110,12 +111,12 @@ export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[
     return lang === "ko"
       ? [
           { text: "비의 틈이에요 — " },
-          { text: `${rain}일 비`, bold: true },
+          { text: `비는 ${rain}`, bold: true },
           { text: `, ${a}주 뒤 다시 비가 와요.` },
         ]
       : [
           { text: "A break in the rain — " },
-          { text: `${rain} rainy days`, bold: true },
+          { text: rain7, bold: true },
           { text: `, back in ${a} weeks.` },
         ];
   }
@@ -124,12 +125,12 @@ export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[
     return lang === "ko"
       ? [
           { text: "이번 주가 이 도시의 최고 주간이에요 — " },
-          { text: `${rain}일 비`, bold: true },
+          { text: `비는 ${rain}`, bold: true },
           { text: `, ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°.` },
         ]
       : [
           { text: "This is the clearest week of the year here — " },
-          { text: `${rain} rainy days`, bold: true },
+          { text: rain7, bold: true },
           { text: `, ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°.` },
         ];
   }
@@ -137,8 +138,8 @@ export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[
   return lang === "ko"
     ? [
         { text: label },
-        { text: "는 비가 " },
-        { text: `${rain}일`, bold: true },
+        { text: "는 비는 " },
+        { text: rain, bold: true },
         { text: "이에요. 가장 맑은 주간은 " },
         { text: bestLabel, bold: true },
         { text: `(${bestW[2]}점)이에요.` },
@@ -146,7 +147,7 @@ export function weekStory(city: City, w: number, lang: Lang, year: number): Seg[
     : [
         { text: label },
         { text: " brings " },
-        { text: `${rain} rainy days`, bold: true },
+        { text: rain7, bold: true },
         { text: ". The clearest stretch here is " },
         { text: bestLabel, bold: true },
         { text: ` (${bestW[2]}).` },

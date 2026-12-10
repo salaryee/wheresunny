@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
-    "How WhereSunny builds 52 weekly weather normals for 250 destinations from 10 years of NASA POWER data, what Clear Score means, and what we do not collect.",
+    "How WhereSunny builds 52 weekly weather normals for 250 destinations from 10 years of NASA POWER data, what the 100-point weather fit score means, and what we do not collect.",
   alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -47,11 +47,12 @@ export default function About() {
           </li>
           <li>
             <b>Rainy days:</b> the share of days with at least 1.0 mm of precipitation, multiplied by 7 — “how many of
-            your seven days are likely rained out”.
+            your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”), never “0.6 days”.
           </li>
           <li>
-            <b>Clear Score (0–100):</b> 60% dryness + 27% temperature comfort (best around 23.5°C, falls away toward
-            cold and heat) + 13% humidity comfort (penalised above 55% RH).
+            <b>Weather fit (out of 100):</b> 60% dryness + 27% temperature comfort (best around 23.5°C, falls away
+            toward cold and heat) + 13% humidity comfort (penalised above 55% RH). We lead with the state, then the
+            number — 85+ ☀️ Ideal, 70–84 🌤️ Mostly clear, 50–69 ⛅ Mixed skies, under 50 🌧️ Rainy.
           </li>
           <li>
             <b>Clear &amp; Shoulder:</b> the first and last three weeks of the year’s dry window (weeks with ≤2 rainy
@@ -68,8 +69,8 @@ export default function About() {
           Privacy
         </h2>
         <p className="mt-2 text-[13px] leading-[1.6] text-ink2">
-          No accounts, no sign-up, no cookies, no analytics profiles. Your only stored preference is °C/°F, kept in your
-          own browser’s local storage. Ads, where shown, are clearly labelled.
+          No accounts, no sign-up, no cookies, no analytics profiles. The only things stored are °C/°F and your departure
+          city, kept in your own browser’s local storage. Ads, where shown, are clearly labelled.
         </p>
 
         <p className="mt-8 text-[11px] text-muted2">

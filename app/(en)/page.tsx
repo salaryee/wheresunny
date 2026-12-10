@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { CITIES, weekRows } from "@/lib/data";
+import { CITIES, getCity, weekRows } from "@/lib/data";
 import { currentWeek, weekLabel, weekYear } from "@/lib/format";
+import { resolveOriginSlug } from "@/lib/origin";
 
 export const metadata: Metadata = {
   title: "WhereSunny — find your clearest week to travel",
   description:
-    "Pick a week of the year and see the 250 destinations with the fewest rainy days. Weekly weather normals from 10 years of NASA data — not monthly averages.",
+    "Pick a place and we'll find its clearest 2 weeks. Weekly weather for 250 destinations, the temperature jump from your departure city, and what to pack. 10 years of NASA data — not monthly averages.",
   alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",
@@ -33,12 +34,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page({ searchParams }: { searchParams: { w?: string } }) {
+export default function Page({ searchParams }: { searchParams: { w?: string; from?: string } }) {
   const now = new Date();
   const cw = currentWeek(now);
   const w = Math.min(52, Math.max(1, Number(searchParams.w) || cw));
   const year = weekYear(w, now);
   const rows = weekRows(CITIES, w);
+  const from = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
   const cityIndex = CITIES.map((c) => ({
     slug: c.slug,
     en: c.en,
@@ -46,6 +48,7 @@ export default function Page({ searchParams }: { searchParams: { w?: string } })
     cEn: c.countryEn,
     cKo: c.countryKo,
     lat: c.lat,
+    best: c.best[0][2],
   }));
 
   return (
@@ -57,6 +60,8 @@ export default function Page({ searchParams }: { searchParams: { w?: string } })
         initialWeek={w}
         cityIndex={cityIndex}
         initialRows={rows}
+        initialFrom={from}
+        hasFrom={Boolean(searchParams.from)}
       />
       <script
         type="application/ld+json"

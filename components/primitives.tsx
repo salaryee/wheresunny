@@ -2,6 +2,7 @@
 
 import { useUnit } from "./UnitProvider";
 import { beadClass, weekStart, WEEKDAYS_EN, WEEKDAYS_KO } from "@/lib/format";
+import { comfortScore, comfortState, comfortToneClass } from "@/lib/comfort";
 import type { Badge as BadgeType, Lang } from "@/lib/types";
 
 export function ScoreRing({ score, size = 46 }: { score: number; size?: number }) {
@@ -40,6 +41,55 @@ export function ScoreRing({ score, size = 46 }: { score: number; size?: number }
   );
 }
 
+/**
+ * The 0–100 score, read as a plain state first and a number second:
+ *   ☀️ 아주 맑음 / 쾌적 84점   ·   ☀️ Ideal / 84/100
+ */
+export function ComfortTag({
+  score,
+  lang,
+  align = "center",
+  onDark = false,
+}: {
+  score: number;
+  lang: Lang;
+  align?: "center" | "right" | "left";
+  onDark?: boolean;
+}) {
+  const state = comfortState(score, lang);
+  const items = align === "center" ? "items-center" : align === "right" ? "items-end" : "items-start";
+  return (
+    <div className={`flex flex-col ${items} gap-[1px]`}>
+      <span
+        className={`whitespace-nowrap text-[10.5px] font-[740] tracking-[-0.012em] ${
+          onDark ? "text-[#FFD79A]" : comfortToneClass(score)
+        }`}
+      >
+        {state}
+      </span>
+      <span
+        className={`whitespace-nowrap text-[9px] font-[640] tracking-[-0.005em] ${
+          onDark ? "text-white/55" : "text-muted2"
+        } tnum`}
+      >
+        {comfortScore(score, lang)}
+      </span>
+    </div>
+  );
+}
+
+/** inline version for rows and tables: "☀️ 아주 맑음 · 쾌적 84점" */
+export function ComfortInline({ score, lang, className = "" }: { score: number; lang: Lang; className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-[4px] whitespace-nowrap ${className}`}>
+      <span className={`text-[11px] font-[720] tracking-[-0.01em] ${comfortToneClass(score)}`}>
+        {comfortState(score, lang)}
+      </span>
+      <span className="tnum text-[10.5px] font-[600] text-muted2">{comfortScore(score, lang)}</span>
+    </span>
+  );
+}
+
 export function ShoulderBadge({ badge, lang }: { badge: BadgeType; lang: Lang }) {
   if (badge === "s") {
     return (
@@ -68,12 +118,14 @@ export function Beads({
   year,
   lang,
   size = 30,
+  dates = false,
 }: {
   beads: string;
   week: number;
   year: number;
   lang: Lang;
   size?: number;
+  dates?: boolean;
 }) {
   const start = weekStart(week, year);
   const days = lang === "ko" ? WEEKDAYS_KO : WEEKDAYS_EN;
@@ -91,6 +143,9 @@ export function Beads({
             <span className="text-[8.5px] font-semibold uppercase tracking-[0.07em] text-[#A9B5C4]">
               {days[d.getUTCDay()]}
             </span>
+            {dates ? (
+              <span className="-mt-[2px] tnum text-[8px] font-[650] text-[#C2CCD9]">{d.getUTCDate()}</span>
+            ) : null}
           </div>
         );
       })}

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
 import { weekLabel, weekRange, weekYear } from "@/lib/format";
+import { comfortState, comfortToneClass } from "@/lib/comfort";
+import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
 import { LangToggle, UnitToggle } from "./Toggles";
 import type { City, Lang, WeekCell } from "@/lib/types";
@@ -68,7 +70,7 @@ export function CompareClient({
   const nameA = lang === "ko" ? a.ko : a.en;
   const nameB = lang === "ko" ? b.ko : b.en;
   const label = weekLabel(week, lang, year);
-  const diffRain = Math.abs(ka.rain - kb.rain).toFixed(1);
+  const diffRain = Math.abs(ka.rain - kb.rain);
   const winner = ka.score >= kb.score + 3 ? a : kb.score >= ka.score + 3 ? b : null;
   const winnerWeek = winner === a ? ka : kb;
 
@@ -124,7 +126,7 @@ export function CompareClient({
               {winner ? s.compare.wins(lang === "ko" ? (winner === a ? a.ko : b.ko) : winner.en, label) : s.compare.onSame(label)}
             </div>
             <div className="mt-0.5 text-[12px] font-[600] text-[#8A6413]">
-              {Number(diffRain) >= 0.3 ? `${s.compare.moreDry(diffRain)} · ` : ""}
+              {diffRain >= 0.5 ? `${drierBy(diffRain, lang)} · ` : ""}
               {s.compare.scoreVs(ka.score, kb.score)}
             </div>
           </div>
@@ -155,11 +157,23 @@ export function CompareClient({
 
           <div className="grid grid-cols-[72px_1fr_1fr] items-center border-b border-line-soft px-3 py-3">
             <div className="micro">{s.compare.scoreRow}</div>
-            <div className={`text-center text-[22px] font-[790] tracking-[-0.04em] tnum ${ka.score >= kb.score ? "text-amber-deep" : "text-ink2"}`}>
-              {ka.score}
+            <div className="text-center">
+              <div className={`text-[22px] font-[790] tracking-[-0.04em] tnum ${ka.score >= kb.score ? "text-amber-deep" : "text-ink2"}`}>
+                {ka.score}
+                <span className="ml-[1px] text-[10px] font-[650] tracking-normal text-muted2">/100</span>
+              </div>
+              <div className={`mt-[1px] text-[10px] font-[740] tracking-[-0.01em] ${comfortToneClass(ka.score)}`}>
+                {comfortState(ka.score, lang)}
+              </div>
             </div>
-            <div className={`border-l border-line-soft text-center text-[22px] font-[790] tracking-[-0.04em] tnum ${kb.score > ka.score ? "text-amber-deep" : "text-ink2"}`}>
-              {kb.score}
+            <div className="border-l border-line-soft text-center">
+              <div className={`text-[22px] font-[790] tracking-[-0.04em] tnum ${kb.score > ka.score ? "text-amber-deep" : "text-ink2"}`}>
+                {kb.score}
+                <span className="ml-[1px] text-[10px] font-[650] tracking-normal text-muted2">/100</span>
+              </div>
+              <div className={`mt-[1px] text-[10px] font-[740] tracking-[-0.01em] ${comfortToneClass(kb.score)}`}>
+                {comfortState(kb.score, lang)}
+              </div>
             </div>
           </div>
 
@@ -167,11 +181,11 @@ export function CompareClient({
             <div className="micro">{s.compare.rainyRow}</div>
             <div className="text-center">
               <RainDots cell={ka} />
-              <div className="mt-1 text-[11px] font-[650] text-muted tnum">{s.compare.ofSeven(ka.rain.toFixed(1))}</div>
+              <div className="mt-1 text-[11px] font-[650] text-muted">{rainOf7(ka.rain, lang)}</div>
             </div>
             <div className="border-l border-line-soft text-center">
               <RainDots cell={kb} />
-              <div className="mt-1 text-[11px] font-[650] text-muted tnum">{s.compare.ofSeven(kb.rain.toFixed(1))}</div>
+              <div className="mt-1 text-[11px] font-[650] text-muted">{rainOf7(kb.rain, lang)}</div>
             </div>
           </div>
 

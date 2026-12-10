@@ -1,0 +1,111 @@
+import type { Lang } from "./types";
+
+/**
+ * Rainy days are shown as everyday language, never as a decimal:
+ *   0.6 → "하루 정도" · "~1 day"
+ * Aligned with the data: a rainy day is a day with ≥1 mm of rain.
+ */
+function bucket(rain: number): 0 | 1 | 2 | 3 | 4 | "many" {
+  if (rain < 0.35) return 0;
+  if (rain < 1.5) return 1;
+  if (rain < 2.5) return 2;
+  if (rain < 3.5) return 3;
+  if (rain < 3.9) return 4;
+  return "many";
+}
+
+/** short form for a value field: "하루 정도" · "~1 day" */
+export function rainShort(rain: number, lang: Lang): string {
+  const b = bucket(rain);
+  const n = Math.round(rain);
+  if (lang === "ko") {
+    if (b === 0) return "거의 없음";
+    if (b === 1) return "하루 정도";
+    if (b === 2) return "2일 정도";
+    if (b === 3) return "3일 정도";
+    if (b === 4) return "절반 넘게";
+    if (n >= 7) return "매일";
+    if (n >= 6) return "거의 매일";
+    return `${n}일 정도`;
+  }
+  if (b === 0) return "Rarely";
+  if (b === 1) return "~1 day";
+  if (b === 2) return "~2 days";
+  if (b === 3) return "~3 days";
+  if (n >= 7) return "Every day";
+  if (n >= 6) return "Almost daily";
+  return `~${n} days`;
+}
+
+/** the week, as a sentence: "7일 중 하루 정도 비가 와요" */
+export function rainSentence(rain: number, lang: Lang): string {
+  const b = bucket(rain);
+  const n = Math.round(rain);
+  if (lang === "ko") {
+    if (b === 0) return "이번 주는 비가 거의 없어요";
+    if (b === 4) return "7일 중 절반 넘게 비가 와요";
+    if (b === "many") {
+      if (n >= 7) return "7일 내내 비가 와요";
+      return `7일 중 ${n}일 정도 비가 와요`;
+    }
+    return `7일 중 ${b === 1 ? "하루" : `${b}일`} 정도 비가 와요`;
+  }
+  if (b === 0) return "Rarely rains this week";
+  if (b === 4) return "Rain on more than half of the days";
+  if (b === "many") {
+    if (n >= 7) return "Rain every day this week";
+    return `Rain on ~${n} of 7 days`;
+  }
+  return `Rain on ~${b} of 7 days`;
+}
+
+/** 7-day basis, no verb: "7일 중 하루 정도" · "~1 of 7 days" */
+export function rainOf7(rain: number, lang: Lang): string {
+  const b = bucket(rain);
+  const n = Math.round(rain);
+  if (lang === "ko") {
+    if (b === 0) return "7일 중 거의 없음";
+    if (b === 4) return "7일 중 절반 넘게";
+    if (b === "many") return n >= 7 ? "7일 내내" : `7일 중 ${n}일 정도`;
+    return `7일 중 ${b === 1 ? "하루" : `${b}일`} 정도`;
+  }
+  if (b === 0) return "No rain";
+  if (b === 4) return "More than half of 7 days";
+  if (b === "many") return n >= 7 ? "All 7 days" : `~${n} of 7 days`;
+  return `~${b} of 7 days`;
+}
+
+/** per-week figure inside a two-week window: "주당 하루 정도" · "~1/wk" */
+export function rainPerWeek(rain: number, lang: Lang): string {
+  const b = bucket(rain);
+  const n = Math.round(rain);
+  if (lang === "ko") {
+    if (b === 0) return "주당 거의 없음";
+    return `주당 ${rainShort(rain, lang)}`;
+  }
+  if (b === 0) return "dry";
+  if (n >= 7) return "every day";
+  if (n >= 6) return "most days";
+  return `~${n} day${n === 1 ? "" : "s"}/wk`;
+}
+
+/** the whole two-week window: "2주 중 2일 정도" · "~2 of 14 days" */
+export function rainSentence2w(rain: number, lang: Lang): string {
+  const two = Math.round(rain * 2);
+  if (lang === "ko") {
+    if (bucket(rain) === 0) return "2주 내내 비가 거의 없어요";
+    if (two >= 13) return "2주 내내 비가 와요";
+    if (two <= 1) return "2주 중 하루 정도 비가 와요";
+    return `2주 중 ${two}일 정도 비가 와요`;
+  }
+  if (bucket(rain) === 0) return "Dry for both weeks";
+  if (two >= 13) return "Rain almost every day for two weeks";
+  if (two <= 1) return "Rain on ~1 of 14 days";
+  return `Rain on ~${two} of 14 days`;
+}
+
+/** compare screen: "건조한 날이 2일 더 많아요" */
+export function drierBy(diff: number, lang: Lang): string {
+  const n = Math.max(1, Math.round(diff));
+  return lang === "ko" ? `건조한 날이 ${n}일 더 많아요` : `${n} more dry ${n === 1 ? "day" : "days"}`;
+}

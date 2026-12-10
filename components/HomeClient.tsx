@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { t } from "@/lib/i18n";
-import { weekLabel, weekRange, weekYear } from "@/lib/format";
+import { weekLabel, weekRange, weekRangeShort, weekYear } from "@/lib/format";
+import { POPULAR } from "@/lib/origin";
+import { rainShort } from "@/lib/rain";
 import { verdictSegs } from "@/lib/verdict";
-import { Beads, ScoreRing, ShoulderBadge, TempPair } from "./primitives";
+import { Beads, ComfortTag, ScoreRing, ShoulderBadge, TempPair } from "./primitives";
 import { Sheet } from "./Sheet";
 import { WeekSheet } from "./WeekSheet";
 import { LangToggle, UnitToggle } from "./Toggles";
 import { Brand } from "./Brand";
 import { useUnit } from "./UnitProvider";
+import { SearchOverlay, type CityMeta, type SearchIntent } from "./SearchOverlay";
+import { OriginSheet } from "./OriginSheet";
 import type { Lang, Unit, WeekRow } from "@/lib/types";
-
-export type CityMeta = { slug: string; en: string; ko: string; cEn: string; cKo: string; lat: number };
 
 type TempBand = "any" | "cool" | "mild" | "warm" | "hot";
 type RainBand = "any" | "1" | "2" | "3";
@@ -39,6 +42,8 @@ export function HomeClient({
   initialWeek,
   cityIndex,
   initialRows,
+  initialFrom,
+  hasFrom,
 }: {
   lang: Lang;
   year: number;
@@ -46,8 +51,11 @@ export function HomeClient({
   initialWeek: number;
   cityIndex: CityMeta[];
   initialRows: WeekRow[];
+  initialFrom: string;
+  hasFrom: boolean;
 }) {
   const s = t(lang);
+  const router = useRouter();
   const { unit } = useUnit();
   const [week, setWeek] = useState(initialWeek);
   // weeks behind today belong to next year, so the date range always reads forward
@@ -60,9 +68,31 @@ export function HomeClient({
   const [expanded, setExpanded] = useState(false);
   const [weekSheet, setWeekSheet] = useState(false);
   const [filterSheet, setFilterSheet] = useState(false);
+  const [originSheet, setOriginSheet] = useState(false);
+  const [search, setSearch] = useState<SearchIntent | null>(null);
+  const [from, setFrom] = useState(initialFrom);
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const rows = rowsByWeek[week];
+  const originMeta = bySlug.get(from);
+  const originName = originMeta ? (lang === "ko" ? originMeta.ko : originMeta.en) : from;
+
+  useEffect(() => {
+    if (hasFrom) return;
+    try {
+      const saved = localStorage.getItem("ws-from");
+      if (saved && cityIndex.some((c) => c.slug === saved)) setFrom(saved);
+    } catch {
+      /* private mode */
+    }
+  }, [hasFrom, cityIndex]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("w", String(week));
+    if (from) url.searchParams.set("from", from);
+    window.history.replaceState(null, "", url.toString());
+  }, [week, from]);
 
   useEffect(() => {
     if (rowsByWeek[week]) return;
@@ -122,6 +152,21 @@ export function HomeClient({
   const rainChip = rain === "any" ? s.home.rainAnyChip : s.home.rainChip(Number(rain));
   const sortLabel = sort === "score" ? s.home.sortScore : sort === "rain" ? s.home.sortRain : s.home.sortWarm;
 
+  const goCity = (slug: string, intent: SearchIntent) => {
+    const base = lang === "ko" ? "/ko" : "";
+    const q = intent === "best" ? `mode=best&from=${from}` : `w=${week}&from=${from}`;
+    router.push(`${base}/city/${slug}?${q}`);
+  };
+
+  const chooseOrigin = (slug: string) => {
+    setFrom(slug);
+    try {
+      localStorage.setItem("ws-from", slug);
+    } catch {
+      /* ignore */
+    }
+  };
+
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-[26px]">
@@ -133,28 +178,127 @@ export function HomeClient({
           </div>
         </header>
 
-        <section className="pt-3">
-          <h1 className="m-0 text-[27.5px] font-[760] leading-[1.18] tracking-[-0.038em]">
-            {s.home.h1a}
-            <br />
-            {s.home.h1b}
-          </h1>
-          <p className="mb-0 mt-[9px] text-[13.5px] font-[460] tracking-[-0.005em] text-muted">{s.home.sub}</p>
+        {/* hero: destination first, week optional */}
+        <section className="pt-[6px]">
+          <div className="relative overflow-hidden rounded-[22px] border border-[#F3E7D2] bg-[linear-gradient(168deg,#FFFDF6_0%,#FFF4DE_46%,#EAF2FE_100%)] px-[15px] pb-[15px] pt-[19px] shadow-[0_2px_4px_rgba(13,26,45,.04),0_18px_40px_-26px_rgba(13,26,45,.3)]">
+            <div className="pointer-events-none absolute -right-[78px] -top-[96px] h-[220px] w-[220px] rounded-full bg-[radial-gradient(circle,rgba(245,165,36,.38),rgba(245,165,36,0)_68%)]" />
+            <div className="pointer-events-none absolute -bottom-[120px] -left-[70px] h-[200px] w-[200px] rounded-full bg-[radial-gradient(circle,rgba(11,111,232,.16),rgba(11,111,232,0)_70%)]" />
+
+            <div className="relative">
+              <div className="inline-flex items-center gap-[6px] text-[9.5px] font-[760] uppercase tracking-[0.1em] text-[#8A6A2A]">
+                <i className="h-[6px] w-[6px] rounded-full bg-amber shadow-[0_0_0_3px_rgba(245,165,36,.18)]" />
+                {s.hero.kicker}
+              </div>
+              <h1 className="m-0 mt-[9px] text-[27px] font-[800] leading-[1.14] tracking-[-0.045em]">{s.hero.h1}</h1>
+              <p className="m-0 mt-2 text-[12.5px] font-[500] leading-[1.5] tracking-[-0.012em] text-[#6B7787] [text-wrap:balance] [word-break:keep-all]">
+                {s.hero.sub1}
+                <br />
+                {s.hero.sub2}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setSearch("week")}
+                className="mt-[15px] flex h-[52px] w-full items-center gap-2 rounded-[14px] border border-[#E3E9F2] bg-white px-[13px] text-left shadow-[0_1px_2px_rgba(13,26,45,.05),0_6px_16px_-12px_rgba(13,26,45,.3)]"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93A1B4" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.6" />
+                  <path d="M16.2 16.2l4.3 4.3" />
+                </svg>
+                <span className="truncate text-[12.5px] font-[500] tracking-[-0.01em] text-[#93A1B4]">{s.hero.search}</span>
+              </button>
+
+              <div className="mt-[10px] flex flex-wrap gap-[6px]">
+                {POPULAR[lang].map((slug, i) => {
+                  const c = bySlug.get(slug);
+                  if (!c) return null;
+                  return (
+                    <button
+                      key={slug}
+                      type="button"
+                      onClick={() => goCity(slug, "week")}
+                      className={`inline-flex h-[29px] items-center whitespace-nowrap rounded-full border px-[10px] text-[12px] font-[650] tracking-[-0.015em] text-[#4A5566] ${
+                        i === 0 ? "border-[#F5C777] bg-white" : "border-[#EADFCB] bg-white/90"
+                      }`}
+                    >
+                      {lang === "ko" ? c.ko.split(" ")[0] : c.en.split(" · ")[0]}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3 overflow-hidden rounded-[14px] border border-[#E7ECF4] bg-white shadow-[0_1px_2px_rgba(13,26,45,.04)]">
+                <button
+                  type="button"
+                  onClick={() => setOriginSheet(true)}
+                  className="flex h-[46px] w-full items-center gap-[9px] px-[13px] text-left"
+                >
+                  <span className="w-[26px] text-[9.5px] font-[760] uppercase tracking-[0.09em] text-muted2">{s.hero.from}</span>
+                  <span className="text-[14px] font-[720] tracking-[-0.022em] text-ink">{originName}</span>
+                  <span className="flex-1" />
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B6C1CE" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6 9.5l6 6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWeekSheet(true)}
+                  className="flex h-[46px] w-full items-center gap-[9px] border-t border-line-soft px-[13px] text-left"
+                >
+                  <span className="w-[26px] text-[9.5px] font-[760] uppercase tracking-[0.09em] text-muted2">{s.hero.week}</span>
+                  <span className="text-[14px] font-[720] tracking-[-0.022em] text-ink">{weekLabel(week, lang, year)}</span>
+                  <span className="flex-1" />
+                  <span className="whitespace-nowrap text-[11.5px] font-[600] tracking-[-0.01em] text-muted2 tnum">
+                    {weekRangeShort(week, lang, year)}
+                  </span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B6C1CE" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6 9.5l6 6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSearch("best")}
+                  className="flex min-h-[56px] w-full items-center gap-[9px] border-t border-dashed border-[#F2E2C4] bg-[#FFF9EE] px-[13px] py-2 text-left"
+                >
+                  <span className="grid h-[24px] w-[24px] shrink-0 place-items-center rounded-[8px] border border-[#F6DFB6] bg-white text-[12px] leading-none text-[#D08F1F]">
+                    ✦
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13.5px] font-[750] leading-[1.2] tracking-[-0.028em] text-[#8A5300]">{s.hero.unset}</span>
+                    <span className="mt-[2px] block text-[10.5px] font-[600] tracking-[-0.008em] text-[#B08442]">{s.hero.unsetSub}</span>
+                  </span>
+                  <span className="inline-flex h-[18px] shrink-0 items-center rounded-[6px] bg-[#FBE6BD] px-[6px] text-[9.5px] font-[770] tracking-[-0.005em] text-[#8A5300]">
+                    {s.hero.unsetBadge}
+                  </span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D8A64F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSearch("week")}
+                className="mt-3 flex h-[52px] w-full items-center justify-center gap-[7px] rounded-[14px] bg-[linear-gradient(180deg,#FFC24D_0%,#F2A11C_100%)] text-[15px] font-[780] tracking-[-0.022em] text-[#3E2800] shadow-[0_8px_18px_-10px_rgba(226,146,18,.75),inset_0_1px_0_rgba(255,255,255,.45)]"
+              >
+                {s.hero.cta}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" />
+                </svg>
+              </button>
+              <div className="mt-[9px] text-center text-[10px] font-[600] tracking-[-0.005em] text-[#98A4B4]">{s.hero.note}</div>
+            </div>
+          </div>
         </section>
 
-        <section className="card mt-[18px] px-4 pb-[14px] pt-[15px]">
-          <div className="flex items-baseline justify-between gap-2">
-            <div>
-              <div className="text-[17.5px] font-[750] tracking-[-0.03em]">{weekLabel(week, lang, year)}</div>
-              <span className="mt-[2px] block text-[12.5px] font-medium tracking-[-0.005em] text-muted">
-                {weekRange(week, lang, year)}
-              </span>
-            </div>
-            <button type="button" onClick={() => setWeekSheet(true)} className="whitespace-nowrap text-[12.5px] font-[650] tracking-[-0.01em] text-sky">
-              {s.home.change}
-            </button>
+        {/* exploration ranking stays where it was */}
+        <section className="mt-[26px]">
+          <div className="px-[2px]">
+            <h2 className="m-0 text-[18px] font-[770] tracking-[-0.035em]">{s.home.listHeading}</h2>
+            <p className="m-0 mt-[5px] text-[11.5px] font-[560] tracking-[-0.012em] text-muted">{s.home.listSub(weekLabel(week, lang, year))}</p>
           </div>
-          <div className="mt-3 flex flex-wrap gap-[7px]">
+
+          <div className="mt-3 flex flex-wrap gap-[6px]">
             <button
               type="button"
               onClick={() => setFilterSheet(true)}
@@ -179,7 +323,7 @@ export function HomeClient({
           </div>
         </section>
 
-        <div className="mx-0.5 mb-[11px] mt-[22px] flex items-baseline justify-between">
+        <div className="mx-0.5 mb-[11px] mt-[20px] flex items-baseline justify-between">
           <span className="text-[12.5px] font-[550] tracking-[-0.005em] text-muted">
             <b className="font-[720] text-ink">{matches.length}</b>{" "}
             {lang === "ko" ? "곳이 조건에 맞아요" : matches.length === 1 ? "destination matches" : "destinations match"}
@@ -225,7 +369,7 @@ export function HomeClient({
               const verdict = verdictSegs(r.v, lang, year, r.rain);
               return (
                 <article key={r.slug} className="card mb-3 px-4 pb-[15px] pt-4 last:mb-0">
-                  <Link href={`${lang === "ko" ? "/ko" : ""}/city/${r.slug}?w=${week}`} className="block no-underline">
+                  <Link href={`${lang === "ko" ? "/ko" : ""}/city/${r.slug}?w=${week}&from=${from}`} className="block no-underline">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <h2 className="m-0 text-[19.5px] font-[740] leading-[1.15] tracking-[-0.032em] text-ink">{name}</h2>
@@ -234,11 +378,9 @@ export function HomeClient({
                         </div>
                         <ShoulderBadge badge={r.badge} lang={lang} />
                       </div>
-                      <div className="flex shrink-0 flex-col items-center gap-1">
+                      <div className="flex shrink-0 flex-col items-center gap-[3px]">
                         <ScoreRing score={r.score} />
-                        <div className="whitespace-nowrap text-[9px] font-[620] uppercase tracking-[0.06em] text-muted2">
-                          {s.home.scoreLabel}
-                        </div>
+                        <ComfortTag score={r.score} lang={lang} />
                       </div>
                     </div>
 
@@ -251,7 +393,7 @@ export function HomeClient({
                       </div>
                       <div className="text-right">
                         <div className="micro">{s.home.rainyDays}</div>
-                        <div className="mt-[3px] text-[16px] font-[750] tracking-[-0.03em] tnum text-ink">{r.rain.toFixed(1)}</div>
+                        <div className="mt-[3px] whitespace-nowrap text-[15px] font-[750] tracking-[-0.03em] text-ink">{rainShort(r.rain, lang)}</div>
                       </div>
                     </div>
 
@@ -309,9 +451,7 @@ export function HomeClient({
           <div className="mx-auto grid min-h-[250px] w-[300px] place-items-center rounded-[14px] border border-line bg-[#FBFCFE] text-center">
             <div className="text-[11px] font-[550] leading-[1.6] text-[#93A1B4]">
               <b className="block text-[12.5px] font-bold tracking-[0.04em] text-[#7C8CA1]">300 × 250</b>
-              Display ad — reserved height
-              <br />
-              so the list never jumps
+              {s.home.adNote}
             </div>
           </div>
         </section>
@@ -340,6 +480,21 @@ export function HomeClient({
         value={week}
         current={currentWeek}
         onPick={setWeek}
+      />
+
+      <OriginSheet open={originSheet} onClose={() => setOriginSheet(false)} lang={lang} value={from} onPick={chooseOrigin} />
+
+      <SearchOverlay
+        open={search !== null}
+        onClose={() => setSearch(null)}
+        lang={lang}
+        weekLabelText={weekLabel(week, lang, year)}
+        originSlug={from}
+        originName={originName}
+        cityIndex={cityIndex}
+        rows={rows ?? null}
+        intent={search ?? "week"}
+        onPick={(slug) => goCity(slug, search ?? "week")}
       />
 
       <Sheet open={filterSheet} onClose={() => setFilterSheet(false)} title={s.home.conditions} subtitle={s.home.conditionsSub}>

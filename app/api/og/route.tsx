@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getCity, resolvePair, resolveWeek } from "@/lib/data";
 import { weekLabel, weekRange, weekYear } from "@/lib/format";
+import { comfortBand } from "@/lib/comfort";
+import { rainShort } from "@/lib/rain";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,8 +54,8 @@ export async function GET(req: Request) {
       sub = lang === "ko" ? `${weekLabel(w, "ko", year)} · 같은 주간 비교` : `${weekLabel(w, "en", year)} · same week`;
       meta =
         lang === "ko"
-          ? `${a.ko} 비 ${ka.rain.toFixed(1)}일 · ${b.ko} 비 ${kb.rain.toFixed(1)}일`
-          : `${a.en} ${ka.rain.toFixed(1)} rainy days · ${b.en} ${kb.rain.toFixed(1)}`;
+          ? `${a.ko} 비는 ${rainShort(ka.rain, "ko")} · ${b.ko} 비는 ${rainShort(kb.rain, "ko")}`
+          : `${a.en}: ${rainShort(ka.rain, "en")} · ${b.en}: ${rainShort(kb.rain, "en")}`;
     }
   } else if (cityParam) {
     const city = getCity(cityParam);
@@ -62,11 +64,11 @@ export async function GET(req: Request) {
       const name = lang === "ko" ? city.ko : city.en;
       title = name;
       big = String(k.score);
-      sub = `${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
+      sub = `${comfortBand(k.score)[lang]} · ${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
       meta =
         lang === "ko"
-          ? `${city.countryKo} · 비 오는 날 ${k.rain.toFixed(1)}일 · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`
-          : `${city.countryEn} · ${k.rain.toFixed(1)} rainy days · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`;
+          ? `${city.countryKo} · 비는 ${rainShort(k.rain, "ko")} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`
+          : `${city.countryEn} · ${rainShort(k.rain, "en")} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`;
       badge = k.badge === "s" ? (lang === "ko" ? "Clear & Shoulder" : "Clear & Shoulder") : k.badge === "p" ? (lang === "ko" ? "성수기" : "Peak season") : "";
     }
   }
@@ -128,9 +130,9 @@ export async function GET(req: Request) {
             {big ? (
               <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
                 <div style={{ display: "flex", fontSize: "96px", fontWeight: 900, color: "#E8900C", letterSpacing: "-3px", lineHeight: 1 }}>{big}</div>
-                {cityParam ? (
-                  <div style={{ display: "flex", fontSize: "26px", fontWeight: 700, color: "#8A6413" }}>Clear Score</div>
-                ) : null}
+                <div style={{ display: "flex", fontSize: "26px", fontWeight: 700, color: "#8A6413" }}>
+                  {lang === "ko" ? "쾌적도 /100" : "weather fit /100"}
+                </div>
               </div>
             ) : null}
           </div>
