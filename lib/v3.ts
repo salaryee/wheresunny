@@ -191,9 +191,12 @@ export type Conclusion = "ideal" | "good" | "mixed" | "wet" | "dryCold" | "dryHo
 export function conclusionFor(score: number, rain: number, tmax: number): Conclusion {
   if (rain >= 3.5) return "wet";
   if (rain >= 1.5) return "mixed";
+  if (score >= 85) return "ideal";
+  if (score >= 70) return "good";
+  // dry but scoring low: the discomfort is temperature, not rain
   if (tmax < 12) return "dryCold";
   if (tmax >= 32) return "dryHot";
-  return score >= 85 ? "ideal" : "good";
+  return "good";
 }
 
 /** per-week rain in the when-cards: 7일 내내 비 · rain almost daily */
