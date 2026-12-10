@@ -9,6 +9,7 @@ import { POPULAR } from "@/lib/origin";
 import { rainShort } from "@/lib/rain";
 import { verdictSegs } from "@/lib/verdict";
 import { Beads, ComfortTag, ScoreRing, ShoulderBadge, TempPair } from "./primitives";
+import { AdSlot } from "./AdSlot";
 import { Sheet } from "./Sheet";
 import { WeekSheet } from "./WeekSheet";
 import { LangToggle, UnitToggle } from "./Toggles";
@@ -443,18 +444,7 @@ export function HomeClient({
           </button>
         ) : null}
 
-        <section className="mt-[22px]">
-          <div className="mb-1.5 flex items-center justify-between px-0.5 text-[8.5px] font-[650] uppercase tracking-[0.12em] text-[#9AA6B6]">
-            <span>{s.home.ad}</span>
-            <span>{s.home.whyAd}</span>
-          </div>
-          <div className="mx-auto grid min-h-[250px] w-[300px] place-items-center rounded-[14px] border border-line bg-[#FBFCFE] text-center">
-            <div className="text-[11px] font-[550] leading-[1.6] text-[#93A1B4]">
-              <b className="block text-[12.5px] font-bold tracking-[0.04em] text-[#7C8CA1]">300 × 250</b>
-              {s.home.adNote}
-            </div>
-          </div>
-        </section>
+        <AdSlot lang={lang} />
 
         <footer className="mt-[26px] text-center text-[10px] font-[500] tracking-[0.01em] text-[#9AA6B6]">
           {s.home.footer}

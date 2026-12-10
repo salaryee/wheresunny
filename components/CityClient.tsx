@@ -24,6 +24,7 @@ import { comfortScore, comfortState } from "@/lib/comfort";
 import { deltaText, outfitLayer, outfitLine, originPackingChip, tempDelta, tempValue } from "@/lib/origin";
 import { rainOf7, rainPerWeek, rainSentence, rainShort } from "@/lib/rain";
 import { Beads, PackingIcon, ScoreRing, Star, TempPair, ComfortTag } from "./primitives";
+import { AdSlot } from "./AdSlot";
 import { Heatmap } from "./Heatmap";
 import { RouteCard } from "./RouteCard";
 import { WeekSheet } from "./WeekSheet";
@@ -926,20 +927,3 @@ function GuideCard({
   );
 }
 
-function AdSlot({ lang }: { lang: Lang }) {
-  const s = t(lang);
-  return (
-    <section className="mt-[20px]">
-      <div className="mb-1.5 flex items-center justify-between px-px text-[8.5px] font-[650] uppercase tracking-[0.12em] text-[#9AA6B6]">
-        <span>{s.home.ad}</span>
-        <span>{s.home.whyAd}</span>
-      </div>
-      <div className="mx-auto grid min-h-[250px] w-[300px] place-items-center rounded-[14px] border border-line bg-[#FBFCFE] text-center">
-        <div className="text-[11px] font-[550] leading-[1.6] text-[#93A1B4]">
-          <b className="block text-[12.5px] font-bold tracking-[0.04em] text-[#7C8CA1]">300 × 250</b>
-          {s.home.adNote}
-        </div>
-      </div>
-    </section>
-  );
-}
