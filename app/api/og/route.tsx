@@ -31,6 +31,16 @@ export async function GET(req: Request) {
   let meta = "";
   let badge = "";
 
+  if (!pairParam && !cityParam) {
+    // home card (no city / pair): lead with the product promise, not a repeat of the logo
+    title = lang === "ko" ? "가장 맑은 여행 주간" : "Find your clearest week";
+    sub =
+      lang === "ko"
+        ? "250개 여행지 · 52주 · NASA 10년 주간 평균"
+        : "250 destinations · 52 weeks · 10 years of NASA data";
+    meta = lang === "ko" ? "월 평균이 아니라 주 단위 날씨" : "Weekly weather, not monthly averages";
+  }
+
   if (pairParam) {
     const pair = resolvePair(pairParam);
     if (pair) {

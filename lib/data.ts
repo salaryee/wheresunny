@@ -40,15 +40,16 @@ export function weekRows(cities: City[], w: number): WeekRow[] {
   });
 }
 
-/** "w43" or "oct-w4" -> 43 (a week label is resolved against 2026, a non-leap year) */
+/** "w43", "43" or "oct-w4" -> 43 (a week label is resolved against 2026, a non-leap year) */
 export function resolveWeek(token: string | undefined): number {
   if (!token) return 43;
-  const m = /^w(\d{1,2})$/.exec(token.toLowerCase());
+  const t = token.trim().toLowerCase();
+  const m = /^w?(\d{1,2})$/.exec(t);
   if (m) {
     const n = Number(m[1]);
     return n >= 1 && n <= 52 ? n : 43;
   }
-  const l = /^([a-z]{3})-w([1-5])$/.exec(token.toLowerCase());
+  const l = /^([a-z]{3})-w([1-5])$/.exec(t);
   if (l) {
     const idx = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(l[1]);
     if (idx >= 0) {

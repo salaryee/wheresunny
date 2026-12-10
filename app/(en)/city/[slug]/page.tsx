@@ -36,7 +36,7 @@ export function generateMetadata({
       title,
       description,
       url: `/city/${city.slug}?w=${w}`,
-      images: [{ url: `/api/og?city=${city.slug}&w=${w}&lang=en`, width: 1200, height: 630 }],
+      images: [{ url: `/api/og?city=${city.slug}&w=w${w}&lang=en`, width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
   };

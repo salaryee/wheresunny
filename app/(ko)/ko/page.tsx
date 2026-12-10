@@ -8,6 +8,30 @@ export const metadata: Metadata = {
   description:
     "1년 52주 중에서 비가 가장 적은 여행지를 찾아보세요. 250개 여행지 · NASA 10년 주간 평균 날씨.",
   alternates: { canonical: "/ko", languages: { en: "/", ko: "/ko" } },
+  openGraph: {
+    type: "website",
+    siteName: "WhereSunny",
+    title: "WhereSunny — 가장 맑은 여행 주간 찾기",
+    description:
+      "월 평균이 아니라 주 단위 날씨. 250개 여행지에서 비가 가장 적은 주간을 찾아보세요.",
+    url: "/ko",
+    locale: "ko_KR",
+    images: [
+      {
+        url: "/api/og?lang=ko",
+        width: 1200,
+        height: 630,
+        alt: "WhereSunny — 가장 맑은 여행 주간 찾기",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WhereSunny — 가장 맑은 여행 주간 찾기",
+    description:
+      "월 평균이 아니라 주 단위 날씨. 250개 여행지에서 비가 가장 적은 주간을 찾아보세요.",
+    images: ["/api/og?lang=ko"],
+  },
 };
 
 export default function Page({ searchParams }: { searchParams: { w?: string } }) {

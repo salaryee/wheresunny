@@ -16,7 +16,22 @@ export const baseMetadata: Metadata = {
     title: "WhereSunny — find your clearest week to travel",
     description:
       "Weekly weather for 250 destinations. Pick the week the rain stops, before peak season.",
+    url: "/",
+    images: [
+      {
+        url: "/api/og?lang=en",
+        width: 1200,
+        height: 630,
+        alt: "WhereSunny — find your clearest week to travel",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "WhereSunny — find your clearest week to travel",
+    description:
+      "Weekly weather for 250 destinations. Pick the week the rain stops, before peak season.",
+    images: ["/api/og?lang=en"],
+  },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
 };
