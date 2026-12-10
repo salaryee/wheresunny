@@ -3,53 +3,37 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { t } from "@/lib/i18n";
+import { WEEKDAYS_EN, WEEKDAYS_KO, weekLabel, weekRangeShort, weekStart, weekYear } from "@/lib/format";
+import { bestPlan, betterWeek } from "@/lib/best";
+import { comfortBand } from "@/lib/comfort";
+import { rainShort } from "@/lib/rain";
+import { deltaText, outfitTransition, outfitWord, tempDelta } from "@/lib/origin";
 import {
-  dayLabel,
-  dayRangeText,
-  fortnights,
-  monthIndex,
-  weekLabel,
-  weekOfMonth,
-  weekRangeShort,
-  weekSpanLabel,
-  weekStart,
-  weekYear,
-  WEEKDAYS_EN,
-  WEEKDAYS_KO,
-} from "@/lib/format";
-import { packingChips, weekStory } from "@/lib/verdict";
-import { bestPlan, betterWeek, type Win } from "@/lib/best";
-import { comfortScore, comfortState } from "@/lib/comfort";
-import { deltaText, outfitLayer, outfitLine, originPackingChip, tempDelta, tempValue } from "@/lib/origin";
-import { rainOf7, rainPerWeek, rainSentence, rainShort } from "@/lib/rain";
-import { Beads, PackingIcon, ScoreRing, Star, TempPair, ComfortTag } from "./primitives";
-import { AdSlot } from "./AdSlot";
-import { Heatmap } from "./Heatmap";
-import { RouteCard } from "./RouteCard";
+  compactDays,
+  conclusionFor,
+  longDays,
+  originVs,
+  perWeekRain,
+  spanPhrase,
+  spanShort,
+  statRain,
+  v3,
+  weekName,
+  weekSayOf,
+  withJosa,
+  yearSummary,
+} from "@/lib/v3";
+import { YearGrid } from "./YearGrid";
 import { WeekSheet } from "./WeekSheet";
-import { CityPicker } from "./CityPicker";
 import { OriginSheet } from "./OriginSheet";
+import { CityPicker } from "./CityPicker";
 import { LangToggle, UnitToggle } from "./Toggles";
 import { useUnit } from "./UnitProvider";
 import type { City, CityMetaLite, Lang, Series, WeekCell } from "@/lib/types";
 
 type OriginState = { meta: CityMetaLite; series: Series };
 
-function windowLabel(city: City, a: number, b: number, lang: Lang, year: number) {
-  const la = weekLabel(a, lang, year);
-  const lb = weekLabel(b, lang, year);
-  if (lang === "ko") {
-    const ma = la.replace(/\s\d주차$/, "");
-    const mb = lb.replace(/\s\d주차$/, "");
-    if (ma === mb) return `${ma} ${weekOfMonth(a, year)}–${weekOfMonth(b, year)}주차`;
-    return `${la} – ${lb}`;
-  }
-  if (monthIndex(a, year) === monthIndex(b, year)) {
-    return `${la}–${weekOfMonth(b, year)}`;
-  }
-  return `${la} – ${lb}`;
-}
+const BEAD_EMOJI = (bead: string) => (bead === "2" ? "🌧️" : bead === "1" ? "⛅" : "☀️");
 
 export function CityClient({
   city,
@@ -68,7 +52,7 @@ export function CityClient({
   origin: CityMetaLite;
   originSeries: Series;
 }) {
-  const s = t(lang);
+  const s = v3(lang);
   const router = useRouter();
   const base = lang === "ko" ? "/ko" : "";
 
@@ -81,6 +65,8 @@ export function CityClient({
 
   const year = weekYear(week);
   const originName = lang === "ko" ? originState.meta.ko : originState.meta.en;
+  const cityName = lang === "ko" ? city.ko : city.en;
+  const country = lang === "ko" ? city.countryKo : city.countryEn;
 
   useEffect(() => {
     setWeek(initialWeek);
@@ -98,6 +84,15 @@ export function CityClient({
     } catch {
       /* clipboard blocked */
     }
+  };
+
+  /** week changes stay on this screen: no reload, the whole page redraws for the new week */
+  const changeWeek = (w: number) => {
+    setWeek(w);
+    const url = new URL(window.location.href);
+    url.searchParams.set("w", String(w));
+    url.searchParams.delete("mode");
+    router.replace(url.pathname + url.search, { scroll: false });
   };
 
   const openWeek = (w: number) => {
@@ -127,26 +122,26 @@ export function CityClient({
 
   return (
     <div className="page-bg min-h-screen">
-      <div className="mx-auto w-full max-w-screen px-5 pb-[26px]">
-        <header className="sticky top-0 z-30 -mx-5 flex h-[54px] items-center justify-between bg-bg/80 px-5 backdrop-blur-md">
+      <div className="mx-auto w-full max-w-screen px-5 pb-[30px]">
+        <header className="sticky top-0 z-30 -mx-5 flex h-14 items-center justify-between bg-bg/80 px-5 backdrop-blur-md">
           <Link
             href={base || "/"}
-            aria-label={s.city.back}
-            className="grid h-[34px] w-[34px] place-items-center rounded-full border border-line bg-white text-ink2"
+            aria-label={lang === "ko" ? "뒤로" : "Back"}
+            className="grid h-[40px] w-[40px] place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M15 5.5L8.5 12 15 18.5" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={copy}
-              aria-label={s.city.share}
-              className="grid h-[34px] w-[34px] place-items-center rounded-full border border-line bg-white text-ink2"
+              aria-label={lang === "ko" ? "공유" : "Share"}
+              className="grid h-[40px] w-[40px] place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             <UnitToggle />
@@ -155,95 +150,74 @@ export function CityClient({
         </header>
 
         {copied ? (
-          <div className="fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-full bg-ink px-3 py-1.5 text-[11.5px] font-semibold text-white shadow-lg">
-            {s.city.linkCopied}
+          <div className="fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-full bg-[#0F1728] px-3 py-1.5 text-[12px] font-semibold text-white shadow-lg">
+            {lang === "ko" ? "링크를 복사했어요" : "Link copied"}
           </div>
         ) : null}
 
-        <div className="pt-1">
+        <div className="mt-2.5">
+          <h1 className="m-0 text-[31px] font-extrabold leading-[1.12] tracking-[-0.05em]">{cityName}</h1>
           <button
             type="button"
             onClick={() => setOriginSheet(true)}
-            className="inline-flex items-center gap-[4px] text-[9.5px] font-[680] uppercase tracking-[0.13em] text-muted2"
+            className="mt-1.5 inline-flex items-center gap-1 text-[13.5px] font-semibold tracking-[-0.015em] text-[#475569]"
           >
-            {s.city.originLine(originName)}
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M6 9.5l6 6 6-6" />
+            {country} · {lang === "ko" ? `${originName}에서 출발` : `from ${originName}`}
+            {mode === "best" ? ` · ${s.datesYet}` : ""}
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <h1 className="m-0 mt-1 text-[31px] font-[790] leading-[1.05] tracking-[-0.045em]">
-            {lang === "ko" ? city.ko : city.en}
-          </h1>
-          <div className="mt-1.5 text-[12px] font-[560] tracking-[-0.012em] text-muted">
-            {lang === "ko" ? city.countryKo : city.countryEn}
-            {mode === "week" ? (
-              <>
-                {" · "}
-                {weekLabel(week, lang, year)} ({weekRangeShort(week, lang, year)}) · {year}
-              </>
-            ) : (
-              <> · {lang === "ko" ? "10년 주간 평균" : "10-year weekly normals"}</>
-            )}
-          </div>
-          {mode === "best" ? (
-            <div className="mt-[10px] flex">
-              <span className="inline-flex h-[26px] items-center rounded-full border border-amber-line bg-amber-soft px-[10px] text-[11.5px] font-[740] tracking-[-0.015em] text-[#9A5C00]">
-                {s.best.badge}
-              </span>
-            </div>
-          ) : null}
         </div>
 
         {mode === "best" ? (
-          <BestView
-            city={city}
-            lang={lang}
-            currentWeek={currentWeek}
-            originName={originName}
-            origin={originState}
-            onOpenWeek={openWeek}
-            onChangeOrigin={() => setOriginSheet(true)}
-          />
+          <BestView city={city} lang={lang} onOpenWeek={openWeek} />
         ) : (
           <WeekView
             city={city}
             lang={lang}
             week={week}
             year={year}
-            currentWeek={currentWeek}
             originName={originName}
             origin={originState}
-            onWeek={setWeek}
             onChangeOrigin={() => setOriginSheet(true)}
+            onChangeWeek={changeWeek}
             onOpenWeekSheet={() => setWeekSheet(true)}
           />
         )}
 
         {mode === "week" ? (
-          <>
-            <button
-              type="button"
-              onClick={() => setPicker(true)}
-              className="mt-[18px] flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#0B6FE8] text-[14.5px] font-[700] tracking-[-0.02em] text-white shadow-[0_8px_20px_-10px_rgba(11,111,232,.8)]"
-            >
-              {s.city.compareCta(lang === "ko" ? city.ko : city.en)}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5" />
-              </svg>
-            </button>
+          <div className="mt-[26px] flex flex-col gap-2">
             <button
               type="button"
               onClick={() => router.push(`${base}/city/${city.slug}?mode=best&from=${originState.meta.slug}`)}
-              className="mt-2 flex h-[46px] w-full items-center justify-center gap-1.5 rounded-[14px] border border-line bg-white text-[13px] font-[680] tracking-[-0.015em] text-ink2"
+              className="flex h-[50px] w-full items-center justify-center gap-1.5 rounded-[14px] border border-line bg-white text-[14px] font-bold tracking-[-0.02em] text-[#334155]"
             >
-              ✦ {s.best.heading}
+              ✦ {s.bestLink}
             </button>
-          </>
+            <button
+              type="button"
+              onClick={() => setPicker(true)}
+              className="flex h-[50px] w-full items-center justify-center rounded-[14px] border border-line bg-white text-[14px] font-bold tracking-[-0.02em] text-[#334155]"
+            >
+              {s.compareLink}
+            </button>
+          </div>
         ) : null}
 
-        <footer className="mt-6 text-center text-[10px] font-[500] leading-[1.6] text-[#9AA6B6]">
-          {s.city.dataNote} · {lang === "ko" ? city.ko : city.en}
-          {mode === "week" ? ` · ${weekRangeShort(week, lang, year)}` : ` · ${weekYear(bestPlan(city).peak.a)}`}
+        <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
+          {s.foot}
+          <div className="mt-1.5 flex justify-center gap-3">
+            <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline">
+              {s.about}
+            </a>
+            <a href={`${base ? `${base}/about` : "/about"}#data`} className="text-[#475569] no-underline">
+              {s.data}
+            </a>
+            <a href={base ? `${base}/privacy` : "/privacy"} className="text-[#475569] no-underline">
+              {s.privacy}
+            </a>
+          </div>
         </footer>
       </div>
 
@@ -255,7 +229,7 @@ export function CityClient({
           year={year}
           value={week}
           current={currentWeek}
-          onPick={setWeek}
+          onPick={changeWeek}
         />
       ) : null}
 
@@ -266,7 +240,7 @@ export function CityClient({
           open={picker}
           onClose={() => setPicker(false)}
           lang={lang}
-          title={s.city.pickCompare}
+          title={s.compareLink}
           exclude={city.slug}
           onPick={(slug) => router.push(`${base}/compare/${city.slug}-vs-${slug}/w${week}`)}
         />
@@ -282,648 +256,337 @@ function WeekView({
   lang,
   week,
   year,
-  currentWeek,
   originName,
   origin,
-  onWeek,
   onChangeOrigin,
+  onChangeWeek,
   onOpenWeekSheet,
 }: {
   city: City;
   lang: Lang;
   week: number;
   year: number;
-  currentWeek: number;
   originName: string;
   origin: OriginState;
-  onWeek: (w: number) => void;
   onChangeOrigin: () => void;
+  onChangeWeek: (w: number) => void;
   onOpenWeekSheet: () => void;
 }) {
-  const s = t(lang);
+  const s = v3(lang);
   const { unit } = useUnit();
   const k = city.weeks[week - 1];
   const o = {
     tmax: origin.series.tmax[week - 1],
     tmin: origin.series.tmin[week - 1],
-    rain: origin.series.rain[week - 1],
-    rh: origin.series.rh[week - 1],
   };
-  const story = useMemo(() => weekStory(city, week, lang, year), [city, week, lang, year]);
-  const code = (k.v ?? [0])[0];
-  const showStory = code === 1 || code === 2 || code === 3 || k.score >= city.best[0][2] - 1;
+  const band = comfortBand(k.score);
+  const conclusion = conclusionFor(k.score, k.rain, k.tmax);
+  const urgent = conclusion === "wet" || conclusion === "mixed";
+  const alt = useMemo(() => betterWeek(city, week), [city, week]);
+  const outfit = outfitTransition(k.tmax, o.tmax);
+  const delta = tempDelta(k.tmax, o.tmax, unit);
+  const cityName = lang === "ko" ? city.ko : city.en;
 
-  const alt = betterWeek(city, week);
-  const best = city.best[0];
+  const days = Array.from({ length: 7 }).map((_, i) => {
+    const d = weekStart(week, year);
+    d.setUTCDate(d.getUTCDate() + i);
+    return {
+      dow: (lang === "ko" ? WEEKDAYS_KO : WEEKDAYS_EN)[d.getUTCDay()],
+      date: d.getUTCDate(),
+      emoji: BEAD_EMOJI(k.beads[i] ?? "0"),
+    };
+  });
 
-  const chips = packingChips(city, week, lang);
-  const originChip = Math.abs(tempDelta(o.tmax, k.tmax, unit)) >= 8 || Math.round(o.tmax) <= 10 ? originPackingChip(lang, o.tmax) : null;
-  const packing = originChip ? [originChip, ...chips].slice(0, 4) : chips;
+  const altLabel = alt ? weekName(alt.w, lang, year) : "";
+  const nudgeTitle = alt
+    ? conclusion === "wet"
+      ? k.rain - alt.rain >= 2
+        ? s.betterMoveWet(altLabel)
+        : s.betterMoveWetSmall(altLabel)
+      : conclusion === "mixed"
+      ? s.betterMoveMixed(altLabel)
+      : s.betterClear(altLabel)
+    : "";
+  const nudge = alt ? (
+    <button
+      type="button"
+      onClick={() => onChangeWeek(alt.w)}
+      className={`mt-[12px] flex w-full items-center gap-3 rounded-[18px] border px-[15px] py-[14px] text-left ${
+        urgent
+          ? "border-[#F4DDB4] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFFFFF_60%)] shadow-[0_2px_6px_rgba(168,91,0,.06)]"
+          : "border-line bg-white shadow-[0_1px_2px_rgba(15,23,40,.04)]"
+      }`}
+    >
+      <span
+        className={`grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[13px] text-[19px] leading-none ${
+          urgent ? "border border-[#FBE5BE] bg-[#FFF7E8]" : "bg-[#EAF2FE]"
+        }`}
+      >
+        ☀️
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[16px] font-bold leading-[1.3] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
+          {nudgeTitle}
+        </span>
+        <span className="mt-[3px] block text-[13px] font-semibold leading-[1.35] text-[#475569] tnum">
+          {weekRangeShort(alt.w, lang, year)} · {lang === "ko" ? "비" : "rain:"} {rainShort(alt.rain, lang)} ·{" "}
+          {Math.round(alt.tmax)}° / {Math.round(alt.tmin)}°
+        </span>
+      </span>
+      <svg className="shrink-0 text-[#64748B]" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  ) : null;
 
   return (
     <>
-      <RouteCard lang={lang} originName={originName} destName={lang === "ko" ? city.ko : city.en} origin={o} dest={k} onChangeOrigin={onChangeOrigin} />
+      <section className="relative mt-[18px] overflow-hidden rounded-[24px] border border-line bg-white px-5 pb-[18px] pt-[22px] shadow-[0_2px_6px_rgba(15,23,40,.05),0_22px_44px_-30px_rgba(15,23,40,.4)]">
+        <div className="pointer-events-none absolute -right-[70px] -top-[90px] h-[210px] w-[210px] rounded-full bg-[radial-gradient(circle,rgba(245,166,54,.22),rgba(245,166,54,0)_70%)]" />
+        <h2 className="relative m-0 text-[25px] font-extrabold leading-[1.32] tracking-[-0.045em] text-[#0F1728] [text-wrap:balance] [word-break:keep-all]">
+          {band.emoji} {cityName} {weekName(week, lang, year)},
+          <br />
+          {s.conclusion[conclusion]}
+        </h2>
 
-      {showStory ? (
-        <section className="mt-[14px] rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 pb-[15px] pt-[13px]">
-          <div className="flex items-center gap-1.5 text-[9px] font-[750] uppercase tracking-[0.11em] text-[#B4781A]">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 1.8l1.9 6.6 6.6 1.9-6.6 1.9L12 18.8l-1.9-6.6L3.5 10.3l6.6-1.9z" />
-              <path d="M19.4 15.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" opacity=".75" />
-            </svg>
-            {s.city.verdictLabel}
+        <div className="relative mt-[17px] grid grid-cols-3 rounded-[16px] bg-[#F6F8FC] px-0.5 py-[14px]">
+          <div className="px-1 text-center">
+            <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{s.dayNight}</span>
+            <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728] tnum">
+              {Math.round(k.tmax)}° / {Math.round(k.tmin)}°
+            </b>
           </div>
-          <p className="mb-0 mt-[6px] text-[15.5px] font-[560] leading-[1.4] tracking-[-0.02em] text-[#7A5312] [word-break:keep-all]">
-            {story.map((seg, i) =>
-              seg.bold ? (
-                <b key={i} className="font-[780] text-[#6B4008]">
-                  {seg.text}
-                </b>
-              ) : (
-                <span key={i}>{seg.text}</span>
-              )
-            )}
+          <div className="relative px-1 text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
+            <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{s.weekRain}</span>
+            <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728]">
+              {statRain(k.rain, lang)}
+            </b>
+          </div>
+          <div className="relative px-1 text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
+            <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{originVs(lang, originName)}</span>
+            <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728] tnum">
+              {deltaText(delta)}
+            </b>
+          </div>
+        </div>
+
+        <div className="relative mt-3 flex items-center gap-[10px] rounded-[14px] border border-[#FBE5BE] bg-[#FFF7E8] px-[14px] py-[13px]">
+          <span className="shrink-0 text-[12.5px] font-extrabold leading-[1.3] text-[#A85B00]">{s.outfit}</span>
+          <span className="text-[15.5px] font-bold leading-[1.35] tracking-[-0.03em] text-[#2B2317] [word-break:keep-all]">
+            {lang === "ko" ? outfit.ko : outfit.en}
+          </span>
+        </div>
+      </section>
+
+      {/* a wet or mixed week: the way out comes before anything else */}
+      {urgent ? nudge : null}
+
+      <section className="mt-[30px]">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="m-0 text-[19px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{s.week7}</h3>
+          <span className="whitespace-nowrap text-[13px] font-semibold text-[#475569] tnum">
+            {weekRangeShort(week, lang, year)}
+          </span>
+        </div>
+        <div className="mt-3 rounded-[20px] border border-line bg-white px-[14px] pb-[13px] pt-4 shadow-[0_1px_2px_rgba(15,23,40,.04)]">
+          <div className="grid grid-cols-7">
+            {days.map((d, i) => (
+              <div key={i} className="text-center leading-none">
+                <span className="block text-[14px] font-bold text-[#334155]">{d.dow}</span>
+                <span className="mt-1 block text-[13.5px] font-semibold text-[#475569] tnum">{d.date}</span>
+                <span className="mt-2 block text-[20px] leading-none">{d.emoji}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mb-0 mt-[13px] flex items-center gap-[7px] border-t border-line-soft pt-3 text-[14.5px] font-bold tracking-[-0.025em] text-[#0F1728] [word-break:keep-all]">
+            <span className="text-[16px] leading-none">{BEAD_EMOJI(k.beads.includes("2") ? "2" : k.beads.includes("1") ? "1" : "0")}</span>
+            {s.weekSay[weekSayOf(k.rain)]}
           </p>
+        </div>
+      </section>
+
+      {/* a fine week: the clearer week is secondary information */}
+      {!urgent && alt ? (
+        <section className="mt-[30px]">
+          <h3 className="mb-0 mt-0 text-[19px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{s.betterTitle}</h3>
+          {nudge}
         </section>
       ) : null}
 
-      <article className="card mt-[14px] px-4 py-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="text-[9.5px] font-[700] uppercase tracking-[0.11em] text-muted2">
-              {lang === "ko" ? city.ko : city.en} · {weekLabel(week, lang, year)}
-            </div>
-            <button type="button" onClick={onOpenWeekSheet} className="mt-[3px] block text-left">
-              <h2 className="m-0 text-[18px] font-[770] leading-[1.25] tracking-[-0.035em] text-ink [word-break:keep-all]">
-                {rainSentence(k.rain, lang)}
-              </h2>
-            </button>
-          </div>
-          <div className="flex shrink-0 flex-col items-center gap-[2px]">
-            <ScoreRing score={k.score} size={54} />
-            <ComfortTag score={k.score} lang={lang} />
-          </div>
-        </div>
-
-        <div className="mt-[13px]">
-          <Beads beads={k.beads} week={week} year={year} lang={lang} size={30} dates />
-        </div>
-
-        <div className="mt-3 flex items-center gap-[9px] border-t border-line-soft pt-[10px]">
-          <span className="whitespace-nowrap text-[10px] font-[700] tracking-[-0.005em] text-muted2">{s.week.humidity}</span>
-          <span className="h-[6px] flex-1 overflow-hidden rounded-full bg-[#EFF3F8]">
-            <span className="block h-full rounded-full bg-[linear-gradient(90deg,#93B4D6,#7096BF)]" style={{ width: `${Math.min(100, k.rh)}%` }} />
-          </span>
-          <span className="text-[10.5px] font-[760] tracking-[-0.01em] text-ink2 tnum">{k.rh}%</span>
-        </div>
-
-        {(() => {
-          const v = verdictLine(city, week, lang, year, k);
-          if (!v) return null;
-          return (
-            <div className="mt-[11px] flex items-center gap-[5px] text-[12px] font-[620] tracking-[-0.015em] text-ink2">
-              <svg className="shrink-0 text-good" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4.6 12.4l4.6 4.6L19.4 6.8" />
-              </svg>
-              <span>
-                {v.map((seg, i) =>
-                  seg.bold ? (
-                    <b key={i} className="font-[760] text-good">
-                      {seg.text}
-                    </b>
-                  ) : (
-                    <span key={i}>{seg.text}</span>
-                  )
-                )}
-              </span>
-            </div>
-          );
-        })()}
-      </article>
-
-      {alt ? (
-        <button
-          type="button"
-          onClick={() => onWeek(alt.w)}
-          className="mt-[10px] flex w-full items-center gap-[10px] rounded-[14px] border border-amber-line bg-amber-soft px-[12px] py-[11px] text-left"
-        >
-          <span className="grid h-[28px] w-[28px] shrink-0 place-items-center rounded-[9px] border border-[#F7E3C0] bg-white text-amber-deep">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.6" />
-              <path d="M3.6 9.6h16.8M8.4 3.4v3.4M15.6 3.4v3.4" />
-            </svg>
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[8.5px] font-[760] uppercase tracking-[0.1em] text-[#B4781A]">{s.week.nudgeLabel}</span>
-            <span className="mt-[4px] block text-[11.5px] font-[560] leading-[1.45] tracking-[-0.012em] text-[#7A5312] [word-break:keep-all]">
-              {s.week.nudge(
-                alt.dir === "before" ? s.week.before : s.week.after,
-                weekLabel(alt.w, lang, year),
-                weekRangeShort(alt.w, lang, year),
-                lang === "ko" ? rainShort(alt.rain, lang) : rainOf7(alt.rain, lang),
-                alt.score,
-                alt.scoreDiff
-              )}
-              {Math.abs(Math.round(alt.tmax) - Math.round(k.tmax)) >= 1
-                ? s.week.nudgeTemp(Math.round(alt.tmax), Math.round(alt.tmax) - Math.round(k.tmax))
-                : null}
-            </span>
-          </span>
-          <svg className="shrink-0 text-[#C39A55]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 9.5l6 6 6-6" />
-          </svg>
-        </button>
-      ) : null}
-
-      <div className="mt-[22px] flex items-baseline justify-between">
-        <h2 className="m-0 text-[16px] font-[730] tracking-[-0.028em]">{s.city.heatTitle}</h2>
-        <span className="text-[11.5px] font-[600] text-muted2">{s.city.heatHint}</span>
-      </div>
-      <div className="mt-2.5">
-        <Heatmap
-          city={city}
-          lang={lang}
-          year={year}
-          selected={week}
-          nowWeek={currentWeek}
-          onSelect={onWeek}
-          footLeft={
-            <>
-              <span className="mr-1 inline-block h-[7px] w-[7px] rounded-full bg-ink align-middle" />
-              {s.city.footSel(comfortState(k.score, lang), comfortScore(k.score, lang))}
-            </>
-          }
-          footRight={s.city.footBest(weekLabel(best[0], lang, year), comfortState(best[2], lang))}
-        />
-      </div>
-
-      <div className="mt-[22px] flex items-baseline justify-between">
-        <h2 className="m-0 text-[16px] font-[730] tracking-[-0.028em]">{s.city.bestTitle}</h2>
-        <span className="text-[11px] font-[600] text-muted2">{s.city.bestAside}</span>
-      </div>
-
-      <div className="card mt-2.5 divide-y divide-line-soft px-4">
-        {city.best.map((b, i) => {
-          const [a, e, score] = b;
-          const cell = city.weeks[a - 1];
-          return (
-            <button
-              key={`${a}-${e}`}
-              type="button"
-              onClick={() => onWeek(a)}
-              className="flex w-full items-center gap-3 py-[13px] text-left"
-            >
-              <span
-                className={`grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full text-[12px] font-[750] ${
-                  i === 0 ? "bg-amber-soft text-amber-deep" : "bg-[#F1F4F9] text-muted"
-                }`}
-              >
-                {i + 1}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[15px] font-[720] tracking-[-0.025em] text-ink">{windowLabel(city, a, e, lang, year)}</span>
-                  {cell.badge === "s" ? (
-                    <span className="inline-flex items-center gap-1 rounded-md border border-amber-line bg-amber-soft px-1.5 py-[1px] text-[9.5px] font-bold text-amber-deep">
-                      <Star size={9} />
-                      Clear &amp; Shoulder
-                    </span>
-                  ) : cell.badge === "p" ? (
-                    <span className="inline-flex items-center rounded-md border border-line bg-[#F1F4F9] px-1.5 py-[1px] text-[9.5px] font-bold text-muted">
-                      {s.season.p}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="mt-0.5 block text-[12px] font-medium text-muted">
-                  {rainPerWeek((city.weeks[a - 1].rain + city.weeks[e - 1].rain) / 2, lang)} ·{" "}
-                  <TempPair
-                    tmax={(city.weeks[a - 1].tmax + city.weeks[e - 1].tmax) / 2}
-                    tmin={(city.weeks[a - 1].tmin + city.weeks[e - 1].tmin) / 2}
-                  />
-                </span>
-              </span>
-              <span className="shrink-0 text-right">
-                <span className="block text-[10px] font-[720] tracking-[-0.01em] text-muted2">{comfortState(score, lang)}</span>
-                <span className="tnum block text-[19px] font-[790] tracking-[-0.04em] text-ink">
-                  {score}
-                  <span className="text-[10px] font-[650] tracking-normal text-muted2">/100</span>
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-[22px] flex items-baseline justify-between">
-        <h2 className="m-0 text-[16px] font-[730] tracking-[-0.028em]">{s.city.packing}</h2>
-        <span className="text-[11px] font-[600] text-muted2">{weekLabel(week, lang, year)}</span>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {packing.map((c, i) => (
-          <span
-            key={c}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-[11px] py-[7px] text-[12px] font-[640] shadow-[0_1px_2px_rgba(13,26,45,.04)] ${
-              i === 0 && originChip ? "border-[#CFE0FA] bg-sky-soft text-[#0B5BB5]" : "border-line bg-white text-ink2"
-            }`}
+      <section className="mt-[30px]">
+        <div className="flex items-baseline justify-between gap-2">
+          <h3 className="m-0 text-[19px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{s.yearTitle}</h3>
+          <button
+            type="button"
+            onClick={onOpenWeekSheet}
+            className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#475569]"
           >
-            <PackingIcon kind={i === 0 ? "temp" : i === 1 ? "rain" : "air"} />
-            {c}
-          </span>
-        ))}
-      </div>
-      <p className="mt-[9px] text-[10.5px] font-[550] tracking-[-0.008em] text-muted2">
-        {lang === "ko"
-          ? `출발지 ${originName} ${tempValue(o.tmax, unit)}°/${tempValue(o.tmin, unit)}° · 도착지 ${tempValue(k.tmax, unit)}°/${tempValue(k.tmin, unit)}° 기준`
-          : `From ${originName} ${tempValue(o.tmax, unit)}°/${tempValue(o.tmin, unit)}° · to ${tempValue(k.tmax, unit)}°/${tempValue(k.tmin, unit)}°`}
-      </p>
-
-      <AdSlot lang={lang} />
+            {s.yearNow(weekName(week, lang, year))}
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <div className="mt-3 rounded-[20px] border border-line bg-white px-5 pb-[15px] pt-4 shadow-[0_1px_2px_rgba(15,23,40,.04)]">
+          <YearGrid city={city} lang={lang} year={year} week={week} onPick={onChangeWeek} />
+          <p className="mb-0 mt-[13px] flex items-start gap-[7px] border-t border-line-soft pt-3 text-[14px] font-bold leading-[1.4] tracking-[-0.025em] text-[#0F1728] [word-break:keep-all]">
+            <span className="mt-[3px] inline-block h-3 w-3 shrink-0 rounded-[4px] border-2 border-[#0F1728]" />
+            {yearSummary(city, lang)}
+          </p>
+        </div>
+      </section>
     </>
   );
 }
 
-function verdictLine(city: City, week: number, lang: Lang, year: number, k: WeekCell) {
-  const v = k.v;
-  if (!v) return null;
-  const [code, a, b] = v;
-  if (code === 4) {
-    return lang === "ko"
-      ? [
-          { text: "지난주보다 비가 " },
-          { text: `${a}%`, bold: true },
-          { text: " 줄었어요" },
-        ]
-      : [
-          { text: "Rain drops " },
-          { text: `${a}%`, bold: true },
-          { text: " vs last week" },
-        ];
-  }
-  if (code === 1) {
-    return lang === "ko"
-      ? [
-          { text: `${weekLabel(b, lang, year)}보다 비가 ` },
-          { text: `${a}%`, bold: true },
-          { text: " 적어요" },
-        ]
-      : [
-          { text: "Rain drops " },
-          { text: `${a}%`, bold: true },
-          { text: ` vs ${weekLabel(b, lang, year)}` },
-        ];
-  }
-  return null;
-}
-
-/* ---------------------------------------------------------------- best view */
+/* ---------------------------------------------------------------- best-time view */
 
 function BestView({
   city,
   lang,
-  currentWeek,
-  originName,
-  origin,
   onOpenWeek,
-  onChangeOrigin,
 }: {
   city: City;
   lang: Lang;
-  currentWeek: number;
-  originName: string;
-  origin: OriginState;
   onOpenWeek: (w: number) => void;
-  onChangeOrigin: () => void;
 }) {
-  const s = t(lang);
-  const { unit } = useUnit();
+  const s = v3(lang);
   const plan = useMemo(() => bestPlan(city), [city]);
   const { peak, alt, wet } = plan;
   const year = weekYear(peak.a);
-  const nowYear = weekYear(currentWeek);
-  const nowK = city.weeks[currentWeek - 1];
+  const band = comfortBand(peak.score);
+  const cityName = lang === "ko" ? city.ko : city.en;
+  const when = spanPhrase(peak.a, peak.b, lang, year);
 
-  const originAt = (win: Win) => ({
-    tmax: (origin.series.tmax[win.a - 1] + origin.series.tmax[win.b - 1]) / 2,
-    tmin: (origin.series.tmin[win.a - 1] + origin.series.tmin[win.b - 1]) / 2,
-    rain: (origin.series.rain[win.a - 1] + origin.series.rain[win.b - 1]) / 2,
-    rh: (origin.series.rh[win.a - 1] + origin.series.rh[win.b - 1]) / 2,
-  });
-
-  const oPeak = originAt(peak);
-  const deltaPeak = tempDelta(peak.tmax, oPeak.tmax, unit);
-  const days = fortnights(peak.a, year);
-  const altDays = fortnights(alt.a, year);
-  const wetDays = fortnights(wet.a, year);
-  const altBefore = (peak.a - alt.a + 52) % 52;
-  const altGap = altBefore <= 26 ? altBefore : (alt.a - peak.a + 52) % 52;
-
-  const layer = outfitLayer(lang, peak.tmax, peak.tmin);
-  const line = outfitLine(lang, peak.tmax, peak.tmin);
-  const lineRest = line.startsWith(layer) ? line.slice(layer.length) : ` — ${line}`;
-
-  const statSub =
-    deltaPeak === 0
-      ? s.best.deltaSame
-      : deltaPeak > 0
-      ? s.best.deltaWarmer(deltaPeak)
-      : s.best.deltaCooler(-deltaPeak);
+  const windows: {
+    key: "peak" | "alt" | "wet";
+    icon: string;
+    title: string;
+    span: string;
+    detail: string;
+    best?: boolean;
+  }[] = [
+    {
+      key: "peak",
+      icon: "☀️",
+      title: s.bestPeak,
+      span: spanShort(peak.a, peak.b, lang, year),
+      detail: `${compactDays(peak.a, peak.b, lang, year)} · ${perWeekRain(peak.rain, lang)}`,
+      best: true,
+    },
+    {
+      key: "alt",
+      icon: "🌤️",
+      title: s.bestAlt,
+      span: spanShort(alt.a, alt.b, lang, year),
+      detail: `${compactDays(alt.a, alt.b, lang, year)} · ${perWeekRain(alt.rain, lang)}`,
+    },
+    {
+      key: "wet",
+      icon: "🌧️",
+      title: s.bestWet,
+      span: spanShort(wet.a, wet.b, lang, year),
+      detail: `${compactDays(wet.a, wet.b, lang, year)} · ${perWeekRain(wet.rain, lang)}`,
+    },
+  ];
 
   return (
     <>
-      <section className="relative mt-[14px] overflow-hidden rounded-[22px] bg-[linear-gradient(155deg,#0B1220_0%,#152A47_56%,#1E4270_100%)] px-[15px] pb-[14px] pt-4 text-white shadow-[0_2px_4px_rgba(11,18,32,.16),0_22px_44px_-26px_rgba(11,18,32,.6)]">
-        <div className="pointer-events-none absolute -right-[80px] -top-[110px] h-[220px] w-[220px] rounded-full bg-[radial-gradient(circle,rgba(245,165,36,.36),rgba(245,165,36,0)_68%)]" />
-        <div className="pointer-events-none absolute -bottom-[105px] -left-[85px] h-[170px] w-[170px] rounded-full bg-[radial-gradient(circle,rgba(11,111,232,.42),rgba(11,111,232,0)_70%)]" />
+      <section className="relative mt-[18px] overflow-hidden rounded-[24px] border border-line bg-white px-5 pb-[18px] pt-[22px] shadow-[0_2px_6px_rgba(15,23,40,.05),0_22px_44px_-30px_rgba(15,23,40,.4)]">
+        <div className="pointer-events-none absolute -right-[70px] -top-[90px] h-[210px] w-[210px] rounded-full bg-[radial-gradient(circle,rgba(245,166,54,.22),rgba(245,166,54,0)_70%)]" />
+        <h2 className="relative m-0 text-[25px] font-extrabold leading-[1.32] tracking-[-0.045em] text-[#0F1728] [text-wrap:balance] [word-break:keep-all]">
+          {band.emoji} {lang === "ko" ? withJosa(cityName, "은", "는") : cityName}
+          <br />
+          {lang === "ko" ? `${withJosa(when, "이", "가")} 제일 맑아요` : `${when} is clearest`}
+        </h2>
+        <p className="relative mb-0 mt-[7px] text-[15px] font-bold tracking-[-0.02em] text-[#A85B00] tnum">
+          {longDays(peak.a, peak.b, lang, year)} · {s.twoWeeks}
+        </p>
 
-        <div className="relative">
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-[6px] text-[9px] font-[760] uppercase tracking-[0.1em] text-[#FFCA7D]">
-              <i className="h-[5px] w-[5px] rounded-full bg-[#FFC46A] shadow-[0_0_0_3px_rgba(255,196,106,.2)]" />
-              {s.best.kicker}
-            </span>
-            <span className="text-[9px] font-[700] tracking-[0.12em] text-white/40">{year}</span>
+        <div className="relative mt-[17px] grid grid-cols-3 rounded-[16px] bg-[#F6F8FC] px-0.5 py-[14px]">
+          <div className="px-1 text-center">
+            <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{s.dayNight}</span>
+            <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728] tnum">
+              {Math.round(peak.tmax)}° / {Math.round(peak.tmin)}°
+            </b>
           </div>
-
-          <div className="mt-[11px] flex items-center justify-between gap-[10px]">
-            <div className="min-w-0">
-              <div className="text-[25px] font-[790] leading-[1.08] tracking-[-0.05em]">
-                {dayLabel(days.start, lang)}
-                <br />– {dayLabel(days.end, lang)}
-              </div>
-              <div className="mt-[6px] whitespace-nowrap text-[11px] font-[600] tracking-[-0.01em] text-white/60">
-                {s.best.weeksSub(weekSpanLabel(peak.a, peak.b, lang, year), 14, originName)}
-              </div>
-            </div>
-            <div className="flex shrink-0 flex-col items-center">
-              <ScoreRing score={peak.score} size={54} />
-              <div className="mt-[3px]">
-                <ComfortTag score={peak.score} lang={lang} onDark />
-              </div>
-            </div>
+          <div className="relative px-1 text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
+            <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{s.wkRain}</span>
+            <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728]">
+              {statRain(peak.rain, lang)}
+            </b>
           </div>
-
-          <div className="mt-[14px] flex border-t border-white/13 pt-3">
-            <div className="min-w-0 flex-1">
-              <div className="text-[8.5px] font-[740] uppercase tracking-[0.08em] text-white/50">{s.best.statRain}</div>
-              <div className="mt-[5px] text-[15px] font-[780] tracking-[-0.035em]">{rainShort(peak.rain, lang)}</div>
-              <div className="mt-[3px] truncate text-[9.5px] font-[560] tracking-[-0.005em] text-white/45">
-                {s.best.statRainSub(originName, rainPerWeek(oPeak.rain, lang))}
-              </div>
-            </div>
-            <div className="min-w-0 flex-1 border-l border-white/10 pl-[10px]">
-              <div className="text-[8.5px] font-[740] uppercase tracking-[0.08em] text-white/50">{s.best.statTemp}</div>
-              <div className="mt-[5px] text-[15px] font-[780] tracking-[-0.035em] tnum">
-                {tempValue(peak.tmax, unit)}°<i className="px-[1px] text-[11px] font-[600] not-italic text-white/60">/</i>
-                {tempValue(peak.tmin, unit)}°
-              </div>
-              <div className="mt-[3px] truncate text-[9.5px] font-[560] tracking-[-0.005em] text-white/45 tnum">
-                {s.best.statTempSub(originName, `${tempValue(oPeak.tmax, unit)}°`, `${tempValue(oPeak.tmin, unit)}°`)}
-              </div>
-            </div>
-            <div className="min-w-0 flex-1 border-l border-white/10 pl-[10px]">
-              <button type="button" onClick={onChangeOrigin} className="text-left">
-                <div className="text-[8.5px] font-[740] uppercase tracking-[0.08em] text-white/50">{s.best.statDelta(originName)}</div>
-                <div className="mt-[5px] text-[15px] font-[780] tracking-[-0.035em] tnum">{deltaText(deltaPeak)}</div>
-                <div className="mt-[3px] truncate text-[9.5px] font-[560] tracking-[-0.005em] text-white/45">{statSub}</div>
-              </button>
-            </div>
+          <div className="relative px-1 text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
+            <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{s.outfit}</span>
+            <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728]">
+              {outfitWord(lang, peak.tmax)}
+            </b>
           </div>
-
-          <div className="mt-[13px] rounded-[13px] border border-white/10 bg-white/[.07] px-[10px] pb-2 pt-[10px]">
-            <div className="mb-[9px] flex justify-between text-[8.5px] font-[740] uppercase tracking-[0.09em] text-white/40">
-              <span>{s.best.beadsTitle}</span>
-              <span>{dayRangeText(days.start, days.end, lang)}</span>
-            </div>
-            {[peak.a, peak.b].map((w, row) => {
-              const start = weekStart(w, year);
-              const days7 = lang === "ko" ? WEEKDAYS_KO : WEEKDAYS_EN;
-              return (
-                <div key={w} className={`flex justify-between ${row > 0 ? "mt-[9px]" : ""}`}>
-                  {Array.from({ length: 7 }).map((_, i) => {
-                    const d = new Date(start);
-                    d.setUTCDate(d.getUTCDate() + i);
-                    const b = city.weeks[w - 1].beads[i] ?? "0";
-                    return (
-                      <div key={i} className="flex flex-1 flex-col items-center gap-[4px]">
-                        <span className={`bead ${b === "2" ? "rain" : b === "1" ? "part" : "sun"}`} style={{ width: 26, height: 26, backgroundSize: "100% 100%, 13px 13px" }} />
-                        <span className="text-[8px] font-[720] tracking-[0.07em] text-white/40">{days7[d.getUTCDay()]}</span>
-                        <span className="text-[8px] font-[700] text-white/50 tnum">{d.getUTCDate()}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-3 flex items-start gap-[7px] text-[11.5px] font-[560] leading-[1.45] tracking-[-0.012em] text-white/70 [word-break:keep-all]">
-            <svg className="mt-[2px] shrink-0 text-[#FFC46A]" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4.5 9.5L12 5l7.5 4.5v9H4.5z" />
-              <path d="M9 18.5v-4h6v4" />
-            </svg>
-            <span>
-              <b className="font-[750] text-[#FFD79A]">{layer}</b>
-              {lineRest}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenWeek(peak.a)}
-            className="mt-[13px] flex h-[46px] w-full items-center justify-center gap-[7px] rounded-[13px] bg-[linear-gradient(180deg,#FFC24D_0%,#F2A11C_100%)] text-[14px] font-[770] tracking-[-0.022em] text-[#3E2800] shadow-[0_10px_20px_-12px_rgba(226,146,18,.95),inset_0_1px_0_rgba(255,255,255,.45)]"
-          >
-            {s.best.cta}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" />
-            </svg>
-          </button>
         </div>
+
+        <p className="relative mb-0 mt-3 flex items-start gap-[7px] text-[13.5px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all]">
+          <svg className="mt-[3px] shrink-0 text-[#C48A2A]" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.6" stroke="currentColor" strokeWidth="1.7" />
+            <path d="M3.6 9.6h16.8M8.4 3.4v3.4M15.6 3.4v3.4M8.6 14.6l2.5 2.5 4.3-4.3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {s.bestLock}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => onOpenWeek(peak.a)}
+          className="relative mt-[13px] flex h-[50px] w-full items-center justify-center gap-[7px] rounded-[14px] bg-[linear-gradient(180deg,#F7AE43_0%,#EE9B22_100%)] text-[15px] font-extrabold tracking-[-0.025em] text-white shadow-[0_8px_20px_-10px_rgba(238,155,34,.85)]"
+        >
+          {s.weekLink}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </section>
 
-      <section className="mt-[22px]">
-        <div className="px-[2px]">
-          <h2 className="m-0 text-[18px] font-[770] tracking-[-0.035em]">{s.best.heading}</h2>
-          <p className="m-0 mt-[5px] text-[11.5px] font-[560] tracking-[-0.012em] text-muted">{s.best.sub}</p>
+      <section className="mt-[30px]">
+        <h3 className="m-0 text-[19px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{s.bestHeading}</h3>
+        <p className="mb-0 mt-[5px] text-[13.5px] font-semibold tracking-[-0.015em] text-[#475569]">{s.bestSub}</p>
+
+        <div className="mt-3 flex flex-col gap-[9px]">
+          {windows.map((w) => (
+            <button
+              key={w.key}
+              type="button"
+              onClick={() => onOpenWeek(w.key === "wet" ? wet.a : w.key === "alt" ? alt.a : peak.a)}
+              className={`flex w-full items-center gap-[13px] rounded-[18px] border px-[15px] py-[15px] text-left ${
+                w.best
+                  ? "border-[#F4DDB4] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFFFFF_60%)] shadow-[0_2px_6px_rgba(168,91,0,.06)]"
+                  : "border-line bg-white shadow-[0_1px_2px_rgba(15,23,40,.04)]"
+              }`}
+            >
+              <span
+                className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[14px] text-[20px] leading-none ${
+                  w.best ? "border border-[#FBE5BE] bg-[#FFF7E8]" : "bg-[#F1F4F9]"
+                }`}
+              >
+                {w.icon}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <b className="min-w-0 flex-1 text-[17px] font-extrabold leading-[1.25] tracking-[-0.035em] text-[#0F1728]">
+                    {w.title}
+                  </b>
+                  <span className="shrink-0 text-[13px] font-bold tracking-[-0.02em] text-[#475569]">{w.span}</span>
+                </span>
+                <span className="mt-1 block text-[13px] font-semibold leading-[1.35] text-[#475569] tnum">{w.detail}</span>
+              </span>
+              <svg className="shrink-0 text-[#64748B]" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ))}
         </div>
 
-        <div className="mt-[11px] flex flex-col gap-2">
-          <GuideCard
-            city={city}
-            lang={lang}
-            kind="peak"
-            title={s.best.peakTitle}
-            tag={s.best.tagTop}
-            win={peak}
-            year={year}
-            originName={originName}
-            origin={origin}
-            nowK={nowK}
-            onOpen={onOpenWeek}
-            note={s.best.notePeak(peak.sunny, 14)}
-          />
-          <GuideCard
-            city={city}
-            lang={lang}
-            kind="alt"
-            title={s.best.altTitle}
-            tag={s.best.tagAlt}
-            win={alt}
-            year={year}
-            originName={originName}
-            origin={origin}
-            nowK={nowK}
-            onOpen={onOpenWeek}
-            note={
-              s.best.noteAlt(alt.sunny, dayLabel(fortnights(peak.a, year).start, lang), altGap)
-            }
-          />
-          <GuideCard
-            city={city}
-            lang={lang}
-            kind="wet"
-            title={s.best.wetTitle}
-            tag={s.best.tagWet}
-            win={wet}
-            year={year}
-            originName={originName}
-            origin={origin}
-            nowK={nowK}
-            onOpen={onOpenWeek}
-            note={s.best.noteWet(
-              rainPerWeek(wet.rain, lang),
-              weekLabel(currentWeek, lang, nowYear),
-              lang === "ko" ? `${rainOf7(nowK.rain, lang)} 비` : rainOf7(nowK.rain, lang)
-            )}
-          />
-        </div>
-        <p className="fine">{s.best.fine}</p>
+        <p className="mb-0 mt-[14px] text-[12.5px] font-semibold leading-[1.55] tracking-[-0.01em] text-[#475569] [word-break:keep-all]">
+          {s.bestNote}
+        </p>
       </section>
-
-      <section className="mt-[22px]">
-        <div className="mb-[10px] flex items-baseline justify-between px-[2px]">
-          <h2 className="m-0 text-[18px] font-[770] tracking-[-0.035em]">{s.city.heatTitle}</h2>
-          <span className="text-[11px] font-[600] text-muted2">{s.best.heatRight}</span>
-        </div>
-        <Heatmap
-          city={city}
-          lang={lang}
-          year={year}
-          marks={[
-            { weeks: [peak.a, peak.b], kind: "peak" },
-            { weeks: [alt.a, alt.b], kind: "alt" },
-          ]}
-          legend={{
-            peak: s.best.legendPeak(dayRangeText(days.start, days.end, lang)),
-            alt: s.best.legendAlt(dayRangeText(altDays.start, altDays.end, lang)),
-            now: s.best.legendNow(weekLabel(currentWeek, lang, nowYear)),
-          }}
-          nowWeek={currentWeek}
-          onSelect={onOpenWeek}
-          footLeft={s.city.footNow(
-            comfortState(nowK.score, lang),
-            lang === "ko" ? `${rainOf7(nowK.rain, lang)} 비` : rainOf7(nowK.rain, lang)
-          )}
-          footRight={s.city.footBest(
-            weekLabel(peak.a, lang, year),
-            comfortState(city.weeks[peak.a - 1].score, lang)
-          )}
-        />
-        <p className="fine">{s.best.fineHeat}</p>
-      </section>
-
-      <AdSlot lang={lang} />
     </>
   );
 }
-
-function GuideCard({
-  city,
-  lang,
-  kind,
-  title,
-  tag,
-  win,
-  year,
-  originName,
-  origin,
-  nowK,
-  note,
-  onOpen,
-}: {
-  city: City;
-  lang: Lang;
-  kind: "peak" | "alt" | "wet";
-  title: string;
-  tag: string;
-  win: Win;
-  year: number;
-  originName: string;
-  origin: OriginState;
-  nowK: WeekCell;
-  note: string;
-  onOpen: (w: number) => void;
-}) {
-  const s = t(lang);
-  const { unit } = useUnit();
-  const days = fortnights(win.a, year);
-  const o = {
-    tmax: (origin.series.tmax[win.a - 1] + origin.series.tmax[win.b - 1]) / 2,
-    tmin: (origin.series.tmin[win.a - 1] + origin.series.tmin[win.b - 1]) / 2,
-  };
-  const delta = tempDelta(win.tmax, o.tmax, unit);
-  const icon = kind === "peak" ? "☀️" : kind === "alt" ? "🌤️" : "🌧️";
-  const iconBg = kind === "peak" ? "bg-[#FFF3DC]" : kind === "alt" ? "bg-[#E8F5EF]" : "bg-[#EAF1F8]";
-  const tagStyle =
-    kind === "peak"
-      ? "bg-[#FFF1D6] text-[#9A5C00]"
-      : kind === "alt"
-      ? "bg-[#E6F4EC] text-[#0E7A57]"
-      : "bg-[#E9F0F7] text-[#3F6C93]";
-  const scoreChip =
-    kind === "peak"
-      ? "border-amber-line bg-amber-soft text-[#9A5C00] font-[760]"
-      : kind === "wet"
-      ? "border-[#D3E1EE] bg-[#E9F0F7] text-[#3F6C93] font-[760]"
-      : "bg-[#F5F8FC] border-[#E8EEF6] text-[#3B4859]";
-
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen(win.a)}
-      className="w-full rounded-[17px] border border-line bg-white px-[13px] pb-[11px] pt-3 text-left shadow-[0_1px_2px_rgba(13,26,45,.04),0_12px_26px_-22px_rgba(13,26,45,.35)]"
-    >
-      <div className="flex items-center gap-[9px]">
-        <span className={`grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] text-[17px] leading-none ${iconBg}`}>{icon}</span>
-        <span className="min-w-0 flex-1">
-          <b className="block text-[14.5px] font-[760] leading-[1.2] tracking-[-0.032em] text-ink">{title}</b>
-          <span className="mt-[3px] block truncate text-[10.5px] font-[600] tracking-[-0.008em] text-muted2">
-            {dayRangeText(days.start, days.end, lang)} · {weekSpanLabel(win.a, win.b, lang, year)}
-          </span>
-        </span>
-        <span className={`inline-flex h-[19px] shrink-0 items-center rounded-[6px] px-[6px] text-[9px] font-[770] tracking-[-0.005em] ${tagStyle}`}>
-          {tag}
-        </span>
-        <svg className="shrink-0 text-[#C6D1DE]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" />
-        </svg>
-      </div>
-
-      <div className="mt-[9px] flex flex-wrap gap-1">
-        <span className={`inline-flex h-[23px] items-center rounded-[7px] border px-[7px] text-[10.5px] font-[680] tracking-[-0.012em] ${scoreChip}`}>
-          {comfortState(win.score, lang)} · {comfortScore(win.score, lang)}
-        </span>
-        <span className="inline-flex h-[23px] items-center rounded-[7px] border border-[#E8EEF6] bg-[#F5F8FC] px-[7px] text-[10.5px] font-[680] tracking-[-0.012em] text-[#3B4859]">
-          {s.best.chipRain(rainPerWeek(win.rain, lang))}
-        </span>
-        <span className="inline-flex h-[23px] items-center rounded-[7px] border border-[#E8EEF6] bg-[#F5F8FC] px-[7px] text-[10.5px] font-[680] tracking-[-0.012em] text-[#3B4859] tnum">
-          {tempValue(win.tmax, unit)}° / {tempValue(win.tmin, unit)}°
-        </span>
-        <span className="inline-flex h-[23px] items-center rounded-[7px] border border-[#E8EEF6] bg-[#F5F8FC] px-[7px] text-[10.5px] font-[680] tracking-[-0.012em] text-[#3B4859] tnum">
-          {originName} {deltaText(delta)}
-        </span>
-      </div>
-
-      <p className="m-0 mt-2 text-[11px] font-[560] leading-[1.45] tracking-[-0.012em] text-muted [word-break:keep-all]">{note}</p>
-    </button>
-  );
-}
-

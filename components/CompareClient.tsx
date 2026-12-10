@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
-import { weekLabel, weekRange, weekYear } from "@/lib/format";
+import { currentWeek, weekLabel, weekRange, weekYear } from "@/lib/format";
+import { weekName } from "@/lib/v3";
+import { WeekSheet } from "./WeekSheet";
 import { comfortState, comfortToneClass } from "@/lib/comfort";
 import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
@@ -32,20 +35,20 @@ function SeasonPill({ cell, lang }: { cell: WeekCell; lang: Lang }) {
   const s = t(lang);
   if (cell.badge === "s") {
     return (
-      <span className="inline-flex items-center rounded-md border border-amber-line bg-amber-soft px-2 py-[3px] text-[11.5px] font-[680] text-amber-deep">
+      <span className="inline-flex items-center rounded-md border border-amber-line bg-amber-soft px-2 py-[3px] text-[12px] font-[680] text-amber-deep">
         {s.season.s}
       </span>
     );
   }
   if (cell.badge === "p") {
     return (
-      <span className="inline-flex items-center rounded-md border border-line bg-[#F1F4F9] px-2 py-[3px] text-[11.5px] font-[680] text-muted">
+      <span className="inline-flex items-center rounded-md border border-line bg-[#F1F4F9] px-2 py-[3px] text-[12px] font-[680] text-muted">
         {s.season.p}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-md border border-[#DCE6F1] bg-[#E9F0F7] px-2 py-[3px] text-[11.5px] font-[680] text-[#4E719A]">
+    <span className="inline-flex items-center rounded-md border border-[#DCE6F1] bg-[#E9F0F7] px-2 py-[3px] text-[12px] font-[680] text-[#4E719A]">
       {s.season[""]}
     </span>
   );
@@ -63,7 +66,10 @@ export function CompareClient({
   lang: Lang;
 }) {
   const s = t(lang);
+  const router = useRouter();
+  const [weekSheet, setWeekSheet] = useState(false);
   const year = weekYear(week);
+  const base = lang === "ko" ? "/ko" : "";
   const ka = a.weeks[week - 1];
   const kb = b.weeks[week - 1];
   const [copied, setCopied] = useState(false);
@@ -115,7 +121,16 @@ export function CompareClient({
         <h1 className="m-0 mt-1 text-[25px] font-[780] leading-[1.14] tracking-[-0.04em]">
           {nameA} <span className="font-[500] text-[#A9B5C4]">{s.compare.vs}</span> {nameB}
         </h1>
-        <p className="mb-0 mt-1.5 text-[12.5px] font-medium text-muted">{s.compare.sameWeek(weekRange(week, lang, year))}</p>
+        <button
+          type="button"
+          onClick={() => setWeekSheet(true)}
+          className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569]"
+        >
+          {weekName(week, lang, year)} · {lang === "ko" ? "주간 바꾸기" : "change week"}
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
 
         <section className="mt-[16px] flex items-center gap-3 rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 py-3.5">
           <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-white/80">
@@ -140,7 +155,7 @@ export function CompareClient({
                 {winner === a ? <span className="mr-1 inline-block align-middle"><Trophy size={13} /></span> : null}
                 {nameA}
               </div>
-              <div className="mt-0.5 text-[8.5px] font-[680] uppercase tracking-[0.1em] text-muted2">
+              <div className="mt-0.5 text-[12px] font-[680] text-muted">
                 {lang === "ko" ? a.countryKo : a.countryEn}
               </div>
             </div>
@@ -149,7 +164,7 @@ export function CompareClient({
                 {winner === b ? <span className="mr-1 inline-block align-middle"><Trophy size={13} /></span> : null}
                 {nameB}
               </div>
-              <div className="mt-0.5 text-[8.5px] font-[680] uppercase tracking-[0.1em] text-muted2">
+              <div className="mt-0.5 text-[12px] font-[680] text-muted">
                 {lang === "ko" ? b.countryKo : b.countryEn}
               </div>
             </div>
@@ -160,18 +175,18 @@ export function CompareClient({
             <div className="text-center">
               <div className={`text-[22px] font-[790] tracking-[-0.04em] tnum ${ka.score >= kb.score ? "text-amber-deep" : "text-ink2"}`}>
                 {ka.score}
-                <span className="ml-[1px] text-[10px] font-[650] tracking-normal text-muted2">/100</span>
+                <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[1px] text-[10px] font-[740] tracking-[-0.01em] ${comfortToneClass(ka.score)}`}>
+              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${comfortToneClass(ka.score)}`}>
                 {comfortState(ka.score, lang)}
               </div>
             </div>
             <div className="border-l border-line-soft text-center">
               <div className={`text-[22px] font-[790] tracking-[-0.04em] tnum ${kb.score > ka.score ? "text-amber-deep" : "text-ink2"}`}>
                 {kb.score}
-                <span className="ml-[1px] text-[10px] font-[650] tracking-normal text-muted2">/100</span>
+                <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[1px] text-[10px] font-[740] tracking-[-0.01em] ${comfortToneClass(kb.score)}`}>
+              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${comfortToneClass(kb.score)}`}>
                 {comfortState(kb.score, lang)}
               </div>
             </div>
@@ -181,11 +196,11 @@ export function CompareClient({
             <div className="micro">{s.compare.rainyRow}</div>
             <div className="text-center">
               <RainDots cell={ka} />
-              <div className="mt-1 text-[11px] font-[650] text-muted">{rainOf7(ka.rain, lang)}</div>
+              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(ka.rain, lang)}</div>
             </div>
             <div className="border-l border-line-soft text-center">
               <RainDots cell={kb} />
-              <div className="mt-1 text-[11px] font-[650] text-muted">{rainOf7(kb.rain, lang)}</div>
+              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(kb.rain, lang)}</div>
             </div>
           </div>
 
@@ -204,14 +219,14 @@ export function CompareClient({
             <div className="px-2 text-center">
               <div className="text-[15px] font-[760] tnum text-ink">
                 {ka.rh}
-                <span className="text-[10px] font-semibold text-muted">%</span>
+                <span className="text-[12px] font-semibold text-muted">%</span>
               </div>
               <HumidityBar value={ka.rh} tone="amber" />
             </div>
             <div className="border-l border-line-soft px-2 text-center">
               <div className="text-[15px] font-[760] tnum text-ink">
                 {kb.rh}
-                <span className="text-[10px] font-semibold text-muted">%</span>
+                <span className="text-[12px] font-semibold text-muted">%</span>
               </div>
               <HumidityBar value={kb.rh} tone="rain" />
             </div>
@@ -245,13 +260,13 @@ export function CompareClient({
 
         <section className="card mt-4 px-4 py-4">
           <h2 className="m-0 text-[16px] font-[740] tracking-[-0.025em]">{s.compare.share}</h2>
-          <p className="mb-0 mt-1 text-[12.5px] font-medium text-muted">{s.compare.shareSub}</p>
+          <p className="mb-0 mt-1 text-[13px] font-medium text-muted">{s.compare.shareSub}</p>
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-line bg-[#F7F9FC] px-3 py-2.5">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A97A8" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true">
               <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 10-5.7-5.7L11.5 6.8" />
               <path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 105.7 5.7l1.5-1.5" />
             </svg>
-            <span className="truncate text-[11.5px] font-medium text-ink2">{shareUrl}</span>
+            <span className="truncate text-[12.5px] font-medium text-ink2">{shareUrl}</span>
           </div>
           <button
             type="button"
@@ -264,11 +279,21 @@ export function CompareClient({
             </svg>
             {copied ? s.compare.copied : s.compare.copy}
           </button>
-          <p className="mb-0 mt-2 text-center text-[10.5px] font-medium text-muted2">{s.compare.copyNote}</p>
+          <p className="mb-0 mt-2 text-center text-[12px] font-medium text-muted">{s.compare.copyNote}</p>
         </section>
 
-        <footer className="mt-6 text-center text-[10px] font-[500] text-[#9AA6B6]">{s.compare.footer}</footer>
+        <footer className="mt-6 text-center text-[12px] font-semibold text-[#475569]">{s.compare.footer}</footer>
       </div>
+
+      <WeekSheet
+        open={weekSheet}
+        onClose={() => setWeekSheet(false)}
+        lang={lang}
+        year={year}
+        value={week}
+        current={currentWeek()}
+        onPick={(w) => router.push(`${base}/compare/${a.slug}-vs-${b.slug}/w${w}`)}
+      />
     </div>
   );
 }

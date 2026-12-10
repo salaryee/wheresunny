@@ -15,8 +15,8 @@ export function UnitToggle() {
           type="button"
           onClick={() => setUnit(u)}
           aria-pressed={unit === u}
-          className={`min-w-[30px] rounded-full px-0 py-[4px] text-[11.5px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
-            unit === u ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#7A8798]"
+          className={`min-w-[30px] rounded-full px-0 py-[4px] text-[12px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
+            unit === u ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
           }`}
         >
           °{u.toUpperCase()}

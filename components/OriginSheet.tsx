@@ -83,7 +83,7 @@ export function OriginSheet({
       ) : (
         <div className="pb-2">
           {!q ? (
-            <div className="mb-1 px-1 text-[10px] font-bold uppercase tracking-[0.1em] text-muted2">{s.originSheet.common}</div>
+            <div className="mb-1 px-1 text-[12px] font-bold text-muted">{s.originSheet.common}</div>
           ) : list.length === 0 ? (
             <p className="py-8 text-center text-[13px] font-[550] text-muted">{s.search.empty}</p>
           ) : null}
@@ -105,7 +105,7 @@ export function OriginSheet({
                   <span className={`block truncate text-[14px] font-[680] tracking-[-0.02em] ${on ? "text-sky" : "text-ink"}`}>
                     {lang === "ko" ? r.ko : r.en}
                   </span>
-                  <span className="block truncate text-[11px] font-medium text-muted2">{lang === "ko" ? r.cKo : r.cEn}</span>
+                  <span className="block truncate text-[12.5px] font-medium text-muted">{lang === "ko" ? r.cKo : r.cEn}</span>
                 </span>
                 {on ? (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6FE8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

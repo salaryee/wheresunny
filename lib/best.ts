@@ -74,6 +74,7 @@ export type BetterWeek = {
   score: number;
   rain: number;
   tmax: number;
+  tmin: number;
   scoreDiff: number;
 };
 
@@ -89,7 +90,7 @@ export function betterWeek(city: City, w: number): BetterWeek | null {
       if (k.rain > cur.rain + 0.4) continue;
       const rank = scoreDiff * 2 - k.rain;
       if (!best || rank > best.scoreDiff * 2 - best.rain) {
-        best = { w: n, dir, score: k.score, rain: k.rain, tmax: k.tmax, scoreDiff };
+        best = { w: n, dir, score: k.score, rain: k.rain, tmax: k.tmax, tmin: k.tmin, scoreDiff };
       }
     }
   }

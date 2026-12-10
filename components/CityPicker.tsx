@@ -67,7 +67,7 @@ export function CityPicker({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={s.city.searchPlaceholder}
-            className="w-full bg-transparent text-[13.5px] font-medium text-ink outline-none placeholder:text-muted2"
+            className="w-full bg-transparent text-[14px] font-medium text-ink outline-none placeholder:text-muted"
           />
         </label>
       </div>
@@ -77,7 +77,7 @@ export function CityPicker({
         <div className="pb-2">
           {groups.map(({ reg, list }) => (
             <div key={reg} className="mb-3">
-              <div className="mb-1 px-1 text-[10px] font-bold uppercase tracking-[0.1em] text-muted2">
+              <div className="mb-1 px-1 text-[12px] font-bold text-muted">
                 {REGION_LABEL[reg][lang]}
               </div>
               {list.map((r) => (
@@ -91,15 +91,12 @@ export function CityPicker({
                   className="flex w-full items-center justify-between gap-3 rounded-lg px-1 py-[9px] text-left hover:bg-[#F7F9FC]"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-[14px] font-[680] tracking-[-0.02em] text-ink">
+                    <span className="block truncate text-[15px] font-[680] tracking-[-0.02em] text-ink">
                       {lang === "ko" ? r.ko : r.en}
                     </span>
-                    <span className="block truncate text-[11px] font-medium text-muted2">
+                    <span className="block truncate text-[12.5px] font-medium text-muted">
                       {lang === "ko" ? r.cKo : r.cEn}
                     </span>
-                  </span>
-                  <span className="tnum shrink-0 rounded-md bg-[#FFF6E3] px-[6px] py-[2px] text-[11px] font-bold text-amber-deep">
-                    {r.best}
                   </span>
                 </button>
               ))}

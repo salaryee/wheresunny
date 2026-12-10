@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "WhereSunny 소개",
   description:
-    "NASA POWER 10년 데이터로 250개 여행지의 52주 주간 날씨 평균을 만드는 방법, 100점 만점 여행 쾌적도와 Clear & Shoulder의 정의, 수집하지 않는 정보.",
+    "NASA POWER 10년 데이터로 250개 여행지의 52주 주간 날씨 평균을 만드는 방법, 여행 쾌적도의 정의, 어깨 시즌 기준, 수집하지 않는 정보와 문의처.",
   alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -56,8 +56,8 @@ export default function AboutKo() {
             50~69점 ⛅ 맑다 흐렸다, 50점 미만 🌧️ 비 잦음.
           </li>
           <li>
-            <b>Clear &amp; Shoulder:</b> 그 도시의 건기(비 오는 날 2일 이하 주간) 앞뒤 3주 — 성수기 한복판이 아니라,
-            맑아지기 시작하는 어깨 시즌이에요. 건기 중간은 “성수기”로 표시합니다.
+            <b>어깨 시즌:</b> 그 도시의 건기(비 오는 날 2일 이하 주간) 앞뒤 3주예요. 성수기 한복판이 아니라 맑아지기
+            시작하는 시기라, 사람이 덜 붐비는 대안 주간을 고를 때 씁니다.
           </li>
           <li>
             <b>격자 한계:</b> NASA POWER는 약 55×69km 격자예요. 가까운 휴양지끼리는 같은 격자에 들어갈 수 있어, 아주
@@ -73,13 +73,29 @@ export default function AboutKo() {
           저장소에만 남습니다. 광고가 표시될 경우에는 광고임을 분명히 알립니다.
         </p>
 
-        <p className="mt-8 text-[11px] text-muted2">
+        <h2 id="contact" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
+          문의
+        </h2>
+        <p className="mt-2 text-[13px] leading-[1.65] text-ink2">
+          서비스 이용, 데이터 오류 제보, 제휴 문의는{" "}
+          <a href="mailto:contact@wheresunny.app" className="font-semibold text-sky underline underline-offset-2">
+            contact@wheresunny.app
+          </a>
+          으로 보내주세요. 보통 2~3일 안에 답변드려요.
+        </p>
+
+        <p className="mt-8 text-[12.5px] font-semibold text-[#475569]">
           데이터: NASA POWER(퍼블릭 도메인). WhereSunny는 NASA와 무관한 독립 프로젝트입니다.
         </p>
 
-        <a href="/about" className="mt-4 inline-block text-[12.5px] font-semibold text-sky">
-          View in English →
-        </a>
+        <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">
+          <a href="/ko/privacy" className="text-sky">
+            개인정보 처리방침
+          </a>
+          <a href="/about" className="text-sky">
+            View in English →
+          </a>
+        </div>
       </div>
     </div>
   );

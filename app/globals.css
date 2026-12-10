@@ -23,8 +23,8 @@
   --card: #ffffff;
   --ink: #0b1220;
   --ink2: #2a3646;
-  --muted: #64748b;
-  --muted2: #8a97a8;
+  --muted: #475569;
+  --muted2: #52627a;
   --line: #e8edf4;
   --line-soft: #eff3f8;
   --sky: #0b6fe8;
@@ -74,7 +74,7 @@ body {
   }
 
   .micro {
-    @apply text-[9px] font-semibold uppercase tracking-[0.1em] text-muted2;
+    @apply text-[12px] font-semibold text-muted;
   }
 
   /* 7-day trip beads */
@@ -103,6 +103,16 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+}
+
+/* the small print under a card: defined, so it reads as a note rather than body text */
+.fine {
+  margin: 12px 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #475569;
+  word-break: keep-all;
 }
 
 @keyframes sheet-up {

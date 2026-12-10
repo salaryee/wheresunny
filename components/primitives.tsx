@@ -82,7 +82,7 @@ export function ComfortTag({
 export function ComfortInline({ score, lang, className = "" }: { score: number; lang: Lang; className?: string }) {
   return (
     <span className={`inline-flex items-center gap-[4px] whitespace-nowrap ${className}`}>
-      <span className={`text-[11px] font-[720] tracking-[-0.01em] ${comfortToneClass(score)}`}>
+      <span className={`text-[12px] font-[720] tracking-[-0.01em] ${comfortToneClass(score)}`}>
         {comfortState(score, lang)}
       </span>
       <span className="tnum text-[10.5px] font-[600] text-muted2">{comfortScore(score, lang)}</span>
@@ -93,7 +93,7 @@ export function ComfortInline({ score, lang, className = "" }: { score: number; 
 export function ShoulderBadge({ badge, lang }: { badge: BadgeType; lang: Lang }) {
   if (badge === "s") {
     return (
-      <span className="mt-[9px] inline-flex items-center gap-1 rounded-lg border border-amber-line bg-amber-soft px-2 py-1 pl-1.5 text-[11px] font-bold text-amber-deep">
+      <span className="mt-[9px] inline-flex items-center gap-1 rounded-lg border border-amber-line bg-amber-soft px-2 py-1 pl-1.5 text-[12px] font-bold text-amber-deep">
         <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 1.8l1.9 6.6 6.6 1.9-6.6 1.9L12 18.8l-1.9-6.6L3.5 10.3l6.6-1.9z" />
           <path d="M19.4 15.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" opacity=".75" />
@@ -104,7 +104,7 @@ export function ShoulderBadge({ badge, lang }: { badge: BadgeType; lang: Lang })
   }
   if (badge === "p") {
     return (
-      <span className="mt-[9px] inline-flex items-center gap-1 rounded-lg border border-line bg-[#F1F4F9] px-2 py-1 text-[11px] font-bold text-muted">
+      <span className="mt-[9px] inline-flex items-center gap-1 rounded-lg border border-line bg-[#F1F4F9] px-2 py-1 text-[12px] font-bold text-muted">
         {lang === "ko" ? "성수기" : "Peak season"}
       </span>
     );
@@ -185,7 +185,7 @@ export function TempPair({
       <span className="tnum">{f(tmax)}°</span>
       <span className={light ? "px-[1px] font-medium text-[#C3CDD9]" : "px-[1px] font-medium text-[#C3CDD9]"}>/</span>
       <span className="tnum">{f(tmin)}°</span>
-      <span className="ml-px text-[11px] font-semibold tracking-normal text-muted">{unit === "c" ? "C" : "F"}</span>
+      <span className="ml-px text-[12px] font-semibold tracking-normal text-muted">{unit === "c" ? "C" : "F"}</span>
     </span>
   );
 }

@@ -1,4 +1,5 @@
 import type { Lang } from "./types";
+import { withJosa } from "./v3";
 
 export const STR = {
   en: {
@@ -53,7 +54,7 @@ export const STR = {
       h1: "Where are you headed?",
       sub1: "Pick a place. Skip the guesswork.",
       sub2: "We'll find its clearest 2 weeks — 10-year normals.",
-      search: "Search a city (e.g. Bangkok, Osaka)",
+      search: "Search a city or country",
       from: "From",
       week: "Week",
       unset: "Not sure when yet",
@@ -189,7 +190,7 @@ export const STR = {
       copyNote: "Link includes the week and both cities",
       footer: "WhereSunny · compares any two cities, any week",
       insight: (a: string, al: string, b: string, bl: string) =>
-        `${a} is clearest around ${al}. ${b} is clearest around ${bl} — same planet, different week.`,
+        `${a} is clearest around ${al}. ${b} is clearest around ${bl} — different latitude, different week.`,
       pickTitle: "Compare with another city",
       searchPlaceholder: "Search 250 destinations",
       vs: "vs",
@@ -250,7 +251,7 @@ export const STR = {
       h1: "어디로 떠나시나요?",
       sub1: "갈 곳만 고르세요 — 주간은 비워두셔도 돼요",
       sub2: "가장 맑은 2주를 대신 골라드려요 · 10년 평균",
-      search: "도시·나라 검색 (예: 방콕, 오사카, Da Nang)",
+      search: "도시나 나라를 검색해 보세요",
       from: "출발",
       week: "주간",
       unset: "아직 못 정했어요",
@@ -268,7 +269,7 @@ export const STR = {
       colDelta: (origin: string) => `${origin} 대비`,
       popular: "인기 목적지",
       popularSub: (label: string, origin: string) => `${label} · ${origin} 대비`,
-      tip: "도시 이름 일부만 입력해도 찾아드려요. 250곳 · NASA 10년 평균 기준이라, 검색하는 순간 선택한 주간의 감이 잡혀요.",
+      tip: "도시 이름 일부만 입력해도 찾아드려요. 250곳 모두 NASA 10년 주간 평균이에요.",
       empty: "그 이름으로는 못 찾았어요. 다른 철자로 해볼까요?",
       bestHint: "도시를 고르면 가장 맑은 2주를 찾아드려요.",
       weekHint: "도시를 고르면 그 주간 날씨를 보여드려요.",
@@ -313,7 +314,7 @@ export const STR = {
       bestTitle: "이번 시즌 최고 3주",
       bestAside: "쾌적도 순",
       packing: "준비물",
-      compareCta: (city: string) => `${city}와 다른 도시 비교`,
+      compareCta: (city: string) => `${withJosa(city, "과", "와")} 다른 도시 비교`,
       dataNote: "데이터: 10년 주간 평균 · NASA POWER",
       notFound: "해당 여행지를 찾지 못했어요.",
       pickCompare: "비교할 도시 선택",
@@ -372,7 +373,7 @@ export const STR = {
       wins: (a: string, label: string) => `${label}는 ${a}가 더 맑아요`,
       onSame: (label: string) => `${label} · 막상막하`,
       moreDry: (n: string) => `건조한 날 ${n}일 더`,
-      scoreVs: (a: number, b: number) => `쾌적 ${a}점 대 ${b}점`,
+      scoreVs: (a: number, b: number) => `쾌적도 ${a}점 vs ${b}점`,
       scoreRow: "여행 쾌적도",
       rainyRow: "비 오는 날",
       highRow: "최고 / 최저",
@@ -386,10 +387,10 @@ export const STR = {
       copyNote: "주간과 두 도시가 링크에 담겨 있어요",
       footer: "WhereSunny · 두 도시를 같은 주간으로",
       insight: (a: string, al: string, b: string, bl: string) =>
-        `${a}는 ${al} 무렵이 가장 맑아요. ${b}는 ${bl} 무렵 — 같은 땅, 다른 주간이에요.`,
+        `${withJosa(a, "은", "는")} ${al} 무렵이 가장 맑아요. ${withJosa(b, "은", "는")} ${bl} 무렵 — 같은 지구, 다른 주간이에요.`,
       pickTitle: "다른 도시와 비교",
       searchPlaceholder: "250곳 검색",
-      vs: "대",
+      vs: "vs",
     },
     season: { s: "어깨 시즌", p: "성수기", "": "비수기" },
     monthShort: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],

@@ -46,7 +46,7 @@ export function WeekSheet({
       <div className="space-y-4 pb-4">
         {months.map(({ m, weeks }) => (
           <div key={m} className="flex gap-3">
-            <div className="w-9 shrink-0 pt-[9px] text-[11px] font-bold uppercase tracking-[0.06em] text-muted2">
+            <div className="w-9 shrink-0 pt-[9px] text-[12px] font-bold text-muted">
               {s.monthShort[m]}
             </div>
             <div className="grid flex-1 grid-cols-2 gap-[6px]">
@@ -64,10 +64,10 @@ export function WeekSheet({
                       on ? "border-sky bg-[#EAF2FE]" : "border-line bg-white hover:bg-[#FAFBFD]"
                     }`}
                   >
-                    <span className={`block text-[12.5px] font-[680] tracking-[-0.01em] ${on ? "text-sky" : "text-ink2"}`}>
+                    <span className={`block text-[13px] font-[680] tracking-[-0.01em] ${on ? "text-sky" : "text-ink2"}`}>
                       {lang === "ko" ? `${weekOfMonth(w, year)}주` : `Week ${weekOfMonth(w, year)}`}
                     </span>
-                    <span className="block truncate text-[10.5px] font-medium text-muted2">{weekRangeShort(w, lang, year)}</span>
+                    <span className="block truncate text-[12px] font-medium text-muted">{weekRangeShort(w, lang, year)}</span>
                   </button>
                 );
               })}

@@ -55,9 +55,9 @@ export default function About() {
             number — 85+ ☀️ Ideal, 70–84 🌤️ Mostly clear, 50–69 ⛅ Mixed skies, under 50 🌧️ Rainy.
           </li>
           <li>
-            <b>Clear &amp; Shoulder:</b> the first and last three weeks of the year’s dry window (weeks with ≤2 rainy
-            days) — clear skies before the season’s peak, when crowds and prices peak too. “Peak season” marks the
-            middle of that window.
+            <b>Shoulder season:</b> the first and last three weeks of the year’s dry window (weeks with ≤2 rainy days)
+            — still clear, but before the crowds and prices of peak season. We use it to suggest a quieter alternative
+            week.
           </li>
           <li>
             <b>Grid note:</b> NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km), so neighbouring resorts can share a
@@ -73,13 +73,29 @@ export default function About() {
           city, kept in your own browser’s local storage. Ads, where shown, are clearly labelled.
         </p>
 
-        <p className="mt-8 text-[11px] text-muted2">
+        <h2 id="contact" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
+          Contact
+        </h2>
+        <p className="mt-2 text-[13px] leading-[1.65] text-ink2">
+          Questions about the service, a data correction, or partnership:{" "}
+          <a href="mailto:contact@wheresunny.app" className="font-semibold text-sky underline underline-offset-2">
+            contact@wheresunny.app
+          </a>
+          . We usually reply within 2–3 days.
+        </p>
+
+        <p className="mt-8 text-[12.5px] font-semibold text-[#475569]">
           Data: NASA POWER (public domain). WhereSunny is an independent project — not affiliated with NASA.
         </p>
 
-        <a href="/ko/about" className="mt-4 inline-block text-[12.5px] font-semibold text-sky">
-          한국어로 보기 →
-        </a>
+        <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">
+          <a href="/privacy" className="text-sky">
+            Privacy Policy
+          </a>
+          <a href="/ko/about" className="text-sky">
+            한국어로 보기 →
+          </a>
+        </div>
       </div>
     </div>
   );

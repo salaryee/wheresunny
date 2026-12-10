@@ -1,0 +1,349 @@
+import type { City, Lang } from "./types";
+import { MONTHS_EN, MONTHS_KO, monthIndex, weekLabel, weekOfMonth, weekRangeShort, weekStart } from "./format";
+import { rainShort } from "./rain";
+
+/* ------------------------------------------------------------------ Korean particles */
+
+/** Does the last Hangul syllable of `word` end in a final consonant (받침)? */
+export function hasBatchim(word: string): boolean {
+  const last = word.trim().slice(-1);
+  const code = last.charCodeAt(0);
+  if (!Number.isFinite(code) || code < 0xac00 || code > 0xd7a3) return false;
+  return (code - 0xac00) % 28 !== 0;
+}
+
+/** 방콕과 / 오사카와, 방콕은 / 제주는, 1월이 / 3주차가 */
+export function withJosa(word: string, withBatchim: string, withoutBatchim: string): string {
+  return `${word}${hasBatchim(word) ? withBatchim : withoutBatchim}`;
+}
+
+/** the week as a traveller names it: 1월 3주차 · Dec 10 – 16 */
+export function weekName(w: number, lang: Lang, year: number): string {
+  return lang === "ko" ? weekLabel(w, lang, year) : weekRangeShort(w, lang, year);
+}
+
+/** "서울보다" · "vs Seoul" — the departure comparison label */
+export function originVs(lang: Lang, originName: string): string {
+  return lang === "ko" ? `${originName}보다` : `vs ${originName}`;
+}
+
+/* ------------------------------------------------------------------ dates as travellers say them */
+
+function monthName(m: number, lang: Lang): string {
+  return lang === "ko" ? MONTHS_KO[m] : MONTHS_EN[m];
+}
+
+/** compact day range for cards: 8/20–9/2 · Aug 20 – Sep 2 */
+export function compactDays(a: number, b: number, lang: Lang, year: number): string {
+  const s = weekStart(a, year);
+  const e = weekStart(b, year);
+  e.setUTCDate(e.getUTCDate() + 6);
+  if (lang === "ko") return `${s.getUTCMonth() + 1}/${s.getUTCDate()}–${e.getUTCMonth() + 1}/${e.getUTCDate()}`;
+  if (s.getUTCMonth() === e.getUTCMonth()) {
+    return `${MONTHS_EN[s.getUTCMonth()]} ${s.getUTCDate()} – ${e.getUTCDate()}`;
+  }
+  return `${MONTHS_EN[s.getUTCMonth()]} ${s.getUTCDate()} – ${MONTHS_EN[e.getUTCMonth()]} ${e.getUTCDate()}`;
+}
+
+/** long day range under the best-time verdict: 8월 20일 – 9월 2일 · Aug 20 – Sep 2 */
+export function longDays(a: number, b: number, lang: Lang, year: number): string {
+  const s = weekStart(a, year);
+  const e = weekStart(b, year);
+  e.setUTCDate(e.getUTCDate() + 6);
+  if (lang === "ko") {
+    return `${s.getUTCMonth() + 1}월 ${s.getUTCDate()}일 – ${e.getUTCMonth() + 1}월 ${e.getUTCDate()}일`;
+  }
+  if (s.getUTCMonth() === e.getUTCMonth()) {
+    return `${MONTHS_EN[s.getUTCMonth()]} ${s.getUTCDate()} – ${e.getUTCDate()}`;
+  }
+  return `${MONTHS_EN[s.getUTCMonth()]} ${s.getUTCDate()} – ${MONTHS_EN[e.getUTCMonth()]} ${e.getUTCDate()}`;
+}
+
+/**
+ * The two-week window as a name a traveller would use:
+ * 8월 3–4주차 / 8월 말 – 9월 초 · Aug weeks 3–4 / late Aug – early Sep
+ */
+export function spanPhrase(a: number, b: number, lang: Lang, year: number): string {
+  const s = weekStart(a, year);
+  const e = weekStart(b, year);
+  e.setUTCDate(e.getUTCDate() + 6);
+  const sm = s.getUTCMonth();
+  const em = e.getUTCMonth();
+  const sd = s.getUTCDate();
+  const ed = e.getUTCDate();
+  const wa = weekOfMonth(a, year);
+  const wb = weekOfMonth(b, year);
+
+  if (lang === "ko") {
+    if (sm === em) return `${MONTHS_KO[sm]} ${wa}–${wb}주차`;
+    if (sd >= 15) return `${MONTHS_KO[sm]} 말 – ${MONTHS_KO[em]} 초`;
+    return `${MONTHS_KO[sm]} ${wa}주차 – ${MONTHS_KO[em]} ${wb}주차`;
+  }
+  if (sm === em) return `${MONTHS_EN[sm]} weeks ${wa}–${wb}`;
+  if (sd >= 15) return `late ${MONTHS_EN[sm]} – early ${MONTHS_EN[em]}`;
+  return `${MONTHS_EN[sm]} W${wa} – ${MONTHS_EN[em]} W${wb}`;
+}
+
+/** the same window in the tight right-hand column of the when-cards */
+export function spanShort(a: number, b: number, lang: Lang, year: number): string {
+  const s = weekStart(a, year);
+  const e = weekStart(b, year);
+  e.setUTCDate(e.getUTCDate() + 6);
+  const sm = s.getUTCMonth();
+  const em = e.getUTCMonth();
+  if (lang === "ko") {
+    if (sm === em) return `${MONTHS_KO[sm]} ${weekOfMonth(a, year)}–${weekOfMonth(b, year)}주차`;
+    return `${MONTHS_KO[sm]} 말–${MONTHS_KO[em]} 초`;
+  }
+  if (sm === em) return `${MONTHS_EN[sm]} wk ${weekOfMonth(a, year)}–${weekOfMonth(b, year)}`;
+  return `${sm + 1}/${s.getUTCDate()}–${em + 1}/${e.getUTCDate()}`;
+}
+
+/** the tight name used inside a headline: 8월 말 · late Aug */
+export function spanVerdict(a: number, lang: Lang, year: number): string {
+  const s = weekStart(a, year);
+  const m = s.getUTCMonth();
+  const d = s.getUTCDate();
+  if (lang === "ko") {
+    if (d >= 21) return `${MONTHS_KO[m]} 말`;
+    if (d <= 7) return `${MONTHS_KO[m]} 초`;
+    return `${MONTHS_KO[m]} ${weekOfMonth(a, year)}주차`;
+  }
+  if (d >= 21) return `late ${MONTHS_EN[m]}`;
+  if (d <= 7) return `early ${MONTHS_EN[m]}`;
+  return `${MONTHS_EN[m]} week ${weekOfMonth(a, year)}`;
+}
+
+/* ------------------------------------------------------------------ the year, in one sentence */
+
+type MonthStat = { m: number; rain: number; n: number };
+
+function monthStats(city: City, year: number): MonthStat[] {
+  const out: MonthStat[] = Array.from({ length: 12 }, (_, m) => ({ m, rain: 0, n: 0 }));
+  for (let w = 1; w <= 52; w++) {
+    const m = monthIndex(w, year);
+    out[m].rain += city.weeks[w - 1].rain;
+    out[m].n += 1;
+  }
+  return out.map((x) => ({ ...x, rain: x.n ? x.rain / x.n : 0 }));
+}
+
+function growRun(stats: MonthStat[], start: number, ok: (x: MonthStat) => boolean): number[] {
+  const pick = new Set<number>([start]);
+  for (const dir of [1, -1]) {
+    for (let step = 1; step < 5; step++) {
+      const idx = (start + dir * step + 120) % 12;
+      if (!ok(stats[idx]) || pick.size >= 5) break;
+      pick.add(idx);
+    }
+  }
+  // order them so the run reads forward on the calendar from the month after a gap
+  const ordered: number[] = [];
+  let begin = start;
+  while (pick.has((begin - 1 + 12) % 12) && ordered.length < 12) begin = (begin - 1 + 12) % 12;
+  for (let i = 0; i < 12 && ordered.length < pick.size; i++) {
+    const m = (begin + i) % 12;
+    if (pick.has(m)) ordered.push(m);
+    else break;
+  }
+  return ordered.length ? ordered : [start];
+}
+
+function runLabel(run: number[], lang: Lang): string {
+  if (run.length === 1) return monthName(run[0], lang);
+  const first = monthName(run[0], lang);
+  const last = monthName(run[run.length - 1], lang);
+  return lang === "ko" ? `${first}~${last}` : `${first}–${last}`;
+}
+
+/**
+ * "12월~2월이 가장 맑고, 5월~10월은 비가 잦아요."
+ * Built from the same weekly rain numbers the grid draws, so the sentence can never
+ * describe a month the chart shows as wet.
+ */
+export function yearSummary(city: City, lang: Lang): string {
+  const year = 2027;
+  const stats = monthStats(city, year);
+  const dry = stats.reduce((a, b) => (b.rain < a.rain ? b : a), stats[0]);
+  const wet = stats.reduce((a, b) => (b.rain > a.rain ? b : a), stats[0]);
+  const dryRun = growRun(stats, dry.m, (x) => x.rain <= dry.rain + 0.8);
+  const wetRun = growRun(stats, wet.m, (x) => x.rain >= wet.rain - 0.8);
+  const dryLabel = runLabel(dryRun, lang);
+  const wetLabel = runLabel(wetRun, lang);
+  if (dryLabel === wetLabel) {
+    return lang === "ko"
+      ? `1년 내내 비가 비슷해요. 52주 중 맑은 주를 골라 보세요.`
+      : `Rain stays similar all year — pick the clearest week in the 52-week grid.`;
+  }
+  return lang === "ko"
+    ? `비가 가장 적은 때는 ${dryLabel}, 가장 잦은 때는 ${withJosa(wetLabel, "이에요", "예요")}.`
+    : `Least rain: ${dryLabel}. Most rain: ${wetLabel}.`;
+}
+
+/* ------------------------------------------------------------------ copy */
+
+export type Conclusion = "ideal" | "good" | "mixed" | "wet" | "dryCold" | "dryHot";
+
+/**
+ * The verdict is about the trip failing, so rain decides first:
+ * a dry but freezing week is "dress for the cold", not "showers on and off".
+ */
+export function conclusionFor(score: number, rain: number, tmax: number): Conclusion {
+  if (rain >= 3.5) return "wet";
+  if (rain >= 1.5) return "mixed";
+  if (tmax < 12) return "dryCold";
+  if (tmax >= 32) return "dryHot";
+  return score >= 85 ? "ideal" : "good";
+}
+
+/** per-week rain in the when-cards: 7일 내내 비 · rain almost daily */
+export function perWeekRain(rain: number, lang: Lang): string {
+  if (rain >= 6.5) return lang === "ko" ? "7일 내내 비" : "rain almost daily";
+  return lang === "ko" ? `주당 ${rainShort(rain, lang)} 비` : `${rainShort(rain, lang)} a week`;
+}
+
+/** the one-word rain figure in the 3-stat row, kept short enough for a third of the card */
+export function statRain(rain: number, lang: Lang): string {
+  if (lang === "ko") return rainShort(rain, lang);
+  if (rain >= 6.5) return "Daily";
+  if (rain >= 5.5) return "6 days";
+  if (rain >= 3.9) return "4–5 days";
+  return rainShort(rain, lang);
+}
+
+export function weekSayOf(rain: number): "dry" | "some" | "wet" {
+  if (rain < 1.5) return "dry";
+  if (rain < 3.5) return "some";
+  return "wet";
+}
+
+export const V = {
+  ko: {
+    originChip: (origin: string) => `${origin} 출발`,
+    q: "어디로 가시나요?",
+    search: "도시나 나라를 검색해 보세요",
+    whenQ: "언제 가나요?",
+    unset: "아직 못 정했어요",
+    weekHint: (range: string) => `${range} · 10년 평균`,
+    ctaWeek: (city: string) => `${city} 날씨 보기`,
+    ctaBest: (city: string) => `${city} 최적 시기 보기`,
+    listH: (label: string) => `${label}에 맑은 곳`,
+    listSub: "비가 적고 맑은 순서예요",
+    seeAll: (n: number) => `${n}곳 모두 보기`,
+    showLess: "접기",
+    countSub: (n: number) => `${n}곳 · 쾌적한 순서예요`,
+    foot: "10년 평균 · NASA POWER 2016–2025",
+    about: "소개",
+    data: "데이터",
+    privacy: "개인정보",
+    dayNight: "낮 / 밤",
+    weekRain: "일주일 비",
+    wkRain: "주당 비",
+    outfit: "옷차림",
+    week7: "7일 날씨",
+    betterTitle: "더 맑은 주간",
+    betterMoveWet: (label: string) => `${label}로 옮기면 비 걱정이 줄어요`,
+    betterMoveWetSmall: (label: string) => `${label}로 옮기면 비가 조금 줄어요`,
+    betterMoveMixed: (label: string) => `${label}로 옮기면 일정이 편해요`,
+    betterClear: (label: string) => `${label}가 조금 더 맑아요`,
+    yearTitle: "52주 한눈에 보기",
+    yearNow: (label: string) => `보시는 주: ${label}`,
+    yearPick: "주간 바꾸기",
+    conclusion: {
+      ideal: "여행 일정 잡기 딱 좋아요",
+      good: "일정 잡아도 괜찮아요",
+      mixed: "비가 오락가락해요 — 일정은 여유 있게",
+      wet: "비가 잦아요 — 일정을 옮기는 게 좋아요",
+      dryCold: "비는 적어요 — 추위만 대비하면 괜찮아요",
+      dryHot: "비는 적어요 — 더위만 피하면 괜찮아요",
+    } as Record<Conclusion, string>,
+    weekSay: {
+      dry: "이 주는 비 걱정 없이 다닐 수 있어요",
+      some: "가끔 비가 와요 — 우산 하나면 충분해요",
+      wet: "비가 자주 와요 — 실내 일정을 섞어 두세요",
+    },
+    bestHeading: "언제 가면 좋을까요?",
+    bestSub: "52주를 세 가지만 골랐어요",
+    bestPeak: "가장 맑을 때",
+    bestAlt: "덜 붐비고 맑을 때",
+    bestWet: "비 잦아 피할 때",
+    bestPeakNote: (range: string) => `${range}, 2주 내내 비 걱정이 가장 적어요`,
+    bestAltNote: "성수기 3주 전이라 한산하고, 날씨도 괜찮아요",
+    bestWetNote: "우기라 일정 조정을 추천해요",
+    bestLock: "이 2주로 일정을 잡으면 비 때문에 망칠 걱정이 가장 적어요",
+    bestNote: "‘덜 붐비고’는 요금·혼잡 실측이 아니라 성수기 3주 전이라는 위치로 본 추천이에요. 날씨는 NASA 10년 평균입니다.",
+    perWeekRain: (rain: string) => `주당 ${rain} 비`,
+    compareLink: "다른 도시와 비교",
+    bestLink: "언제 가면 좋을까?",
+    weekLink: "이 주간 날씨 자세히 보기",
+    datesYet: "날짜는 아직",
+    twoWeeks: "2주",
+    planLabel: "여행 일정에 대입하면",
+  },
+  en: {
+    originChip: (origin: string) => `From ${origin}`,
+    q: "Where are you headed?",
+    search: "Search a city or country",
+    whenQ: "When are you going?",
+    unset: "No dates yet",
+    weekHint: (_range: string) => `10-year normals`,
+    ctaWeek: (city: string) => `See ${city} weather`,
+    ctaBest: (city: string) => `Best time for ${city}`,
+    listH: (label: string) => `Clearest places, ${label}`,
+    listSub: "Driest and clearest first",
+    seeAll: (n: number) => `See all ${n} places`,
+    showLess: "Show fewer",
+    countSub: (n: number) => `${n} places · best weather first`,
+    foot: "10-year normals · NASA POWER 2016–2025",
+    about: "About",
+    data: "Data",
+    privacy: "Privacy",
+    dayNight: "High / Low",
+    weekRain: "Rain this week",
+    wkRain: "Rain a week",
+    outfit: "What to wear",
+    week7: "The next 7 days",
+    betterTitle: "A clearer week",
+    betterMoveWet: (label: string) => `Move to ${label} and leave the rain behind`,
+    betterMoveWetSmall: (label: string) => `Move to ${label} for a little less rain`,
+    betterMoveMixed: (label: string) => `${label} keeps plans on track`,
+    betterClear: (label: string) => `${label} is a little clearer`,
+    yearTitle: "All 52 weeks",
+    yearNow: (label: string) => `Your week: ${label}`,
+    yearPick: "Change week",
+    conclusion: {
+      ideal: "Lock in your dates",
+      good: "A safe week to book",
+      mixed: "Showers on and off — keep plans loose",
+      wet: "Rain-heavy — move the week if you can",
+      dryCold: "Little rain — just dress for the cold",
+      dryHot: "Little rain — just plan around the heat",
+    } as Record<Conclusion, string>,
+    weekSay: {
+      dry: "No rain to plan around this week",
+      some: "A shower or two — one umbrella is enough",
+      wet: "Rain most days — mix in indoor plans",
+    },
+    bestHeading: "When should you go?",
+    bestSub: "Three windows out of 52 weeks",
+    bestPeak: "The clearest stretch",
+    bestAlt: "Clear and less busy",
+    bestWet: "The wet weeks to skip",
+    bestPeakNote: (range: string) => `${range} — the least rain you'll get all year`,
+    bestAltNote: "Three weeks before peak season: quieter, still clear",
+    bestWetNote: "Peak rainy season — shift your dates",
+    bestLock: "Book these two weeks and weather is the last thing that ruins the trip",
+    bestNote: "“Less busy” is a position relative to peak season, not measured crowd data. Weather is the NASA 10-year average.",
+    perWeekRain: (rain: string) => `${rain} a week`,
+    compareLink: "Compare with another city",
+    bestLink: "When to go",
+    weekLink: "See this week in detail",
+    datesYet: "dates not set",
+    twoWeeks: "2 weeks",
+    planLabel: "If you book this",
+  },
+} as const;
+
+export function v3(lang: Lang) {
+  return V[lang];
+}

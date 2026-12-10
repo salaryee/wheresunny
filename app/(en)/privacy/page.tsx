@@ -1,0 +1,126 @@
+export const metadata = {
+  title: "Privacy Policy",
+  description:
+    "What WhereSunny stores, how Google AdSense cookies and ads settings work, Vercel Analytics, our NASA POWER data notice, and how to reach us.",
+  alternates: { canonical: "/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
+};
+
+export default function Privacy() {
+  return (
+    <div className="page-bg min-h-screen">
+      <div className="mx-auto w-full max-w-screen px-5 pb-14">
+        <header className="flex h-14 items-center">
+          <a href="/" className="flex items-center gap-[7px] text-ink no-underline">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" fill="#F7A11A" />
+              <g stroke="#F7A11A" strokeWidth="2.1" strokeLinecap="round">
+                <path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
+              </g>
+            </svg>
+            <span className="text-[16.5px] font-[780] tracking-[-0.035em]">
+              Where<em className="not-italic text-[#E8900C]">Sunny</em>
+            </span>
+          </a>
+        </header>
+
+        <h1 className="mt-4 text-[28px] font-[770] leading-[1.15] tracking-[-0.038em]">Privacy Policy</h1>
+        <p className="mt-2 text-[13px] font-semibold text-[#475569]">Effective December 11, 2026</p>
+
+        <p className="mt-4 text-[13.5px] leading-[1.65] text-ink2">
+          WhereSunny (“the service”, wheresunny.app) is a free guide to weekly travel weather. This page explains what the
+          service stores, which outside services it uses, and what you can choose.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">1. No accounts, no personal details</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          There is no sign-up. We do not ask for your name, email or phone number, and we do not create an account for
+          you. Showing a week’s weather needs only a destination and a week of the year.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">2. What stays in your browser</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          Two settings are kept in your browser’s local storage: your temperature unit (°C/°F) and your departure city.
+          They never leave your device, and clearing your browser data removes them.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">3. Usage analytics (Vercel Analytics)</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          We use Vercel Analytics to see which pages are opened. It runs without cookies and reports aggregate page views
+          and coarse country-level information. It does not identify individual visitors or build profiles.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">4. Advertising (Google AdSense)</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          The service is free and supported by advertising. Our Google AdSense publisher ID is{" "}
+          <b className="whitespace-nowrap">ca-pub-1943227176261432</b>, and the site-ownership script is included in the head of every page. Where ads
+          are shown:
+        </p>
+        <ul className="mt-2 space-y-2 pl-4 text-[13.5px] leading-[1.65] text-ink2">
+          <li>
+            Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this and
+            other websites.
+          </li>
+          <li>
+            Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visit to
+            this site and/or other sites on the internet.
+          </li>
+          <li>
+            You can opt out of personalised advertising in{" "}
+            <a href="https://www.google.com/settings/ads" className="text-sky underline underline-offset-2" rel="noopener">
+              Google Ads Settings
+            </a>
+            , and manage third-party vendor cookies at{" "}
+            <a href="https://www.aboutads.info/choices/" className="text-sky underline underline-offset-2" rel="noopener">
+              aboutads.info
+            </a>
+            .
+          </li>
+          <li>
+            Authorised sellers are listed publicly in <a href="/ads.txt" className="text-sky underline underline-offset-2">/ads.txt</a>.
+          </li>
+        </ul>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">5. Weather data</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          Every weather figure is a weekly average of NASA POWER daily observations from 2016–2025. These are 10-year
+          normals, not forecasts, so an actual travel day can differ. NASA POWER is public data; WhereSunny is an
+          independent project and is not affiliated with NASA.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">6. Children</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          The service is not directed to children under 13, and we do not knowingly collect their personal information.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">7. Your choices</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          You can block or delete cookies in your browser settings, and clearing site data also clears the saved
+          settings. Advertising cookies can be turned off separately in Google Ads Settings.
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">8. Contact</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          Questions about privacy or the data:{" "}
+          <a href="mailto:contact@wheresunny.app" className="text-sky underline underline-offset-2">
+            contact@wheresunny.app
+          </a>
+          .
+        </p>
+
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">9. Changes</h2>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          If this policy changes, the new version and effective date appear on this page.
+        </p>
+
+        <div className="mt-8 flex gap-4 text-[12.5px] font-semibold">
+          <a href="/about" className="text-sky">
+            About
+          </a>
+          <a href="/ko/privacy" className="text-sky">
+            한국어
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
