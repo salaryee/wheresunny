@@ -95,6 +95,7 @@ export default function Page({
           cKo: originCity.countryKo,
         }}
         originSeries={seriesOf(originCity)}
+        hasFrom={Boolean(searchParams.from)}
       />
     </>
   );

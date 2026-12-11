@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MONTHS_EN_LONG, MONTHS_KO } from "@/lib/format";
 import { tempValue } from "@/lib/origin";
 import { BANDS, type Tone } from "@/lib/comfort";
@@ -93,6 +93,8 @@ export function HomeClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [search, setSearch] = useState(false);
   const [from, setFrom] = useState(initialFrom);
+  /** a tap on the origin chip already answered where this reader starts — geo must not undo it */
+  const picked = useRef(false);
   const [tabId, setTabId] = useState(board[0]?.id ?? "popular");
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
@@ -108,37 +110,32 @@ export function HomeClient({
     return [{ ...t, ko: c.ko, en: shortCityName(c.en, country, "en"), cKo: c.cKo, cEn: c.cEn, cc: c.cc }];
   });
 
+  // The departure is never remembered. A new window or a reload asks the network where
+  // the reader is and starts from that city (Vercel's IP city, else their country's
+  // usual hub); the old "ws-from" key from earlier visits is cleared once here.
   useEffect(() => {
-    if (hasFrom) return;
-    let saved: string | null = null;
     try {
-      saved = localStorage.getItem("ws-from");
+      localStorage.removeItem("ws-from");
     } catch {
       /* private mode */
     }
-    // the reader's own last choice wins over anything the network says
-    if (saved) {
-      if (cityIndex.some((c) => c.slug === saved)) setFrom(saved);
-      return;
-    }
-    // first visit: start from the city they are actually in (Vercel IP city), else
-    // their country's usual departure hub. Nothing is stored — the next visit asks again.
+  }, []);
+
+  useEffect(() => {
+    if (hasFrom) return;
     let live = true;
     getGeo().then((d) => {
-      if (live && d.slug && bySlug.has(d.slug)) setFrom(d.slug);
+      if (live && !picked.current && d.slug && bySlug.has(d.slug)) setFrom(d.slug);
     });
     return () => {
       live = false;
     };
-  }, [hasFrom, cityIndex, bySlug]);
+  }, [hasFrom, bySlug]);
 
+  /** a pick lasts for this tab's journey only: it rides in the links (?from=), never in storage */
   const chooseOrigin = (slug: string) => {
+    picked.current = true;
     setFrom(slug);
-    try {
-      localStorage.setItem("ws-from", slug);
-    } catch {
-      /* ignore */
-    }
   };
 
   /** the clearest week of the month on the board, not the 52-week overview */

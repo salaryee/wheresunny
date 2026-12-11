@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   WEEKDAYS_EN,
   WEEKDAYS_KO,
@@ -60,6 +60,7 @@ export function CityClient({
   initialWeek,
   origin,
   originSeries,
+  hasFrom,
 }: {
   city: City;
   lang: Lang;
@@ -68,6 +69,8 @@ export function CityClient({
   initialWeek: number;
   origin: CityMetaLite;
   originSeries: Series;
+  /** the URL named a departure city, so the reader's own IP must not override it */
+  hasFrom: boolean;
 }) {
   const s = v3(lang);
   const router = useRouter();
@@ -78,6 +81,8 @@ export function CityClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [originState, setOriginState] = useState<OriginState>({ meta: origin, series: originSeries });
   const [copied, setCopied] = useState(false);
+  /** the departure this screen settled on itself — a later server render must not undo it */
+  const localOrigin = useRef(false);
   const geo = useGeo();
   const holidayFile = useCountryHolidays(geo);
   const holidayLabel = geo?.country ? (lang === "ko" ? `${countryKo(geo.country)} 공휴일` : `${geo.country} holidays`) : "";
@@ -97,8 +102,45 @@ export function CityClient({
   }, [city.slug]);
 
   useEffect(() => {
+    // the screen already chose a departure (from the reader's IP or a tap); keep it
+    if (localOrigin.current) return;
     setOriginState({ meta: origin, series: originSeries });
   }, [origin, originSeries]);
+
+  // Most visits arrive from a link that knows nothing about the reader, so a screen
+  // without ?from= asks where they are: the IP city from /api/geo becomes the departure.
+  // A new window or a reload lands here again and asks again — a tap in this tab is the
+  // only thing that moves it, and it travels in the links (?from=), not in storage.
+  useEffect(() => {
+    try {
+      localStorage.removeItem("ws-from");
+    } catch {
+      /* private mode */
+    }
+  }, []);
+
+  useEffect(() => {
+    if (hasFrom || localOrigin.current) return;
+    const slug = geo?.slug;
+    if (!slug || slug === originState.meta.slug) return;
+    let live = true;
+    fetch(`/api/series/${slug}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ slug: string; en: string; ko: string; cEn: string; cKo: string; series: Series }>) : null))
+      .then((d) => {
+        if (!live || !d || !d.series) return;
+        localOrigin.current = true;
+        setOriginState({
+          meta: { slug: d.slug, en: d.en, ko: d.ko, cEn: d.cEn, cKo: d.cKo },
+          series: d.series,
+        });
+      })
+      .catch(() => {
+        /* an unreachable series leaves the server's default in place */
+      });
+    return () => {
+      live = false;
+    };
+  }, [geo, hasFrom, originState.meta.slug]);
 
   const copy = async () => {
     try {
@@ -125,11 +167,7 @@ export function CityClient({
   };
 
   const pickOrigin = async (slug: string, meta: CityMetaLite) => {
-    try {
-      localStorage.setItem("ws-from", slug);
-    } catch {
-      /* ignore */
-    }
+    localOrigin.current = true;
     try {
       const res = await fetch(`/api/series/${slug}`);
       if (!res.ok) throw new Error("series");
