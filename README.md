@@ -20,9 +20,10 @@ any two cities can be compared week-for-week.
   ≥1 mm rain (`DP01`) and its precipitation total (`PRCP`) both come from the same WMO 1991–2020 normals station,
   × 7 for the week. NASA alone over-counts rainy days by a median 39%, so its daily series supplies the week-to-week
   shape and the normals supply both levels (`scripts/climate_normals.py`).
-- **Weather fit (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort, shown as a plain state
-  first (☀️ 아주 맑음 / 🌤️ 대체로 맑음 / ⛅ 맑다 흐렸다 / 🌧️ 비 잦음) and the score second. Rainy days read as
-  everyday language ("7일 중 하루 정도"), never "0.6일".
+- **Weather fit is a ranking, not a number** — 60% dryness + 27% temperature comfort + 13% humidity comfort still
+  orders weeks inside the build and breaks ties, but no screen or share card prints it: a reader sees the plain
+  state (☀️ 아주 맑음 / 🌤️ 대체로 맑음 / ⛅ 맑다 흐렸다 / 🌧️ 비 잦음), rainy days, millimetres and high/low.
+  Rainy days read as everyday language ("7일 중 하루 정도"), never "0.6일".
 - **Grade by the sky, not the thermometer** — the 4 grades read both rain axes: ☀️ ≤1.5 days and ≤25 mm, 🌤️ ≤2.5
   days and ≤50 mm (widened in v7 on the 2026 out-of-time check: +8 points of exact agreement), 🌧️ ≥4.5 days or
   (≥2 days and days × mm ≥ 90), ⛅ otherwise, with a guard so a 36 °C+ or freezing week is never sold as ☀️ 아주 맑음. The same rule is mirrored in the build script (`sky_rank`), so the precomputed
@@ -142,11 +143,11 @@ NOAA NCEI.
 | `/` · `/ko` | Destination-first home: departure city and search on top, then the next month's popular board (인기 · 아시아 · 유럽 · 미주 · 오세아니아) whose rows open the clearest week of that month |
 | `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
 | `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
-| `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: score, rainy-day dots, high/low, humidity, season, copy-link |
+| `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: sky grade, rainy-day dots, high/low, humidity, season, copy-link |
 | `/destinations` · `/ko/destinations` | The 239-city explorer: city/country search, region filter, travel-month ranking |
 | `/api/geo` | Vercel IP country/city → departure city slug + °F/°C default (never stored) |
 | `/about` · `/ko/about` | Method, data source and privacy |
-| `/api/og` | Dynamic 1200×630 OG card (`?city=…&w=43&lang=ko` or `?pair=…`) |
+| `/api/og` | Dynamic 1200×630 OG card (`?city=…&w=43&lang=ko` or `?pair=…`); pages append `&v=3` (`lib/metadata.ogImage`) so Kakao/X refetch a card that changed |
 | `/sitemap.xml` · `/robots.txt` | SEO |
 
 Week tokens accept `w43` or a human label such as `oct-w4`; `/c/:pair/:week` redirects to `/compare/...`
