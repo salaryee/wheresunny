@@ -185,9 +185,40 @@ body {
   pointer-events: none;
 }
 
+/*
+ * The header sun. The disc stays put and only the rays move: a slow, even turn so
+ * the light reads as living without ever drawing the eye, and a breath of opacity
+ * on the same group. view-box origin keeps the pivot at the viewBox centre, so
+ * nothing shifts and layout stays still (CLS 0).
+ */
+@keyframes sun-rays-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sun-rays-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sun-rays {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation:
+    sun-rays-turn 14s linear infinite,
+    sun-rays-breathe 3.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticker-in,
-  .ticker-out {
+  .ticker-out,
+  .sun-rays {
     animation: none;
   }
 }
