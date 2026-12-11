@@ -37,6 +37,7 @@ import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { CitySummary } from "./CitySummary";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
@@ -209,6 +210,7 @@ export function CityClient({
           />
         )}
 
+        {view === "overview" ? <CitySummary city={city} lang={lang} /> : null}
         <SiteFooter lang={lang} className="mt-6" />
       </div>
 

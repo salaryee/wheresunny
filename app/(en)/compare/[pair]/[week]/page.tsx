@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
-import { weekLabel, weekYear } from "@/lib/format";
-import { rainShort } from "@/lib/rain";
+import { compareSeo } from "@/lib/seo";
 
 export function generateMetadata({
   params,
@@ -14,14 +13,7 @@ export function generateMetadata({
   if (!pair) return { title: "Comparison not found" };
   const [a, b] = pair;
   const w = resolveWeek(params.week);
-  const year = weekYear(w);
-  const ka = a.weeks[w - 1];
-  const kb = b.weeks[w - 1];
-  const label = weekLabel(w, "en", year);
-  const title = `${a.en} vs ${b.en} — ${label} weather`;
-  const description = `Same week, two cities: ${a.en} — ${rainShort(ka.rain, "en")} of rain (weather fit ${
-    ka.score
-  }/100) vs ${b.en} — ${rainShort(kb.rain, "en")} (${kb.score}/100).`;
+  const { title, description } = compareSeo(a, b, w, "en");
   return {
     title,
     description,

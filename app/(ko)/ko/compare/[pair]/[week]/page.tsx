@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
-import { weekLabel, weekYear } from "@/lib/format";
-import { rainShort } from "@/lib/rain";
+import { compareSeo } from "@/lib/seo";
 
 export function generateMetadata({
   params,
@@ -14,14 +13,7 @@ export function generateMetadata({
   if (!pair) return { title: "비교 페이지를 찾을 수 없습니다" };
   const [a, b] = pair;
   const w = resolveWeek(params.week);
-  const year = weekYear(w);
-  const ka = a.weeks[w - 1];
-  const kb = b.weeks[w - 1];
-  const label = weekLabel(w, "ko", year);
-  const title = `${a.ko} vs ${b.ko} — ${label} 날씨 비교`;
-  const description = `같은 주간, 두 도시: ${a.ko} 비는 ${rainShort(ka.rain, "ko")}(쾌적 ${ka.score}점) vs ${
-    b.ko
-  } 비는 ${rainShort(kb.rain, "ko")}(${kb.score}점). 100점 만점 여행 쾌적도.`;
+  const { title, description } = compareSeo(a, b, w, "ko");
   return {
     title,
     description,

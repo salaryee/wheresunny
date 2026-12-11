@@ -4,6 +4,10 @@ const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // "/en" is not a language of this site (English lives at the root), but people
+      // and old links still type it — send it to the page it means, permanently
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
       // short share links used by earlier mock-ups: /c/chiang-mai-vs-bangkok/oct-w4
       { source: "/c/:pair/:week", destination: "/compare/:pair/:week", permanent: true },
       { source: "/ko/c/:pair/:week", destination: "/ko/compare/:pair/:week", permanent: true },

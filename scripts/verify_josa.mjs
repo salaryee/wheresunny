@@ -71,6 +71,8 @@ const { v3, withJosa, withDirection, spanPhrase, spanVerdict, yearSummary, wetWi
   path.join(OUT, "v3.js")
 );
 const { t } = await import(path.join(OUT, "i18n.js"));
+const { cityOverviewSeo, cityWeekSeo, compareSeo } = await import(path.join(OUT, "seo.js"));
+const { cityFaq, monthLines, monthLineText } = await import(path.join(OUT, "city-faq.js"));
 const weekly = JSON.parse(readFileSync(path.join(ROOT, "data/weekly.json"), "utf8"));
 const cities = weekly.cities;
 
@@ -97,6 +99,8 @@ function josaFor(word, p) {
     // 으로/로: a final consonant takes 으로, but ㄹ (jong 8) takes 로
     으로: batchim && jong !== 8 ? "으로" : "로",
     로: batchim && jong !== 8 ? "으로" : "로",
+    이에요: batchim ? "이에요" : "예요",
+    예요: batchim ? "이에요" : "예요",
   };
   return pair[p];
 }
@@ -127,6 +131,27 @@ for (const c of cities) {
   if (wet) push(ko.wetNote(wet));
   push(ko.originChip(c.ko));
   push(strings.route.from === "출발" ? `${c.ko}에서 출발` : "");
+
+  // the page's title/description (app/**/city/[slug]), the FAQ block and its JSON-LD
+  push(cityOverviewSeo(c, "ko").title);
+  push(cityOverviewSeo(c, "ko").description);
+  for (const w of [1, 19, 29, 44, 52]) {
+    push(cityWeekSeo(c, w, "ko").title);
+    push(cityWeekSeo(c, w, "ko").description);
+  }
+  for (const f of cityFaq(c, "ko")) {
+    push(f.q);
+    push(f.a);
+  }
+  for (const row of monthLines(c, "ko")) push(monthLineText(row, "ko"));
+}
+
+// compare metadata, both name positions covered for every city
+for (const c of cities) {
+  push(compareSeo(c, cities[0], 19, "ko").title);
+  push(compareSeo(c, cities[0], 19, "ko").description);
+  push(compareSeo(cities[0], c, 19, "ko").title);
+  push(compareSeo(cities[0], c, 19, "ko").description);
 }
 
 // every week / month / span label through period templates
@@ -173,7 +198,7 @@ for (let a = 1; a <= 12; a++) {
 }
 
 // ------------------------------------------------------------ scan
-const JOSA = ["으로", "이", "가", "은", "는", "을", "를", "과", "와", "로"];
+const JOSA = ["이에요", "으로", "예요", "이", "가", "은", "는", "을", "를", "과", "와", "로"];
 const bad = [];
 const byParticle = {};
 let checked = 0;
@@ -189,6 +214,10 @@ for (const s of sentences) {
       const rest = s.slice(i + tok.length);
       const j = JOSA.find((p) => rest.startsWith(p));
       if (!j) continue;
+      // a token can sit inside a longer word ("말레" in "말레이시아"): a real particle
+      // is followed by a space, punctuation or the end, never by another syllable
+      const after = rest.slice(j.length, j.length + 1);
+      if (/[가-힣]/.test(after)) continue;
       // "로" is a substring of "으로"; indexOf order above makes 으로 win, good.
       const want = josaFor(tok, j);
       checked++;

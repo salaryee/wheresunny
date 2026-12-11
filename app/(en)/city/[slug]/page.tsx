@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CityClient } from "@/components/CityClient";
 import { CITIES, getCity } from "@/lib/data";
-import { dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
-import { bestPlan } from "@/lib/best";
-import { gradeOf } from "@/lib/comfort";
 import { resolveOriginSlug, seriesOf } from "@/lib/origin";
-import { rainSentence, rainSentence2w, rainShort } from "@/lib/rain";
+import { faqJsonLd } from "@/lib/city-faq";
+import { cityOverviewSeo, cityWeekSeo } from "@/lib/seo";
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ slug: c.slug }));
@@ -24,17 +22,8 @@ export function generateMetadata({
 
   // no week in the URL: this is the "when to go" screen
   if (!Number(searchParams.w)) {
-    const plan = bestPlan(city);
-    const year = weekYear(plan.peak.a);
-    const days = fortnights(plan.peak.a, year);
-    const range = dayRangeText(days.start, days.end, "en");
-    const title = `When to go to ${city.en} — clearest 2 weeks (${range})`;
-    const description = `${city.en} (${city.countryEn}) best time to go: ${range}, ${rainSentence2w(
-      plan.peak.rain,
-      "en"
-    )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, weather fit ${
-      plan.peak.score
-    }/100 (${gradeOf(plan.peak.rain, plan.peak.mm, plan.peak.tmax).en}). The peak, shoulder and wet weeks on one 52-week map.`;
+    const { title, description } = cityOverviewSeo(city, "en");
+    const peakWeek = city.best[0][0];
     return {
       title,
       description,
@@ -46,21 +35,14 @@ export function generateMetadata({
         title,
         description,
         url: `/city/${city.slug}`,
-        images: [{ url: `/api/og?city=${city.slug}&w=w${plan.peak.a}&lang=en`, width: 1200, height: 630 }],
+        images: [{ url: `/api/og?city=${city.slug}&w=w${peakWeek}&lang=en`, width: 1200, height: 630 }],
       },
       twitter: { card: "summary_large_image" },
     };
   }
 
   const w = Math.min(52, Math.max(1, Number(searchParams.w)));
-  const year = weekYear(w);
-  const k = city.weeks[w - 1];
-  const label = weekLabel(w, "en", year);
-  const title = `${city.en} in ${label} — ${rainShort(k.rain, "en")} rain`;
-  const description = `${city.en} (${city.countryEn}) ${label}: ${rainSentence(
-    k.rain,
-    "en"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${gradeOf(k.rain, k.mm, k.tmax).en}). 52 weeks: WMO climate normals with NASA weekly shape.`;
+  const { title, description } = cityWeekSeo(city, w, "en");
   return {
     title,
     description,
@@ -93,7 +75,14 @@ export default function Page({
   const originCity = getCity(originSlug)!;
 
   return (
-    <CityClient
+    <>
+      {view === "overview" ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(city, "en")) }}
+        />
+      ) : null}
+      <CityClient
       city={city}
       lang="en"
       view={view}
@@ -106,6 +95,7 @@ export default function Page({
         cKo: originCity.countryKo,
       }}
       originSeries={seriesOf(originCity)}
-    />
+      />
+    </>
   );
 }
