@@ -18,10 +18,12 @@ import type { Tone } from "@/lib/comfort";
  *   🌧️ wet    a dark slate cloud with three thick blue diagonal rain strokes
  *   ❄️ cold   a bright blue six-spoke snowflake
  *
- * The palette is the emoji palette: sun #FBBF24 with #F59E0B rays, cloud
- * #E8EDF4/#64748B (white #FFFFFF with #8FA0B5 for the partly-cloudy face), rain
- * #2563EB, snow #2563EB. Every icon keeps a stroke at or above 1.7 units on the
- * 20-unit grid so the outline survives a 2× phone screen.
+ * The palette is the emoji palette: sun #FBBF24 with #C2410C rays, cloud
+ * #E8EDF4/#64748B (white #FFFFFF with the same slate outline for the partly-cloudy
+ * face), rain #2563EB, snow #2563EB. Every outline clears 4:1 on its own cell
+ * colour (#C2410C 4.3:1 on the amber cell, #64748B 4.4:1 on the cream cell,
+ * #475569 6:1 on the blue cell) and every stroke stays at or above 1.7 units on
+ * the 20-unit grid, so the icon survives a 2× phone screen.
  */
 export type GlyphTone = Tone | "cold";
 
@@ -43,8 +45,8 @@ export function WeatherGlyph({ tone, size = 18 }: { tone: GlyphTone; size?: numb
     >
       {tone === "ideal" ? (
         <>
-          <circle cx="10" cy="10" r="4.5" fill="#FBBF24" stroke="#F59E0B" strokeWidth="1.2" />
-          <g stroke="#F59E0B" strokeWidth="2.3" strokeLinecap="round">
+          <circle cx="10" cy="10" r="4.5" fill="#FBBF24" stroke="#C2410C" strokeWidth="1.2" />
+          <g stroke="#C2410C" strokeWidth="2.3" strokeLinecap="round">
             <path d="M10 1.6v2.3M10 16.1v2.3M1.6 10h2.3M16.1 10h2.3" />
             <path d="M4.1 4.1l1.7 1.7M14.2 14.2l1.7 1.7M15.9 4.1l-1.7 1.7M5.8 14.2l-1.7 1.7" />
           </g>
@@ -55,12 +57,12 @@ export function WeatherGlyph({ tone, size = 18 }: { tone: GlyphTone; size?: numb
       {tone === "clear" ? (
         <>
           {/* the sun is deliberately large and high: at 18 px the "partly" reading must survive */}
-          <circle cx="13.2" cy="6.4" r="3.5" fill="#FBBF24" stroke="#F59E0B" strokeWidth="1.1" />
-          <g stroke="#F59E0B" strokeWidth="2" strokeLinecap="round">
+          <circle cx="13.2" cy="6.4" r="3.5" fill="#FBBF24" stroke="#C2410C" strokeWidth="1.1" />
+          <g stroke="#C2410C" strokeWidth="2" strokeLinecap="round">
             <path d="M13.2 1.4v1.2M18.2 6.4h-1.3M16.8 2.8l-.9.9M16.8 10l-.9-.9M9.6 2.8l.9.9" />
           </g>
           <g transform="translate(0.7 3.4) scale(0.72)">
-            <path d={CLOUD} fill="#FFFFFF" stroke="#8FA0B5" strokeWidth="2.2" strokeLinejoin="round" />
+            <path d={CLOUD} fill="#FFFFFF" stroke="#64748B" strokeWidth="2.2" strokeLinejoin="round" />
           </g>
         </>
       ) : null}
