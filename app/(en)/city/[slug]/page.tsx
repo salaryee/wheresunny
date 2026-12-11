@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CityClient } from "@/components/CityClient";
 import { CITIES, getCity } from "@/lib/data";
-import { currentWeek, dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
+import { dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
 import { comfortBand } from "@/lib/comfort";
 import { resolveOriginSlug, seriesOf } from "@/lib/origin";
@@ -17,23 +17,24 @@ export function generateMetadata({
   searchParams,
 }: {
   params: { slug: string };
-  searchParams: { w?: string; mode?: string };
+  searchParams: { w?: string };
 }): Metadata {
   const city = getCity(params.slug);
   if (!city) return { title: "Destination not found" };
 
-  if (searchParams.mode === "best") {
+  // no week in the URL: this is the "when to go" screen
+  if (!Number(searchParams.w)) {
     const plan = bestPlan(city);
     const year = weekYear(plan.peak.a);
     const days = fortnights(plan.peak.a, year);
     const range = dayRangeText(days.start, days.end, "en");
-    const title = `When to go to ${city.en} — best 2 weeks (${range})`;
+    const title = `When to go to ${city.en} — clearest 2 weeks (${range})`;
     const description = `${city.en} (${city.countryEn}) best time to go: ${range}, ${rainSentence2w(
       plan.peak.rain,
       "en"
     )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, weather fit ${
       plan.peak.score
-    }/100 (${comfortBand(plan.peak.score).en}). Peak, shoulder and wet weeks on one 52-week map.`;
+    }/100 (${comfortBand(plan.peak.score).en}). The peak, shoulder and wet weeks on one 52-week map.`;
     return {
       title,
       description,
@@ -44,14 +45,14 @@ export function generateMetadata({
       openGraph: {
         title,
         description,
-        url: `/city/${city.slug}?mode=best`,
+        url: `/city/${city.slug}`,
         images: [{ url: `/api/og?city=${city.slug}&w=w${plan.peak.a}&lang=en`, width: 1200, height: 630 }],
       },
       twitter: { card: "summary_large_image" },
     };
   }
 
-  const w = Math.min(52, Math.max(1, Number(searchParams.w) || currentWeek()));
+  const w = Math.min(52, Math.max(1, Number(searchParams.w)));
   const year = weekYear(w);
   const k = city.weeks[w - 1];
   const label = weekLabel(w, "en", year);
@@ -86,8 +87,8 @@ export default function Page({
 }) {
   const city = getCity(params.slug);
   if (!city) notFound();
-  const mode = searchParams.mode === "best" ? "best" : "week";
-  const w = Math.min(52, Math.max(1, Number(searchParams.w) || currentWeek()));
+  const view = Number(searchParams.w) ? "week" : "overview";
+  const w = Math.min(52, Math.max(1, Number(searchParams.w) || 1));
   const originSlug = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
   const originCity = getCity(originSlug)!;
 
@@ -95,9 +96,8 @@ export default function Page({
     <CityClient
       city={city}
       lang="en"
-      mode={mode}
+      view={view}
       initialWeek={w}
-      currentWeek={currentWeek()}
       origin={{
         slug: originCity.slug,
         en: originCity.en,

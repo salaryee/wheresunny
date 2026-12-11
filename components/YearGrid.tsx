@@ -9,6 +9,9 @@ import type { City, Lang } from "@/lib/types";
  * The whole year on one screen: 12 month rows × 5 week-of-month columns,
  * in Korean words rather than a W1–W4 axis. The rows start at the month it is now,
  * so the coming weeks are the first thing you see. Tap a cell to move to that week.
+ *
+ * `large` is the city screen's version: the grid is the main way into a week there,
+ * so the squares and the month names grow, while the home/compare version stays compact.
  */
 export function YearGrid({
   city,
@@ -16,12 +19,14 @@ export function YearGrid({
   year,
   week,
   onPick,
+  large = false,
 }: {
   city: City;
   lang: Lang;
   year: number;
   week: number;
   onPick: (w: number) => void;
+  large?: boolean;
 }) {
   const cells = new Map<string, { w: number; tone: keyof typeof BAND_BG; label: string }>();
   for (let w = 1; w <= 52; w++) {
@@ -35,18 +40,23 @@ export function YearGrid({
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${large ? "mb-3.5" : "mb-3"}`}>
         {BAND_LEGEND.map((l) => (
-          <span key={l.tone} className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#475569]">
-            <i className={`inline-block h-[11px] w-[11px] rounded-[3.5px] ${BAND_BG[l.tone]}`} />
+          <span
+            key={l.tone}
+            className={`inline-flex items-center gap-1.5 font-semibold text-[#475569] ${large ? "text-[12.5px]" : "text-[12px]"}`}
+          >
+            <i
+              className={`inline-block rounded-[3.5px] ${BAND_BG[l.tone]} ${large ? "h-[12px] w-[12px]" : "h-[11px] w-[11px]"}`}
+            />
             {lang === "ko" ? l.ko : l.en}
           </span>
         ))}
       </div>
 
       <div
-        className="grid items-center gap-x-[5px] gap-y-[5px]"
-        style={{ gridTemplateColumns: "34px repeat(5, minmax(0, 1fr))" }}
+        className={`grid items-center ${large ? "gap-x-[6px] gap-y-[6px]" : "gap-x-[5px] gap-y-[5px]"}`}
+        style={{ gridTemplateColumns: `${large ? 40 : 34}px repeat(5, minmax(0, 1fr))` }}
         role="grid"
         aria-label={lang === "ko" ? "1년 주간 날씨 한눈에 보기" : "The year's weekly weather at a glance"}
       >
@@ -58,7 +68,11 @@ export function YearGrid({
         ))}
         {ordered.map((month) => (
           <Fragment key={month}>
-            <span className="text-[13px] font-bold leading-none text-[#334155] whitespace-nowrap">
+            <span
+              className={`whitespace-nowrap font-bold leading-none text-[#334155] ${
+                large ? "text-[13.5px]" : "text-[13px]"
+              }`}
+            >
               {monthName(month)}
             </span>
             {[1, 2, 3, 4, 5].map((col) => {
@@ -72,9 +86,9 @@ export function YearGrid({
                   onClick={() => onPick(cell.w)}
                   aria-label={`${monthName(month)} ${lingua(lang, col)} · ${cell.label}`}
                   aria-current={on ? "true" : undefined}
-                  className={`h-[22px] rounded-[6px] ${BAND_BG[cell.tone]} ${
-                    on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""
-                  }`}
+                  className={`${BAND_BG[cell.tone]} ${
+                    large ? "h-[28px] rounded-[8px]" : "h-[22px] rounded-[6px]"
+                  } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
                 />
               );
             })}

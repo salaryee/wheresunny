@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { CITIES, getCity, weekRows } from "@/lib/data";
-import { currentWeek, weekLabel, weekYear } from "@/lib/format";
-import { POPULAR, resolveOriginSlug, seriesOf } from "@/lib/origin";
+import { getCity } from "@/lib/data";
+import { cityIndex, homeBoard } from "@/lib/home-data";
+import { resolveOriginSlug } from "@/lib/origin";
 
 export const metadata: Metadata = {
   title: "WhereSunny — find your clearest week to travel",
   description:
-    "Pick a place and we'll find its clearest 2 weeks. Weekly weather for 250 destinations, the temperature jump from your departure city, and what to pack. 10 years of NASA data — not monthly averages.",
+    "Next month's weather for the places people actually go, plus the clearest 2 weeks of the year for 250 destinations. Weekly NASA data, not monthly averages.",
   alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",
@@ -34,35 +34,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page({ searchParams }: { searchParams: { w?: string; from?: string } }) {
-  const now = new Date();
-  const cw = currentWeek(now);
-  const w = Math.min(52, Math.max(1, Number(searchParams.w) || cw));
-  const year = weekYear(w, now);
-  const rows = weekRows(CITIES, w);
+export default function Page({ searchParams }: { searchParams: { from?: string } }) {
   const from = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
-  const cityIndex = CITIES.map((c) => ({
-    slug: c.slug,
-    en: c.en,
-    ko: c.ko,
-    cEn: c.countryEn,
-    cKo: c.countryKo,
-    lat: c.lat,
-    best: c.best[0][2],
-  }));
+  const home = homeBoard("en", from);
 
   return (
     <>
       <HomeClient
         lang="en"
-        year={year}
-        currentWeek={cw}
-        initialWeek={w}
-        cityIndex={cityIndex}
-        initialRows={rows}
+        month={home.month}
+        cityIndex={cityIndex()}
+        board={home.board}
+        initialTab={home.initialTab}
+        outlooks={home.outlooks}
         initialFrom={from}
         hasFrom={Boolean(searchParams.from)}
-        initialScores={seriesOf(getCity(POPULAR["en"][0])!).score}
       />
       <script
         type="application/ld+json"
@@ -72,7 +58,8 @@ export default function Page({ searchParams }: { searchParams: { w?: string; fro
             "@type": "WebSite",
             name: "WhereSunny",
             url: "https://wheresunny.app",
-            description: `Weekly weather for 250 destinations. ${weekLabel(w, "en", year)}: the clearest places to travel this week.`,
+            description:
+              "Weekly weather for 250 destinations — next month's outlook and each city's clearest 2 weeks of the year.",
           }),
         }}
       />

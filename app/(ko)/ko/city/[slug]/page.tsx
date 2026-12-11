@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CityClient } from "@/components/CityClient";
 import { CITIES, getCity } from "@/lib/data";
-import { currentWeek, dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
+import { dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
 import { comfortBand } from "@/lib/comfort";
 import { resolveOriginSlug, seriesOf } from "@/lib/origin";
@@ -17,23 +17,24 @@ export function generateMetadata({
   searchParams,
 }: {
   params: { slug: string };
-  searchParams: { w?: string; mode?: string };
+  searchParams: { w?: string };
 }): Metadata {
   const city = getCity(params.slug);
-  if (!city) return { title: "여행지를 찾을 수 없습니다" };
+  if (!city) return { title: "여행지를 찾을 수 없어요" };
 
-  if (searchParams.mode === "best") {
+  // 주가 없는 URL은 "언제 가면 좋을까" 화면이에요
+  if (!Number(searchParams.w)) {
     const plan = bestPlan(city);
     const year = weekYear(plan.peak.a);
     const days = fortnights(plan.peak.a, year);
     const range = dayRangeText(days.start, days.end, "ko");
-    const title = `${city.ko} 언제 가면 좋을까 — ${range} 가장 맑은 2주`;
-    const description = `${city.ko}(${city.countryKo}) 최적 시기: ${range}, ${rainSentence2w(
+    const title = `${city.ko} 언제 가면 좋을까 — 가장 맑은 2주 (${range})`;
+    const description = `${city.ko}(${city.countryKo}) 여행 최적기: ${range}, ${rainSentence2w(
       plan.peak.rain,
       "ko"
-    )}, ${Math.round(plan.peak.tmax)}°/${Math.round(plan.peak.tmin)}°C, 여행 쾌적도 ${
-      plan.peak.score
-    }점(100점 만점). 피크·비수기·우기 3가지 주간과 52주 히트맵.`;
+    )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, 쾌적도 ${plan.peak.score}점 (${
+      comfortBand(plan.peak.score).ko
+    }). 가장 맑은 때, 덜 붐비는 때, 피해야 할 우기를 52주 색깔 표로 한눈에.`;
     return {
       title,
       description,
@@ -44,21 +45,22 @@ export function generateMetadata({
       openGraph: {
         title,
         description,
-        url: `/ko/city/${city.slug}?mode=best`,
+        url: `/ko/city/${city.slug}`,
         images: [{ url: `/api/og?city=${city.slug}&w=w${plan.peak.a}&lang=ko`, width: 1200, height: 630 }],
       },
       twitter: { card: "summary_large_image" },
     };
   }
 
-  const w = Math.min(52, Math.max(1, Number(searchParams.w) || currentWeek()));
+  const w = Math.min(52, Math.max(1, Number(searchParams.w)));
   const year = weekYear(w);
   const k = city.weeks[w - 1];
   const label = weekLabel(w, "ko", year);
-  const title = `${city.ko} ${label} 날씨 — 비는 ${rainShort(k.rain, "ko")}`;
-  const description = `${city.ko}(${city.countryKo}) ${label}: ${rainSentence(k.rain, "ko")}, ${Math.round(
-    k.tmax
-  )}°/${Math.round(k.tmin)}°C, 여행 쾌적도 ${k.score}점(100점 만점) · ${comfortBand(k.score).ko}. 52주 NASA 주간 평균.`;
+  const title = `${city.ko} ${label} 날씨 — ${rainShort(k.rain, "ko")} 비`;
+  const description = `${city.ko}(${city.countryKo}) ${label}: ${rainSentence(
+    k.rain,
+    "ko"
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${comfortBand(k.score).ko}). NASA 10년 주간 평균.`;
   return {
     title,
     description,
@@ -85,8 +87,8 @@ export default function Page({
 }) {
   const city = getCity(params.slug);
   if (!city) notFound();
-  const mode = searchParams.mode === "best" ? "best" : "week";
-  const w = Math.min(52, Math.max(1, Number(searchParams.w) || currentWeek()));
+  const view = Number(searchParams.w) ? "week" : "overview";
+  const w = Math.min(52, Math.max(1, Number(searchParams.w) || 1));
   const originSlug = resolveOriginSlug(searchParams.from, "ko", (slug) => Boolean(getCity(slug)));
   const originCity = getCity(originSlug)!;
 
@@ -94,9 +96,8 @@ export default function Page({
     <CityClient
       city={city}
       lang="ko"
-      mode={mode}
+      view={view}
       initialWeek={w}
-      currentWeek={currentWeek()}
       origin={{
         slug: originCity.slug,
         en: originCity.en,

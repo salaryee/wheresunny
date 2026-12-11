@@ -1,4 +1,5 @@
 import type { City, Lang } from "./types";
+import type { SignalKey } from "./signal";
 import { MONTHS_EN, MONTHS_KO, monthIndex, weekLabel, weekOfMonth, weekRangeShort, weekStart } from "./format";
 import { rainShort } from "./rain";
 
@@ -96,7 +97,7 @@ export function spanShort(a: number, b: number, lang: Lang, year: number): strin
     return `${MONTHS_KO[sm]} 말–${MONTHS_KO[em]} 초`;
   }
   if (sm === em) return `${MONTHS_EN[sm]} wk ${weekOfMonth(a, year)}–${weekOfMonth(b, year)}`;
-  return `${sm + 1}/${s.getUTCDate()}–${em + 1}/${e.getUTCDate()}`;
+  return `${MONTHS_EN[sm]} ${s.getUTCDate()}–${MONTHS_EN[em]} ${e.getUTCDate()}`;
 }
 
 /** the tight name used inside a headline: 8월 말 · late Aug */
@@ -180,6 +181,13 @@ export function yearSummary(city: City, lang: Lang): string {
     : `Least rain: ${dryLabel}. Most rain: ${wetLabel}.`;
 }
 
+/** the wettest stretch of the year, as the one label under the 52-week grid */
+export function wetWindowLabel(city: City, lang: Lang): string {
+  const stats = monthStats(city, 2027);
+  const wet = stats.reduce((a, b) => (b.rain > a.rain ? b : a), stats[0]);
+  return runLabel(growRun(stats, wet.m, (x) => x.rain >= wet.rain - 0.8), lang);
+}
+
 /* ------------------------------------------------------------------ copy */
 
 export type Conclusion = "ideal" | "good" | "mixed" | "wet" | "dryCold" | "dryHot";
@@ -202,7 +210,12 @@ export function conclusionFor(score: number, rain: number, tmax: number): Conclu
 /** per-week rain in the when-cards: 7일 내내 비 · rain almost daily */
 export function perWeekRain(rain: number, lang: Lang): string {
   if (rain >= 6.5) return lang === "ko" ? "7일 내내 비" : "rain almost daily";
-  return lang === "ko" ? `주당 ${rainShort(rain, lang)} 비` : `${rainShort(rain, lang)} a week`;
+  return lang === "ko" ? `주당 비 ${rainShort(rain, lang)}` : `${rainShort(rain, lang)} a week`;
+}
+
+/** a month's rain on a region row: "주당 비 하루 정도" · "0.7 rainy days a week" */
+export function rainPerWeekText(rain: number, lang: Lang): string {
+  return lang === "ko" ? `주당 비 ${rainShort(rain, lang)}` : `${rain.toFixed(1)} rainy days a week`;
 }
 
 /** the one-word rain figure in the 3-stat row, kept short enough for a third of the card */
@@ -224,7 +237,9 @@ export const V = {
   ko: {
     originChip: (origin: string) => `${origin} 출발`,
     q: "어디로 떠날까요?",
+    tagline: "비 때문에 여행 망치지 않게, 가장 맑은 주간만 골라드려요",
     search: "도시나 나라를 검색해 보세요",
+    searchHint: "도시 이름 일부만 쳐도 찾아드려요",
     whenQ: "언제 떠나면 가장 좋을까요?",
     unset: "아직 못 정했어요",
     weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
@@ -235,7 +250,7 @@ export const V = {
     seeAll: (n: number) => `${n}곳 모두 보기`,
     showLess: "접기",
     countSub: (n: number) => `${n}곳 · 쾌적한 순서예요`,
-    foot: "10년 평균 · NASA POWER 2016–2025",
+    foot: "지난 10년 날씨로 비 없는 여행 일정을 찾아드려요",
     about: "소개",
     data: "데이터",
     privacy: "개인정보",
@@ -278,18 +293,43 @@ export const V = {
     bestWetNote: "우기라 일정 조정을 추천해요",
     bestLock: "이 2주로 일정을 잡으면 비 때문에 망칠 걱정이 가장 적어요",
     bestNote: "‘덜 붐비고’는 요금·혼잡 실측이 아니라 성수기 3주 전이라는 위치로 본 추천이에요.",
-    perWeekRain: (rain: string) => `주당 ${rain} 비`,
     compareLink: "다른 도시와 비교",
     bestLink: "언제 가면 좋을까?",
     weekLink: "이 주간 날씨 자세히 보기",
     datesYet: "날짜는 아직",
     twoWeeks: "2주",
     planLabel: "여행 일정에 대입하면",
+
+    /* the home board: next month, the places people actually go */
+    signal: {
+      ideal: { emoji: "☀️", label: "딱 좋아요" },
+      fine: { emoji: "🌤️", label: "무난해요" },
+      rain: { emoji: "🌧️", label: "비 잦아 피하세요" },
+      cold: { emoji: "❄️", label: "추위·방한 필수" },
+    } as Record<SignalKey, { emoji: string; label: string }>,
+    nextMonthSub: "지금부터 한 달 뒤 · 10년 평균이에요",
+    regionTitle: (month: string) => `${month}, 권역별로 보면`,
+    goodGroup: "여행하기 딱 좋아요",
+    wetGroup: "비 잦아 조심하세요",
+    allPlaces: (n: number) => `${n}곳 모두 보기`,
+    allTitle: "여행지 250곳",
+    allSub: "지역별로 모았어요. 도시를 누르면 1년 52주 날씨가 바로 보여요.",
+
+    /* the city screen, 52 weeks first */
+    heroWhenTag: "1년 중 가장 맑은 2주",
+    whenTitle: "언제 가면 좋을까요?",
+    whenSub: "1년 중 딱 세 시기만 골랐어요",
+    gridTitle: (from: string, to: string) => `${from} → ${to} 52주 날씨`,
+    gridTapHint: "칸을 누르면 그 주간으로",
+    gridBack: "언제 가면 좋을까?",
+    wetNote: (label: string) => `비가 가장 잦은 때는 ${withJosa(label, "이에요", "예요")}`,
   },
   en: {
     originChip: (origin: string) => `From ${origin}`,
     q: "Where are you heading?",
+    tagline: "Pick the clearest week — skip the rainy ones before you book.",
     search: "Search a city or country",
+    searchHint: "Part of a name is enough — 250 places",
     whenQ: "When's the best week to go?",
     unset: "No dates yet",
     weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
@@ -300,12 +340,12 @@ export const V = {
     seeAll: (n: number) => `See all ${n} places`,
     showLess: "Show fewer",
     countSub: (n: number) => `${n} places · best weather first`,
-    foot: "10-year normals · NASA POWER 2016–2025",
+    foot: "10 years of weather data, so rain doesn't ruin your trip.",
     about: "About",
     data: "Data",
     privacy: "Privacy",
     dayNight: "High / Low",
-    weekRain: "Rain this week",
+    weekRain: "Rain / week",
     wkRain: "Rain a week",
     outfit: "What to wear",
     week7: "The next 7 days",
@@ -334,21 +374,44 @@ export const V = {
       rain < 1.5 ? "barely any rain" : rain < 3.5 ? "a shower or two" : "rain most days",
     bestHeading: "When should you go?",
     bestSub: "Three stretches out of the year",
-    bestPeak: "The clearest stretch",
-    bestAlt: "Clear and less busy",
-    bestWet: "The wet weeks to skip",
+    bestPeak: "Clearest 2 weeks",
+    bestAlt: "Clear, less busy",
+    bestWet: "Rainy weeks",
     bestPeakNote: (range: string) => `${range} — the least rain you'll get all year`,
     bestAltNote: "Three weeks before peak season: quieter, still clear",
     bestWetNote: "Peak rainy season — shift your dates",
     bestLock: "Book these two weeks and weather is the last thing that ruins the trip",
     bestNote: "“Less busy” is a position relative to peak season, not measured crowd data.",
-    perWeekRain: (rain: string) => `${rain} a week`,
     compareLink: "Compare with another city",
     bestLink: "When to go",
     weekLink: "See this week in detail",
     datesYet: "dates not set",
     twoWeeks: "2 weeks",
     planLabel: "If you book this",
+
+    /* the home board: next month, the places people actually go */
+    signal: {
+      ideal: { emoji: "☀️", label: "Great time" },
+      fine: { emoji: "🌤️", label: "Fine" },
+      rain: { emoji: "🌧️", label: "Rainy — skip" },
+      cold: { emoji: "❄️", label: "Bundle up" },
+    } as Record<SignalKey, { emoji: string; label: string }>,
+    nextMonthSub: "A month out · 10-year normals",
+    regionTitle: (month: string) => `${month}, region by region`,
+    goodGroup: "Great time to go",
+    wetGroup: "Rainy — be careful",
+    allPlaces: (n: number) => `See all ${n} places`,
+    allTitle: "All 250 destinations",
+    allSub: "Grouped by region. Tap a city for its 52-week year.",
+
+    /* the city screen, 52 weeks first */
+    heroWhenTag: "The 2 clearest weeks of the year",
+    whenTitle: "When should you go?",
+    whenSub: "Three stretches out of the year",
+    gridTitle: (from: string, to: string) => `${from} → ${to}, 52 weeks`,
+    gridTapHint: "Tap a square for that week",
+    gridBack: "When to go",
+    wetNote: (label: string) => `Rainiest stretch: ${label}`,
   },
 } as const;
 
