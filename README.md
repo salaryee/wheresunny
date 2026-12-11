@@ -56,21 +56,35 @@ any two cities can be compared week-for-week.
   when the reader has not chosen one; a Korean reader landing on `/` is sent to `/ko` unless they picked EN
   (`ws-lang` cookie or `?lang=en`). Nothing is stored.
 
+- **A line that knows what people are reading** — under the search box, the ten cities opened most in the last
+  month rise one at a time every three seconds (paused on hover or focus, tap opens the city). The count only
+  appears from ten views up; a quiet city says "요즘 많이 찾는 여행지" / "Trending destination" instead.
+
 ## Stack
 
 | Layer | Choice |
 |---|---|
 | Framework | Next.js 14 (App Router, TypeScript, React 18) |
 | Styling | Tailwind CSS + a small design-token layer (`app/globals.css`) |
-| Data | Static JSON generated at build time — **no database**, ~2.7 MB source, one 25 KB file per week on the wire |
+| Data | Static JSON generated at build time, ~2.7 MB source, one 25 KB file per week on the wire — plus one Neon table that counts views |
 | Language | English (`/`) + Korean (`/ko`) |
 | Fonts | Inter (latin) + Pretendard (Hangul) |
 | Hosting | Vercel Hobby (static pages + OG image route) |
 | Analytics | `@vercel/analytics` Web Analytics (cookieless page views) |
 
-There is no Neon/Postgres dependency: the entire dataset is precomputed and shipped as static JSON, so
-there is no free-tier quota risk, no cold query, and TTFB is a CDN hit. Switching weeks on the finder fetches
-only that week's slice (`public/data/w43.json`, ≈25 KB / ≈6 KB gzipped).
+The weather dataset has no database: it is precomputed and shipped as static JSON, so there is no free-tier
+quota risk, cold query or slow TTFB for a page. Switching weeks on the finder fetches only that week's slice
+(`public/data/w43.json`, ≈25 KB / ≈6 KB gzipped).
+
+The one thing that cannot be precomputed is which cities people are looking at. A single Neon table
+(`wheresunny_city_views`: slug, day, count) records one row per city per day — no IP, no user agent, no
+cookie — and the home screen's ticker reads the last 30 days from it behind a 5-minute cache, so Neon sees at
+most one `SUM … GROUP BY` per five minutes per region and the transfer stays in the low megabytes a month.
+A city only shows a number once it has ten views; below that, and for seats filled from the popular board,
+the line says "요즘 많이 찾는 여행지" instead of inventing a figure.
+
+- `POST /api/track` `{ slug }` — validated against the dataset, crawlers ignored, table created on first use.
+- `GET /api/trending` — the ticker's data as JSON, cached `s-maxage=300, stale-while-revalidate=600`.
 
 ## Data pipeline
 

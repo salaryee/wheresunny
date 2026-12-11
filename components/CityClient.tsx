@@ -35,6 +35,7 @@ import { useCountryHolidays, useGeo } from "./useHolidays";
 import { countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
+import { trackCityView } from "@/lib/view-track";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CitySummary } from "./CitySummary";
@@ -89,6 +90,11 @@ export function CityClient({
   useEffect(() => {
     setWeek(initialWeek);
   }, [initialWeek]);
+
+  // every route into a city lands here, so one look at the screen is one view
+  useEffect(() => {
+    trackCityView(city.slug);
+  }, [city.slug]);
 
   useEffect(() => {
     setOriginState({ meta: origin, series: originSeries });

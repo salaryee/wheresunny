@@ -26,6 +26,25 @@ export function homeBoard(
   return { month, board: regionBoard(lang, month), outlooks };
 }
 
+/**
+ * The board's own order, popular tab first, then the region tabs: the ticker's
+ * fallback seats are the destinations this screen already calls popular, so a city
+ * with too few views is replaced by a place the reader would have found anyway.
+ */
+export function popularSlugs(board: BoardTab[]): string[] {
+  const tabs = [...board].sort((a, b) => (a.id === "popular" ? -1 : b.id === "popular" ? 1 : 0));
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const tab of tabs) {
+    for (const row of tab.rows) {
+      if (seen.has(row.slug)) continue;
+      seen.add(row.slug);
+      out.push(row.slug);
+    }
+  }
+  return out;
+}
+
 export function cityIndex() {
   return CITIES.map((c) => ({
     slug: c.slug,

@@ -14,6 +14,7 @@ import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { useUnit } from "./UnitProvider";
 import { SearchOverlay, type CityMeta, type OutlookMap } from "./SearchOverlay";
+import { TrendingTicker, type TickerItem } from "./TrendingTicker";
 import { OriginSheet } from "./OriginSheet";
 import type { BoardRow, BoardTab, DemandTone } from "@/lib/region-board";
 import type { Lang } from "@/lib/types";
@@ -71,6 +72,7 @@ export function HomeClient({
   cityIndex,
   board,
   outlooks,
+  trending,
   initialFrom,
   hasFrom,
 }: {
@@ -80,6 +82,8 @@ export function HomeClient({
   cityIndex: CityMeta[];
   board: BoardTab[];
   outlooks: OutlookMap;
+  /** last month's most-opened cities, filled to ten from the popular board */
+  trending: { slug: string; rank: number; views: number; showCount: boolean }[];
   initialFrom: string;
   hasFrom: boolean;
 }) {
@@ -96,6 +100,13 @@ export function HomeClient({
   const base = lang === "ko" ? "/ko" : "";
   const monthName = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN_LONG[month];
   const tab = board.find((t) => t.id === tabId) ?? board[0];
+
+  const tickerItems: TickerItem[] = trending.flatMap((t) => {
+    const c = bySlug.get(t.slug);
+    if (!c) return [];
+    const country = lang === "ko" ? c.cKo : c.cEn;
+    return [{ ...t, ko: c.ko, en: shortCityName(c.en, country, "en"), cKo: c.cKo, cEn: c.cEn, cc: c.cc }];
+  });
 
   useEffect(() => {
     if (hasFrom) return;
@@ -244,6 +255,9 @@ export function HomeClient({
             </svg>
             <span className="truncate text-[15px] font-medium tracking-[-0.015em] text-[#475569]">{s.search}</span>
           </button>
+
+          {/* the ten cities readers opened most last month; a tap opens that city */}
+          <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} />
         </section>
 
         {/* the whole year lives on the city screen; here is the month people are booking */}
