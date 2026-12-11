@@ -1,15 +1,32 @@
 import type { Metadata } from "next";
 import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/lib/data";
 import { SiteHeader } from "@/components/SiteHeader";
+import credits from "@/data/og-credits.json";
+
+type Photo = { slug: string; en: string; ko: string; artist: string; license: string; licenseUrl: string; source: string };
+
+/** photographers grouped by author + licence, so 239 photos read as ~200 lines */
+function photoGroups(lang: "en" | "ko") {
+  const map = new Map<string, { artist: string; license: string; licenseUrl: string; items: { name: string; source: string }[] }>();
+  for (const p of credits.photos as Photo[]) {
+    if (!p.license || p.license === "CC0" || p.license === "Public domain") continue;
+    const key = `${p.artist}|${p.license}`;
+    const g = map.get(key) ?? { artist: p.artist || "Wikimedia Commons", license: p.license, licenseUrl: p.licenseUrl, items: [] };
+    g.items.push({ name: lang === "ko" ? p.ko : p.en, source: p.source });
+    map.set(key, g);
+  }
+  return [...map.values()].sort((a, b) => a.artist.localeCompare(b.artist));
+}
 
 export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
-    `How WhereSunny builds 52 weeks of rainy-day data for ${CITY_COUNT} destinations from WMO 1991–2020 climate normals and 10 years of NASA POWER daily data, what the weather fit score means, and what we do not collect.`,
+    `How WhereSunny builds 52 weeks of rainy-day data for ${CITY_COUNT} destinations from WMO 1991–2020 climate normals and 10 years of NASA POWER daily data, where the photographs come from, and what we do not collect.`,
   alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
 export default function About() {
+  const groups = photoGroups("en");
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-14">
@@ -74,19 +91,16 @@ export default function About() {
             else is ⛅ Mixed. A week whose high is 36°C+ or under 5°C is capped at 🌤️, so an extreme week is never sold
             as the clearest sky.
           </li>
-          <li>
-            <b>Weather fit (out of 100):</b> 60% dryness + 27% temperature comfort (best around 23.5°C, falls away
-            toward cold and heat) + 13% humidity comfort (penalised above 55% RH). It ranks weeks and reads as “84/100”
-            next to the grade.
-          </li>
+
           <li>
             <b>3-week smoothing:</b> each week’s rain, temperature and humidity are blended with the weeks either side
             (0.25 · previous + 0.50 · week + 0.25 · next, wrapping at New Year). Over 2016–2025 it tracked the following
             years better than the unsmoothed 10-year mean in 225 of the 246 cities tested.
           </li>
           <li>
-            <b>The clearest 2 weeks:</b> the two-week window whose weaker week has the highest grade, with the
-            weather-fit score breaking ties — so the answer on top never contradicts the colours in the grid.
+            <b>The clearest 2 weeks:</b> the two-week window whose weaker week has the highest grade — when two
+            windows tie, the drier and more comfortable pair wins — so the answer on top never contradicts the colours
+            in the grid.
           </li>
           <li>
             <b>Peak and off season:</b> each country’s 12 monthly arrival indexes (TourismAPI, 100 = an average month).
@@ -112,6 +126,47 @@ export default function About() {
             not resolved. Islands (Bali, Lombok, Phu Quoc) sometimes rely on a station across the water, so their error
             runs larger than mainland cities in the same climate.
           </li>
+        </ul>
+
+        <h2 id="photos" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
+          Photos
+        </h2>
+        <p className="mt-2 text-[13px] leading-[1.6] text-ink2">
+          Every travel card and share image uses a photograph from{" "}
+          <a
+            href="https://commons.wikimedia.org/"
+            className="text-sky underline underline-offset-2"
+            rel="noopener"
+          >
+            Wikimedia Commons
+          </a>
+          , cropped to 1200×630 and resized — nothing added, nothing painted over. CC BY and CC BY-SA photos need their
+          author named, so they are listed below with the licence and a link to the original file. CC0 and public-domain
+          photos need no credit and are left out of the list.
+        </p>
+        <ul className="mt-3 columns-1 gap-x-8 text-[11.5px] leading-[1.55] text-[#475569] sm:columns-2">
+          {groups.map((g) => (
+            <li key={`${g.artist}-${g.license}`} className="mb-1 break-inside-avoid">
+              <span className="font-semibold text-ink2">{g.artist}</span>
+              {" — "}
+              {g.items.map((it, i) => (
+                <span key={it.source}>
+                  {i > 0 ? ", " : ""}
+                  <a href={it.source} className="text-sky underline underline-offset-2" rel="noopener">
+                    {it.name}
+                  </a>
+                </span>
+              ))}
+              {" · "}
+              {g.licenseUrl ? (
+                <a href={g.licenseUrl} className="text-sky underline underline-offset-2" rel="noopener">
+                  {g.license}
+                </a>
+              ) : (
+                g.license
+              )}
+            </li>
+          ))}
         </ul>
 
         <h2 id="privacy" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">

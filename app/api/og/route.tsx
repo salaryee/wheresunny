@@ -1,16 +1,102 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { getCity, resolvePair, resolveWeek, CITY_COUNT } from "@/lib/data";
-import { weekLabel, weekRange, weekYear } from "@/lib/format";
+import { getCity, resolvePair, resolveWeek } from "@/lib/data";
+import { weekLabel, weekYear } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
-import { rainShort } from "@/lib/rain";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+/* Every card is one photograph with the same four-layer scrim on top: a strip of
+   shade where the wordmark sits on sky, a corner vignette so the amber holds on
+   a white cliff, a little shade at the very bottom for the domain, and the text
+   bed on the left that is gone by ~92% width so the right of the photograph
+   keeps its sunlight. The numbers are the ones tuned on the home candidate
+   (work/ws-og-photo/card3.cjs). */
+const HOME_K = 1.12;
+const HOME_VIGNETTE = 1.5;
+const PHOTO_K = 1.0;
+const PHOTO_VIGNETTE = 1.0;
+
+const AMBER = "#FBBF24";
+const WHITE = "#FFFFFF";
+
+const SHADOW_TITLE = "0 2px 7px rgba(0,0,0,0.62), 0 6px 30px rgba(0,0,0,0.55)";
+const SHADOW_SUB = "0 2px 6px rgba(0,0,0,0.62), 0 4px 20px rgba(0,0,0,0.50)";
+const SHADOW_MARK = "0 2px 7px rgba(0,0,0,0.60), 0 3px 16px rgba(0,0,0,0.45)";
+
 async function font(file: string) {
   return readFile(path.join(process.cwd(), "assets", "fonts", file));
+}
+
+/* public/ is copied into the deployment but not into the function bundle unless
+   next.config.mjs asks for it (outputFileTracingIncludes). Read it from disk
+   when it is there, and fall back to the site's own static URL otherwise — that
+   second path is served by the CDN before any function runs, so it works on
+   Vercel either way. */
+const photoCache = new Map<string, Buffer | null>();
+
+async function photo(slug: string, origin: string): Promise<Buffer | null> {
+  const key = slug;
+  if (photoCache.has(key)) return photoCache.get(key)!;
+  let buf: Buffer | null = null;
+  try {
+    buf = await readFile(path.join(process.cwd(), "public", "og-photos", `${slug}.jpg`));
+  } catch {
+    try {
+      const res = await fetch(new URL(`/og-photos/${slug}.jpg`, origin), { cache: "force-cache" });
+      if (res.ok) buf = Buffer.from(await res.arrayBuffer());
+    } catch {
+      buf = null;
+    }
+  }
+  photoCache.set(key, buf);
+  return buf;
+}
+
+const full = (key: string, backgroundImage: string, height = "630px") => (
+  <div
+    key={key}
+    style={{
+      position: "absolute",
+      top: 0,
+      left: 0,
+      width: "1200px",
+      height,
+      backgroundImage,
+      display: "flex",
+    }}
+  />
+);
+
+function scrimLayers(k: number, vignette: number) {
+  const a = (v: number) => Math.min(0.95, v * k).toFixed(3);
+  const layers = [
+    full(
+      "top",
+      `linear-gradient(180deg, rgba(4,12,24,${a(0.46)}) 0%, rgba(4,12,24,${a(0.18)}) 55%, rgba(4,12,24,0) 100%)`,
+      "230px",
+    ),
+    full(
+      "bottom",
+      `linear-gradient(180deg, rgba(4,12,24,0) 50%, rgba(4,12,24,${a(0.14)}) 70%, rgba(4,12,24,${a(0.30)}) 84%, rgba(4,12,24,${a(0.56)}) 100%)`,
+    ),
+    full(
+      "left",
+      `linear-gradient(90deg, rgba(4,12,24,${a(0.70)}) 0%, rgba(4,12,24,${a(0.56)}) 20%, rgba(4,12,24,${a(0.44)}) 40%, rgba(4,12,24,${a(0.32)}) 58%, rgba(4,12,24,${a(0.20)}) 72%, rgba(4,12,24,${a(0.08)}) 84%, rgba(4,12,24,0) 92%)`,
+    ),
+  ];
+  if (vignette) {
+    layers.push(
+      full(
+        "corner",
+        `radial-gradient(circle at 0% 0%, rgba(4,12,24,${(0.6 * vignette).toFixed(3)}) 0%, rgba(4,12,24,${(0.34 * vignette).toFixed(3)}) 32%, rgba(4,12,24,0) 68%)`,
+        "300px",
+      ),
+    );
+  }
+  return layers;
 }
 
 export async function GET(req: Request) {
@@ -27,21 +113,13 @@ export async function GET(req: Request) {
     font("NotoSansKR-900.ttf"),
   ]);
 
-  let title = "WhereSunny";
-  let sub = "Find your clearest week to travel";
-  let big = "";
-  let meta = "";
+  // one card, three shapes: home promise · one city's week · two cities head to head
+  let kind: "home" | "city" | "compare" = "home";
+  let title = lang === "ko" ? "비 때문에 여행 망치기 싫다면" : "Don't let rain ruin your trip";
+  let sub = lang === "ko" ? "비 없는 날로 여행 일정을 잡아보세요" : "Plan around rain-free weeks";
   let badge = "";
-
-  if (!pairParam && !cityParam) {
-    // home card (no city / pair): lead with the product promise, not a repeat of the logo
-    title = lang === "ko" ? "가장 맑은 여행 주간" : "Find your clearest week";
-    sub =
-      lang === "ko"
-        ? `${CITY_COUNT}개 여행지 · 52주 · WMO 평년값 + NASA 10년`
-        : `${CITY_COUNT} destinations · 52 weeks · WMO normals + NASA`;
-    meta = lang === "ko" ? "월 평균이 아니라 주 단위 날씨" : "Weekly weather, not monthly averages";
-  }
+  let line = "";
+  let slug = "home";
 
   if (pairParam) {
     const pair = resolvePair(pairParam);
@@ -49,29 +127,49 @@ export async function GET(req: Request) {
       const [a, b] = pair;
       const ka = a.weeks[w - 1];
       const kb = b.weeks[w - 1];
+      const na = Math.round(ka.rain);
+      const nb = Math.round(kb.rain);
+      kind = "compare";
       title = `${lang === "ko" ? a.ko : a.en} vs ${lang === "ko" ? b.ko : b.en}`;
-      big = `${ka.score} : ${kb.score}`;
-      sub = lang === "ko" ? `${weekLabel(w, "ko", year)} · 같은 주간 비교` : `${weekLabel(w, "en", year)} · same week`;
-      meta =
+      badge = lang === "ko" ? `⚖️ ${weekLabel(w, lang, year)} 비교` : `⚖️ ${weekLabel(w, lang, year)} comparison`;
+      line =
         lang === "ko"
-          ? `${a.ko} 비는 ${rainShort(ka.rain, "ko")} · ${b.ko} 비는 ${rainShort(kb.rain, "ko")}`
-          : `${a.en}: ${rainShort(ka.rain, "en")} · ${b.en}: ${rainShort(kb.rain, "en")}`;
+          ? na === 0 && nb === 0
+            ? "비 오는 날 거의 없음"
+            : `비 오는 날 ${na}일 vs ${nb}일`
+          : na === 0 && nb === 0
+            ? "almost no rain in either"
+            : `${na === 0 ? "no rain" : `${na} rainy ${na === 1 ? "day" : "days"}`} vs ${nb === 0 ? "none" : `${nb} ${nb === 1 ? "day" : "days"}`}`;
+      // the drier city gets the photograph
+      slug = (nb < na ? b : a).slug;
     }
   } else if (cityParam) {
     const city = getCity(cityParam);
     if (city) {
       const k = city.weeks[w - 1];
-      const name = lang === "ko" ? city.ko : city.en;
-      title = name;
-      big = String(k.score);
-      sub = `${gradeOf(k.rain, k.mm, k.tmax)[lang]} · ${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
-      meta =
+      const band = gradeOf(k.rain, k.mm, k.tmax);
+      const n = Math.round(k.rain);
+      kind = "city";
+      title = lang === "ko" ? city.ko : city.en;
+      badge = `${band.emoji} ${lang === "ko" ? band.ko : band.en}`;
+      const rain =
         lang === "ko"
-          ? `${city.countryKo} · 비는 ${rainShort(k.rain, "ko")} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`
-          : `${city.countryEn} · ${rainShort(k.rain, "en")} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`;
-      badge = k.badge === "s" ? (lang === "ko" ? "Clear & Shoulder" : "Clear & Shoulder") : k.badge === "p" ? (lang === "ko" ? "성수기" : "Peak season") : "";
+          ? n === 0
+            ? "비 거의 없음"
+            : `비 오는 날 ${n}일`
+          : n === 0
+            ? "almost no rain"
+            : `~${n} ${n === 1 ? "day" : "days"} rain`;
+      line = `${weekLabel(w, lang, year)} · ${rain} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`;
+      slug = city.slug;
     }
   }
+
+  const buf = await photo(slug, url.origin);
+  const img = buf ? `data:image/jpeg;base64,${buf.toString("base64")}` : null;
+
+  const titleSize = kind === "home" ? (lang === "ko" ? 82 : 76) : 92;
+  const pillText = kind === "home" ? "" : badge;
 
   return new ImageResponse(
     (
@@ -82,67 +180,123 @@ export async function GET(req: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "linear-gradient(160deg, #EAF2FE 0%, #F7F9FC 46%, #FFF6E6 100%)",
+          padding: "56px 72px",
+          position: "relative",
+          backgroundColor: "#0B1220",
           fontFamily: "NotoKR",
-          color: "#0B1220",
+          overflow: "hidden",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+        {img ? (
+          <img
+            src={img}
+            width={1200}
+            height={630}
+            style={{ position: "absolute", top: 0, left: 0, width: "1200px", height: "630px", objectFit: "cover" }}
+          />
+        ) : null}
+        {scrimLayers(kind === "home" ? HOME_K : PHOTO_K, kind === "home" ? HOME_VIGNETTE : PHOTO_VIGNETTE)}
+
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", position: "relative" }}>
+          <div style={{ display: "flex", fontSize: "40px", lineHeight: 1, textShadow: SHADOW_MARK }}>☀️</div>
           <div
             style={{
-              width: "30px",
-              height: "30px",
-              borderRadius: "999px",
-              background: "linear-gradient(180deg,#FFC763,#F09A16)",
+              display: "flex",
+              fontSize: "40px",
+              fontWeight: 900,
+              letterSpacing: "-1.5px",
+              lineHeight: 1,
+              textShadow: SHADOW_MARK,
             }}
-          />
-          <div style={{ display: "flex", fontSize: "34px", fontWeight: 900, letterSpacing: "-1px" }}>
-            <div>Where</div>
-            <div style={{ color: "#E8900C" }}>Sunny</div>
+          >
+            <div style={{ color: WHITE }}>Where</div>
+            <div style={{ color: AMBER }}>Sunny</div>
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          {badge ? (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            position: "relative",
+            maxWidth: "1010px",
+          }}
+        >
+          {kind === "home" ? (
             <div
               style={{
                 display: "flex",
+                width: "84px",
+                height: "8px",
+                borderRadius: "4px",
+                background: "linear-gradient(90deg,#FFC763,#F09A16)",
+                marginBottom: "26px",
+              }}
+            />
+          ) : null}
+
+          {pillText ? (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
                 alignSelf: "flex-start",
-                padding: "8px 16px",
-                borderRadius: "10px",
-                background: "#FFF6E3",
-                border: "1px solid #FBE4B7",
-                color: "#B26A00",
-                fontSize: "22px",
+                padding: "12px 26px",
+                borderRadius: "999px",
+                backgroundColor: "rgba(255,255,255,0.95)",
+                color: "#0B1220",
+                fontSize: "30px",
                 fontWeight: 700,
-                marginBottom: "18px",
+                lineHeight: 1.1,
+                marginBottom: "26px",
               }}
             >
-              <div>✦</div>
-              <div>{badge}</div>
+              <div>{pillText}</div>
             </div>
           ) : null}
-          <div style={{ display: "flex", alignItems: "flex-end", gap: "28px" }}>
-            <div style={{ display: "flex", fontSize: title.length > 22 ? "76px" : "96px", fontWeight: 900, letterSpacing: "-3px", lineHeight: 1 }}>
-              {title}
-            </div>
-            {big ? (
-              <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
-                <div style={{ display: "flex", fontSize: "96px", fontWeight: 900, color: "#E8900C", letterSpacing: "-3px", lineHeight: 1 }}>{big}</div>
-                <div style={{ display: "flex", fontSize: "26px", fontWeight: 700, color: "#8A6413" }}>
-                  {lang === "ko" ? "쾌적도 /100" : "weather fit /100"}
-                </div>
-              </div>
-            ) : null}
+
+          <div
+            style={{
+              display: "flex",
+              fontSize: `${titleSize}px`,
+              fontWeight: 900,
+              letterSpacing: "-2.5px",
+              lineHeight: 1.06,
+              color: WHITE,
+              textShadow: SHADOW_TITLE,
+            }}
+          >
+            {title}
           </div>
-          <div style={{ marginTop: "18px", fontSize: "32px", fontWeight: 400, color: "#4A5A6E" }}>{sub}</div>
-          {meta ? <div style={{ marginTop: "8px", fontSize: "28px", fontWeight: 700, color: "#64748B" }}>{meta}</div> : null}
+
+          <div
+            style={{
+              display: "flex",
+              marginTop: kind === "home" ? "22px" : "18px",
+              fontSize: kind === "home" ? "45px" : "42px",
+              fontWeight: 700,
+              letterSpacing: "-1px",
+              lineHeight: 1.2,
+              color: "rgba(255,255,255,0.97)",
+              textShadow: SHADOW_SUB,
+            }}
+          >
+            {kind === "home" ? sub : line}
+          </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "24px", color: "#8A97A8" }}>
-          <div style={{ display: "flex" }}>wheresunny.app</div>
-          <div style={{ display: "flex" }}>{lang === "ko" ? "WMO 평년값 + NASA 10년" : "WMO normals + 10 years of NASA"}</div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: "28px",
+            fontWeight: 700,
+            color: "rgba(255,255,255,0.92)",
+            textShadow: SHADOW_SUB,
+            position: "relative",
+          }}
+        >
+          wheresunny.app
         </div>
       </div>
     ),
@@ -154,6 +308,9 @@ export async function GET(req: Request) {
         { name: "NotoKR", data: reg700, weight: 700, style: "normal" },
         { name: "NotoKR", data: reg900, weight: 900, style: "normal" },
       ],
+      headers: {
+        "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+      },
     }
   );
 }

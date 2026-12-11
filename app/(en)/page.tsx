@@ -1,35 +1,34 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { getCity, CITY_COUNT } from "@/lib/data";
+import { getCity } from "@/lib/data";
 import { cityIndex, homeBoard } from "@/lib/home-data";
 import { resolveOriginSlug } from "@/lib/origin";
+import { DESC_EN, VALUE_EN } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "WhereSunny — find your clearest week to travel",
-  description:
-    `Where everyone goes next month — its peak season and rain — plus the clearest 2 weeks of the year for ${CITY_COUNT} destinations. WMO climate normals and NASA weekly data, not monthly averages.`,
+  // absolute: the layout template would otherwise append "· WhereSunny" twice
+  title: { absolute: VALUE_EN },
+  description: DESC_EN,
   alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",
     siteName: "WhereSunny",
-    title: "WhereSunny — find your clearest week to travel",
-    description:
-      `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops, before peak season.`,
+    title: VALUE_EN,
+    description: DESC_EN,
     url: "/",
     images: [
       {
         url: "/api/og?lang=en",
         width: 1200,
         height: 630,
-        alt: "WhereSunny — find your clearest week to travel",
+        alt: VALUE_EN,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "WhereSunny — find your clearest week to travel",
-    description:
-      `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops, before peak season.`,
+    title: VALUE_EN,
+    description: DESC_EN,
     images: ["/api/og?lang=en"],
   },
 };
@@ -57,8 +56,7 @@ export default function Page({ searchParams }: { searchParams: { from?: string }
             "@type": "WebSite",
             name: "WhereSunny",
             url: "https://wheresunny.app",
-            description:
-              `Weekly weather for ${CITY_COUNT} destinations — next month's outlook and each city's clearest 2 weeks of the year.`,
+            description: DESC_EN,
           }),
         }}
       />

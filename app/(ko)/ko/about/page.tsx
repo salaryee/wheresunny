@@ -1,15 +1,32 @@
 import type { Metadata } from "next";
 import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/lib/data";
 import { SiteHeader } from "@/components/SiteHeader";
+import credits from "@/data/og-credits.json";
+
+type Photo = { slug: string; en: string; ko: string; artist: string; license: string; licenseUrl: string; source: string };
+
+/** 저작자·라이선스별로 묶어 239장을 200줄 안쪽 목록으로 보여줍니다 */
+function photoGroups(lang: "en" | "ko") {
+  const map = new Map<string, { artist: string; license: string; licenseUrl: string; items: { name: string; source: string }[] }>();
+  for (const p of credits.photos as Photo[]) {
+    if (!p.license || p.license === "CC0" || p.license === "Public domain") continue;
+    const key = `${p.artist}|${p.license}`;
+    const g = map.get(key) ?? { artist: p.artist || "Wikimedia Commons", license: p.license, licenseUrl: p.licenseUrl, items: [] };
+    g.items.push({ name: lang === "ko" ? p.ko : p.en, source: p.source });
+    map.set(key, g);
+  }
+  return [...map.values()].sort((a, b) => a.artist.localeCompare(b.artist));
+}
 
 export const metadata: Metadata = {
   title: "WhereSunny 소개",
   description:
-    `WMO 1991–2020 기후평년값과 NASA POWER 10년 일자료로 ${CITY_COUNT}개 여행지의 52주 비 오는 날을 만드는 방법, 여행 쾌적도의 정의, 수집하지 않는 정보와 문의처.`,
+    `WMO 1991–2020 기후평년값과 NASA POWER 10년 일자료로 ${CITY_COUNT}개 여행지의 52주 비 오는 날을 만드는 방법, 사진 출처, 수집하지 않는 정보와 문의처.`,
   alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
 export default function AboutKo() {
+  const groups = photoGroups("ko");
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-14">
@@ -69,17 +86,13 @@ export default function AboutKo() {
             36도 이상이거나 5도 미만인 주는 ☀️ 대신 🌤️로 낮춰, 극한 날씨를 가장 맑은 하늘로 팔지 않아요.
           </li>
           <li>
-            <b>여행 쾌적도(100점 만점):</b> 건조함 60% + 기온 쾌적도 27%(23.5도 부근이 최적) + 습도 쾌적도 13%(습도
-            55% 초과 시 감점). 주간 순위를 매기고 등급 옆에 “쾌적 84점”처럼 함께 보여드려요.
-          </li>
-          <li>
             <b>3주 스무딩:</b> 각 주의 강수·기온·습도를 앞뒤 주와 0.25 · 0.50 · 0.25로 섞어요(연말은 새해 첫 주와
             이어짐). 2016~2025년으로 확인했을 때 검증한 246개 도시 중 225곳에서 스무딩 전 10년 평균보다 다음 해를 더 잘
             맞혔습니다.
           </li>
           <li>
-            <b>가장 맑은 2주:</b> 두 주의 등급이 가장 높은 2주 창을 먼저 고르고, 등급이 같으면 쾌적도가 높은 쪽을
-            골라요. 그래서 화면 위의 “가장 맑은 2주”는 아래 52주 격자의 색과 어긋나지 않습니다.
+            <b>가장 맑은 2주:</b> 두 주의 등급이 가장 높은 2주 창을 먼저 고르고, 등급이 같으면 비가 더 적고 기온·습도가
+            더 편한 쪽을 골라요. 그래서 화면 위의 “가장 맑은 2주”는 아래 52주 격자의 색과 어긋나지 않습니다.
           </li>
           <li>
             <b>성수기·비수기:</b> 국가별 월 방문객 지수(TourismAPI, 100 = 평균적인 달). 110 이상이면 성수기, 90
@@ -102,6 +115,47 @@ export default function AboutKo() {
             보통 도시에서 수 km 떨어져 있어요. 그래서 해안과 내륙, 산지의 아주 좁은 미기후까지는 반영되지 않습니다.
             섬(발리·롬복·푸꾸옥 등)은 바다 건너 관측소를 쓰는 경우가 있어 같은 기후대의 육지보다 오차가 큽니다.
           </li>
+        </ul>
+
+        <h2 id="photos" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
+          사진
+        </h2>
+        <p className="mt-2 text-[13px] leading-[1.65] text-ink2">
+          여행지 카드와 공유 이미지의 사진은 모두{" "}
+          <a
+            href="https://commons.wikimedia.org/"
+            className="text-sky underline underline-offset-2"
+            rel="noopener"
+          >
+            위키미디어 공용
+          </a>
+          에서 가져와 1200×630으로 자르고 줄인 것이에요. 덧그리거나 합성하지 않았어요. CC BY·CC BY-SA 사진은 저작자
+          표시가 필요해서 아래에 저작자·라이선스·원본 파일 링크를 적었고, CC0·퍼블릭 도메인 사진은 표기가 필요 없어
+          목록에서 뺐어요.
+        </p>
+        <ul className="mt-3 columns-1 gap-x-8 text-[11.5px] leading-[1.55] text-[#475569] sm:columns-2">
+          {groups.map((g) => (
+            <li key={`${g.artist}-${g.license}`} className="mb-1 break-inside-avoid">
+              <span className="font-semibold text-ink2">{g.artist}</span>
+              {" — "}
+              {g.items.map((it, i) => (
+                <span key={it.source}>
+                  {i > 0 ? ", " : ""}
+                  <a href={it.source} className="text-sky underline underline-offset-2" rel="noopener">
+                    {it.name}
+                  </a>
+                </span>
+              ))}
+              {" · "}
+              {g.licenseUrl ? (
+                <a href={g.licenseUrl} className="text-sky underline underline-offset-2" rel="noopener">
+                  {g.license}
+                </a>
+              ) : (
+                g.license
+              )}
+            </li>
+          ))}
         </ul>
 
         <h2 id="privacy" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">

@@ -2,6 +2,14 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // the OG route reads its photographs from public/og-photos at request time, and
+    // Vercel only ships files a function is traced to; without this the serverless
+    // bundle has no og-photos and every card falls back to a plain gradient
+    outputFileTracingIncludes: {
+      "/api/og": ["./public/og-photos/**/*", "./assets/fonts/**/*"],
+    },
+  },
   async redirects() {
     return [
       // "/en" is not a language of this site (English lives at the root), but people

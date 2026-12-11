@@ -3,35 +3,40 @@ import { CITY_COUNT } from "./data";
 
 export const SITE_URL = "https://wheresunny.app";
 
+/* The value line is the title everywhere: people share this site to say "stop
+   losing trips to rain", not to hear about weekly normals. */
+export const VALUE_EN = "WhereSunny — Don't let rain ruin your trip";
+export const VALUE_KO = "WhereSunny — 비 때문에 여행 망치기 싫다면";
+
+export const DESC_EN = `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops — before the peak-season crowds and prices arrive.`;
+export const DESC_KO = `월 평균이 아니라 주 단위 날씨. ${CITY_COUNT}개 여행지에서 비가 그치고 성수기 인파가 오기 전, 딱 그 주간을 찾아보세요.`;
+
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "WhereSunny — find your clearest week to travel",
+    default: VALUE_EN,
     template: "%s · WhereSunny",
   },
-  description:
-    `Weekly weather, not monthly averages. ${CITY_COUNT} destinations, 52 weeks, WMO climate normals with 10 years of NASA data — find the week when the rain stops and the crowds haven't arrived.`,
+  description: DESC_EN,
   openGraph: {
     type: "website",
     siteName: "WhereSunny",
-    title: "WhereSunny — find your clearest week to travel",
-    description:
-      `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops, before peak season.`,
+    title: VALUE_EN,
+    description: DESC_EN,
     url: "/",
     images: [
       {
         url: "/api/og?lang=en",
         width: 1200,
         height: 630,
-        alt: "WhereSunny — find your clearest week to travel",
+        alt: VALUE_EN,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "WhereSunny — find your clearest week to travel",
-    description:
-      `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops, before peak season.`,
+    title: VALUE_EN,
+    description: DESC_EN,
     images: ["/api/og?lang=en"],
   },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
