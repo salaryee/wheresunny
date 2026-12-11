@@ -72,7 +72,8 @@ export default function AboutKo() {
             국가는 표시하지 않아요.
           </li>
           <li>
-            <b>많이 가는 여행지:</b> 홈의 인기 목록은 대표 휴양·관광지 240곳을 미리 골라 둔 짧은 명단이에요. 순서는
+            <b>많이 가는 여행지:</b> 홈의 인기 목록은 대표 휴양·관광지 240곳을 미리 골라 둔 짧은 명단이고, 각 탭에
+            최대 10곳을 순위 번호와 함께 보여드려요. 순서는
             얼마나 널리 알려진 곳인지가 먼저고, 그 달의 방문객 지수를 ±0.15만큼 더하고 빼요. 그래서 비수기인
             파리가 성수기인 비슷한 도시보다 아래로 내려갈 수는 있어도, 잘 모르는 곳이 유명한 곳 위로 올라오지는
             않아요. 방문객 지수가 없는 나라는 계절 표시 없이 “인기 여행지”로만 보여줍니다.
@@ -116,8 +117,8 @@ export default function AboutKo() {
           >
             ncei.noaa.gov
           </a>
-          ) + NASA POWER(퍼블릭 도메인). WMO 통합데이터정책(2021)에 따라 출처를 표기합니다. WhereSunny는 WMO·NOAA·NASA와
-          무관한 독립 프로젝트입니다.
+          ) + NASA POWER(퍼블릭 도메인) + 공휴일 Nager.Date. WMO 통합데이터정책(2021)에 따라 출처를 표기합니다.
+          WhereSunny는 WMO·NOAA·NASA와 무관한 독립 프로젝트입니다.
         </p>
 
         <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">

@@ -43,6 +43,14 @@ export function LangToggle({ lang }: { lang: Lang }) {
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
+        // remember the choice, so the IP-based Korean redirect never overrides it
+        const chosen = isKo ? "en" : "ko";
+        document.cookie = `ws-lang=${chosen}; path=/; max-age=31536000; samesite=lax`;
+        try {
+          localStorage.setItem("ws-lang", chosen);
+        } catch {
+          /* private mode */
+        }
         const qs = window.location.search;
         router.push(qs ? `${target}${qs}` : target);
       }}

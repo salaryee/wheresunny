@@ -1,6 +1,7 @@
 "use client";
 
 import { v3 } from "@/lib/v3";
+import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import type { SignalKey } from "@/lib/signal";
 import type { Lang } from "@/lib/types";
 
@@ -17,6 +18,8 @@ export const SIGNAL_TONE: Record<
   rain: { bar: "bg-[#5E86AD]", chip: "border-[#D3E1EE] bg-[#E9F0F7]", text: "text-[#35597F]" },
   cold: { bar: "bg-[#3F8AA0]", chip: "border-[#D6E7EC] bg-[#E8F3F7]", text: "text-[#14556B]" },
 };
+
+const GLYPH: Record<SignalKey, GlyphTone> = { ideal: "ideal", fine: "clear", rain: "wet", cold: "cold" };
 
 export function SignalTag({
   k,
@@ -35,8 +38,8 @@ export function SignalTag({
         size === "md" ? "h-[27px] px-[9px] text-[13px]" : "h-[23px] px-2 text-[12px]"
       }`}
     >
-      <span aria-hidden="true" className="mr-[3px] text-[13px] leading-none">
-        {s.emoji}
+      <span aria-hidden="true" className="mr-[3px] flex items-center">
+        <WeatherGlyph tone={GLYPH[k]} size={14} />
       </span>
       {s.label}
     </span>

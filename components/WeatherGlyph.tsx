@@ -4,22 +4,47 @@ import type { Tone } from "@/lib/comfort";
  * The four sky grades (and the winter warning) as drawn icons.
  *
  * They have to be told apart at a glance inside a 30–34 px square on a phone, so
- * each one is a different silhouette rather than a different detail:
+ * each one is a different silhouette *and* a different colour rather than a
+ * different detail:
  *
- *   ☀️ ideal  a full sun — a disc with eight thick rays
- *   🌤️ clear  a sun up in the corner with a cloud in front of it
- *   ⛅ mixed   one cloud, nothing else
- *   🌧️ wet    a cloud with three bold diagonal rain strokes
- *   ❄️ cold   a six-spoke snowflake
+ *   ☀️ ideal  a full amber sun — a disc with eight thick rays
+ *   🌤️ clear  a large amber sun in the corner with a slate cloud in front of it
+ *   ⛅ mixed   one slate cloud, nothing else
+ *   🌧️ wet    a slate cloud with three thick blue diagonal rain strokes
+ *   ❄️ cold   a blue six-spoke snowflake
  *
- * Strokes are 2.0–2.4 on a 20-unit grid (≈2 px at 18 px), filled shapes carry the
- * mass, and every icon is drawn in `currentColor` on its grade colour: the ink
- * pairs in lib/comfort.ts all clear 7:1 contrast, so the shape reads even in
- * sunlight, not just the colour.
+ * Two variants:
+ *   "color" (default) — the standalone icon used in lists, rows and week cards:
+ *        sun amber (#D97706, 3.1:1 on white), cloud slate #475569, rain blue
+ *        #2563EB, snow #2563EB. Colour carries the meaning before the shape does.
+ *   "ink" — the 52-week grid, where the cell background already carries the grade
+ *        colour; there the icon is drawn in `currentColor` with the dark ink pairs
+ *        from lib/comfort.ts (all 7:1 on their cell colour).
  */
 export type GlyphTone = Tone | "cold";
 
-export function WeatherGlyph({ tone, size = 18 }: { tone: GlyphTone; size?: number }) {
+const PALETTE: Record<GlyphTone, { sun: string; cloud: string; rain: string }> = {
+  ideal: { sun: "#D97706", cloud: "#D97706", rain: "#D97706" },
+  clear: { sun: "#D97706", cloud: "#475569", rain: "#D97706" },
+  mixed: { sun: "#475569", cloud: "#475569", rain: "#475569" },
+  wet: { sun: "#475569", cloud: "#475569", rain: "#2563EB" },
+  cold: { sun: "#2563EB", cloud: "#2563EB", rain: "#2563EB" },
+};
+
+export function WeatherGlyph({
+  tone,
+  size = 18,
+  variant = "color",
+}: {
+  tone: GlyphTone;
+  size?: number;
+  variant?: "color" | "ink";
+}) {
+  const palette = PALETTE[tone];
+  const sun = variant === "ink" ? "currentColor" : palette.sun;
+  const cloud = variant === "ink" ? "currentColor" : palette.cloud;
+  const rain = variant === "ink" ? "currentColor" : palette.rain;
+
   return (
     <svg
       width={size}
@@ -32,49 +57,50 @@ export function WeatherGlyph({ tone, size = 18 }: { tone: GlyphTone; size?: numb
     >
       {tone === "ideal" ? (
         <>
-          <circle cx="10" cy="10" r="4.4" fill="currentColor" />
-          <g stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            <path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4" />
-            <path d="M4 4l1.7 1.7M14.3 14.3L16 16M16 4l-1.7 1.7M5.7 14.3L4 16" />
+          <circle cx="10" cy="10" r="4.5" fill={sun} />
+          <g stroke={sun} strokeWidth="2.3" strokeLinecap="round">
+            <path d="M10 1.3v2.5M10 16.2v2.5M1.3 10h2.5M16.2 10h2.5" />
+            <path d="M3.9 3.9l1.8 1.8M14.3 14.3l1.8 1.8M16.1 3.9l-1.8 1.8M5.7 14.3l-1.8 1.8" />
           </g>
         </>
       ) : null}
 
       {tone === "clear" ? (
         <>
-          <circle cx="13.1" cy="5.5" r="3.3" fill="currentColor" />
-          <g stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
-            <path d="M13.1 1v1.5M18.1 5.5h-1.5M16.5 2.1l-1.1 1.1M16.5 8.9l-1.1-1.1M9.7 2.1l1.1 1.1" />
+          {/* the sun is deliberately large: at 18 px the "partly" reading must survive */}
+          <circle cx="13.2" cy="5.9" r="3.8" fill={sun} />
+          <g stroke={sun} strokeWidth="2" strokeLinecap="round">
+            <path d="M13.2 0.8v1.6M18.4 5.9h-1.6M17 2.1l-1.2 1.2M17 9.7l-1.2-1.2M9.4 2.1l1.2 1.2" />
           </g>
-          <circle cx="6.1" cy="11.8" r="3.3" fill="currentColor" />
-          <circle cx="10.2" cy="12.6" r="2.4" fill="currentColor" />
-          <rect x="2.4" y="12.5" width="10.5" height="4.6" rx="2.3" fill="currentColor" />
+          <circle cx="6" cy="11.6" r="3.4" fill={cloud} />
+          <circle cx="10.4" cy="12.5" r="2.6" fill={cloud} />
+          <rect x="1.9" y="12.3" width="11.4" height="4.9" rx="2.45" fill={cloud} />
         </>
       ) : null}
 
       {tone === "mixed" ? (
         <>
-          <circle cx="6.1" cy="8.3" r="3.9" fill="currentColor" />
-          <circle cx="11.6" cy="9.4" r="3" fill="currentColor" />
-          <rect x="1.8" y="9.2" width="12.6" height="5.1" rx="2.55" fill="currentColor" />
+          <circle cx="6" cy="8" r="4" fill={cloud} />
+          <circle cx="11.9" cy="9.1" r="3.1" fill={cloud} />
+          <rect x="1.5" y="8.9" width="13.4" height="5.4" rx="2.7" fill={cloud} />
         </>
       ) : null}
 
       {tone === "wet" ? (
         <>
-          <circle cx="5.9" cy="6.7" r="3.3" fill="currentColor" />
-          <circle cx="10.1" cy="7.5" r="2.5" fill="currentColor" />
-          <rect x="2.3" y="7.4" width="11" height="4.4" rx="2.2" fill="currentColor" />
-          <g stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-            <path d="M5.7 12.8 4.2 17M9.1 12.8 7.6 17M12.5 12.8 11 17" />
+          <circle cx="5.9" cy="6.2" r="3.4" fill={cloud} />
+          <circle cx="10.6" cy="7.1" r="2.7" fill={cloud} />
+          <rect x="1.9" y="6.9" width="12.2" height="4.7" rx="2.35" fill={cloud} />
+          <g stroke={rain} strokeWidth="2.6" strokeLinecap="round">
+            <path d="M5.6 12.3 3.9 17.1M9.5 12.3 7.8 17.1M13.4 12.3 11.7 17.1" />
           </g>
         </>
       ) : null}
 
       {tone === "cold" ? (
-        <g stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
-          <path d="M10 1.8v16.4M3 5.9l14 8.2M17 5.9 3 14.1" />
-          <path d="M10 4.6l1.6 1.6M10 4.6 8.4 6.2M10 15.4l1.6-1.6M10 15.4l-1.6-1.6" />
+        <g stroke={rain} strokeWidth="2.3" strokeLinecap="round">
+          <path d="M10 1.6v16.8M2.7 5.8l14.6 8.4M17.3 5.8 2.7 14.2" />
+          <path d="M10 4.4l1.8 1.8M10 4.4 8.2 6.2M10 15.6l1.8-1.8M10 15.6l-1.8-1.8" />
         </g>
       ) : null}
     </svg>

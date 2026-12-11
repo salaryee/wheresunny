@@ -25,6 +25,11 @@ export default function Privacy() {
           There is no sign-up. We do not ask for your name, email or phone number, and we do not create an account for
           you. Showing a week’s weather needs only a destination and a week of the year.
         </p>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          Your country and city are read once from the IP-based headers our host (Vercel) attaches to the request — only
+          to preselect a departure city and a temperature unit, and to point a Korean reader at the Korean page. The IP
+          address itself is not stored, logged or shared.
+        </p>
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">2. What stays in your browser</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">

@@ -7,11 +7,12 @@ import { t } from "@/lib/i18n";
 import { currentWeek, monthIndex, weekLabel, weekRange, weekYear } from "@/lib/format";
 import { v3, weekName } from "@/lib/v3";
 import { WeekSheet } from "./WeekSheet";
-import { gradeState, gradeToneClass } from "@/lib/comfort";
+import { gradeOf, gradeToneClass } from "@/lib/comfort";
 import { seasonFor, seasonLabel } from "@/lib/seasons";
 import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
 import { SiteHeader } from "./SiteHeader";
+import { WeatherGlyph } from "./WeatherGlyph";
 import type { City, Lang, WeekCell } from "@/lib/types";
 
 function RainDots({ cell }: { cell: WeekCell }) {
@@ -172,8 +173,9 @@ export function CompareClient({
                 {ka.score}
                 <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(ka.rain, ka.tmax)}`}>
-                {gradeState(ka.rain, ka.tmax, lang)}
+              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(ka.rain, ka.tmax)}`}>
+                <WeatherGlyph tone={gradeOf(ka.rain, ka.tmax).tone} size={17} />
+                {lang === "ko" ? gradeOf(ka.rain, ka.tmax).ko : gradeOf(ka.rain, ka.tmax).en}
               </div>
             </div>
             <div className="border-l border-line-soft text-center">
@@ -181,8 +183,9 @@ export function CompareClient({
                 {kb.score}
                 <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(kb.rain, kb.tmax)}`}>
-                {gradeState(kb.rain, kb.tmax, lang)}
+              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(kb.rain, kb.tmax)}`}>
+                <WeatherGlyph tone={gradeOf(kb.rain, kb.tmax).tone} size={17} />
+                {lang === "ko" ? gradeOf(kb.rain, kb.tmax).ko : gradeOf(kb.rain, kb.tmax).en}
               </div>
             </div>
           </div>

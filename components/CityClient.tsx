@@ -33,6 +33,9 @@ import {
   wetWindowLabel,
 } from "@/lib/v3";
 import { YearGrid } from "./YearGrid";
+import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
+import { useCountryHolidays, useGeo } from "./useHolidays";
+import { countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { SiteHeader } from "./SiteHeader";
@@ -41,7 +44,7 @@ import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
 
 type OriginState = { meta: CityMetaLite; series: Series };
 
-const BEAD_EMOJI = (bead: string) => (bead === "2" ? "🌧️" : bead === "1" ? "⛅" : "☀️");
+const BEAD_TONE = (bead: string): GlyphTone => (bead === "2" ? "wet" : bead === "1" ? "mixed" : "ideal");
 
 /**
  * The city screen is two screens in one URL:
@@ -74,6 +77,9 @@ export function CityClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [originState, setOriginState] = useState<OriginState>({ meta: origin, series: originSeries });
   const [copied, setCopied] = useState(false);
+  const geo = useGeo();
+  const holidayFile = useCountryHolidays(geo);
+  const holidayLabel = geo?.country ? (lang === "ko" ? `${countryKo(geo.country)} 공휴일` : `${geo.country} holidays`) : "";
 
   const year = weekYear(week);
   const originName = lang === "ko" ? originState.meta.ko : originState.meta.en;
@@ -190,9 +196,17 @@ export function CityClient({
             origin={originState}
             onChangeWeek={changeWeek}
             onCompare={() => setPicker(true)}
+            holidays={holidayFile}
+            holidayCountry={geo?.country ?? null}
           />
         ) : (
-          <OverviewView city={city} lang={lang} onOpenWeek={openWeek} />
+          <OverviewView
+            city={city}
+            lang={lang}
+            onOpenWeek={openWeek}
+            holidays={holidayFile}
+            holidayLabel={holidayLabel}
+          />
         )}
 
         <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
@@ -240,10 +254,14 @@ function OverviewView({
   city,
   lang,
   onOpenWeek,
+  holidays,
+  holidayLabel,
 }: {
   city: City;
   lang: Lang;
   onOpenWeek: (w: number) => void;
+  holidays: HolidayFile | null;
+  holidayLabel: string;
 }) {
   const s = v3(lang);
   const { unit } = useUnit();
@@ -260,7 +278,7 @@ function OverviewView({
 
   const windows: {
     key: "peak" | "alt" | "wet";
-    icon: string;
+    tone: GlyphTone;
     title: string;
     span: string;
     detail: string;
@@ -269,7 +287,7 @@ function OverviewView({
   }[] = [
     {
       key: "peak",
-      icon: "☀️",
+      tone: gradeOf(peak.rain, peak.tmax).tone,
       title: s.bestPeak,
       span: spanShort(peak.a, peak.b, lang, year),
       detail: perWeekRain(peak.rain, lang),
@@ -278,7 +296,7 @@ function OverviewView({
     },
     {
       key: "alt",
-      icon: "🌤️",
+      tone: gradeOf(alt.rain, alt.tmax).tone,
       title: s.bestAlt,
       span: spanShort(alt.a, alt.b, lang, year),
       detail: perWeekRain(alt.rain, lang),
@@ -286,7 +304,7 @@ function OverviewView({
     },
     {
       key: "wet",
-      icon: "🌧️",
+      tone: gradeOf(wet.rain, wet.tmax).tone,
       title: s.bestWet,
       span: spanShort(wet.a, wet.b, lang, year),
       detail: perWeekRain(wet.rain, lang),
@@ -298,8 +316,9 @@ function OverviewView({
     <>
       <section className="relative mt-[18px] overflow-hidden rounded-[24px] border border-line bg-white px-5 pb-[20px] pt-[22px] shadow-[0_2px_6px_rgba(15,23,40,.05),0_22px_44px_-30px_rgba(15,23,40,.4)]">
         <div className="pointer-events-none absolute -right-[70px] -top-[90px] h-[210px] w-[210px] rounded-full bg-[radial-gradient(circle,rgba(245,166,54,.22),rgba(245,166,54,0)_70%)]" />
-        <p className="relative m-0 text-[13px] font-extrabold tracking-[-0.02em] text-[#A85B00]">
-          {band.emoji} {s.heroWhenTag}
+        <p className="relative m-0 flex items-center gap-[5px] text-[13px] font-extrabold tracking-[-0.02em] text-[#A85B00]">
+          <WeatherGlyph tone={band.tone} size={17} />
+          {s.heroWhenTag}
         </p>
         <h2 className="relative mb-0 mt-[7px] text-[30px] font-extrabold leading-[1.16] tracking-[-0.05em] text-[#0F1728] tnum">
           {compactDays(peak.a, peak.b, lang, year)}
@@ -328,11 +347,11 @@ function OverviewView({
               }`}
             >
               <span
-                className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[14px] text-[20px] leading-none ${
-                  w.best ? "border border-[#FBE5BE] bg-[#FFF7E8]" : "bg-[#F1F4F9]"
+                className={`grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[14px] ${
+                  w.best ? "border border-[#FBE5BE] bg-[#FFF7E8]" : "bg-white"
                 }`}
               >
-                {w.icon}
+                <WeatherGlyph tone={w.tone} size={26} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -362,7 +381,16 @@ function OverviewView({
         </h2>
         <p className="mb-0 mt-[5px] text-[12.5px] font-semibold tracking-[-0.012em] text-[#475569]">{s.gridTapHint}</p>
         <div className="mt-3 rounded-[20px] border border-line bg-white px-5 pb-[15px] pt-4 shadow-[0_1px_2px_rgba(15,23,40,.04)]">
-          <YearGrid city={city} lang={lang} year={year} week={0} onPick={onOpenWeek} large />
+          <YearGrid
+            city={city}
+            lang={lang}
+            year={year}
+            week={0}
+            onPick={onOpenWeek}
+            large
+            holidayWeeks={holidayWeeksOfYear(holidays, year)}
+            holidayLabel={holidayLabel}
+          />
           <p className="mb-0 mt-[14px] flex items-start gap-[7px] border-t border-line-soft pt-3 text-[13.5px] font-bold leading-[1.45] tracking-[-0.02em] text-[#0F1728] [word-break:keep-all]">
             <span aria-hidden="true" className="mt-[4px] inline-block h-3 w-3 shrink-0 rounded-[4px] bg-[#9BB7D2]" />
             {s.wetNote(wetWindowLabel(city, lang))}
@@ -384,6 +412,8 @@ function WeekView({
   origin,
   onChangeWeek,
   onCompare,
+  holidays,
+  holidayCountry,
 }: {
   city: City;
   lang: Lang;
@@ -393,6 +423,8 @@ function WeekView({
   origin: OriginState;
   onChangeWeek: (w: number) => void;
   onCompare: () => void;
+  holidays: HolidayFile | null;
+  holidayCountry: string | null;
 }) {
   const s = v3(lang);
   const { unit } = useUnit();
@@ -406,6 +438,7 @@ function WeekView({
   const conclusion = conclusionFor(k.score, k.rain, k.tmax);
   const urgent = conclusion === "wet" || conclusion === "mixed";
   const alt = useMemo(() => betterWeek(city, week), [city, week]);
+  const holiday = holidayCountry ? holidayNotice(holidaysInWeek(holidays, year, week), lang, holidayCountry) : null;
   const outfit = outfitTransition(k.tmax, o.tmax);
   const delta = tempDelta(k.tmax, o.tmax, unit);
   const cityName = lang === "ko" ? city.ko : city.en;
@@ -420,7 +453,7 @@ function WeekView({
     return {
       dow: (lang === "ko" ? WEEKDAYS_KO : WEEKDAYS_EN)[d.getUTCDay()],
       date: d.getUTCDate(),
-      emoji: BEAD_EMOJI(k.beads[i] ?? "0"),
+      tone: BEAD_TONE(k.beads[i] ?? "0"),
     };
   });
 
@@ -438,8 +471,8 @@ function WeekView({
       onClick={() => onChangeWeek(alt.w)}
       className="mt-[12px] flex w-full items-center gap-3 rounded-[18px] border border-[#F4DDB4] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFFFFF_60%)] px-[15px] py-[14px] text-left shadow-[0_2px_6px_rgba(168,91,0,.06)]"
     >
-      <span className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[13px] border border-[#FBE5BE] bg-[#FFF7E8] text-[19px] leading-none">
-        ☀️
+      <span className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[13px] border border-[#FBE5BE] bg-[#FFF7E8]">
+        <WeatherGlyph tone={alt ? gradeOf(alt.rain, alt.tmax).tone : "ideal"} size={24} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-bold leading-[1.3] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
@@ -461,7 +494,10 @@ function WeekView({
       <section className="relative mt-[18px] overflow-hidden rounded-[24px] border border-line bg-white px-5 pb-[18px] pt-[22px] shadow-[0_2px_6px_rgba(15,23,40,.05),0_22px_44px_-30px_rgba(15,23,40,.4)]">
         <div className="pointer-events-none absolute -right-[70px] -top-[90px] h-[210px] w-[210px] rounded-full bg-[radial-gradient(circle,rgba(245,166,54,.22),rgba(245,166,54,0)_70%)]" />
         <h2 className="relative m-0 text-[25px] font-extrabold leading-[1.32] tracking-[-0.045em] text-[#0F1728] [text-wrap:balance] [word-break:keep-all]">
-          {band.emoji} {cityName} {weekName(week, lang, year)},
+          <span className="mr-[5px] inline-block translate-y-[-1px] align-middle">
+            <WeatherGlyph tone={band.tone} size={26} />
+          </span>
+          {cityName} {weekName(week, lang, year)},
           <br />
           {s.conclusion[conclusion]}
         </h2>
@@ -504,6 +540,35 @@ function WeekView({
         </div>
       </section>
 
+      {/* the reader's own long weekend: flights and hotels around it fill up */}
+      {holiday ? (
+        <div className="mt-[12px] flex items-start gap-[10px] rounded-[16px] border border-[#F2D9A8] bg-[#FFF8EA] px-[14px] py-[12px]">
+          <svg
+            aria-hidden="true"
+            className="mt-[1px] shrink-0 text-[#A85B00]"
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+          >
+            <rect x="2.6" y="4" width="14.8" height="13.4" rx="3" stroke="currentColor" strokeWidth="1.9" />
+            <path d="M2.6 8.4h14.8" stroke="currentColor" strokeWidth="1.9" />
+            <path d="M6.6 2.2v3M13.4 2.2v3" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+            <circle cx="7" cy="12" r="1.15" fill="currentColor" />
+            <circle cx="10.3" cy="12" r="1.15" fill="currentColor" />
+            <circle cx="13.6" cy="12" r="1.15" fill="currentColor" />
+          </svg>
+          <span className="min-w-0">
+            <b className="block text-[14px] font-extrabold leading-[1.3] tracking-[-0.025em] text-[#7A4700] [word-break:keep-all]">
+              {holiday.title}
+            </b>
+            <span className="mt-[3px] block text-[12.5px] font-semibold leading-[1.45] text-[#8A6413] [word-break:keep-all]">
+              {holiday.sub}
+            </span>
+          </span>
+        </div>
+      ) : null}
+
       {/* a wet week: the way out comes before the forecast */}
       {urgent ? nudge : null}
 
@@ -520,12 +585,17 @@ function WeekView({
               <div key={i} className="text-center leading-none">
                 <span className="block text-[14px] font-bold text-[#334155]">{d.dow}</span>
                 <span className="mt-1 block text-[13.5px] font-semibold text-[#475569] tnum">{d.date}</span>
-                <span className="mt-2 block text-[20px] leading-none">{d.emoji}</span>
+                <span className="mt-2 flex justify-center leading-none">
+                  <WeatherGlyph tone={d.tone} size={22} />
+                </span>
               </div>
             ))}
           </div>
           <p className="mb-0 mt-[13px] flex items-center gap-[7px] border-t border-line-soft pt-3 text-[14.5px] font-bold tracking-[-0.025em] text-[#0F1728] [word-break:keep-all]">
-            <span className="text-[16px] leading-none">{BEAD_EMOJI(k.beads.includes("2") ? "2" : k.beads.includes("1") ? "1" : "0")}</span>
+            <WeatherGlyph
+              tone={k.beads.includes("2") ? "wet" : k.beads.includes("1") ? "mixed" : "ideal"}
+              size={19}
+            />
             {s.weekSay[weekSayOf(k.rain)]}
           </p>
         </div>
@@ -547,7 +617,16 @@ function WeekView({
           </Link>
         </div>
         <div className="mt-3 rounded-[20px] border border-line bg-white px-5 pb-[15px] pt-4 shadow-[0_1px_2px_rgba(15,23,40,.04)]">
-          <YearGrid city={city} lang={lang} year={year} week={week} onPick={onChangeWeek} large />
+          <YearGrid
+            city={city}
+            lang={lang}
+            year={year}
+            week={week}
+            onPick={onChangeWeek}
+            large
+            holidayWeeks={holidayWeeksOfYear(holidays, year)}
+            holidayLabel={holidayCountry ? (lang === "ko" ? `${countryKo(holidayCountry)} 공휴일` : `${holidayCountry} holidays`) : ""}
+          />
           <p className="mb-0 mt-[14px] flex items-start gap-[7px] border-t border-line-soft pt-3 text-[13.5px] font-bold leading-[1.45] tracking-[-0.02em] text-[#0F1728] [word-break:keep-all]">
             <span aria-hidden="true" className="mt-[4px] inline-block h-3 w-3 shrink-0 rounded-[4px] bg-[#9BB7D2]" />
             {s.wetNote(wetWindowLabel(city, lang))}

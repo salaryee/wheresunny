@@ -26,6 +26,8 @@ export function YearGrid({
   week,
   onPick,
   large = false,
+  holidayWeeks,
+  holidayLabel = "",
 }: {
   city: City;
   lang: Lang;
@@ -33,6 +35,9 @@ export function YearGrid({
   week: number;
   onPick: (w: number) => void;
   large?: boolean;
+  /** weeks that overlap the reader's own public holidays */
+  holidayWeeks?: Set<number>;
+  holidayLabel?: string;
 }) {
   const cells = new Map<string, { w: number; tone: keyof typeof BAND_BG; label: string }>();
   for (let w = 1; w <= 52; w++) {
@@ -58,11 +63,17 @@ export function YearGrid({
                 large ? "h-[18px] w-[18px]" : "h-[16px] w-[16px]"
               }`}
             >
-              <WeatherGlyph tone={l.tone} size={large ? 15 : 14} />
+              <WeatherGlyph tone={l.tone} size={large ? 15 : 14} variant="ink" />
             </i>
             {lang === "ko" ? l.ko : l.en}
           </span>
         ))}
+        {holidayWeeks && holidayWeeks.size > 0 && holidayLabel ? (
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#475569]">
+            <i className="inline-block h-[7px] w-[7px] rounded-full bg-[#DC2626] ring-[1.5px] ring-white" />
+            {holidayLabel}
+          </span>
+        ) : null}
       </div>
 
       <div
@@ -104,13 +115,21 @@ export function YearGrid({
                     key={col}
                     type="button"
                     onClick={() => onPick(cell.w)}
-                    aria-label={`${monthName(month)} ${lingua(lang, col)} · ${cell.label}`}
+                    aria-label={`${monthName(month)} ${lingua(lang, col)} · ${cell.label}${
+                      holidayWeeks?.has(cell.w) ? (lang === "ko" ? " · 내 나라 공휴일" : " · your holiday") : ""
+                    }`}
                     aria-current={on ? "true" : undefined}
-                    className={`grid place-items-center ${BAND_BG[cell.tone]} ${BAND_INK[cell.tone]} ${
+                    className={`relative grid place-items-center ${BAND_BG[cell.tone]} ${BAND_INK[cell.tone]} ${
                       large ? "h-[34px] rounded-[9px]" : "h-[26px] rounded-[7px]"
                     } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
                   >
-                    <WeatherGlyph tone={cell.tone} size={large ? 18 : 15} />
+                    <WeatherGlyph tone={cell.tone} size={large ? 18 : 15} variant="ink" />
+                    {holidayWeeks?.has(cell.w) ? (
+                      <i
+                        aria-hidden="true"
+                        className="absolute right-[4px] top-[4px] h-[6px] w-[6px] rounded-full bg-[#DC2626] ring-[1.5px] ring-white/90"
+                      />
+                    ) : null}
                   </button>
                 );
               })}

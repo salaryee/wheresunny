@@ -328,7 +328,7 @@ function weekRank(rain: number, score: number): [number, number, number] {
 }
 
 /** the clearest week whose start falls in `month` — the row's one-tap destination */
-function clearestWeekInMonth(city: City, month: number): number {
+export function clearestWeekInMonth(city: City, month: number): number {
   let week = 1;
   let best: [number, number, number] = [-1, -1, -1];
   for (let w = 1; w <= 52; w++) {
@@ -350,16 +350,18 @@ function demandOf(city: City, month: number, lang: Lang): DemandBadge {
   const months = city.season;
   if (!months) {
     // no arrivals data for this country — the row keeps its popularity, claims no season
-    return { ko: "인기 여행지", en: "Popular pick", tone: "none" };
+    return { ko: "인기 여행지", en: "Popular", tone: "none" };
   }
   const index = months[month];
   const busiest = Math.max(...months);
   // "busiest month" only when the month is also well above the country's own average:
   // in a flat year every month is somebody's maximum, and that says nothing
-  if (index >= 110 && index >= busiest) return { ko: `${m} 방문객 최다`, en: `Busiest in ${m}`, tone: "max" };
-  if (index >= 110) return { ko: `${m} 성수기`, en: `Peak in ${m}`, tone: "peak" };
-  if (index <= 90) return { ko: `${m}은 비수기`, en: `Quiet in ${m}`, tone: "off" };
-  return { ko: `${m}은 보통`, en: `Average in ${m}`, tone: "normal" };
+  // English chips drop the month: the board is already "where everyone goes in {month}",
+  // and the row needs the width for the country name at 360 px.
+  if (index >= 110 && index >= busiest) return { ko: `${m} 방문객 최다`, en: "Busiest", tone: "max" };
+  if (index >= 110) return { ko: `${m} 성수기`, en: "Peak", tone: "peak" };
+  if (index <= 90) return { ko: `${m}은 비수기`, en: "Quiet", tone: "off" };
+  return { ko: `${m}은 보통`, en: "Average", tone: "normal" };
 }
 
 /** fame leads; the month's season index only nudges it, by at most half a fame step */

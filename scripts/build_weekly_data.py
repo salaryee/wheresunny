@@ -387,6 +387,21 @@ def main() -> None:
             )
         (PUBLIC / f"w{w:02d}.json").write_text(json.dumps(rows, separators=(",", ":")))
 
+    # name → slug index for /api/geo (IP city matching). Same normalisation as
+    # app/api/geo/route.ts: lower-case, strip accents, non-alphanumerics → space.
+    def norm(text: str) -> str:
+        import unicodedata
+
+        folded = unicodedata.normalize("NFKD", text)
+        ascii_only = "".join(ch for ch in folded if not unicodedata.combining(ch)).lower()
+        return " ".join("".join(ch if ch.isalnum() else " " for ch in ascii_only).split())
+
+    geo = {}
+    for c in cities:
+        for key in (c["slug"].replace("-", " "), norm(c["en"]), c["ko"]):
+            geo.setdefault(key, c["slug"])
+    (OUT / "geo-cities.json").write_text(json.dumps(geo, ensure_ascii=False, separators=(",", ":")))
+
     index = [
         {
             "slug": c["slug"],

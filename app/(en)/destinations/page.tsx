@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { DestinationList } from "@/components/DestinationList";
+import { exploreItems } from "@/lib/explore";
 import { getCity } from "@/lib/data";
 import { resolveOriginSlug } from "@/lib/origin";
 
 export const metadata: Metadata = {
-  title: "All 246 destinations",
+  title: "Find sunny weeks across 246 destinations",
   description:
-    "Every WhereSunny destination by region, each with its two clearest weeks of the year. 52 weeks built from WMO climate normals and NASA weekly data.",
+    "Pick a travel month and see the driest, clearest of 246 destinations first — search by city or country, filter by region, and open each city's clearest week.",
   alternates: { canonical: "/destinations", languages: { en: "/destinations", ko: "/ko/destinations" } },
 };
 
 export default function Page({ searchParams }: { searchParams: { from?: string } }) {
   const from = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
-  return <DestinationList lang="en" from={from} />;
+  return <DestinationList lang="en" from={from} items={exploreItems()} />;
 }

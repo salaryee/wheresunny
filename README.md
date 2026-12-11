@@ -30,7 +30,9 @@ any two cities can be compared week-for-week.
   better than the raw 10-year mean in 225 of 246 cities (`notes/wheresunny-model-backtest-2026-12-11.md`).
 - **Season index** — each city carries its country's 12 monthly TourismAPI arrival indexes; the 52-week grid
   marks peak (≥110) and quiet (≤90) months and the week screen names the season of that month.
-- **Where everyone goes** — the home board for next month: 인기 · 아시아 · 유럽 · 미주 · 오세아니아 tabs, up to 10 rows each.
+- **Where everyone goes** — the home board for next month: 인기 · 아시아 · 유럽 · 미주 · 오세아니아 tabs, up to 10 rows
+  each. Every row is numbered 1–10 (1–3 in warm ink, the rest quiet grey) and carries city, country, the country's
+  demand badge, the month's sky grade and rainy days per week.
   The candidate pool is 240 curated leisure destinations (global draw + Korean outbound demand), ordered by how
   well known each place is with the month's arrival index added as ±0.15 — fame leads, the season only reorders
   near-ties, so an off-season Paris can slip below a city at its peak while an unknown name never rises. A row shows
@@ -38,6 +40,17 @@ any two cities can be compared week-for-week.
   per week and the daytime high, and opens the clearest week *inside that month*.
 - **Clear & Shoulder ✦** — the first/last three weeks of a city's dry window: clear skies *before* peak season.
 - **1:1 comparison** — same week, two cities, shareable URL (`/compare/chiang-mai-vs-bangkok/w43`).
+- **246-city explorer** (`/destinations`) — search by city *or* country, filter by region, and pick a travel month:
+  cities are ranked by that month's sky (☀️ → 🌤️ → ⛅ → 🌧️, then fewest rainy days) with the month's icon, state and
+  daytime high on each card; with no month selected the list is grouped by region and each card carries the city's
+  clearest 2 weeks ("1~3월 추천"). Tapping a card opens that month's clearest week.
+- **Your own long weekends** — the reader's country (from Vercel's IP headers) brings its public holidays
+  (Nager.Date, built into static JSON): the 52-week grid marks holiday weeks with a dot, and the week screen says
+  "한국 연휴 겹침 · 설 연휴" / "US long weekend · Memorial Day" with a book-early note.
+- **First visit fits the reader** — `/api/geo` turns `x-vercel-ip-country` / `x-vercel-ip-city` into a departure
+  city (Busan → `busan`, else a country hub such as KR → Seoul) and a temperature unit (°F for the US), applied only
+  when the reader has not chosen one; a Korean reader landing on `/` is sent to `/ko` unless they picked EN
+  (`ws-lang` cookie or `?lang=en`). Nothing is stored.
 
 ## Stack
 
@@ -66,12 +79,14 @@ NASA POWER daily point API
             │                              NASA quantile threshold per city × month
             └─ public/data/w01..w52.json (per-week slices) · public/data/cities.json (picker index)
 scripts/verify_normals.py → 246-city audit (level, grade, season shape) + notes/ report
+scripts/fetch_holidays.py → public/data/holidays/{CC}.json  (Nager.Date, built once a year)
 ```
 
 ```bash
 python3 scripts/fetch_nasa_power.py            # 246 requests, ~2 min at 4 workers
 python3 scripts/build_weekly_data.py           # 52-week aggregation + M1 smoothing
 TOURISMAPI_KEY="$TOURISMAPI_KEY" python3 scripts/fetch_seasons.py   # monthly season index
+python3 scripts/fetch_holidays.py  # public holidays → public/data/holidays/ (3 years, all countries)
 npm run data:fetch && npm run data:build       # same, via npm
 ```
 
@@ -105,6 +120,8 @@ Climatological Standard Normals 1991–2020** (parameter DP01, days ≥1 mm) dis
 | `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
 | `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
 | `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: score, rainy-day dots, high/low, humidity, season, copy-link |
+| `/destinations` · `/ko/destinations` | The 246-city explorer: city/country search, region filter, travel-month ranking |
+| `/api/geo` | Vercel IP country/city → departure city slug + °F/°C default (never stored) |
 | `/about` · `/ko/about` | Method, data source and privacy |
 | `/api/og` | Dynamic 1200×630 OG card (`?city=…&w=43&lang=ko` or `?pair=…`) |
 | `/sitemap.xml` · `/robots.txt` | SEO |
@@ -143,6 +160,7 @@ No environment variables are required.
 
 ## Credits
 
+- Public holidays: **Nager.Date** (MIT) — <https://date.nager.at>; built into static JSON, never called at runtime
 - Rainy-day normals: **WMO Climate Normals 1991–2020**, submitted by national weather services, distributed by
   NOAA NCEI — <https://www.ncei.noaa.gov/products/wmo-climate-normals> (attribution per the WMO Unified Data Policy)
 - Weather data: **NASA POWER** (public domain) — <https://power.larc.nasa.gov/>

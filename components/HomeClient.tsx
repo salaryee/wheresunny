@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { MONTHS_EN_LONG, MONTHS_KO } from "@/lib/format";
 import { tempValue } from "@/lib/origin";
 import { BANDS, type Tone } from "@/lib/comfort";
+import { getGeo } from "@/lib/geo-client";
 import { v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
@@ -53,7 +54,9 @@ function rainSay(rain: number, lang: Lang): string {
   if (rain < 0.35) return lang === "ko" ? "비 거의 없음" : "barely any rain";
   if (rain >= 6.5) return lang === "ko" ? "거의 매일 비" : "rain almost daily";
   const n = Math.round(rain);
-  return lang === "ko" ? `주당 비 ${n}일` : `~${n} rainy ${n === 1 ? "day" : "days"}/wk`;
+  // "wet days" rather than "rainy days": the row has to hold a rank, a city, a country
+  // and this line at 360 px without pushing anything out
+  return lang === "ko" ? `주당 비 ${n}일` : `~${n} wet ${n === 1 ? "day" : "days"}/wk`;
 }
 
 export function HomeClient({
@@ -90,13 +93,27 @@ export function HomeClient({
 
   useEffect(() => {
     if (hasFrom) return;
+    let saved: string | null = null;
     try {
-      const saved = localStorage.getItem("ws-from");
-      if (saved && cityIndex.some((c) => c.slug === saved)) setFrom(saved);
+      saved = localStorage.getItem("ws-from");
     } catch {
       /* private mode */
     }
-  }, [hasFrom, cityIndex]);
+    // the reader's own last choice wins over anything the network says
+    if (saved) {
+      if (cityIndex.some((c) => c.slug === saved)) setFrom(saved);
+      return;
+    }
+    // first visit: start from the city they are actually in (Vercel IP city), else
+    // their country's usual departure hub. Nothing is stored — the next visit asks again.
+    let live = true;
+    getGeo().then((d) => {
+      if (live && d.slug && bySlug.has(d.slug)) setFrom(d.slug);
+    });
+    return () => {
+      live = false;
+    };
+  }, [hasFrom, cityIndex, bySlug]);
 
   const chooseOrigin = (slug: string) => {
     setFrom(slug);
@@ -110,41 +127,53 @@ export function HomeClient({
   /** the clearest week of the month on the board, not the 52-week overview */
   const rowHref = (r: BoardRow) => `${base}/city/${r.slug}?w=${r.week}&from=${from}`;
 
-  const row = (r: BoardRow) => {
+  const row = (r: BoardRow, rank: number) => {
     const c = bySlug.get(r.slug);
     if (!c) return null;
     const band = r.tone === "cold" ? { label: s.coldSay } : { label: lang === "ko" ? BANDS[r.tone].ko : BANDS[r.tone].en };
     const tone = r.tone as GlyphTone;
+    const country = lang === "ko" ? c.cKo : c.cEn;
     return (
       <Link
         key={r.slug}
         href={rowHref(r)}
-        className="flex items-center gap-[10px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
+        className="flex items-center gap-[6px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
       >
+        {/* ranks 1–3 carry the warm ink, 4–10 stay quiet grey — contrast ≥4.5:1 on white for both */}
+        <span
+          className={`w-[14px] shrink-0 text-right text-[13px] leading-none tracking-[-0.02em] tnum ${
+            rank <= 3 ? "font-extrabold text-[#A85B00]" : "font-bold text-[#64748B]"
+          }`}
+        >
+          {rank}
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[16.5px] font-extrabold leading-[1.2] tracking-[-0.035em] text-[#0F1728]">
             {lang === "ko" ? c.ko : c.en}
           </span>
-          <span
-            className={`mt-[4px] inline-flex max-w-full items-center truncate rounded-[6px] px-[6px] py-[2px] text-[12px] font-bold leading-[1.3] tracking-[-0.01em] ${
-              DEMAND_CLASS[r.badge.tone]
-            }`}
-          >
-            {lang === "ko" ? r.badge.ko : r.badge.en}
+          <span className="mt-[4px] flex min-w-0 items-center gap-[6px]">
+            <span
+              className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[6px] px-[4px] py-[2px] text-[12px] font-bold leading-[1.3] tracking-[-0.01em] ${
+                DEMAND_CLASS[r.badge.tone]
+              }`}
+            >
+              {lang === "ko" ? r.badge.ko : r.badge.en}
+            </span>
+            <span className="min-w-0 truncate text-[12px] font-medium leading-[1.3] text-[#475569]">{country}</span>
           </span>
         </span>
         <span className="shrink-0 text-right">
           <span
-            className={`block whitespace-nowrap text-[13.5px] font-extrabold leading-[1.2] tracking-[-0.02em] ${
+            className={`block whitespace-nowrap text-[13px] font-extrabold leading-[1.2] tracking-[-0.02em] ${
               TONE_CLASS[r.tone]
             }`}
           >
             <span className={`mr-[3px] inline-flex translate-y-[2px] items-center ${ROW_INK[r.tone]}`}>
-              <WeatherGlyph tone={tone} size={15} />
+              <WeatherGlyph tone={tone} size={18} />
             </span>
             {band.label}
           </span>
-          <span className="mt-[4px] block whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] text-[#475569] tnum">
+          <span className="mt-[4px] block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#475569] tnum">
             {rainSay(r.rain, lang)} · {tempValue(r.hi, unit)}°
           </span>
         </span>
@@ -230,8 +259,8 @@ export function HomeClient({
             })}
           </div>
 
-          <div className="mt-[12px] rounded-[20px] border border-line bg-white px-4 pb-[10px] pt-[2px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
-            {tab.rows.map((r) => row(r))}
+          <div className="mt-[12px] rounded-[20px] border border-line bg-white px-3 pb-[10px] pt-[2px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
+            {tab.rows.map((r, i) => row(r, i + 1))}
             <p className="m-0 mt-[2px] border-t border-line-soft pb-[2px] pt-[10px] text-[12px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#5A6678]">
               {s.popularHint}
             </p>

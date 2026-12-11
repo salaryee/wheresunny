@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { DestinationList } from "@/components/DestinationList";
+import { exploreItems } from "@/lib/explore";
 import { getCity } from "@/lib/data";
 import { resolveOriginSlug } from "@/lib/origin";
 
 export const metadata: Metadata = {
-  title: "여행지 246곳",
+  title: "어디든 비 안 오는 주간부터 찾아보세요",
   description:
-    "WhereSunny가 다루는 246개 여행지를 지역별로 모았어요. 도시마다 1년 중 가장 맑은 2주가 함께 보입니다.",
+    "여행할 달을 고르면 246개 도시를 그 달 날씨가 좋은 순서로 보여드려요. 도시·국가 검색과 권역 필터, 가장 맑은 주간으로 바로 가는 링크까지.",
   alternates: { canonical: "/ko/destinations", languages: { en: "/destinations", ko: "/ko/destinations" } },
 };
 
 export default function Page({ searchParams }: { searchParams: { from?: string } }) {
   const from = resolveOriginSlug(searchParams.from, "ko", (slug) => Boolean(getCity(slug)));
-  return <DestinationList lang="ko" from={from} />;
+  return <DestinationList lang="ko" from={from} items={exploreItems()} />;
 }

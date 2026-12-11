@@ -75,7 +75,8 @@ export default function About() {
             can move differently; countries the index does not cover show no season.
           </li>
           <li>
-            <b>“Where everyone goes”:</b> the home shortlist is 240 representative leisure destinations chosen ahead
+            <b>“Where everyone goes”:</b> the home shortlist shows up to 10 numbered rows per tab from a pool of 240
+            representative leisure destinations chosen ahead
             of time, not a ranking of all 246. Order is how widely known the place is, plus or minus 0.15 for that
             month’s arrival index — so Paris in its quiet month can sit below a similar city at its peak, but an
             unknown name never climbs above a famous one. Countries without arrivals data show “popular pick” and no
@@ -122,8 +123,8 @@ export default function About() {
           >
             NOAA NCEI
           </a>
-          ) + NASA POWER (public domain). Attribution follows the WMO Unified Data Policy (2021). WhereSunny is an
-          independent project — not affiliated with WMO, NOAA or NASA.
+          ) + NASA POWER (public domain) + Nager.Date public holidays. Attribution follows the WMO Unified Data
+          Policy (2021). WhereSunny is an independent project — not affiliated with WMO, NOAA or NASA.
         </p>
 
         <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">

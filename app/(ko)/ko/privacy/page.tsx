@@ -24,6 +24,11 @@ export default function PrivacyKo() {
           서비스는 회원가입이 없어요. 이름·이메일·전화번호 같은 개인정보를 받지 않고, 계정을 만들지도 않아요. 날씨를
           보는 데 필요한 정보는 도시 이름과 주간뿐이에요.
         </p>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          접속한 국가·도시는 호스팅 사업자(Vercel)가 요청에 붙이는 IP 기반 헤더로 그 순간에만 확인해요. 출발 도시와
+          온도 단위의 기본값을 맞추는 데만 쓰고, IP 주소를 저장하거나 로그로 남기지 않아요. 한국에서 접속하면 한국어
+          화면으로 안내하는 데에도 같은 값만 써요.
+        </p>
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">2. 브라우저에 저장되는 것</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">

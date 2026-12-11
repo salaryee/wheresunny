@@ -56,7 +56,7 @@ export function WeekSheet({
         {BAND_LEGEND.map((l) => (
           <span key={l.tone} className="inline-flex items-center gap-[5px] text-[12px] font-semibold text-[#475569]">
             <i className={`grid h-[17px] w-[17px] place-items-center rounded-[4px] ${BAND_BG[l.tone]} ${BAND_INK[l.tone]}`}>
-              <WeatherGlyph tone={l.tone} size={14} />
+              <WeatherGlyph tone={l.tone} size={14} variant="ink" />
             </i>
             {lang === "ko" ? l.ko : l.en}
           </span>
