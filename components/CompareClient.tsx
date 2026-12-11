@@ -42,7 +42,7 @@ function SeasonCell({ city, week, lang }: { city: City; week: number; lang: Lang
       ? "border-amber-line bg-amber-soft text-amber-deep"
       : season.state === "off"
         ? "border-[#DCE6F1] bg-[#E9F0F7] text-[#4E719A]"
-        : "border-line bg-[#F1F4F9] text-muted";
+        : "border-line bg-[#F1F4F9] text-[#5A6678]";
   return (
     <span className={`inline-flex items-center rounded-md border px-2 py-[3px] text-[12px] font-[680] ${cls}`}>
       {seasonLabel(season.state, lang)}
