@@ -1,10 +1,26 @@
 import type { Lang } from "./types";
 
 /**
- * A week is graded by the sky, not the thermometer: how many of its 7 days are
- * likely to rain. Temperature only steps in as a guard, so a 38°C or a freezing
- * week is never sold as the clearest sky (see
- * notes/wheresunny-model-backtest-2026-12-11.md, §6).
+ * A week is graded on two axes that a traveller actually feels:
+ *
+ *   · how often it rains — rainy days in the 7-day week
+ *   · how much falls      — the week's rain total in mm
+ *
+ * Neither alone is enough. Rainy days alone sold a week of three dull days as
+ * "mixed" even when it brought 90 mm in a monsoon downpour, and the same count
+ * described a week of three 4-mm drizzles. Both levels come from the WMO
+ * 1991–2020 normals for the city's own station (see
+ * notes/wheresunny-climate-consistent-model-2026-12-11.md, §0):
+ *
+ *   ☀️ ideal  rainy days ≤ 1.0  and  mm ≤ 20
+ *   🌤️ clear  rainy days ≤ 2.0  and  mm ≤ 40
+ *   🌧️ wet    rainy days ≥ 4.5  or  (rainy days ≥ 2 and days × mm ≥ 90)
+ *   ⛅ mixed  everything else
+ *
+ * Temperature only steps in as a guard, so a 38°C or a freezing week is never sold
+ * as the clearest sky. The same rule is mirrored in
+ * scripts/build_weekly_data.py (`sky_rank`) so the precomputed best windows, the
+ * explorer order and the finder-card wording cannot disagree with the colour.
  */
 export type Tone = "ideal" | "clear" | "mixed" | "wet";
 
@@ -22,20 +38,32 @@ export const BANDS: Record<Tone, Band> = {
   wet: { emoji: "🌧️", ko: "비 잦음", en: "Rainy", tone: "wet" },
 };
 
-/** rainy days in the week → grade: ≤1 / ≤2 / ≤3.5 / more */
-export function gradeOf(rain: number, tmax?: number): Band {
-  let tone: Tone;
-  if (rain <= 1.0) tone = "ideal";
-  else if (rain <= 2.0) tone = "clear";
-  else if (rain <= 3.5) tone = "mixed";
-  else tone = "wet";
+/** the four grades, coldest-first order for legends and matchup tables */
+export const TONE_ORDER: Tone[] = ["ideal", "clear", "mixed", "wet"];
+
+/** the grade before the temperature guard — the two rain axes alone */
+export function toneOf(rain: number, mm: number): Tone {
+  if (rain <= 1.0 && mm <= 20) return "ideal";
+  if (rain <= 2.0 && mm <= 40) return "clear";
+  if (rain >= 4.5 || (rain >= 2.0 && rain * mm >= 90)) return "wet";
+  return "mixed";
+}
+
+export function gradeOf(rain: number, mm: number, tmax?: number): Band {
+  let tone = toneOf(rain, mm);
   if (tone === "ideal" && typeof tmax === "number" && (tmax >= 36 || tmax < 5)) tone = "clear";
   return BANDS[tone];
 }
 
-export function gradeState(rain: number, tmax: number | undefined, lang: Lang): string {
-  const b = gradeOf(rain, tmax);
+export function gradeState(rain: number, mm: number, tmax: number | undefined, lang: Lang): string {
+  const b = gradeOf(rain, mm, tmax);
   return `${b.emoji} ${lang === "ko" ? b.ko : b.en}`;
+}
+
+/** 0 rainy · 1 mixed · 2 clear · 3 ideal — for sorting, same order the site shows */
+export function gradeRank(rain: number, mm: number, tmax?: number): 0 | 1 | 2 | 3 {
+  const tone = gradeOf(rain, mm, tmax).tone;
+  return tone === "ideal" ? 3 : tone === "clear" ? 2 : tone === "mixed" ? 1 : 0;
 }
 
 /** "쾌적 84점" · "84/100" — the number always reads as a score out of 100 */
@@ -47,28 +75,40 @@ export function comfortLabel(lang: Lang): string {
   return lang === "ko" ? "여행 쾌적도" : "Weather fit";
 }
 
-/** tailwind text colour for a grade */
-export function gradeToneClass(rain: number, tmax?: number): string {
-  const tone = gradeOf(rain, tmax).tone;
+/** tailwind text colour for a grade (4.5:1+ on white) */
+export function gradeToneClass(rain: number, mm: number, tmax?: number): string {
+  const tone = gradeOf(rain, mm, tmax).tone;
   if (tone === "ideal") return "text-[#A86000]";
   if (tone === "clear") return "text-[#0C7C58]";
   if (tone === "wet") return "text-[#3F6C93]";
   return "text-[#5A6678]";
 }
 
-/** the four grade colours, shared by the year grid and the week picker */
+/**
+ * The four grade colours as cell backgrounds. Pale on purpose: the coloured icon
+ * (components/WeatherGlyph) is what carries the meaning, and a saturated cell
+ * fought it. Text on every cell still clears 4.5:1 (checked in
+ * scripts/verify_ui.py: `lowContrast` must stay 0).
+ */
 export const BAND_BG: Record<Tone, string> = {
-  ideal: "bg-[#F2A33A]",
-  clear: "bg-[#F8CE8C]",
-  mixed: "bg-[#DFE8F2]",
-  wet: "bg-[#9BB7D2]",
+  ideal: "bg-[#FFE7A8]",
+  clear: "bg-[#FFF6DF]",
+  mixed: "bg-[#E9EFF7]",
+  wet: "bg-[#D7E6F8]",
 };
 
-/** the mini weather icon drawn inside a coloured cell, dark enough to read on it
- *  (all four pairs clear 7:1 — checked in scripts/check_contrast.mjs) */
+/** the same four colours as raw hex, for SVG/OG use where a class cannot reach */
+export const BAND_HEX: Record<Tone, string> = {
+  ideal: "#FFE7A8",
+  clear: "#FFF6DF",
+  mixed: "#E9EFF7",
+  wet: "#D7E6F8",
+};
+
+/** dark text that stays legible on the cell colour above (7:1+) */
 export const BAND_INK: Record<Tone, string> = {
-  ideal: "text-[#3D1F00]",
-  clear: "text-[#5A3200]",
+  ideal: "text-[#5B3200]",
+  clear: "text-[#5B3200]",
   mixed: "text-[#2F4A63]",
   wet: "text-[#0E2C42]",
 };

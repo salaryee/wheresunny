@@ -34,7 +34,7 @@ export function generateMetadata({
       "en"
     )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, weather fit ${
       plan.peak.score
-    }/100 (${gradeOf(plan.peak.rain, plan.peak.tmax).en}). The peak, shoulder and wet weeks on one 52-week map.`;
+    }/100 (${gradeOf(plan.peak.rain, plan.peak.mm, plan.peak.tmax).en}). The peak, shoulder and wet weeks on one 52-week map.`;
     return {
       title,
       description,
@@ -60,7 +60,7 @@ export function generateMetadata({
   const description = `${city.en} (${city.countryEn}) ${label}: ${rainSentence(
     k.rain,
     "en"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${gradeOf(k.rain, k.tmax).en}). 52 weeks: WMO climate normals with NASA weekly shape.`;
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${gradeOf(k.rain, k.mm, k.tmax).en}). 52 weeks: WMO climate normals with NASA weekly shape.`;
   return {
     title,
     description,

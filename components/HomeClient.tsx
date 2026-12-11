@@ -50,10 +50,13 @@ const ROW_INK: Record<Tone | "cold", string> = {
   cold: "text-[#1B4A63]",
 };
 
-/** the month's rain in the row's own words: "비 거의 없음" · "주당 비 3일" */
-function rainSay(rain: number, lang: Lang): string {
+/** the month's rain in the row's own words: "비 거의 없음" · "주당 비 3일" · "주당 70mm" */
+function rainSay(rain: number, mm: number, lang: Lang): string {
   if (rain < 0.35) return lang === "ko" ? "비 거의 없음" : "barely any rain";
   if (rain >= 6.5) return lang === "ko" ? "거의 매일 비" : "rain almost daily";
+  // a month graded 🌧️ because of how much falls, not how often: name the amount,
+  // otherwise the row reads "비 잦음 · 주당 비 2일" and contradicts itself
+  if (rain < 3 && mm >= 36) return lang === "ko" ? `주당 ${Math.round(mm)}mm` : `${Math.round(mm)} mm`;
   const n = Math.round(rain);
   // "wet days" rather than "rainy days": the row has to hold a rank, a city, a country
   // and this line at 360 px without pushing anything out. "per week" lives in the
@@ -188,7 +191,7 @@ export function HomeClient({
             {band.label}
           </span>
           <span className="mt-[4px] block whitespace-nowrap text-[12px] font-semibold leading-[1.2] text-[#475569] tnum">
-            {rainSay(r.rain, lang)} · {tempValue(r.hi, unit)}°
+            {rainSay(r.rain, r.mm, lang)} · {tempValue(r.hi, unit)}°
           </span>
         </span>
         <svg className="shrink-0 text-[#8A97A8]" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">

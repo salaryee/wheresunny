@@ -12,7 +12,7 @@ import {
   weekYear,
 } from "@/lib/format";
 import { bestPlan, betterWeek } from "@/lib/best";
-import { gradeOf } from "@/lib/comfort";
+import { BAND_BG, gradeOf } from "@/lib/comfort";
 import { seasonDotClass, seasonFor, seasonSentence, seasonToneClass } from "@/lib/seasons";
 import type { Season } from "@/lib/seasons";
 import { rainShort } from "@/lib/rain";
@@ -266,7 +266,7 @@ function OverviewView({
   const plan = useMemo(() => bestPlan(city), [city]);
   const { peak, alt, wet } = plan;
   const year = weekYear(peak.a);
-  const band = gradeOf(peak.rain, peak.tmax);
+  const band = gradeOf(peak.rain, peak.mm, peak.tmax);
 
   /** the country's arrival season for the month each window opens in */
   const seasonOf = (w: number): Season | null => seasonFor(city.season, monthIndex(w, weekYear(w)));
@@ -282,27 +282,27 @@ function OverviewView({
   }[] = [
     {
       key: "peak",
-      tone: gradeOf(peak.rain, peak.tmax).tone,
+      tone: gradeOf(peak.rain, peak.mm, peak.tmax).tone,
       title: s.bestPeak,
       span: spanShort(peak.a, peak.b, lang, year),
-      detail: perWeekRain(peak.rain, lang),
+      detail: perWeekRain(peak.rain, lang, peak.mm),
       season: seasonOf(peak.a),
       best: true,
     },
     {
       key: "alt",
-      tone: gradeOf(alt.rain, alt.tmax).tone,
+      tone: gradeOf(alt.rain, alt.mm, alt.tmax).tone,
       title: s.bestAlt,
       span: spanShort(alt.a, alt.b, lang, year),
-      detail: perWeekRain(alt.rain, lang),
+      detail: perWeekRain(alt.rain, lang, alt.mm),
       season: seasonOf(alt.a),
     },
     {
       key: "wet",
-      tone: gradeOf(wet.rain, wet.tmax).tone,
+      tone: gradeOf(wet.rain, wet.mm, wet.tmax).tone,
       title: s.bestWet,
       span: spanShort(wet.a, wet.b, lang, year),
-      detail: perWeekRain(wet.rain, lang),
+      detail: perWeekRain(wet.rain, lang, wet.mm),
       season: seasonOf(wet.a),
     },
   ];
@@ -387,8 +387,11 @@ function OverviewView({
             holidayLabel={holidayLabel}
           />
           <p className="mb-0 mt-[14px] flex items-start gap-[7px] border-t border-line-soft pt-3 text-[13.5px] font-bold leading-[1.45] tracking-[-0.02em] text-[#0F1728] [word-break:keep-all]">
-            <span aria-hidden="true" className="mt-[4px] inline-block h-3 w-3 shrink-0 rounded-[4px] bg-[#9BB7D2]" />
-            {s.wetNote(wetWindowLabel(city, lang))}
+            <span aria-hidden="true" className={`mt-[4px] inline-block h-3 w-3 shrink-0 rounded-[4px] ${BAND_BG.wet}`} />
+            {(() => {
+              const label = wetWindowLabel(city, lang);
+              return label ? s.wetNote(label) : s.wetEven;
+            })()}
           </p>
         </div>
       </section>
@@ -428,9 +431,9 @@ function WeekView({
     tmax: origin.series.tmax[week - 1],
     tmin: origin.series.tmin[week - 1],
   };
-  const band = gradeOf(k.rain, k.tmax);
+  const band = gradeOf(k.rain, k.mm, k.tmax);
   const season = seasonFor(city.season, monthIndex(week, year));
-  const conclusion = conclusionFor(k.score, k.rain, k.tmax);
+  const conclusion = conclusionFor(k.score, k.rain, k.mm, k.tmax);
   const urgent = conclusion === "wet" || conclusion === "mixed";
   const alt = useMemo(() => betterWeek(city, week), [city, week]);
   const holiday = holidayCountry ? holidayNotice(holidaysInWeek(holidays, year, week), lang, holidayCountry) : null;
@@ -464,7 +467,7 @@ function WeekView({
       className="mt-[12px] flex w-full items-center gap-3 rounded-[18px] border border-[#F4DDB4] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFFFFF_60%)] px-[15px] py-[14px] text-left shadow-[0_2px_6px_rgba(168,91,0,.06)]"
     >
       <span className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-[13px] border border-[#FBE5BE] bg-[#FFF7E8]">
-        <WeatherGlyph tone={alt ? gradeOf(alt.rain, alt.tmax).tone : "ideal"} size={24} />
+        <WeatherGlyph tone={alt ? gradeOf(alt.rain, alt.mm, alt.tmax).tone : "ideal"} size={24} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-bold leading-[1.3] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
@@ -506,6 +509,9 @@ function WeekView({
             <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728]">
               {statRain(k.rain, lang)}
             </b>
+            <span className="mt-[3px] block text-[12px] font-semibold leading-[1.25] text-[#5A6678] tnum">
+              {lang === "ko" ? `강수 ${Math.round(k.mm)}mm` : `${Math.round(k.mm)} mm`}
+            </span>
           </div>
           <div className="relative px-1 text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
             <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{originVs(lang, originName)}</span>
@@ -588,7 +594,7 @@ function WeekView({
               tone={k.beads.includes("2") ? "wet" : k.beads.includes("1") ? "mixed" : "ideal"}
               size={19}
             />
-            {s.weekSay[weekSayOf(k.rain)]}
+            {s.weekSay[weekSayOf(band.tone)]}
           </p>
         </div>
       </section>
@@ -620,8 +626,11 @@ function WeekView({
             holidayLabel={holidayCountry ? (lang === "ko" ? `${countryKo(holidayCountry)} 공휴일` : `${holidayCountry} holidays`) : ""}
           />
           <p className="mb-0 mt-[14px] flex items-start gap-[7px] border-t border-line-soft pt-3 text-[13.5px] font-bold leading-[1.45] tracking-[-0.02em] text-[#0F1728] [word-break:keep-all]">
-            <span aria-hidden="true" className="mt-[4px] inline-block h-3 w-3 shrink-0 rounded-[4px] bg-[#9BB7D2]" />
-            {s.wetNote(wetWindowLabel(city, lang))}
+            <span aria-hidden="true" className={`mt-[4px] inline-block h-3 w-3 shrink-0 rounded-[4px] ${BAND_BG.wet}`} />
+            {(() => {
+              const label = wetWindowLabel(city, lang);
+              return label ? s.wetNote(label) : s.wetEven;
+            })()}
           </p>
         </div>
       </section>

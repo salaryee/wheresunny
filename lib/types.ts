@@ -4,6 +4,7 @@ export interface WeekCell {
   w: number;
   score: number;
   rain: number; // expected rainy days in the 7-day week
+  mm: number; // expected rain total of the week (WMO PRCP normal, smoothed)
   rainProb: number; // probability a given day is rainy
   tmax: number;
   tmin: number;
@@ -42,6 +43,7 @@ export interface WeekRow {
   slug: string;
   score: number;
   rain: number;
+  mm: number;
   tmax: number;
   tmin: number;
   rh: number;

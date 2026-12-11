@@ -48,6 +48,7 @@ export function weekRows(cities: City[], w: number): WeekRow[] {
       slug: c.slug,
       score: k.score,
       rain: k.rain,
+      mm: k.mm,
       tmax: k.tmax,
       tmin: k.tmin,
       rh: k.rh,

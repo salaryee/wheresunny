@@ -18,6 +18,8 @@ export type ExploreMonth = {
   tone: Tone | "cold";
   /** rainy days in a 7-day week, averaged over the month */
   rain: number;
+  /** rain total of a week (mm), averaged over the month */
+  mm: number;
   /** daytime high of the month */
   hi: number;
   /** the clearest week inside that month — where a card links in month mode */
@@ -45,11 +47,12 @@ export function exploreItems(): ExploreItem[] {
   return CITIES.map((city) => {
     const months: ExploreMonth[] = Array.from({ length: 12 }, (_, m) => {
       const o = monthOutlook(city, m);
-      if (!o) return { tone: "mixed" as Tone, rain: 0, hi: 0, week: 1 };
-      const tone: Tone | "cold" = o.tmax <= 5 ? "cold" : gradeOf(o.rain, o.tmax).tone;
+      if (!o) return { tone: "mixed" as Tone, rain: 0, mm: 0, hi: 0, week: 1 };
+      const tone: Tone | "cold" = o.tmax <= 5 ? "cold" : gradeOf(o.rain, o.mm, o.tmax).tone;
       return {
         tone,
         rain: Math.round(o.rain * 10) / 10,
+        mm: Math.round(o.mm),
         hi: Math.round(o.tmax),
         week: clearestWeekInMonth(city, m),
       };
@@ -67,7 +70,7 @@ export function exploreItems(): ExploreItem[] {
       region: city.region,
       bestStart: city.best[0][0],
       bestEnd: city.best[0][1],
-      bestTone: peak.tmax <= 5 ? "cold" : gradeOf(peak.rain, peak.tmax).tone,
+      bestTone: peak.tmax <= 5 ? "cold" : gradeOf(peak.rain, peak.mm, peak.tmax).tone,
       months,
     };
   });

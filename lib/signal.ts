@@ -1,5 +1,6 @@
 import type { City, WeekCell } from "./types";
 import { kstMonth, monthIndex } from "./format";
+import { gradeOf } from "./comfort";
 
 /**
  * The home board answers one question in one second: "is next month a good time
@@ -11,6 +12,7 @@ export type SignalKey = "ideal" | "fine" | "rain" | "cold";
 
 export type MonthOutlook = {
   rain: number; // rainy days in a 7-day week
+  mm: number; // rain total of a week (mm)
   tmax: number;
   tmin: number;
   score: number;
@@ -29,20 +31,28 @@ export function monthOutlook(city: City, month: number): MonthOutlook | null {
   const cells = city.weeks.filter((_, i) => monthIndex(i + 1, REF_YEAR) === month);
   if (!cells.length) return null;
   const avg = (pick: (c: WeekCell) => number) => cells.reduce((sum, c) => sum + pick(c), 0) / cells.length;
-  return { rain: avg((c) => c.rain), tmax: avg((c) => c.tmax), tmin: avg((c) => c.tmin), score: avg((c) => c.score) };
+  return {
+    rain: avg((c) => c.rain),
+    mm: avg((c) => c.mm),
+    tmax: avg((c) => c.tmax),
+    tmin: avg((c) => c.tmin),
+    score: avg((c) => c.score),
+  };
 }
 
 /**
  * Four states, in the order a traveller weighs them:
  *  · cold first — a freezing month is the one fact that changes the packing list,
  *    and a snowy week should not be sold as "rainy"
- *  · then rain, because a wet week ruins plans whatever the temperature
+ *  · then the same two-axis sky grade the city page draws, so a row that says
+ *    "비 잦아 피하세요" is a row whose month grades 🌧️
  *  · then the weather-fit score decides between "go" and "fine"
  */
 export function signalFor(o: MonthOutlook): SignalKey {
   if (o.tmax <= 10) return "cold";
-  if (o.rain >= 3.5) return "rain";
-  if (o.score >= 78) return "ideal";
+  const tone = gradeOf(o.rain, o.mm, o.tmax).tone;
+  if (tone === "wet") return "rain";
+  if (tone === "ideal" || (tone === "clear" && o.score >= 78)) return "ideal";
   return "fine";
 }
 

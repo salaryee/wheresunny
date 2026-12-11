@@ -33,6 +33,13 @@ export default function About() {
             month correction measured at neighbouring normals stations, applied to NASA.
           </li>
           <li>
+            <b>How much falls — the same station's WMO precipitation normal (PRCP):</b> the month's total precipitation
+            is divided by the month's days and summed over the week, then smoothed with the same 3-week kernel as the
+            rainy-day axis. Both axes come from the same station and period, so they cannot describe two different
+            climates; the 37 far-station cities take the same region × month correction on both axes (Mumbai keeps a
+            monsoon, not a desert station's 250 mm a year).
+          </li>
+          <li>
             <b>Week-to-week shape, temperature and humidity — NASA POWER:</b> <code className="text-[12px]">T2M_MAX</code>,{" "}
             <code className="text-[12px]">T2M_MIN</code>, <code className="text-[12px]">PRECTOTCORR</code>,{" "}
             <code className="text-[12px]">RH2M</code> daily values for 10 complete years (2016–2025), 246 destinations.
@@ -51,9 +58,11 @@ export default function About() {
             never decimals.
           </li>
           <li>
-            <b>The four grades read the sky:</b> a week is graded by how many of its 7 days are likely rainy — up to 1
-            ☀️ Ideal, up to 2 🌤️ Mostly clear, up to 3.5 ⛅ Mixed skies, more 🌧️ Rainy. A week whose high is 36°C+ or
-            under 5°C is capped at 🌤️, so an extreme week is never sold as the clearest sky.
+            <b>The four grades read two axes — how often it rains and how much falls:</b> ☀️ Ideal is 1 rainy day or
+            fewer <i>and</i> 20 mm or less in the week; 🌤️ Mostly clear is 2 days or fewer and 40 mm or less. 🌧️ Rainy is
+            rain almost daily (4.5+ days) <i>or</i> a few days that bring a lot (2+ days and days × mm ≥ 90); anything
+            else is ⛅ Mixed. A week whose high is 36°C+ or under 5°C is capped at 🌤️, so an extreme week is never sold
+            as the clearest sky.
           </li>
           <li>
             <b>Weather fit (out of 100):</b> 60% dryness + 27% temperature comfort (best around 23.5°C, falls away

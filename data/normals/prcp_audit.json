@@ -1,0 +1,13 @@
+{
+ "source": "/workspace/work/ws-model-v6/out/cities.json",
+ "prcp": "WMO Climatological Standard Normals 1991–2020 (PRCP, monthly mm), via NOAA NCEI",
+ "cities": 246,
+ "dp10AboveDp01Corrected": [
+  {
+   "slug": "belgrade",
+   "month": 1,
+   "dp10": 12.0,
+   "dp01": 8.0
+  }
+ ]
+}

@@ -33,7 +33,7 @@ export function generateMetadata({
       plan.peak.rain,
       "ko"
     )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, 쾌적도 ${plan.peak.score}점 (${
-      gradeOf(plan.peak.rain, plan.peak.tmax).ko
+      gradeOf(plan.peak.rain, plan.peak.mm, plan.peak.tmax).ko
     }). 가장 맑은 때, 덜 붐비는 때, 피해야 할 우기를 52주 색깔 표로 한눈에.`;
     return {
       title,
@@ -60,7 +60,7 @@ export function generateMetadata({
   const description = `${city.ko}(${city.countryKo}) ${label}: ${rainSentence(
     k.rain,
     "ko"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${gradeOf(k.rain, k.tmax).ko}). WMO 평년값·NASA 10년 주간 평균.`;
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${gradeOf(k.rain, k.mm, k.tmax).ko}). WMO 평년값·NASA 10년 주간 평균.`;
   return {
     title,
     description,

@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { MONTHS_EN, MONTHS_KO, kstMonth, monthIndex, monthsFrom, weekOfMonth } from "@/lib/format";
-import { BAND_BG, BAND_INK, BAND_LEGEND, gradeOf } from "@/lib/comfort";
+import { BAND_BG, BAND_LEGEND, gradeOf } from "@/lib/comfort";
 import { seasonFor, seasonDotClass } from "@/lib/seasons";
 import { WeatherGlyph } from "./WeatherGlyph";
 import type { City, Lang } from "@/lib/types";
@@ -43,7 +43,7 @@ export function YearGrid({
   for (let w = 1; w <= 52; w++) {
     const m = monthIndex(w, year);
     const col = weekOfMonth(w, year);
-    const band = gradeOf(city.weeks[w - 1].rain, city.weeks[w - 1].tmax);
+    const band = gradeOf(city.weeks[w - 1].rain, city.weeks[w - 1].mm, city.weeks[w - 1].tmax);
     cells.set(`${m}-${col}`, { w, tone: band.tone, label: lang === "ko" ? band.ko : band.en });
   }
   const ordered = monthsFrom(kstMonth());
@@ -59,11 +59,11 @@ export function YearGrid({
             className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#475569]"
           >
             <i
-              className={`grid place-items-center rounded-[4px] ${BAND_BG[l.tone]} ${BAND_INK[l.tone]} ${
+              className={`grid place-items-center rounded-[4px] ${BAND_BG[l.tone]} ${
                 large ? "h-[18px] w-[18px]" : "h-[16px] w-[16px]"
               }`}
             >
-              <WeatherGlyph tone={l.tone} size={large ? 15 : 14} variant="ink" />
+              <WeatherGlyph tone={l.tone} size={large ? 15 : 14} />
             </i>
             {lang === "ko" ? l.ko : l.en}
           </span>
@@ -119,11 +119,11 @@ export function YearGrid({
                       holidayWeeks?.has(cell.w) ? (lang === "ko" ? " · 내 나라 공휴일" : " · your holiday") : ""
                     }`}
                     aria-current={on ? "true" : undefined}
-                    className={`relative grid place-items-center ${BAND_BG[cell.tone]} ${BAND_INK[cell.tone]} ${
+                    className={`relative grid place-items-center ${BAND_BG[cell.tone]} ${
                       large ? "h-[34px] rounded-[9px]" : "h-[26px] rounded-[7px]"
                     } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
                   >
-                    <WeatherGlyph tone={cell.tone} size={large ? 18 : 15} variant="ink" />
+                    <WeatherGlyph tone={cell.tone} size={large ? 19 : 16} />
                     {holidayWeeks?.has(cell.w) ? (
                       <i
                         aria-hidden="true"

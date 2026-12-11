@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 import { Sheet } from "./Sheet";
-import { BAND_BG, BAND_INK, BAND_LEGEND, gradeOf } from "@/lib/comfort";
+import { BAND_BG, BAND_LEGEND, gradeOf } from "@/lib/comfort";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { kstMonth, monthIndex, monthsFrom, weekLabel, weekOfMonth, weekRangeShort } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -47,7 +47,7 @@ export function WeekSheet({
 
   const cellOf = (w: number) => (cells && cells[w - 1]) || null;
   const selected = cellOf(value);
-  const selectedBand = selected ? gradeOf(selected.rain, selected.tmax) : null;
+  const selectedBand = selected ? gradeOf(selected.rain, selected.mm, selected.tmax) : null;
 
   return (
     <Sheet open={open} onClose={onClose} title={s.home.pickWeek} subtitle={s.home.pickWeekSub}>
@@ -55,8 +55,8 @@ export function WeekSheet({
       <div className="mb-[10px] flex flex-wrap items-center gap-x-2.5 gap-y-[6px]">
         {BAND_LEGEND.map((l) => (
           <span key={l.tone} className="inline-flex items-center gap-[5px] text-[12px] font-semibold text-[#475569]">
-            <i className={`grid h-[17px] w-[17px] place-items-center rounded-[4px] ${BAND_BG[l.tone]} ${BAND_INK[l.tone]}`}>
-              <WeatherGlyph tone={l.tone} size={14} variant="ink" />
+            <i className={`grid h-[17px] w-[17px] place-items-center rounded-[4px] ${BAND_BG[l.tone]}`}>
+              <WeatherGlyph tone={l.tone} size={14} />
             </i>
             {lang === "ko" ? l.ko : l.en}
           </span>
@@ -70,7 +70,7 @@ export function WeekSheet({
         </b>
         {selectedBand ? (
           <span className="inline-flex shrink-0 items-center gap-[5px] text-[12.5px] font-bold text-[#334155]">
-            <i className={`inline-block h-[10px] w-[10px] rounded-[3px] ${BAND_BG[selectedBand.tone]}`} />
+            <WeatherGlyph tone={selectedBand.tone} size={16} />
             {lang === "ko" ? selectedBand.ko : selectedBand.en}
           </span>
         ) : null}
@@ -98,7 +98,7 @@ export function WeekSheet({
               const w = cellWeek.get(`${m}-${col}`);
               if (!w) return <span key={col} aria-hidden="true" />;
               const cell = cellOf(w);
-              const band = cell ? gradeOf(cell.rain, cell.tmax) : null;
+              const band = cell ? gradeOf(cell.rain, cell.mm, cell.tmax) : null;
               const on = w === value;
               return (
                 <button
@@ -120,10 +120,15 @@ export function WeekSheet({
                     <span className="absolute inset-0 grid place-items-center text-[12px] font-extrabold leading-none text-[#0F1728]">
                       {lang === "ko" ? `${col}주` : col}
                     </span>
-                  ) : w === current ? (
+                  ) : band ? (
+                    <span className="pointer-events-none absolute inset-0 grid place-items-center">
+                      <WeatherGlyph tone={band.tone} size={15} />
+                    </span>
+                  ) : null}
+                  {!on && w === current ? (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute left-1/2 top-1/2 h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(15,23,40,.55)]"
+                      className="pointer-events-none absolute bottom-[2px] left-1/2 h-[5px] w-[5px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(15,23,40,.55)]"
                     />
                   ) : null}
                 </button>

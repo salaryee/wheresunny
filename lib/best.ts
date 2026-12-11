@@ -1,5 +1,6 @@
 import type { Badge, City } from "./types";
 import { sunnyDays } from "./format";
+import { gradeRank } from "./comfort";
 
 /** A two-week travel window (two consecutive weeks, wrapping 52 → 1). */
 export type Win = {
@@ -7,6 +8,7 @@ export type Win = {
   b: number;
   score: number;
   rain: number;
+  mm: number;
   tmax: number;
   tmin: number;
   rh: number;
@@ -22,6 +24,7 @@ function wstat(city: City, a: number, b: number): Win {
     b,
     score: Math.round((ka.score + kb.score) / 2),
     rain: (ka.rain + kb.rain) / 2,
+    mm: (ka.mm + kb.mm) / 2,
     tmax: (ka.tmax + kb.tmax) / 2,
     tmin: (ka.tmin + kb.tmin) / 2,
     rh: (ka.rh + kb.rh) / 2,
@@ -49,9 +52,14 @@ export function bestPlan(city: City): { peak: Win; alt: Win; wet: Win } {
   const windows: Win[] = [];
   for (let a = 1; a <= 52; a++) windows.push(wstat(city, a, a === 52 ? 1 : a + 1));
 
-  // the wettest stretch, read off the same rain numbers the 52-week grid draws
+  // the wettest stretch, read off the same two-axis grade the 52-week grid draws
   const byScore = [...windows].sort((x, y) => x.score - y.score || y.rain - x.rain);
-  const wet = [...windows].sort((x, y) => y.rain - x.rain || x.score - y.score)[0];
+  const wet = [...windows].sort(
+    (x, y) =>
+      gradeRank(x.rain, x.mm, x.tmax) - gradeRank(y.rain, y.mm, y.tmax) ||
+      y.mm - x.mm ||
+      y.rain - x.rain
+  )[0];
 
   // the alternative: a Clear & Shoulder window before/after the peak
   const shoulder = windows
@@ -74,6 +82,7 @@ export type BetterWeek = {
   dir: "before" | "after";
   score: number;
   rain: number;
+  mm: number;
   tmax: number;
   tmin: number;
   scoreDiff: number;
@@ -81,6 +90,7 @@ export type BetterWeek = {
 
 export function betterWeek(city: City, w: number): BetterWeek | null {
   const cur = city.weeks[w - 1];
+  const curRank = gradeRank(cur.rain, cur.mm, cur.tmax);
   let best: BetterWeek | null = null;
   for (let d = 1; d <= 4; d++) {
     for (const dir of ["before", "after"] as const) {
@@ -88,10 +98,12 @@ export function betterWeek(city: City, w: number): BetterWeek | null {
       const k = city.weeks[n - 1];
       const scoreDiff = k.score - cur.score;
       if (scoreDiff < 2) continue;
-      if (k.rain > cur.rain + 0.4) continue;
+      // never nudge into a week the grid grades wetter, whatever its comfort score
+      if (gradeRank(k.rain, k.mm, k.tmax) < curRank) continue;
+      if (k.rain > cur.rain + 0.4 && k.mm > cur.mm + 10) continue;
       const rank = scoreDiff * 2 - k.rain;
       if (!best || rank > best.scoreDiff * 2 - best.rain) {
-        best = { w: n, dir, score: k.score, rain: k.rain, tmax: k.tmax, tmin: k.tmin, scoreDiff };
+        best = { w: n, dir, score: k.score, rain: k.rain, mm: k.mm, tmax: k.tmax, tmin: k.tmin, scoreDiff };
       }
     }
   }

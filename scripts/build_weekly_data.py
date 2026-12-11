@@ -13,6 +13,11 @@ notes/wheresunny-model-backtest-2026-12-11.md — it beat the raw mean in 225 of
                         NASA over-counts rainy days by a median 39%.
   * rainy days        = rain probability x 7  ("how many of your 7 days will
                         likely be rained out")
+  * rain mm           = the week's rain total from the same station's monthly
+                        PRCP normal, smoothed with the same 3-week kernel. The
+                        v6 grade reads this second axis too, so a week of three
+                        dull days is not sold as clear as a week of three
+                        downpours.
   * tmax / tmin / rh  = 10-year mean of the daily maximum / minimum / humidity
   * Clear Score       = 0-100 blend of dryness, temperature comfort, humidity
   * Clear & Shoulder  = a clear week sitting on the edge of a dry season
@@ -46,10 +51,14 @@ from climate_normals import (  # noqa: E402
     load_days,
     load_normals,
     monthly_precip,
+    nasa_monthly_precip,
     nasa_share,
+    precip_factors,
     regional_factors,
+    target_precip,
     target_shares,
     threshold_for,
+    week_mm_curve,
     week_series,
 )
 
@@ -82,8 +91,15 @@ def load_raw(slug: str) -> dict:
     return json.loads((RAW / f"{slug}.json").read_text())
 
 
-def city_weeks(dest: dict, days, normals: dict, factors: dict, demoted: set[str]) -> tuple[list[dict], float, dict]:
-    """52 raw weeks for one city, with the monthly rain level set by the normals."""
+def city_weeks(
+    dest: dict,
+    days,
+    normals: dict,
+    factors: dict,
+    prcp_factors_by_region: dict,
+    demoted: set[str],
+) -> tuple[list[dict], float, dict]:
+    """52 raw weeks for one city, with both rain levels set by the normals."""
     raw = load_raw(dest["slug"])
     elev = raw.get("geometry", {}).get("coordinates", [None, None, None])[2]
     nasa = nasa_share(days)
@@ -91,12 +107,25 @@ def city_weeks(dest: dict, days, normals: dict, factors: dict, demoted: set[str]
     buckets = monthly_precip(days)
     thresholds = [threshold_for(buckets[m], shares[m]) for m in range(12)]
     weeks = week_series(days, thresholds)
+
+    prcp = target_precip(
+        dest["slug"],
+        nasa_monthly_precip(days, len(YEARS)),
+        normals,
+        prcp_factors_by_region,
+        dest["region"],
+        demoted,
+    )
+    for k, mm in zip(weeks, week_mm_curve(prcp)):
+        k["mm"] = mm
+
     n = normals[dest["slug"]]
     info = {
         "band": n["band"],
         "station": n["station"],
         "dist": round(n["dist_km"], 1),
         "annual": n["annual"],
+        "precipAnnual": round(sum(prcp), 1),
         "mode": mode,
     }
     return weeks, elev, info
@@ -118,6 +147,7 @@ def smooth_weeks(weeks: list[dict]) -> list[dict]:
             {
                 "w": k["w"],
                 "rainProb": a * prev["rainProb"] + b * k["rainProb"] + c * nxt["rainProb"],
+                "mm": a * prev["mm"] + b * k["mm"] + c * nxt["mm"],
                 "tmax": a * prev["tmax"] + b * k["tmax"] + c * nxt["tmax"],
                 "tmin": a * prev["tmin"] + b * k["tmin"] + c * nxt["tmin"],
                 "rh": a * prev["rh"] + b * k["rh"] + c * nxt["rh"],
@@ -137,6 +167,7 @@ def round_weeks(weeks: list[dict]) -> list[dict]:
                 "w": k["w"],
                 "score": clear_score(p, (tm + tn) / 2, hh),
                 "rain": round(p * 7, 1),
+                "mm": round(k["mm"], 1),
                 "rainProb": round(p, 3),
                 "tmax": round(tm, 1),
                 "tmin": round(tn, 1),
@@ -148,9 +179,26 @@ def round_weeks(weeks: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- seasons
+def sky_rank(rain: float, mm: float, tmax: float) -> int:
+    """3 아주 맑음 · 2 대체로 맑음 · 1 맑다 흐렸다 · 0 비 잦음 — lib/comfort.ts, same rule.
+
+    Two axes: how often it rains (rainy days) and how much falls (mm). A week is
+    clear only when both are low, and rainy when it rains almost daily *or* when a
+    few days bring a lot (days × mm ≥ 90). The 36°C / 5°C guard keeps an extreme
+    week from being sold as the clearest sky.
+    """
+    if rain <= 1.0 and mm <= 20 and not (tmax >= 36 or tmax < 5):
+        return 3
+    if rain <= 2.0 and mm <= 40:
+        return 2
+    if rain >= 4.5 or (rain >= 2.0 and rain * mm >= 90):
+        return 0
+    return 1
+
+
 def longest_dry_run(weeks: list[dict]) -> tuple[int, int]:
-    """Longest circular run of weeks with <= 2 rainy days. Returns (start index, length)."""
-    flags = [k["rain"] <= 2.0 for k in weeks]
+    """Longest circular run of clear weeks (☀️·🌤️). Returns (start index, length)."""
+    flags = [sky_rank(k["rain"], k["mm"], k["tmax"]) >= 2 for k in weeks]
     n = len(flags)
     if all(flags):
         return 0, n
@@ -198,18 +246,8 @@ def assign_badges(weeks: list[dict]) -> None:
 
 
 def grade_rank(k: dict) -> int:
-    """3 아주 맑음 · 2 대체로 맑음 · 1 맑다 흐렸다 · 0 비 잦음.
-
-    The same cut the site draws (lib/comfort.ts): rainy days per week, with a 36C / 5C
-    guard so an extreme week never counts as the clearest sky.
-    """
-    if k["rain"] <= 1.0 and not (k["tmax"] >= 36 or k["tmax"] < 5):
-        return 3
-    if k["rain"] <= 2.0:
-        return 2
-    if k["rain"] <= 3.5:
-        return 1
-    return 0
+    """The sky rank of a built week — the same rule the site draws."""
+    return sky_rank(k["rain"], k["mm"], k["tmax"])
 
 
 def best_windows(weeks: list[dict], count: int = 3) -> list[list[int]]:
@@ -269,7 +307,10 @@ def verdicts(weeks: list[dict]) -> None:
             if 1 <= ahead <= 12:
                 k["v"] = [3, ahead, 0]
                 continue
-        level = 0 if k["rain"] <= 1 else 1 if k["rain"] <= 2.5 else 2
+        # count code for the finder card: clear / mostly dry / showers / rainy, on the
+        # same sky rank the grid draws so the words never contradict the colour
+        rank = sky_rank(k["rain"], k["mm"], k["tmax"])
+        level = 0 if rank == 3 else 1 if rank == 2 else 2 if rank == 1 else 3
         k["v"] = [0, level, 0]
 
 
@@ -300,8 +341,15 @@ def week_extras(weeks: list[dict]) -> None:
         k["next"] = {"rain": nxt["rain"], "score": nxt["score"]}
 
 
-def build_city(dest: dict, days, normals: dict, factors: dict, demoted: set[str]) -> dict:
-    raw_weeks, elev, climate = city_weeks(dest, days, normals, factors, demoted)
+def build_city(
+    dest: dict,
+    days,
+    normals: dict,
+    factors: dict,
+    prcp_factors_by_region: dict,
+    demoted: set[str],
+) -> dict:
+    raw_weeks, elev, climate = city_weeks(dest, days, normals, factors, prcp_factors_by_region, demoted)
     weeks = round_weeks(smooth_weeks(raw_weeks))
     assign_badges(weeks)
     week_extras(weeks)
@@ -342,10 +390,15 @@ def main() -> None:
     demoted = implausible_stations(normals, nasa_annual)
     if demoted:
         print(f"  stations judged unusable, handled by region: {', '.join(sorted(demoted))}")
+    # the mm axis gets the same region × month correction, measured in millimetres
+    nasa_mm = {slug: nasa_monthly_precip(d, len(YEARS)) for slug, d in days_by.items()}
+    prcp_factors_by_region = precip_factors(nasa_mm, region_of, normals)
 
     cities = []
     for i, dest in enumerate(DESTINATIONS, 1):
-        cities.append(build_city(dest, days_by[dest["slug"]], normals, factors, demoted))
+        cities.append(
+            build_city(dest, days_by[dest["slug"]], normals, factors, prcp_factors_by_region, demoted)
+        )
         if i % 25 == 0:
             print(f"  built {i}/{len(DESTINATIONS)}")
 
@@ -370,7 +423,8 @@ def main() -> None:
             },
             "years": YEARS,
             "rainThresholdMm": RAIN_MM,
-            "model": "M1 · 3-week weighted smoothing 0.25/0.50/0.25",
+            "model": "v6 · days × mm two-axis grade, M1 3-week smoothing 0.25/0.50/0.25",
+            "gradeRule": "ideal R≤1 & P≤20 · clear R≤2 & P≤40 · wet R≥4.5 or (R≥2 & R*P≥90) · mixed otherwise; tmax≥36 or <5 drops ideal to clear",
             "weekDefinition": "week 1 = Jan 1-7, week 52 = Dec 24-31",
         },
         "cities": cities,
@@ -383,7 +437,7 @@ def main() -> None:
         for c in cities:
             k = c["weeks"][w - 1]
             rows.append(
-                [c["slug"], k["score"], k["rain"], k["tmax"], k["tmin"], k["rh"], k["beads"], k["badge"], k["v"]]
+                [c["slug"], k["score"], k["rain"], k["mm"], k["tmax"], k["tmin"], k["rh"], k["beads"], k["badge"], k["v"]]
             )
         (PUBLIC / f"w{w:02d}.json").write_text(json.dumps(rows, separators=(",", ":")))
 

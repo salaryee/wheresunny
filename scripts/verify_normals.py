@@ -51,18 +51,15 @@ def month_of_week(w: int) -> int:
     return (date(2027, 1, 1) + timedelta(days=7 * (w - 1))).month
 
 
-def grade(rain: float, tmax: float) -> str:
-    if rain <= 1.0 and not (tmax >= 36 or tmax < 5):
+def grade(rain: float, mm: float, tmax: float) -> str:
+    """The v6 two-axis rule (lib/comfort.ts). Kept here so both audits agree."""
+    if rain <= 1.0 and mm <= 20 and not (tmax >= 36 or tmax < 5):
         return "ideal"
-    if rain <= 2.0:
+    if rain <= 2.0 and mm <= 40:
         return "clear"
-    if rain <= 3.5:
-        return "mixed"
-    return "wet"
-
-
-def grade_of_mean(weekly_mean: float) -> str:
-    return grade(weekly_mean, 20.0)  # the temperature guard is checked separately
+    if rain >= 4.5 or (rain >= 2.0 and rain * mm >= 90):
+        return "wet"
+    return "mixed"
 
 
 def corr(a: list[float], b: list[float]) -> float:
@@ -107,8 +104,9 @@ def main() -> None:
         months = []
         for m in range(1, 13):
             built = statistics.fmean(k["rain"] for k in by_month[m])
+            built_mm = statistics.fmean(k["mm"] for k in by_month[m])
             tmax = statistics.fmean(k["tmax"] for k in by_month[m])
-            gs = [grade(k["rain"], k["tmax"]) for k in by_month[m]]
+            gs = [grade(k["rain"], k["mm"], k["tmax"]) for k in by_month[m]]
             counts = {g: gs.count(g) for g in GRADES}
             months.append(
                 {
@@ -116,6 +114,7 @@ def main() -> None:
                     "normal": n["monthly"][m - 1],
                     "target": round(targets[m - 1], 2),
                     "built": round(built, 2),
+                    "builtMm": round(built_mm, 1),
                     "err": round(built - targets[m - 1], 2),
                     "tmax": round(tmax, 1),
                     "grades": counts,
@@ -135,7 +134,7 @@ def main() -> None:
             if x["target"] >= 4.5 and clear_share > 0:
                 flags.append({"slug": slug, "kind": "wet-month-sold-clear", **x})
             majority = max(GRADES, key=lambda g: x["grades"][g])
-            if abs(x["err"]) > 0.5 and majority != grade_of_mean(x["target"]):
+            if abs(x["err"]) > 0.5 and majority != grade(x["built"], x["builtMm"], 20.0):
                 flags.append({"slug": slug, "kind": "grade-mismatch", "majority": majority, **x})
 
         # 3. shape

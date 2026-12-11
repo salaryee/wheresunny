@@ -11,8 +11,9 @@ function weeksUntil(w: number, target: number): number {
 }
 
 /**
- * The finder card line. `v` is precomputed by scripts/build_weekly_data.py:
- *   [0, 0|1|2, _]  rainy-day count (clear / mostly dry / showers)
+ * The finder card line. `v` is precomputed by scripts/build_weekly_data.py on the
+ * same two-axis sky rank the grid draws:
+ *   [0, 0|1|2|3, _] rainy-day count (clear / mostly dry / mixed / rainy)
  *   [1, pct, week] rain drops X% vs that week
  *   [2, n, _]      clear now, rain returns in n weeks
  *   [3, n, _]      dry and warm, n weeks before peak season
@@ -53,7 +54,22 @@ export function verdictSegs(v: [number, number, number] | undefined, lang: Lang,
         : [{ text: "Dry and warm — " }, { text: `${a} weeks`, bold: true }, { text: " before peak season" }],
     };
   }
-  const tail = a === 0 ? (lang === "ko" ? " — 맑은 한 주" : " — a clear week") : a === 1 ? (lang === "ko" ? " — 대체로 건조" : " — mostly dry") : lang === "ko" ? " — 소나기 가능" : " — expect showers";
+  const tail =
+    a === 0
+      ? lang === "ko"
+        ? " — 맑은 한 주"
+        : " — a clear week"
+      : a === 1
+        ? lang === "ko"
+          ? " — 대체로 건조"
+          : " — mostly dry"
+        : a === 2
+          ? lang === "ko"
+            ? " — 오락가락"
+            : " — showers on and off"
+          : lang === "ko"
+            ? " — 비 잦음"
+            : " — a rainy week";
   return {
     icon: "check",
     segs: [

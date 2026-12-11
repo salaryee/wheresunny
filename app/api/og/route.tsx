@@ -64,7 +64,7 @@ export async function GET(req: Request) {
       const name = lang === "ko" ? city.ko : city.en;
       title = name;
       big = String(k.score);
-      sub = `${gradeOf(k.rain, k.tmax)[lang]} · ${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
+      sub = `${gradeOf(k.rain, k.mm, k.tmax)[lang]} · ${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
       meta =
         lang === "ko"
           ? `${city.countryKo} · 비는 ${rainShort(k.rain, "ko")} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`

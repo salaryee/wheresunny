@@ -6,18 +6,25 @@ NASA POWER's 10-year daily series over-counts rainy days (median ×1.39 across t
 notes/wheresunny-ground-station-eval-2026-12-11.md). Its week-to-week *shape* is
 sound, so we keep the shape and fix the level from the WMO Climatological Standard
 Normals 1991–2020 (NOAA NCEI): parameter DP01, "number of days with precipitation
-≥ 1 mm", per calendar month.
+≥ 1 mm", per calendar month, and parameter PRCP, the month's precipitation total.
+The v6 model grades a week on both axes (rainy days *and* how much falls), so both
+levels are corrected here, from the same station and period.
 
 For each city × month:
 
   * tier A/B/C (nearest normals station ≤ 150 km, 211 cities)
         the month's rainy-day share is set to the normal itself,
-        f = DP01[month] / days_in_month.
+        f = DP01[month] / days_in_month, and the month's rain total to PRCP[month].
   * tier D (> 150 km, 35 cities — Vietnam, Indonesia, India, Peru, Mexico …)
         no representative station exists, so NASA keeps its level and is scaled by
-        the region × month median of (normal share / NASA share) measured at the
-        region's own normals stations. This removes the warm-season over-count
-        without pretending a station 800 km away speaks for the city.
+        the region × month median of (normal share / NASA share) for the day axis,
+        and by the region × month median of (normal PRCP / NASA PRCP) for the mm
+        axis — the same region × month correction applied to both axes, measured at
+        the region's own normals stations. (The day-axis multiplier is a ratio of
+        rainy-day shares and is meaningless for millimetres: applied to PRCP it
+        would leave Mumbai at 60 mm in the monsoon while its weeks read five rainy
+        days.) This removes the warm-season over-count without pretending a station
+        800 km away speaks for the city.
 
 The share is turned into a rain threshold on the city's own daily series (the
 quantile whose exceedance share equals f), so the days that count as rainy are the
@@ -42,7 +49,14 @@ DAYS_IN_MONTH = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 RAIN_MM = 1.0
 NORMALS_PATH = Path(__file__).resolve().parent.parent / "data" / "normals" / "station_normals_246.json"
 
-NORMALS_SOURCE = "WMO Climatological Standard Normals 1991–2020 (DP01, days ≥1 mm), via NOAA NCEI"
+NORMALS_SOURCE = (
+    "WMO Climatological Standard Normals 1991–2020 (DP01, days ≥1 mm · PRCP, monthly mm), via NOAA NCEI"
+)
+
+# the mm axis is scaled only inside this band, so a month NASA nearly dries out
+# (denominator a few tenths of a millimetre) cannot produce a wild multiplier
+PRCP_FACTOR_RANGE = (0.4, 2.5)
+PRCP_FACTOR_MIN_MM = 5.0
 
 
 @dataclass(frozen=True)
@@ -69,9 +83,16 @@ def load_normals(path: Path = NORMALS_PATH) -> dict:
         # sum may sit up to a day away from it; anything larger is a broken row.
         if abs(sum(vals) - v["annual"]) > 1.2:
             raise ValueError(f"{slug}: monthly sum {sum(vals)} != annual {v['annual']}")
+        precip = v.get("precip_mm")
+        if not precip or len(precip) != 12:
+            raise ValueError(f"{slug}: expected 12 monthly PRCP normals — run scripts/merge_prcp_normals.py")
+        if any((x is None) or not (-0.01 <= float(x) <= 1200.0) for x in precip):
+            raise ValueError(f"{slug}: bad monthly PRCP {precip}")
         clean[slug] = {
             "monthly": [float(x) for x in vals],
             "annual": float(v["annual"]),
+            "precip": [float(x) for x in precip],
+            "precip_annual": float(sum(precip)),
             "band": v["band"],
             "station": v["station"],
             "station_id": v["station_id"],
@@ -184,11 +205,91 @@ def target_shares(
     demoted: set[str] | None = None,
 ) -> tuple[list[float], str]:
     n = normals[slug]
-    if nearest_station(n["band"]) and not (demoted and slug in demoted):
+    if not regional_mode(slug, normals, demoted):
         shares = [min(1.0, n["monthly"][m] / DAYS_IN_MONTH[m]) for m in range(12)]
         return shares, "station"
     shares = [min(1.0, nasa[m] * factors[(region, m)]) for m in range(12)]
     return shares, "regional"
+
+
+def regional_mode(slug: str, normals: dict, demoted: set[str] | None = None) -> bool:
+    """True when the city's station is too far away (or its row is broken) to speak for it.
+
+    Both axes follow this one switch, so rainy days and millimetres for the same
+    city can never come from two different climates.
+    """
+    return (not nearest_station(normals[slug]["band"])) or bool(demoted and slug in demoted)
+
+
+def nasa_monthly_precip(days: list[Day], n_years: int) -> list[float]:
+    """NASA's mean monthly precipitation total (mm) over the `n_years` years."""
+    sums = [0.0] * 12
+    for d in days:
+        sums[d.month] += d.precip
+    return [x / max(1, n_years) for x in sums]
+
+
+def precip_factors(nasa_mm_by_city: dict[str, list[float]], region_of: dict[str, str], normals: dict) -> dict:
+    """region × month median of (normal PRCP / NASA PRCP), at the region's own stations.
+
+    Same construction as `regional_factors` for the day axis: measured only where a
+    real normals station sits within 150 km, so the correction describes the region's
+    climate rather than one distant station's.
+    """
+    buckets: dict[tuple[str, int], list[float]] = {}
+    for slug, nasa in nasa_mm_by_city.items():
+        n = normals.get(slug)
+        if not n or not nearest_station(n["band"]):
+            continue
+        region = region_of[slug]
+        for m in range(12):
+            if nasa[m] >= PRCP_FACTOR_MIN_MM:
+                buckets.setdefault((region, m), []).append(n["precip"][m] / nasa[m])
+    lo, hi = PRCP_FACTOR_RANGE
+    pooled = [min(hi, max(lo, v)) for rows in buckets.values() for v in rows]
+    global_med = statistics.median(pooled) if pooled else 1.0
+    factors: dict[tuple[str, int], float] = {}
+    for key, rows in buckets.items():
+        med = statistics.median(rows) if len(rows) >= 3 else global_med
+        factors[key] = min(hi, max(lo, med))
+    for slug, region in region_of.items():
+        for m in range(12):
+            factors.setdefault((region, m), global_med)
+    return factors
+
+
+def target_precip(
+    slug: str,
+    nasa: list[float],
+    normals: dict,
+    factors: dict,
+    region: str,
+    demoted: set[str] | None = None,
+) -> list[float]:
+    """The month's rain total (mm) the city should show on the mm axis."""
+    if not regional_mode(slug, normals, demoted):
+        return list(normals[slug]["precip"])
+    return [max(0.0, nasa[m] * factors[(region, m)]) for m in range(12)]
+
+
+def week_mm_curve(precip: list[float], year: int = 2026) -> list[float]:
+    """P_w for the 52 weeks: Σ over the week's days of PRCP[month] / days_in_month.
+
+    Same 1/1–1/7 … 12/24–12/31 bins as the rainy-day axis, and normalised to a
+    7-day week (week 52 holds 8 days), so both axes describe the same seven days.
+    """
+    out = []
+    for w in range(1, 53):
+        start = date(year, 1, 1) + timedelta(days=7 * (w - 1))
+        end = min(start + timedelta(days=6), date(year, 12, 31))
+        n = (end - start).days + 1
+        total = 0.0
+        d = start
+        while d <= end:
+            total += precip[d.month - 1] / DAYS_IN_MONTH[d.month - 1]
+            d += timedelta(days=1)
+        out.append(total * 7.0 / n)
+    return out
 
 
 def threshold_for(values: list[float], share: float) -> float:

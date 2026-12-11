@@ -1,7 +1,7 @@
 import { CITIES } from "./data";
 import { monthIndex } from "./format";
 import { monthOutlook, roundTemp } from "./signal";
-import type { Tone } from "./comfort";
+import { gradeOf, gradeRank, type Tone } from "./comfort";
 import type { City, Lang } from "./types";
 
 /**
@@ -33,6 +33,8 @@ export type BoardRow = {
   tone: Tone | "cold";
   /** rainy days in a 7-day week, averaged over the month */
   rain: number;
+  /** rain total of a week (mm), averaged over the month */
+  mm: number;
   /** daytime high of the month */
   hi: number;
   /** the clearest week inside that month — where the row links */
@@ -322,9 +324,8 @@ for (const [slug, fame] of POPULAR) {
 const REF_YEAR = 2027;
 
 /** sky rank first (the site's grade), then weather fit, then the drier week */
-function weekRank(rain: number, score: number): [number, number, number] {
-  const grade = rain <= 1.0 ? 3 : rain <= 2.0 ? 2 : rain <= 3.5 ? 1 : 0;
-  return [grade, score, -rain];
+function weekRank(rain: number, mm: number, tmax: number, score: number): [number, number, number] {
+  return [gradeRank(rain, mm, tmax), score, -rain];
 }
 
 /** the clearest week whose start falls in `month` — the row's one-tap destination */
@@ -334,7 +335,7 @@ export function clearestWeekInMonth(city: City, month: number): number {
   for (let w = 1; w <= 52; w++) {
     if (monthIndex(w, REF_YEAR) !== month) continue;
     const k = city.weeks[w - 1];
-    const rank = weekRank(k.rain, k.score);
+    const rank = weekRank(k.rain, k.mm, k.tmax, k.score);
     if (rank[0] > best[0] || (rank[0] === best[0] && rank[1] > best[1]) || (rank[0] === best[0] && rank[1] === best[1] && rank[2] > best[2])) {
       best = rank;
       week = w;
@@ -398,13 +399,13 @@ export function regionBoard(lang: Lang, month: number): BoardTab[] {
       if (rows.length >= tab.take) break;
       const o = monthOutlook(city, month);
       if (!o) continue;
-      const tone: Tone | "cold" =
-        o.tmax <= 5 ? "cold" : o.rain <= 1.0 ? "ideal" : o.rain <= 2.0 ? "clear" : o.rain <= 3.5 ? "mixed" : "wet";
+      const tone: Tone | "cold" = o.tmax <= 5 ? "cold" : gradeOf(o.rain, o.mm, o.tmax).tone;
       rows.push({
         slug: city.slug,
         badge: demandOf(city, month, lang),
         tone,
         rain: Math.round(o.rain * 10) / 10,
+        mm: Math.round(o.mm),
         hi: roundTemp(o.tmax),
         week: clearestWeekInMonth(city, month),
       });

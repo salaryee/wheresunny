@@ -176,9 +176,9 @@ export function CompareClient({
                 {ka.score}
                 <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(ka.rain, ka.tmax)}`}>
-                <WeatherGlyph tone={gradeOf(ka.rain, ka.tmax).tone} size={17} />
-                {lang === "ko" ? gradeOf(ka.rain, ka.tmax).ko : gradeOf(ka.rain, ka.tmax).en}
+              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(ka.rain, ka.mm, ka.tmax)}`}>
+                <WeatherGlyph tone={gradeOf(ka.rain, ka.mm, ka.tmax).tone} size={17} />
+                {lang === "ko" ? gradeOf(ka.rain, ka.mm, ka.tmax).ko : gradeOf(ka.rain, ka.mm, ka.tmax).en}
               </div>
             </div>
             <div className="border-l border-line-soft text-center">
@@ -186,9 +186,9 @@ export function CompareClient({
                 {kb.score}
                 <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(kb.rain, kb.tmax)}`}>
-                <WeatherGlyph tone={gradeOf(kb.rain, kb.tmax).tone} size={17} />
-                {lang === "ko" ? gradeOf(kb.rain, kb.tmax).ko : gradeOf(kb.rain, kb.tmax).en}
+              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(kb.rain, kb.mm, kb.tmax)}`}>
+                <WeatherGlyph tone={gradeOf(kb.rain, kb.mm, kb.tmax).tone} size={17} />
+                {lang === "ko" ? gradeOf(kb.rain, kb.mm, kb.tmax).ko : gradeOf(kb.rain, kb.mm, kb.tmax).en}
               </div>
             </div>
           </div>
@@ -197,11 +197,11 @@ export function CompareClient({
             <div className="micro">{s.compare.rainyRow}</div>
             <div className="text-center">
               <RainDots cell={ka} />
-              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(ka.rain, lang)}</div>
+              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(ka.rain, lang)} · {Math.round(ka.mm)}mm</div>
             </div>
             <div className="border-l border-line-soft text-center">
               <RainDots cell={kb} />
-              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(kb.rain, lang)}</div>
+              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(kb.rain, lang)} · {Math.round(kb.mm)}mm</div>
             </div>
           </div>
 

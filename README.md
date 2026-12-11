@@ -16,14 +16,17 @@ a tap lands on that city's clearest week in that month. City pages show the whol
 any two cities can be compared week-for-week.
 
 - **52 weekly bins per destination** (week 1 = Jan 1–7 … week 52 = Dec 24–31), each averaged over 10 years (~70 samples).
-- **Rainy days, not millimetres** — “7일 중 비 오는 날 0.6일”: the month's share of days with ≥1 mm rain, set by the
-  WMO 1991–2020 normal, × 7. NASA alone over-counts rainy days by a median 39%, so its daily series supplies the
-  week-to-week shape and the normals supply the level (`scripts/climate_normals.py`).
+- **Two rain axes — days and millimetres** — “7일 중 비 오는 날 0.6일” and “주 94mm”. The month's share of days with
+  ≥1 mm rain (`DP01`) and its precipitation total (`PRCP`) both come from the same WMO 1991–2020 normals station,
+  × 7 for the week. NASA alone over-counts rainy days by a median 39%, so its daily series supplies the week-to-week
+  shape and the normals supply both levels (`scripts/climate_normals.py`).
 - **Weather fit (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort, shown as a plain state
   first (☀️ 아주 맑음 / 🌤️ 대체로 맑음 / ⛅ 맑다 흐렸다 / 🌧️ 비 잦음) and the score second. Rainy days read as
   everyday language ("7일 중 하루 정도"), never "0.6일".
-- **Grade by the sky, not the thermometer** — the 4 grades cut on rainy days per week (≤1 / ≤2 / ≤3.5 / more),
-  with a guard so a 36 °C+ or freezing week is never sold as ☀️ 아주 맑음.
+- **Grade by the sky, not the thermometer** — the 4 grades read both rain axes: ☀️ ≤1 day and ≤20 mm, 🌤️ ≤2 days
+  and ≤40 mm, 🌧️ ≥4.5 days or (≥2 days and days × mm ≥ 90), ⛅ otherwise, with a guard so a 36 °C+ or freezing week
+  is never sold as ☀️ 아주 맑음. The same rule is mirrored in the build script (`sky_rank`), so the precomputed
+  windows, the explorer order and every sentence follow the colour.
 - **Clearest 2 weeks** — the peak window is ranked by the new grade first (the weaker of its two weeks),
   with the weather-fit score breaking ties, so the answer matches the colours in the grid.
 - **M1 model** — the 52-week curve is smoothed with a 3-week weighted kernel [0.25, 0.50, 0.25], which read
@@ -72,14 +75,15 @@ only that week's slice (`public/data/w43.json`, ≈25 KB / ≈6 KB gzipped).
 ## Data pipeline
 
 ```
-WMO 1991–2020 climate normals (DP01, via NOAA NCEI)   data/normals/station_normals_246.json
+WMO 1991–2020 climate normals (DP01 + PRCP, via NOAA NCEI)   data/normals/station_normals_246.json
 NASA POWER daily point API
   └─ scripts/fetch_nasa_power.py   → data/raw/<slug>.json   (cached, resumable, 429-aware)
        └─ scripts/build_weekly_data.py → data/weekly.json      (build-time dataset)
-            ├─ scripts/climate_normals.py  monthly level from the normals,
+            ├─ scripts/climate_normals.py  both monthly levels from the normals,
             │                              NASA quantile threshold per city × month
             └─ public/data/w01..w52.json (per-week slices) · public/data/cities.json (picker index)
-scripts/verify_normals.py → 246-city audit (level, grade, season shape) + notes/ report
+scripts/verify_model_v6.py → 246 × 52-week audit of the two-axis grade (rule, level, copy)
+scripts/verify_normals.py  → 246-city audit (rainy-day level, grade mix, season shape) + notes/ report
 scripts/fetch_holidays.py → public/data/holidays/{CC}.json  (Nager.Date, built once a year)
 ```
 
@@ -93,20 +97,24 @@ npm run data:fetch && npm run data:build       # same, via npm
 
 **Sources:** NASA POWER `https://power.larc.nasa.gov/api/temporal/daily/point` with `T2M_MAX`, `T2M_MIN`,
 `PRECTOTCORR`, `RH2M` for **2016–2025** (10 complete years), one request per destination; and the **WMO
-Climatological Standard Normals 1991–2020** (parameter DP01, days ≥1 mm) distributed by NOAA NCEI.
+Climatological Standard Normals 1991–2020** (parameters DP01, days ≥1 mm, and PRCP, monthly mm) distributed by
+NOAA NCEI.
 `data/raw/` is git-ignored — it is fully reproducible from the API.
 
 **Method notes**
 
 - Week bins are fixed 7-day windows from Jan 1, so a “week” is comparable across years and cities.
 - A day counts as rainy at **≥1.0 mm** of precipitation. For each city × month the threshold on the city's own
-  daily series is chosen so the rainy-day share equals the WMO normal (`DP01 / days in month`). 209 cities use a
-  station ≤150 km away; 37 use the region × month median (normal / NASA) measured at neighbouring stations,
-  applied to NASA — the >150 km tier plus two stations whose published rows are broken (Larnaca, Athalassa).
+  daily series is chosen so the rainy-day share equals the WMO normal (`DP01 / days in month`), and the week's mm
+  is the month's `PRCP` divided by the month's days and summed over the week, smoothed with the same kernel. 209
+  cities use a station ≤150 km away; 37 use the same region × month correction on **both** axes (normal/NASA for
+  days, normal PRCP/NASA PRCP for mm), applied to NASA — the >150 km tier plus two stations whose published rows are
+  broken (Larnaca, Athalassa). Using one multiplier for both axes would leave Mumbai at 60 mm in the monsoon while
+  its weeks read five rainy days.
 - Temperature comfort peaks at 23.5 °C and falls off smoothly toward cold and heat; humidity is penalised
   above 55 % RH.
-- The dry window is the longest circular run of weeks with ≤2 rainy days; its first and last three weeks are
-  “Clear & Shoulder”, the interior is “Peak season”.
+- The dry window is the longest circular run of ☀️/🌤️ weeks (≤2 rainy days and ≤40 mm); its first and last three
+  weeks are “Clear & Shoulder”, the interior is “Peak season”.
 - NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km) and a normals station usually sits a few km from the city:
   neighbouring resorts can share a cell. This is regional weather, not a hyper-local forecast, and it deliberately
   carries no air-quality or crowd data.

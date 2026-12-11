@@ -2,6 +2,7 @@ import type { City, Lang } from "./types";
 import type { SignalKey } from "./signal";
 import { MONTHS_EN, MONTHS_KO, monthIndex, weekLabel, weekOfMonth, weekRangeShort, weekStart } from "./format";
 import { rainShort } from "./rain";
+import { gradeOf, gradeRank, type Tone } from "./comfort";
 
 /* ------------------------------------------------------------------ Korean particles */
 
@@ -127,16 +128,22 @@ export function spanVerdict(a: number, lang: Lang, year: number): string {
 
 /* ------------------------------------------------------------------ the year, in one sentence */
 
-type MonthStat = { m: number; rain: number; n: number };
+type MonthStat = { m: number; rain: number; mm: number; n: number };
 
 function monthStats(city: City, year: number): MonthStat[] {
-  const out: MonthStat[] = Array.from({ length: 12 }, (_, m) => ({ m, rain: 0, n: 0 }));
+  const out: MonthStat[] = Array.from({ length: 12 }, (_, m) => ({ m, rain: 0, mm: 0, n: 0 }));
   for (let w = 1; w <= 52; w++) {
     const m = monthIndex(w, year);
     out[m].rain += city.weeks[w - 1].rain;
+    out[m].mm += city.weeks[w - 1].mm;
     out[m].n += 1;
   }
-  return out.map((x) => ({ ...x, rain: x.n ? x.rain / x.n : 0 }));
+  return out.map((x) => ({ ...x, rain: x.n ? x.rain / x.n : 0, mm: x.n ? x.mm / x.n : 0 }));
+}
+
+/** the month's sky rank on the same two-axis rule as the grid */
+function monthRank(x: MonthStat): number {
+  return gradeRank(x.rain, x.mm);
 }
 
 function growRun(stats: MonthStat[], start: number, ok: (x: MonthStat) => boolean): number[] {
@@ -169,16 +176,25 @@ function runLabel(run: number[], lang: Lang): string {
 
 /**
  * "12월~2월이 가장 맑고, 5월~10월은 비가 잦아요."
- * Built from the same weekly rain numbers the grid draws, so the sentence can never
- * describe a month the chart shows as wet.
+ * Built from the same weekly cells the grid draws, through the same two-axis grade,
+ * so the sentence can never describe a month the chart shows as wet as the dry one.
  */
 export function yearSummary(city: City, lang: Lang): string {
-  const year = 2027;
-  const stats = monthStats(city, year);
-  const dry = stats.reduce((a, b) => (b.rain < a.rain ? b : a), stats[0]);
-  const wet = stats.reduce((a, b) => (b.rain > a.rain ? b : a), stats[0]);
-  const dryRun = growRun(stats, dry.m, (x) => x.rain <= dry.rain + 0.8);
-  const wetRun = growRun(stats, wet.m, (x) => x.rain >= wet.rain - 0.8);
+  const stats = monthStats(city, 2027);
+  const ranks = stats.map(monthRank);
+  if (Math.max(...ranks) === Math.min(...ranks)) {
+    return lang === "ko"
+      ? `1년 내내 비가 비슷해요. 그중 맑은 때를 골라 보세요.`
+      : `Rain stays similar all year — pick the clearest stretch.`;
+  }
+  const dry = stats.reduce((a, b) =>
+    monthRank(b) > monthRank(a) || (monthRank(b) === monthRank(a) && b.rain < a.rain) ? b : a
+  );
+  const wet = stats.reduce((a, b) =>
+    monthRank(b) < monthRank(a) || (monthRank(b) === monthRank(a) && b.mm > a.mm) ? b : a
+  );
+  const dryRun = growRun(stats, dry.m, (x) => monthRank(x) >= monthRank(dry));
+  const wetRun = growRun(stats, wet.m, (x) => monthRank(x) <= monthRank(wet));
   const dryLabel = runLabel(dryRun, lang);
   const wetLabel = runLabel(wetRun, lang);
   if (dryLabel === wetLabel) {
@@ -191,11 +207,21 @@ export function yearSummary(city: City, lang: Lang): string {
     : `Least rain: ${dryLabel}. Most rain: ${wetLabel}.`;
 }
 
-/** the wettest stretch of the year, as the one label under the 52-week grid */
-export function wetWindowLabel(city: City, lang: Lang): string {
+/**
+ * The wettest stretch of the year, as the one label under the 52-week grid.
+ * `null` when the year has no wetter season (London, Amsterdam, Dublin): there the
+ * honest line is “rain is even all year”, not “the wettest month is January–December”.
+ */
+export function wetWindowLabel(city: City, lang: Lang): string | null {
   const stats = monthStats(city, 2027);
-  const wet = stats.reduce((a, b) => (b.rain > a.rain ? b : a), stats[0]);
-  return runLabel(growRun(stats, wet.m, (x) => x.rain >= wet.rain - 0.8), lang);
+  const ranks = stats.map(monthRank);
+  if (Math.max(...ranks) === Math.min(...ranks)) return null;
+  const wet = stats.reduce((a, b) =>
+    monthRank(b) < monthRank(a) || (monthRank(b) === monthRank(a) && b.mm > a.mm) ? b : a
+  );
+  const run = growRun(stats, wet.m, (x) => monthRank(x) <= monthRank(wet));
+  if (run.length >= 9) return null;
+  return runLabel(run, lang);
 }
 
 /* ------------------------------------------------------------------ copy */
@@ -203,14 +229,15 @@ export function wetWindowLabel(city: City, lang: Lang): string {
 export type Conclusion = "ideal" | "good" | "mixed" | "wet" | "dryCold" | "dryHot";
 
 /**
- * The verdict is about the trip failing, so rain decides first:
- * a dry but freezing week is "dress for the cold", not "showers on and off".
+ * The verdict is about the trip failing, so the sky decides first, with the same two
+ * axes as the grid: a 🌧️ week always reads as rain, a ⛅ week as on-and-off, and a
+ * dry but freezing week as "dress for the cold", not "showers".
  */
-export function conclusionFor(score: number, rain: number, tmax: number): Conclusion {
-  if (rain >= 3.5) return "wet";
-  if (rain >= 1.5) return "mixed";
-  if (score >= 85) return "ideal";
-  if (score >= 70) return "good";
+export function conclusionFor(score: number, rain: number, mm: number, tmax: number): Conclusion {
+  const tone = gradeOf(rain, mm, tmax).tone;
+  if (tone === "wet") return "wet";
+  if (tone === "mixed") return "mixed";
+  if (tone === "ideal" && score >= 85 && tmax >= 12 && tmax < 32) return "ideal";
   // dry but scoring low: the discomfort is temperature, not rain
   if (tmax < 12) return "dryCold";
   if (tmax >= 32) return "dryHot";
@@ -218,11 +245,14 @@ export function conclusionFor(score: number, rain: number, tmax: number): Conclu
 }
 
 /** per-week rain in the when-cards: 7일 내내 비 · rain almost daily */
-export function perWeekRain(rain: number, lang: Lang): string {
+export function perWeekRain(rain: number, lang: Lang, mm?: number): string {
   if (rain >= 6.5) return lang === "ko" ? "7일 내내 비" : "rain almost daily";
   // "Rarely a week" read as broken English under the hero — say what it means
   if (lang !== "ko" && rain < 0.35) return "barely any rain";
-  return lang === "ko" ? `주당 비 ${rainShort(rain, lang)}` : `${rainShort(rain, lang)} a week`;
+  const days = lang === "ko" ? `주당 비 ${rainShort(rain, lang)}` : `${rainShort(rain, lang)} a week`;
+  // the second axis, only where it helps: a few wet days that bring a lot read as wet
+  if (typeof mm === "number" && mm >= 15) return `${days} · ${Math.round(mm)}mm`;
+  return days;
 }
 
 /** a month's rain on a region row: "주당 비 하루 정도" · "0.7 rainy days a week" */
@@ -239,9 +269,13 @@ export function statRain(rain: number, lang: Lang): string {
   return rainShort(rain, lang);
 }
 
-export function weekSayOf(rain: number): "dry" | "some" | "wet" {
-  if (rain < 1.5) return "dry";
-  if (rain < 3.5) return "some";
+export type WeekSay = "dry" | "some" | "mixed" | "wet";
+
+/** the sentence under the 7-day strip follows the grade, not the day count */
+export function weekSayOf(tone: Tone): WeekSay {
+  if (tone === "ideal") return "dry";
+  if (tone === "clear") return "some";
+  if (tone === "mixed") return "mixed";
   return "wet";
 }
 
@@ -283,23 +317,30 @@ export const V = {
       ideal: "여행 일정 잡기 딱 좋아요",
       good: "일정 잡아도 괜찮아요",
       mixed: "비가 오락가락해요 — 일정은 여유 있게",
-      wet: "비가 잦아요 — 일정을 옮기는 게 좋아요",
+      wet: "비가 많은 주예요 — 일정을 옮기는 게 좋아요",
       dryCold: "비는 적어요 — 추위만 대비하면 괜찮아요",
       dryHot: "비는 적어요 — 더위만 피하면 괜찮아요",
     } as Record<Conclusion, string>,
     weekSay: {
       dry: "이 주는 비 걱정 없이 다닐 수 있어요",
-      some: "가끔 비가 와요 — 우산 하나면 충분해요",
-      wet: "비가 자주 와요 — 실내 일정을 섞어 두세요",
+      some: "비가 하루이틀 와요 — 우산 하나면 충분해요",
+      mixed: "비가 오락가락해요 — 일정은 여유 있게",
+      wet: "비가 많은 주예요 — 실내 일정을 섞어 두세요",
     },
-    /** one short phrase under the week switch: the week's rain, before any number */
-    weekOutlook: (rain: number) =>
-      rain < 1.5 ? "비 걱정이 거의 없어요" : rain < 3.5 ? "비가 하루이틀 와요" : "비가 잦아요",
+    /** one short phrase under the week switch: the week's sky, before any number */
+    weekOutlook: (tone: Tone) =>
+      tone === "ideal"
+        ? "비 걱정이 거의 없어요"
+        : tone === "clear"
+          ? "비가 하루이틀 와요"
+          : tone === "mixed"
+            ? "비가 오락가락해요"
+            : "비가 많아요",
     bestHeading: "언제 가면 좋을까요?",
     bestSub: "1년 중 딱 세 시기만 골랐어요",
     bestPeak: "가장 맑을 때",
     bestAlt: "덜 붐비고 맑을 때",
-    bestWet: "비 잦아 피할 때",
+    bestWet: "비가 가장 많은 때",
     bestPeakNote: (range: string) => `${range}, 2주 내내 비 걱정이 가장 적어요`,
     bestAltNote: "성수기 3주 전이라 한산하고, 날씨도 괜찮아요",
     bestWetNote: "우기라 일정 조정을 추천해요",
@@ -349,6 +390,7 @@ export const V = {
     gridTapHint: "궁금한 주간을 누르면 옷차림·연휴까지 바로 확인해요",
     gridBack: "언제 가면 좋을까?",
     wetNote: (label: string) => `비가 가장 많은 때는 ${withJosa(label, "이에요", "예요")}`,
+    wetEven: "비가 사시사철 고르게 와요 — 어느 때든 우산은 챙기세요",
   },
   en: {
     originChip: (origin: string) => `From ${origin}`,
@@ -394,15 +436,22 @@ export const V = {
     weekSay: {
       dry: "No rain to plan around this week",
       some: "A shower or two — one umbrella is enough",
-      wet: "Rain most days — mix in indoor plans",
+      mixed: "Showers on and off — keep the day loose",
+      wet: "A wet week — mix in indoor plans",
     },
-    weekOutlook: (rain: number) =>
-      rain < 1.5 ? "barely any rain" : rain < 3.5 ? "a shower or two" : "rain most days",
+    weekOutlook: (tone: Tone) =>
+      tone === "ideal"
+        ? "barely any rain"
+        : tone === "clear"
+          ? "a shower or two"
+          : tone === "mixed"
+            ? "showers on and off"
+            : "a wet week",
     bestHeading: "When should you go?",
     bestSub: "Three stretches out of the year",
     bestPeak: "Clearest 2 weeks",
     bestAlt: "Clear, less busy",
-    bestWet: "Rainy weeks",
+    bestWet: "Wettest stretch",
     bestPeakNote: (range: string) => `${range} — the least rain you'll get all year`,
     bestAltNote: "Three weeks before peak season: quieter, still clear",
     bestWetNote: "Peak rainy season — shift your dates",
@@ -452,6 +501,7 @@ export const V = {
     gridTapHint: "Tap any week to see what to pack — and whether a holiday falls in it",
     gridBack: "When to go",
     wetNote: (label: string) => `Wettest stretch: ${label}`,
+    wetEven: "Rain is even all year — bring a shell whenever you go",
   },
 } as const;
 
