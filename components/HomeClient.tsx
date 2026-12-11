@@ -160,7 +160,9 @@ export function HomeClient({
             >
               {lang === "ko" ? r.badge.ko : r.badge.en}
             </span>
-            <span className="min-w-0 truncate text-[12px] font-medium leading-[1.3] text-[#475569]">{country}</span>
+            {country && country !== cityName ? (
+              <span className="min-w-0 truncate text-[12px] font-medium leading-[1.3] text-[#475569]">{country}</span>
+            ) : null}
           </span>
         </span>
         <span className="shrink-0 text-right">

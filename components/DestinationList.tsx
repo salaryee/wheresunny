@@ -127,6 +127,8 @@ export function DestinationList({ lang, from, items }: { lang: Lang; from: strin
   }, [filtered, month, region, lang]);
 
   const card = (it: ExploreItem) => {
+    const cityName = lang === "ko" ? it.ko : it.en;
+    const country = lang === "ko" ? it.cKo : it.cEn;
     const m: ExploreMonth | null = month !== null ? it.months[month] : null;
     const tone: GlyphTone = m ? m.tone : it.bestTone;
     const label = m
@@ -141,19 +143,21 @@ export function DestinationList({ lang, from, items }: { lang: Lang; from: strin
         href={href}
         aria-label={
           m
-            ? s.explore.openMonth(lang === "ko" ? it.ko : it.en, monthLabel(month!, lang))
-            : `${lang === "ko" ? it.ko : it.en} · ${label}`
+            ? s.explore.openMonth(cityName, monthLabel(month!, lang))
+            : `${cityName} · ${label}`
         }
         className="flex min-h-[74px] flex-col justify-between rounded-[13px] border border-line bg-white px-[10px] py-[9px] no-underline shadow-[0_1px_2px_rgba(15,23,40,.03)]"
       >
         <span className="flex items-start gap-[4px]">
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[14.5px] font-bold leading-[1.25] tracking-[-0.025em] text-[#0F1728]">
-              {lang === "ko" ? it.ko : it.en}
+              {cityName}
             </span>
-            <span className="mt-[1px] block truncate text-[12px] font-semibold leading-[1.25] text-[#475569]">
-              {lang === "ko" ? it.cKo : it.cEn}
-            </span>
+            {country !== cityName ? (
+              <span className="mt-[1px] block truncate text-[12px] font-semibold leading-[1.25] text-[#475569]">
+                {country}
+              </span>
+            ) : null}
           </span>
           <span className="mt-[1px] shrink-0">
             <WeatherGlyph tone={tone} size={19} />
