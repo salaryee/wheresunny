@@ -36,9 +36,10 @@ function overlap(x: { a: number; b: number }, y: { a: number; b: number }): bool
 
 /**
  * Three answers to "when should I go?":
- *  · peak — the city's own best two-week window (precomputed at build time)
+ *  · peak — the city's own clearest two-week window (precomputed at build time)
  *  · alt  — the clearest shoulder window that does not overlap the peak
- *  · wet  — the two wettest/cloudiest weeks of the year
+ *  · wet  — the two wettest weeks of the year, on the same rainy-day scale the grid draws;
+ *           the weather fit only breaks ties (a cold dry week is no longer "the rainy week")
  */
 export function bestPlan(city: City): { peak: Win; alt: Win; wet: Win } {
   const [pa, pb] = city.best[0];
@@ -48,9 +49,9 @@ export function bestPlan(city: City): { peak: Win; alt: Win; wet: Win } {
   const windows: Win[] = [];
   for (let a = 1; a <= 52; a++) windows.push(wstat(city, a, a === 52 ? 1 : a + 1));
 
-  // the wettest stretch: lowest mean weather fit
+  // the wettest stretch, read off the same rain numbers the 52-week grid draws
   const byScore = [...windows].sort((x, y) => x.score - y.score || y.rain - x.rain);
-  const wet = byScore[0];
+  const wet = [...windows].sort((x, y) => y.rain - x.rain || x.score - y.score)[0];
 
   // the alternative: a Clear & Shoulder window before/after the peak
   const shoulder = windows
