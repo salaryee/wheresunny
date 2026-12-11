@@ -2,6 +2,7 @@
 
 import { useUnit } from "./UnitProvider";
 import { beadClass, weekStart, WEEKDAYS_EN, WEEKDAYS_KO } from "@/lib/format";
+import { tempValue } from "@/lib/origin";
 import type { Badge as BadgeType, Lang } from "@/lib/types";
 
 export function ScoreRing({ score, size = 46 }: { score: number; size?: number }) {
@@ -129,7 +130,7 @@ export function TempPair({
   light?: boolean;
 }) {
   const { unit } = useUnit();
-  const f = (c: number) => (unit === "c" ? Math.round(c) : Math.round(c * 1.8 + 32));
+  const f = (c: number) => tempValue(c, unit);
   return (
     <span className={className}>
       <span className="tnum">{f(tmax)}°</span>
@@ -142,7 +143,7 @@ export function TempPair({
 
 export function Temp({ c, className = "" }: { c: number; className?: string }) {
   const { unit } = useUnit();
-  const v = unit === "c" ? Math.round(c) : Math.round(c * 1.8 + 32);
+  const v = tempValue(c, unit);
   return (
     <span className={className}>
       {v}°{unit.toUpperCase()}

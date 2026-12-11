@@ -16,7 +16,7 @@ import { BAND_BG, gradeOf } from "@/lib/comfort";
 import { seasonDotClass, seasonFor, seasonSentence, seasonToneClass } from "@/lib/seasons";
 import type { Season } from "@/lib/seasons";
 import { rainShort } from "@/lib/rain";
-import { deltaText, outfitTransition, tempDelta } from "@/lib/origin";
+import { deltaText, outfitTransition, tempDelta, tempValue } from "@/lib/origin";
 import {
   compactDays,
   conclusionFor,
@@ -320,8 +320,8 @@ function OverviewView({
         </h2>
         <p className="relative mb-0 mt-[9px] text-[14px] font-bold leading-[1.45] tracking-[-0.02em] text-[#334155] tnum [word-break:keep-all]">
           {lang === "ko"
-            ? `낮 ${Math.round(peak.tmax)}° / 밤 ${Math.round(peak.tmin)}° · ${perWeekRain(peak.rain, lang)}`
-            : `High ${Math.round(peak.tmax)}° / Low ${Math.round(peak.tmin)}° · ${perWeekRain(peak.rain, lang)}`}
+            ? `낮 ${tempValue(peak.tmax, unit)}° / 밤 ${tempValue(peak.tmin, unit)}° · ${perWeekRain(peak.rain, lang)}`
+            : `High ${tempValue(peak.tmax, unit)}° / Low ${tempValue(peak.tmin, unit)}° · ${perWeekRain(peak.rain, lang)}`}
         </p>
       </section>
 
@@ -475,7 +475,7 @@ function WeekView({
         </span>
         <span className="mt-[3px] block text-[13px] font-semibold leading-[1.35] text-[#475569] tnum">
           {weekRangeShort(alt.w, lang, year)} · {lang === "ko" ? "비" : "rain:"} {rainShort(alt.rain, lang)} ·{" "}
-          {Math.round(alt.tmax)}° / {Math.round(alt.tmin)}°
+          {tempValue(alt.tmax, unit)}° / {tempValue(alt.tmin, unit)}°
         </span>
       </span>
       <svg className="shrink-0 text-[#64748B]" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -501,7 +501,7 @@ function WeekView({
           <div className="px-1 text-center">
             <span className="block text-[12.5px] font-semibold leading-[1.3] text-[#475569]">{s.dayNight}</span>
             <b className="mt-[5px] block whitespace-nowrap text-[19px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728] tnum">
-              {Math.round(k.tmax)}° / {Math.round(k.tmin)}°
+              {tempValue(k.tmax, unit)}° / {tempValue(k.tmin, unit)}°
             </b>
           </div>
           <div className="relative px-1 text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">

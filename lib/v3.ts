@@ -282,8 +282,8 @@ export function weekSayOf(tone: Tone): WeekSay {
 export const V = {
   ko: {
     originChip: (origin: string) => `${origin} 출발`,
-    q: "어디로 떠날까요?",
-    tagline: "10년 날씨를 보고, 비가 가장 적은 주간만 골라드려요",
+    q: "비 때문에 여행 망치기 싫다면",
+    tagline: "비 없는 주간으로 여행 일정을 잡아보세요",
     search: "도시·나라 검색 (예: 방콕, 발리, 파리)",
     searchHint: "도시 이름 일부만 쳐도 찾아드려요",
     whenQ: "언제 떠나면 가장 좋을까요?",
@@ -394,8 +394,8 @@ export const V = {
   },
   en: {
     originChip: (origin: string) => `From ${origin}`,
-    q: "Where are you heading?",
-    tagline: "Ten years of weather, so you can pick the week the rain stays away.",
+    q: "Don't let rain ruin your trip",
+    tagline: "Plan your dates around the driest weeks",
     search: "Search a city (e.g. Osaka, Bali)",
     searchHint: "Part of a name is enough — 246 places",
     whenQ: "When's the best week to go?",

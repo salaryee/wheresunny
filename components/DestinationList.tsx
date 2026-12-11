@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { MONTHS_EN, MONTHS_KO, monthIndex } from "@/lib/format";
 import { REGION_LABEL } from "@/lib/data-regions";
+import { tempValue } from "@/lib/origin";
 import { v3 } from "@/lib/v3";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { SiteHeader } from "./SiteHeader";
 import { CountryFlag } from "./CountryFlag";
+import { useUnit } from "./UnitProvider";
 import type { ExploreItem, ExploreMonth } from "@/lib/explore";
 import type { Lang } from "@/lib/types";
 
@@ -78,6 +80,7 @@ function bestWindowLabel(item: ExploreItem, lang: Lang): string {
 
 export function DestinationList({ lang, from, items }: { lang: Lang; from: string; items: ExploreItem[] }) {
   const s = v3(lang);
+  const { unit } = useUnit();
   const base = lang === "ko" ? "/ko" : "";
 
   const [q, setQ] = useState("");
@@ -133,7 +136,7 @@ export function DestinationList({ lang, from, items }: { lang: Lang; from: strin
     const m: ExploreMonth | null = month !== null ? it.months[month] : null;
     const tone: GlyphTone = m ? m.tone : it.bestTone;
     const label = m
-      ? `${lang === "ko" ? TONE_TEXT[m.tone].ko : TONE_TEXT[m.tone].en} · ${m.hi}°`
+      ? `${lang === "ko" ? TONE_TEXT[m.tone].ko : TONE_TEXT[m.tone].en} · ${tempValue(m.hi, unit)}°`
       : bestWindowLabel(it, lang);
     const href = m
       ? `${base}/city/${it.slug}?w=${m.week}&from=${from}`
