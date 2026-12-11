@@ -37,3 +37,19 @@ export function comfortToneClass(score: number): string {
   if (tone === "wet") return "text-[#3F6C93]";
   return "text-[#5A6678]";
 }
+
+/** the four grade colours, shared by the year grid and the week picker */
+export const BAND_BG: Record<ComfortBand["tone"], string> = {
+  ideal: "bg-[#F2A33A]",
+  clear: "bg-[#F8CE8C]",
+  mixed: "bg-[#DFE8F2]",
+  wet: "bg-[#9BB7D2]",
+};
+
+/** legend rows in the same order the eye scans them: clearest first */
+export const BAND_LEGEND: { tone: ComfortBand["tone"]; ko: string; en: string }[] = [
+  { tone: "ideal", ko: "아주 맑음", en: "Ideal" },
+  { tone: "clear", ko: "대체로 맑음", en: "Mostly clear" },
+  { tone: "mixed", ko: "맑다 흐렸다", en: "Mixed" },
+  { tone: "wet", ko: "비 잦음", en: "Rainy" },
+];

@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/SiteHeader";
 export const metadata = {
   title: "Privacy Policy",
   description:
@@ -9,19 +10,7 @@ export default function Privacy() {
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-14">
-        <header className="flex h-14 items-center">
-          <a href="/" className="flex items-center gap-[7px] text-ink no-underline">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.5" fill="#F7A11A" />
-              <g stroke="#F7A11A" strokeWidth="2.1" strokeLinecap="round">
-                <path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
-              </g>
-            </svg>
-            <span className="text-[16.5px] font-[780] tracking-[-0.035em]">
-              Where<em className="not-italic text-[#E8900C]">Sunny</em>
-            </span>
-          </a>
-        </header>
+        <SiteHeader lang="en" />
 
         <h1 className="mt-4 text-[28px] font-[770] leading-[1.15] tracking-[-0.038em]">Privacy Policy</h1>
         <p className="mt-2 text-[13px] font-semibold text-[#475569]">Effective December 11, 2026</p>
@@ -101,8 +90,8 @@ export default function Privacy() {
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">8. Contact</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
           Questions about privacy or the data:{" "}
-          <a href="mailto:contact@wheresunny.app" className="text-sky underline underline-offset-2">
-            contact@wheresunny.app
+          <a href="mailto:todayoung2022@gmail.com" className="text-sky underline underline-offset-2">
+            todayoung2022@gmail.com
           </a>
           .
         </p>

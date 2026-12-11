@@ -29,6 +29,19 @@ export function monthIndex(w: number, year: number): number {
   return weekStart(w, year).getUTCMonth();
 }
 
+/**
+ * The month it is right now in Korea (0–11).
+ * The week picker and the year grid start here, so December sits at the top in December.
+ */
+export function kstMonth(now: Date = new Date()): number {
+  return new Date(now.getTime() + 9 * 60 * 60 * 1000).getUTCMonth();
+}
+
+/** twelve month indexes in calendar order from `start`: 11, 0, 1, … 10 */
+export function monthsFrom(start: number): number[] {
+  return Array.from({ length: 12 }, (_, i) => (start + i) % 12);
+}
+
 export function weekLabel(w: number, lang: Lang, year: number): string {
   const m = monthIndex(w, year);
   const k = weekOfMonth(w, year);

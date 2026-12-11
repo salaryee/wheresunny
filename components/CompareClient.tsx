@@ -10,7 +10,7 @@ import { WeekSheet } from "./WeekSheet";
 import { comfortState, comfortToneClass } from "@/lib/comfort";
 import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
-import { LangToggle, UnitToggle } from "./Toggles";
+import { SiteHeader } from "./SiteHeader";
 import type { City, Lang, WeekCell } from "@/lib/types";
 
 function RainDots({ cell }: { cell: WeekCell }) {
@@ -102,35 +102,34 @@ export function CompareClient({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-[26px]">
-        <header className="sticky top-0 z-30 -mx-5 flex h-[54px] items-center justify-between bg-bg/80 px-5 backdrop-blur-md">
+        <SiteHeader lang={lang} />
+
+        <div className="mt-3 flex items-start gap-[10px]">
           <Link
             href={`${lang === "ko" ? "/ko" : ""}/city/${a.slug}?w=${week}`}
             aria-label={s.city.back}
-            className="grid h-[34px] w-[34px] place-items-center rounded-full border border-line bg-white text-ink2"
+            className="mt-[3px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-ink2"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 5.5L8.5 12 15 18.5" />
             </svg>
           </Link>
-          <div className="flex items-center gap-2">
-            <UnitToggle />
-            <LangToggle lang={lang} />
+          <div className="min-w-0 flex-1">
+            <h1 className="m-0 text-[25px] font-[780] leading-[1.14] tracking-[-0.04em]">
+              {nameA} <span className="font-[500] text-[#A9B5C4]">{s.compare.vs}</span> {nameB}
+            </h1>
+            <button
+              type="button"
+              onClick={() => setWeekSheet(true)}
+              className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569]"
+            >
+              {weekName(week, lang, year)} · {lang === "ko" ? "다른 주간 보기" : "change week"}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
           </div>
-        </header>
-
-        <h1 className="m-0 mt-1 text-[25px] font-[780] leading-[1.14] tracking-[-0.04em]">
-          {nameA} <span className="font-[500] text-[#A9B5C4]">{s.compare.vs}</span> {nameB}
-        </h1>
-        <button
-          type="button"
-          onClick={() => setWeekSheet(true)}
-          className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569]"
-        >
-          {weekName(week, lang, year)} · {lang === "ko" ? "주간 바꾸기" : "change week"}
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
+        </div>
 
         <section className="mt-[16px] flex items-center gap-3 rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 py-3.5">
           <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-white/80">
@@ -292,6 +291,8 @@ export function CompareClient({
         year={year}
         value={week}
         current={currentWeek()}
+        scores={a.weeks.map((c) => c.score)}
+        note={lang === "ko" ? `${nameA} 날씨 기준` : `${nameA}'s weather`}
         onPick={(w) => router.push(`${base}/compare/${a.slug}-vs-${b.slug}/w${w}`)}
       />
     </div>

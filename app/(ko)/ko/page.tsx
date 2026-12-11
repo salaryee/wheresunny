@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
 import { CITIES, getCity, weekRows } from "@/lib/data";
 import { currentWeek, weekYear } from "@/lib/format";
-import { resolveOriginSlug } from "@/lib/origin";
+import { POPULAR, resolveOriginSlug, seriesOf } from "@/lib/origin";
 
 export const metadata: Metadata = {
   title: "가장 맑은 여행 주간 찾기",
@@ -62,6 +62,7 @@ export default function Page({ searchParams }: { searchParams: { w?: string; fro
       initialRows={rows}
       initialFrom={from}
       hasFrom={Boolean(searchParams.from)}
+      initialScores={seriesOf(getCity(POPULAR["ko"][0])!).score}
     />
   );
 }

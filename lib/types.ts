@@ -62,6 +62,7 @@ export interface CityMetaLite {
 
 /** 52-week series of one city (index 0 = week 1), rounded for the wire */
 export interface Series {
+  score: number[];
   tmax: number[];
   tmin: number[];
   rain: number[];

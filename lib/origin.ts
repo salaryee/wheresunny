@@ -54,6 +54,7 @@ export function resolveOriginSlug(token: string | undefined, lang: Lang, isCity:
 
 export function seriesOf(city: City): Series {
   return {
+    score: city.weeks.map((k) => k.score),
     tmax: city.weeks.map((k) => Math.round(k.tmax * 10) / 10),
     tmin: city.weeks.map((k) => Math.round(k.tmin * 10) / 10),
     rain: city.weeks.map((k) => Math.round(k.rain * 10) / 10),

@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { weekLabel, weekRangeShort, weekYear } from "@/lib/format";
 import { POPULAR } from "@/lib/origin";
 import { rainShort } from "@/lib/rain";
 import { comfortBand } from "@/lib/comfort";
 import { v3, weekName } from "@/lib/v3";
-import { Brand } from "./Brand";
-import { LangToggle, UnitToggle } from "./Toggles";
+import { SiteHeader } from "./SiteHeader";
 import { useUnit } from "./UnitProvider";
 import { SearchOverlay, type CityMeta, type SearchIntent } from "./SearchOverlay";
 import { OriginSheet } from "./OriginSheet";
@@ -47,6 +46,7 @@ export function HomeClient({
   initialRows,
   initialFrom,
   hasFrom,
+  initialScores,
 }: {
   lang: Lang;
   year: number;
@@ -56,6 +56,8 @@ export function HomeClient({
   initialRows: WeekRow[];
   initialFrom: string;
   hasFrom: boolean;
+  /** the default destination's 52 scores, so the week grid is coloured on the first tap */
+  initialScores: number[] | null;
 }) {
   const s = v3(lang);
   const router = useRouter();
@@ -74,6 +76,8 @@ export function HomeClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [search, setSearch] = useState<SearchIntent | null>(null);
   const [from, setFrom] = useState(initialFrom);
+  const [destScores, setDestScores] = useState<number[] | null>(initialScores);
+  const scoredFor = useRef<string | null>(POPULAR[lang][0]);
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const rows = rowsByWeek[week];
@@ -81,6 +85,28 @@ export function HomeClient({
   const originName = originMeta ? (lang === "ko" ? originMeta.ko : originMeta.en) : from;
   const destMeta = bySlug.get(dest) ?? cityIndex[0];
   const destName = destMeta ? (lang === "ko" ? destMeta.ko : destMeta.en) : dest;
+
+  const destRow = rows?.find((r) => r.slug === dest) ?? null;
+
+  // the week grid wears the destination's own colours: fetch its year once per city
+  useEffect(() => {
+    if (scoredFor.current === dest) return;
+    let alive = true;
+    setDestScores(null);
+    fetch(`/api/series/${dest}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { series?: { score?: number[] } } | null) => {
+        if (!alive) return;
+        scoredFor.current = dest;
+        setDestScores(d?.series?.score ?? null);
+      })
+      .catch(() => {
+        /* keep the plain grid */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [dest]);
 
   useEffect(() => {
     if (hasFrom) return;
@@ -180,13 +206,7 @@ export function HomeClient({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-[30px]">
-        <header className="sticky top-0 z-30 -mx-5 flex h-14 items-center justify-between gap-[10px] bg-bg/80 px-5 backdrop-blur-md">
-          <Brand lang={lang} />
-          <div className="flex items-center gap-[10px]">
-            <UnitToggle />
-            <LangToggle lang={lang} />
-          </div>
-        </header>
+        <SiteHeader lang={lang} />
 
         {/* one question, one button */}
         <section className="pt-1">
@@ -278,12 +298,15 @@ export function HomeClient({
               {s.unset}
             </button>
           </div>
-          <p className="mb-0 mt-[9px] px-0.5 text-[13px] font-semibold text-[#475569]">
+          <p className="mb-0 mt-[9px] px-0.5 text-[13px] font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">
             {unset
               ? lang === "ko"
-                ? "가장 맑은 2주를 대신 골라드려요"
-                : "We'll pick the clearest two weeks"
-              : s.weekHint(weekRangeShort(week, lang, year))}
+                ? "가장 맑은 주간을 대신 골라드려요"
+                : "We'll pick the clearest weeks for you"
+              : s.weekHint(
+                  weekRangeShort(week, lang, year),
+                  destRow ? s.weekOutlook(destRow.rain) : lang === "ko" ? "날씨를 보는 중" : "checking the weather"
+                )}
           </p>
 
           <button
@@ -423,6 +446,7 @@ export function HomeClient({
         year={year}
         value={week}
         current={currentWeek}
+        scores={destScores}
         onPick={(w) => {
           setWeek(w);
           setUnset(false);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "About WhereSunny",
@@ -11,19 +12,7 @@ export default function About() {
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-14">
-        <header className="flex h-[54px] items-center">
-          <a href="/" className="flex items-center gap-[7px] text-ink no-underline">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.5" fill="#F7A11A" />
-              <g stroke="#F7A11A" strokeWidth="2.1" strokeLinecap="round">
-                <path d="M12 2.4v2.3M12 19.3v2.3M2.4 12h2.3M19.3 12h2.3M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
-              </g>
-            </svg>
-            <span className="text-[16.5px] font-[780] tracking-[-0.035em]">
-              Where<em className="not-italic text-[#E8900C]">Sunny</em>
-            </span>
-          </a>
-        </header>
+        <SiteHeader lang="en" />
 
         <h1 className="mt-4 text-[28px] font-[770] leading-[1.15] tracking-[-0.038em]">Weekly weather, not monthly averages</h1>
         <p className="mt-3 text-[13.5px] leading-[1.6] text-ink2">
@@ -78,8 +67,8 @@ export default function About() {
         </h2>
         <p className="mt-2 text-[13px] leading-[1.65] text-ink2">
           Questions about the service, a data correction, or partnership:{" "}
-          <a href="mailto:contact@wheresunny.app" className="font-semibold text-sky underline underline-offset-2">
-            contact@wheresunny.app
+          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            todayoung2022@gmail.com
           </a>
           . We usually reply within 2–3 days.
         </p>

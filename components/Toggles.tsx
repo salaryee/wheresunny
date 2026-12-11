@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useUnit } from "./UnitProvider";
 import type { Lang } from "@/lib/types";
 
@@ -26,26 +25,33 @@ export function UnitToggle() {
   );
 }
 
+/**
+ * EN / KO switch. The destination path comes from the pathname and any query
+ * (week, departure city) is carried over at click time, so this works on pages
+ * that are rendered before a request — including the static about and privacy pages.
+ */
 export function LangToggle({ lang }: { lang: Lang }) {
   const pathname = usePathname() || "/";
-  const params = useSearchParams();
-  const qs = params?.toString();
+  const router = useRouter();
   const isKo = pathname.startsWith("/ko");
-  const target = isKo
-    ? pathname.replace(/^\/ko/, "") || "/"
-    : `/ko${pathname === "/" ? "" : pathname}`;
-  const href = qs ? `${target}?${qs}` : target;
+  const target = isKo ? pathname.replace(/^\/ko/, "") || "/" : `/ko${pathname === "/" ? "" : pathname}`;
+
   return (
-    <Link
-      href={href}
+    <a
+      href={target}
       hrefLang={isKo ? "en" : "ko"}
-      prefetch={false}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const qs = window.location.search;
+        router.push(qs ? `${target}${qs}` : target);
+      }}
       className="flex items-center gap-[3px] text-[12.5px] font-[650] tracking-[-0.01em] text-ink2"
     >
       {lang === "ko" ? "EN" : "KO"}
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="opacity-55" aria-hidden="true">
         <path d="M6 9.5l6 6 6-6" />
       </svg>
-    </Link>
+    </a>
   );
 }

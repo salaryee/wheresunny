@@ -1,10 +1,17 @@
 "use client";
 
+import { Fragment } from "react";
 import { Sheet } from "./Sheet";
-import { monthIndex, weekLabel, weekRangeShort, weekOfMonth } from "@/lib/format";
+import { BAND_BG, BAND_LEGEND, comfortBand } from "@/lib/comfort";
+import { kstMonth, monthIndex, monthsFrom, weekLabel, weekOfMonth, weekRangeShort } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 
+/**
+ * The week picker: the whole year as a 12-month × 5-week colour grid, starting at
+ * the month it is now, with the destination's own grade colours already in the cells.
+ * A clear week is an orange square you can tap without reading anything.
+ */
 export function WeekSheet({
   open,
   onClose,
@@ -13,6 +20,8 @@ export function WeekSheet({
   value,
   onPick,
   current,
+  scores,
+  note,
 }: {
   open: boolean;
   onClose: () => void;
@@ -21,60 +30,112 @@ export function WeekSheet({
   value: number;
   onPick: (w: number) => void;
   current: number;
+  /** 52 weather-fit scores of the destination (index 0 = week 1); null while loading */
+  scores?: number[] | null;
+  /** optional line under the grid — used on the compare page to name whose weather is shown */
+  note?: string;
 }) {
   const s = t(lang);
-  const months: { m: number; weeks: number[] }[] = [];
+  const startMonth = kstMonth();
+  const months = monthsFrom(startMonth);
+
+  const cellWeek = new Map<string, number>();
   for (let w = 1; w <= 52; w++) {
-    const m = monthIndex(w, year);
-    const last = months[months.length - 1];
-    if (last && last.m === m) last.weeks.push(w);
-    else months.push({ m, weeks: [w] });
+    cellWeek.set(`${monthIndex(w, year)}-${weekOfMonth(w, year)}`, w);
   }
+
+  const scoreOf = (w: number) => (scores && typeof scores[w - 1] === "number" ? scores[w - 1] : null);
+  const selectedBand = scoreOf(value) !== null ? comfortBand(scoreOf(value)!) : null;
 
   return (
     <Sheet open={open} onClose={onClose} title={s.home.pickWeek} subtitle={s.home.pickWeekSub}>
-      <button
-        type="button"
-        onClick={() => {
-          onPick(current);
-          onClose();
-        }}
-        className="mb-4 w-full rounded-xl border border-line bg-[#F7F9FC] py-[10px] text-[13px] font-[680] text-sky"
-      >
-        {s.home.thisWeek} · {weekLabel(current, lang, year)}
-      </button>
-      <div className="space-y-4 pb-4">
-        {months.map(({ m, weeks }) => (
-          <div key={m} className="flex gap-3">
-            <div className="w-9 shrink-0 pt-[9px] text-[12px] font-bold text-muted">
-              {s.monthShort[m]}
-            </div>
-            <div className="grid flex-1 grid-cols-2 gap-[6px]">
-              {weeks.map((w) => {
-                const on = w === value;
-                return (
-                  <button
-                    key={w}
-                    type="button"
-                    onClick={() => {
-                      onPick(w);
-                      onClose();
-                    }}
-                    className={`rounded-xl border px-[10px] py-[7px] text-left transition-colors ${
-                      on ? "border-sky bg-[#EAF2FE]" : "border-line bg-white hover:bg-[#FAFBFD]"
-                    }`}
-                  >
-                    <span className={`block text-[13px] font-[680] tracking-[-0.01em] ${on ? "text-sky" : "text-ink2"}`}>
-                      {lang === "ko" ? `${weekOfMonth(w, year)}주` : `Week ${weekOfMonth(w, year)}`}
-                    </span>
-                    <span className="block truncate text-[12px] font-medium text-muted">{weekRangeShort(w, lang, year)}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+      {/* the colour key comes first, so the grid below reads immediately */}
+      <div className="mb-[10px] flex flex-wrap items-center gap-x-3 gap-y-[6px]">
+        {BAND_LEGEND.map((l) => (
+          <span key={l.tone} className="inline-flex items-center gap-[5px] text-[12px] font-semibold text-[#475569]">
+            <i className={`inline-block h-[11px] w-[11px] rounded-[3.5px] ${BAND_BG[l.tone]}`} />
+            {lang === "ko" ? l.ko : l.en}
+          </span>
         ))}
       </div>
+
+      {/* the week in hand, in plain words */}
+      <div className="mb-[10px] flex items-center justify-between gap-2 rounded-[14px] border border-line bg-[#F7F9FC] px-[13px] py-[9px]">
+        <b className="min-w-0 truncate text-[15px] font-extrabold tracking-[-0.03em] text-[#0F1728] tnum">
+          {weekLabel(value, lang, year)} · {weekRangeShort(value, lang, year)}
+        </b>
+        {selectedBand ? (
+          <span className="inline-flex shrink-0 items-center gap-[5px] text-[12.5px] font-bold text-[#334155]">
+            <i className={`inline-block h-[10px] w-[10px] rounded-[3px] ${BAND_BG[selectedBand.tone]}`} />
+            {lang === "ko" ? selectedBand.ko : selectedBand.en}
+          </span>
+        ) : null}
+      </div>
+
+      <div
+        className="grid items-center gap-[4px]"
+        style={{ gridTemplateColumns: "34px repeat(5, minmax(0, 1fr))" }}
+        role="grid"
+        aria-label={lang === "ko" ? "1년 주간 날씨 고르기" : "Pick a week of the year"}
+      >
+        <span aria-hidden="true" />
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span key={n} className="pb-[2px] text-center text-[12px] font-semibold leading-none text-[#475569]">
+            {lang === "ko" ? `${n}주` : `wk ${n}`}
+          </span>
+        ))}
+
+        {months.map((m) => (
+          <Fragment key={m}>
+            <span className="text-[12.5px] font-bold leading-none text-[#334155] whitespace-nowrap">
+              {s.monthShort[m]}
+            </span>
+            {[1, 2, 3, 4, 5].map((col) => {
+              const w = cellWeek.get(`${m}-${col}`);
+              if (!w) return <span key={col} aria-hidden="true" />;
+              const sc = scoreOf(w);
+              const band = sc !== null ? comfortBand(sc) : null;
+              const on = w === value;
+              return (
+                <button
+                  key={col}
+                  type="button"
+                  onClick={() => {
+                    onPick(w);
+                    onClose();
+                  }}
+                  aria-label={`${weekLabel(w, lang, year)} · ${
+                    band ? (lang === "ko" ? band.ko : band.en) : ""
+                  }`}
+                  aria-current={on ? "true" : undefined}
+                  className={`relative h-[32px] rounded-[8px] transition-transform active:scale-95 ${
+                    band ? BAND_BG[band.tone] : "animate-pulse bg-[#EDF1F7]"
+                  } ${on ? "outline outline-[2.5px] outline-offset-[2px] outline-[#0F1728]" : ""}`}
+                >
+                  {on ? (
+                    <span className="absolute inset-0 grid place-items-center text-[12px] font-extrabold leading-none text-[#0F1728]">
+                      {lang === "ko" ? `${col}주` : col}
+                    </span>
+                  ) : w === current ? (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-1/2 top-1/2 h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(15,23,40,.55)]"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </Fragment>
+        ))}
+      </div>
+
+      <p className="mb-0 mt-[11px] text-[12px] font-semibold leading-[1.5] text-[#475569]">
+        {lang === "ko"
+          ? "주간을 누르면 그 주 날씨로 바로 바뀌어요"
+          : "Tap a week to see its weather"}
+        {note ? ` · ${note}` : ""}
+      </p>
+      <div className="h-[6px]" aria-hidden="true" />
     </Sheet>
   );
 }

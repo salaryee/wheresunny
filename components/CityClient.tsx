@@ -27,7 +27,7 @@ import { YearGrid } from "./YearGrid";
 import { WeekSheet } from "./WeekSheet";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
-import { LangToggle, UnitToggle } from "./Toggles";
+import { SiteHeader } from "./SiteHeader";
 import { useUnit } from "./UnitProvider";
 import type { City, CityMetaLite, Lang, Series, WeekCell } from "@/lib/types";
 
@@ -123,31 +123,7 @@ export function CityClient({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-screen px-5 pb-[30px]">
-        <header className="sticky top-0 z-30 -mx-5 flex h-14 items-center justify-between bg-bg/80 px-5 backdrop-blur-md">
-          <Link
-            href={base || "/"}
-            aria-label={lang === "ko" ? "뒤로" : "Back"}
-            className="grid h-[40px] w-[40px] place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={copy}
-              aria-label={lang === "ko" ? "공유" : "Share"}
-              className="grid h-[40px] w-[40px] place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <UnitToggle />
-            <LangToggle lang={lang} />
-          </div>
-        </header>
+        <SiteHeader lang={lang} />
 
         {copied ? (
           <div className="fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-full bg-[#0F1728] px-3 py-1.5 text-[12px] font-semibold text-white shadow-lg">
@@ -155,17 +131,39 @@ export function CityClient({
           </div>
         ) : null}
 
-        <div className="mt-2.5">
-          <h1 className="m-0 text-[31px] font-extrabold leading-[1.12] tracking-[-0.05em]">{cityName}</h1>
+        {/* the back arrow rides next to the title, so the logo above never moves */}
+        <div className="mt-3 flex items-start gap-[10px]">
+          <Link
+            href={base || "/"}
+            aria-label={lang === "ko" ? "뒤로" : "Back"}
+            className="mt-[4px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <div className="min-w-0 flex-1">
+            <h1 className="m-0 text-[30px] font-extrabold leading-[1.12] tracking-[-0.05em] [word-break:keep-all]">{cityName}</h1>
+            <button
+              type="button"
+              onClick={() => setOriginSheet(true)}
+              className="mt-1.5 inline-flex items-center gap-1 text-[13.5px] font-semibold tracking-[-0.015em] text-[#475569]"
+            >
+              {country} · {lang === "ko" ? `${originName}에서 출발` : `from ${originName}`}
+              {mode === "best" ? ` · ${s.datesYet}` : ""}
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
           <button
             type="button"
-            onClick={() => setOriginSheet(true)}
-            className="mt-1.5 inline-flex items-center gap-1 text-[13.5px] font-semibold tracking-[-0.015em] text-[#475569]"
+            onClick={copy}
+            aria-label={lang === "ko" ? "공유" : "Share"}
+            className="mt-[4px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
           >
-            {country} · {lang === "ko" ? `${originName}에서 출발` : `from ${originName}`}
-            {mode === "best" ? ` · ${s.datesYet}` : ""}
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         </div>
@@ -229,6 +227,7 @@ export function CityClient({
           year={year}
           value={week}
           current={currentWeek}
+          scores={city.weeks.map((c) => c.score)}
           onPick={changeWeek}
         />
       ) : null}
@@ -419,6 +418,7 @@ function WeekView({
           <button
             type="button"
             onClick={onOpenWeekSheet}
+            aria-label={`${s.yearPick} · ${weekName(week, lang, year)}`}
             className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold text-[#475569]"
           >
             {s.yearNow(weekName(week, lang, year))}

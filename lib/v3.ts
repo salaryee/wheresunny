@@ -172,8 +172,8 @@ export function yearSummary(city: City, lang: Lang): string {
   const wetLabel = runLabel(wetRun, lang);
   if (dryLabel === wetLabel) {
     return lang === "ko"
-      ? `1년 내내 비가 비슷해요. 52주 중 맑은 주를 골라 보세요.`
-      : `Rain stays similar all year — pick the clearest week in the 52-week grid.`;
+      ? `1년 내내 비가 비슷해요. 그중 맑은 때를 골라 보세요.`
+      : `Rain stays similar all year — pick the clearest stretch.`;
   }
   return lang === "ko"
     ? `비가 가장 적은 때는 ${dryLabel}, 가장 잦은 때는 ${withJosa(wetLabel, "이에요", "예요")}.`
@@ -223,13 +223,13 @@ export function weekSayOf(rain: number): "dry" | "some" | "wet" {
 export const V = {
   ko: {
     originChip: (origin: string) => `${origin} 출발`,
-    q: "어디로 가시나요?",
+    q: "어디로 떠날까요?",
     search: "도시나 나라를 검색해 보세요",
-    whenQ: "언제 가나요?",
+    whenQ: "언제 떠나면 가장 좋을까요?",
     unset: "아직 못 정했어요",
-    weekHint: (range: string) => `${range} · 10년 평균`,
+    weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
     ctaWeek: (city: string) => `${city} 날씨 보기`,
-    ctaBest: (city: string) => `${city} 최적 시기 보기`,
+    ctaBest: (city: string) => `${city} 가장 맑은 때 보기`,
     listH: (label: string) => `${label}에 맑은 곳`,
     listSub: "비가 적고 맑은 순서예요",
     seeAll: (n: number) => `${n}곳 모두 보기`,
@@ -249,9 +249,9 @@ export const V = {
     betterMoveWetSmall: (label: string) => `${label}로 옮기면 비가 조금 줄어요`,
     betterMoveMixed: (label: string) => `${label}로 옮기면 일정이 편해요`,
     betterClear: (label: string) => `${label}가 조금 더 맑아요`,
-    yearTitle: "52주 한눈에 보기",
-    yearNow: (label: string) => `보시는 주: ${label}`,
-    yearPick: "주간 바꾸기",
+    yearTitle: "언제 떠나면 가장 맑을까요?",
+    yearNow: (label: string) => label,
+    yearPick: "다른 주간 고르기",
     conclusion: {
       ideal: "여행 일정 잡기 딱 좋아요",
       good: "일정 잡아도 괜찮아요",
@@ -265,8 +265,11 @@ export const V = {
       some: "가끔 비가 와요 — 우산 하나면 충분해요",
       wet: "비가 자주 와요 — 실내 일정을 섞어 두세요",
     },
+    /** one short phrase under the week switch: the week's rain, before any number */
+    weekOutlook: (rain: number) =>
+      rain < 1.5 ? "비 걱정이 거의 없어요" : rain < 3.5 ? "비가 하루이틀 와요" : "비가 잦아요",
     bestHeading: "언제 가면 좋을까요?",
-    bestSub: "52주를 세 가지만 골랐어요",
+    bestSub: "1년 중 딱 세 시기만 골랐어요",
     bestPeak: "가장 맑을 때",
     bestAlt: "덜 붐비고 맑을 때",
     bestWet: "비 잦아 피할 때",
@@ -274,7 +277,7 @@ export const V = {
     bestAltNote: "성수기 3주 전이라 한산하고, 날씨도 괜찮아요",
     bestWetNote: "우기라 일정 조정을 추천해요",
     bestLock: "이 2주로 일정을 잡으면 비 때문에 망칠 걱정이 가장 적어요",
-    bestNote: "‘덜 붐비고’는 요금·혼잡 실측이 아니라 성수기 3주 전이라는 위치로 본 추천이에요. 날씨는 NASA 10년 평균입니다.",
+    bestNote: "‘덜 붐비고’는 요금·혼잡 실측이 아니라 성수기 3주 전이라는 위치로 본 추천이에요.",
     perWeekRain: (rain: string) => `주당 ${rain} 비`,
     compareLink: "다른 도시와 비교",
     bestLink: "언제 가면 좋을까?",
@@ -285,13 +288,13 @@ export const V = {
   },
   en: {
     originChip: (origin: string) => `From ${origin}`,
-    q: "Where are you headed?",
+    q: "Where are you heading?",
     search: "Search a city or country",
-    whenQ: "When are you going?",
+    whenQ: "When's the best week to go?",
     unset: "No dates yet",
-    weekHint: (_range: string) => `10-year normals`,
+    weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
     ctaWeek: (city: string) => `See ${city} weather`,
-    ctaBest: (city: string) => `Best time for ${city}`,
+    ctaBest: (city: string) => `See ${city}'s clearest weeks`,
     listH: (label: string) => `Clearest places, ${label}`,
     listSub: "Driest and clearest first",
     seeAll: (n: number) => `See all ${n} places`,
@@ -311,9 +314,9 @@ export const V = {
     betterMoveWetSmall: (label: string) => `Move to ${label} for a little less rain`,
     betterMoveMixed: (label: string) => `${label} keeps plans on track`,
     betterClear: (label: string) => `${label} is a little clearer`,
-    yearTitle: "All 52 weeks",
-    yearNow: (label: string) => `Your week: ${label}`,
-    yearPick: "Change week",
+    yearTitle: "When's it clearest all year?",
+    yearNow: (label: string) => label,
+    yearPick: "Pick another week",
     conclusion: {
       ideal: "Lock in your dates",
       good: "A safe week to book",
@@ -327,8 +330,10 @@ export const V = {
       some: "A shower or two — one umbrella is enough",
       wet: "Rain most days — mix in indoor plans",
     },
+    weekOutlook: (rain: number) =>
+      rain < 1.5 ? "barely any rain" : rain < 3.5 ? "a shower or two" : "rain most days",
     bestHeading: "When should you go?",
-    bestSub: "Three windows out of 52 weeks",
+    bestSub: "Three stretches out of the year",
     bestPeak: "The clearest stretch",
     bestAlt: "Clear and less busy",
     bestWet: "The wet weeks to skip",
@@ -336,7 +341,7 @@ export const V = {
     bestAltNote: "Three weeks before peak season: quieter, still clear",
     bestWetNote: "Peak rainy season — shift your dates",
     bestLock: "Book these two weeks and weather is the last thing that ruins the trip",
-    bestNote: "“Less busy” is a position relative to peak season, not measured crowd data. Weather is the NASA 10-year average.",
+    bestNote: "“Less busy” is a position relative to peak season, not measured crowd data.",
     perWeekRain: (rain: string) => `${rain} a week`,
     compareLink: "Compare with another city",
     bestLink: "When to go",
