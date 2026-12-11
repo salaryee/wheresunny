@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Sheet } from "./Sheet";
+import { CountryFlag } from "./CountryFlag";
 import { REGIONS, REGION_LABEL } from "@/lib/data-regions";
 import { t } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
 
-type Row = { slug: string; en: string; ko: string; cEn: string; cKo: string; r: string; best: number };
+type Row = { slug: string; en: string; ko: string; cEn: string; cKo: string; cc: string; r: string; best: number };
 
 export function CityPicker({
   open,
@@ -94,8 +95,11 @@ export function CityPicker({
                     <span className="block truncate text-[15px] font-[680] tracking-[-0.02em] text-ink">
                       {lang === "ko" ? r.ko : r.en}
                     </span>
-                    <span className="block truncate text-[12.5px] font-medium text-muted">
-                      {lang === "ko" ? r.cKo : r.cEn}
+                    <span className="flex min-w-0 items-center gap-[4px]">
+                      <CountryFlag cc={r.cc} className="shrink-0 text-[12.5px] leading-none" />
+                      <span className="min-w-0 truncate text-[12.5px] font-medium text-muted">
+                        {lang === "ko" ? r.cKo : r.cEn}
+                      </span>
                     </span>
                   </span>
                 </button>

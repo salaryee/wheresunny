@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Sheet } from "./Sheet";
+import { CountryFlag } from "./CountryFlag";
 import { t } from "@/lib/i18n";
 import { COMMON_ORIGINS } from "@/lib/origin";
 import type { Lang } from "@/lib/types";
 
-type Row = { slug: string; en: string; ko: string; cEn: string; cKo: string; r: string; best: number };
+type Row = { slug: string; en: string; ko: string; cEn: string; cKo: string; cc: string; r: string; best: number };
 
 export function OriginSheet({
   open,
@@ -105,7 +106,12 @@ export function OriginSheet({
                   <span className={`block truncate text-[14px] font-[680] tracking-[-0.02em] ${on ? "text-sky" : "text-ink"}`}>
                     {lang === "ko" ? r.ko : r.en}
                   </span>
-                  <span className="block truncate text-[12.5px] font-medium text-muted">{lang === "ko" ? r.cKo : r.cEn}</span>
+                  <span className="flex min-w-0 items-center gap-[4px]">
+                    <CountryFlag cc={r.cc} className="shrink-0 text-[12.5px] leading-none" />
+                    <span className="min-w-0 truncate text-[12.5px] font-medium text-muted">
+                      {lang === "ko" ? r.cKo : r.cEn}
+                    </span>
+                  </span>
                 </span>
                 {on ? (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6FE8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

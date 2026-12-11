@@ -33,6 +33,7 @@ export function cityIndex() {
     ko: c.ko,
     cEn: c.countryEn,
     cKo: c.countryKo,
+    cc: c.cc,
     lat: c.lat,
     best: c.best[0][2],
   }));

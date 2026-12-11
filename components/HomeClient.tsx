@@ -9,6 +9,7 @@ import { BANDS, type Tone } from "@/lib/comfort";
 import { getGeo } from "@/lib/geo-client";
 import { shortCityName, v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
+import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { useUnit } from "./UnitProvider";
 import { SearchOverlay, type CityMeta, type OutlookMap } from "./SearchOverlay";
@@ -139,7 +140,7 @@ export function HomeClient({
       <Link
         key={r.slug}
         href={rowHref(r)}
-        className="flex items-center gap-[10px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
+        className="flex items-center gap-[8px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
       >
         {/* ranks 1–3 carry the warm ink, 4–10 stay quiet grey — contrast ≥4.5:1 on white for both */}
         <span
@@ -153,17 +154,26 @@ export function HomeClient({
           <span className="block truncate text-[16.5px] font-extrabold leading-[1.2] tracking-[-0.035em] text-[#0F1728]">
             {cityName}
           </span>
-          <span className="mt-[4px] flex min-w-0 items-center gap-[6px]">
+          <span className="mt-[4px] flex min-w-0 items-center gap-[4px]">
             <span
-              className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[6px] px-[4px] py-[2px] text-[12px] font-bold leading-[1.3] tracking-[-0.01em] ${
+              className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[6px] px-[3px] py-[2px] text-[12px] font-bold leading-[1.3] tracking-[-0.01em] ${
                 DEMAND_CLASS[r.badge.tone]
               }`}
             >
               {lang === "ko" ? r.badge.ko : r.badge.en}
             </span>
+            {/* The flag rides inside the country text so the line costs one glyph, not a
+                column: at 360 px "🇵🇭 Philippines" is what has to fit. It stays even when
+                the country name is hidden (Guam, Singapore), because the city name above
+                already says the country and the flag just marks it. */}
             {country && country !== cityName ? (
-              <span className="min-w-0 truncate text-[12px] font-medium leading-[1.3] text-[#475569]">{country}</span>
-            ) : null}
+              <span className="min-w-0 truncate text-[12px] font-medium leading-[1.3] tracking-[-0.02em] text-[#475569]">
+                <CountryFlag cc={c.cc} className="mr-[3px] align-[-1px] text-[12px]" />
+                {country}
+              </span>
+            ) : (
+              <CountryFlag cc={c.cc} className="shrink-0 text-[12px] leading-none" />
+            )}
           </span>
         </span>
         <span className="shrink-0 text-right">
@@ -263,7 +273,7 @@ export function HomeClient({
             })}
           </div>
 
-          <div className="mt-[12px] rounded-[20px] border border-line bg-white px-3 pb-[10px] pt-[2px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
+          <div className="mt-[12px] rounded-[20px] border border-line bg-white px-[9px] pb-[10px] pt-[2px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
             {tab.rows.map((r, i) => row(r, i + 1))}
             <p className="m-0 mt-[2px] border-t border-line-soft pb-[2px] pt-[10px] text-[12px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#5A6678]">
               {s.popularHint}

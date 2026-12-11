@@ -31,8 +31,8 @@ any two cities can be compared week-for-week.
 - **Season index** — each city carries its country's 12 monthly TourismAPI arrival indexes; the 52-week grid
   marks peak (≥110) and quiet (≤90) months and the week screen names the season of that month.
 - **Where everyone goes** — the home board for next month: 인기 · 아시아 · 유럽 · 미주 · 오세아니아 tabs, up to 10 rows
-  each. Every row is numbered 1–10 (1–3 in warm ink, the rest quiet grey) and carries city, country, the country's
-  demand badge, the month's sky grade and rainy days per week.
+  each. Every row is numbered 1–10 (1–3 in warm ink, the rest quiet grey) and carries city, country (with its flag),
+  the country's demand badge, the month's sky grade and rainy days per week.
   The candidate pool is 240 curated leisure destinations (global draw + Korean outbound demand), ordered by how
   well known each place is with the month's arrival index added as ±0.15 — fame leads, the season only reorders
   near-ties, so an off-season Paris can slip below a city at its peak while an unknown name never rises. A row shows
@@ -42,7 +42,8 @@ any two cities can be compared week-for-week.
 - **1:1 comparison** — same week, two cities, shareable URL (`/compare/chiang-mai-vs-bangkok/w43`).
 - **246-city explorer** (`/destinations`) — search by city *or* country, filter by region, and pick a travel month:
   cities are ranked by that month's sky (☀️ → 🌤️ → ⛅ → 🌧️, then fewest rainy days) with the month's icon, state and
-  daytime high on each card; with no month selected the list is grouped by region and each card carries the city's
+  daytime high on each card, and every card names its country behind its flag (`🇻🇳 Vietnam`); with no month selected
+  the list is grouped by region and each card carries the city's
   clearest 2 weeks ("1~3월 추천"). Tapping a card opens that month's clearest week.
 - **Your own long weekends** — the reader's country (from Vercel's IP headers) brings its public holidays
   (Nager.Date, built into static JSON): the 52-week grid marks holiday weeks with a dot, and the week screen says

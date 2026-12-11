@@ -6,11 +6,12 @@ import { v3 } from "@/lib/v3";
 import { tempValue } from "@/lib/origin";
 import { POPULAR } from "@/lib/origin";
 import { useUnit } from "./UnitProvider";
+import { CountryFlag } from "./CountryFlag";
 import { SignalTag } from "./Signal";
 import type { SignalKey } from "@/lib/signal";
 import type { Lang } from "@/lib/types";
 
-export type CityMeta = { slug: string; en: string; ko: string; cEn: string; cKo: string; lat: number; best: number };
+export type CityMeta = { slug: string; en: string; ko: string; cEn: string; cKo: string; cc: string; lat: number; best: number };
 
 /** next month's outlook per city: the same signal the home board shows */
 export type OutlookMap = Record<string, { k: SignalKey; hi: number; lo: number }>;
@@ -91,8 +92,11 @@ export function SearchOverlay({
           <span className="block truncate text-[16px] font-bold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
             {lang === "ko" ? c.ko : c.en}
           </span>
-          <span className="mt-[3px] block truncate text-[12.5px] font-semibold tracking-[-0.01em] text-[#475569]">
-            {lang === "ko" ? c.cKo : c.cEn}
+          <span className="mt-[3px] flex min-w-0 items-center gap-[4px]">
+            <CountryFlag cc={c.cc} className="shrink-0 text-[13px] leading-none" />
+            <span className="min-w-0 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-[#475569]">
+              {lang === "ko" ? c.cKo : c.cEn}
+            </span>
           </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-[4px]">

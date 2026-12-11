@@ -39,6 +39,7 @@ import { countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type Holi
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { SiteHeader } from "./SiteHeader";
+import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
 
@@ -168,6 +169,7 @@ export function CityClient({
               onClick={() => setOriginSheet(true)}
               className="mt-1.5 inline-flex items-center gap-1 text-[13.5px] font-semibold tracking-[-0.015em] text-[#475569]"
             >
+              <CountryFlag cc={city.cc} className="text-[13.5px] leading-none" />
               {country} · {lang === "ko" ? `${originName}에서 출발` : `from ${originName}`}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />

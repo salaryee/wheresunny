@@ -7,6 +7,7 @@ import { REGION_LABEL } from "@/lib/data-regions";
 import { v3 } from "@/lib/v3";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { SiteHeader } from "./SiteHeader";
+import { CountryFlag } from "./CountryFlag";
 import type { ExploreItem, ExploreMonth } from "@/lib/explore";
 import type { Lang } from "@/lib/types";
 
@@ -148,19 +149,24 @@ export function DestinationList({ lang, from, items }: { lang: Lang; from: strin
         }
         className="flex min-h-[74px] flex-col justify-between rounded-[13px] border border-line bg-white px-[10px] py-[9px] no-underline shadow-[0_1px_2px_rgba(15,23,40,.03)]"
       >
-        <span className="flex items-start gap-[4px]">
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[14.5px] font-bold leading-[1.25] tracking-[-0.025em] text-[#0F1728]">
-              {cityName}
-            </span>
-            {country !== cityName ? (
-              <span className="mt-[1px] block truncate text-[12px] font-semibold leading-[1.25] text-[#475569]">
-                {country}
+        <span className="block">
+          <span className="flex items-start gap-[4px]">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[14.5px] font-bold leading-[1.25] tracking-[-0.025em] text-[#0F1728]">
+                {cityName}
               </span>
-            ) : null}
+            </span>
+            <span className="mt-[1px] shrink-0">
+              <WeatherGlyph tone={tone} size={19} />
+            </span>
           </span>
-          <span className="mt-[1px] shrink-0">
-            <WeatherGlyph tone={tone} size={19} />
+          {/* the country sits under the whole card, not in the city's column, so a long
+              name like "United Arab Emirates" keeps the width the icon used to take */}
+          <span className="mt-[1px] flex min-w-0 items-center gap-[3px]">
+            <CountryFlag cc={it.cc} className="shrink-0 text-[12px] leading-none" />
+            {country !== cityName ? (
+              <span className="min-w-0 truncate text-[12px] font-semibold leading-[1.25] text-[#475569]">{country}</span>
+            ) : null}
           </span>
         </span>
         <span className="mt-[6px] block truncate text-[12px] font-semibold leading-[1.3] text-[#334155] tnum">

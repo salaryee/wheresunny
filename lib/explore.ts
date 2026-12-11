@@ -30,6 +30,8 @@ export type ExploreItem = {
   ko: string;
   cEn: string;
   cKo: string;
+  /** ISO 3166-1 alpha-2 of the city's country, for the flag next to the country name */
+  cc: string;
   region: string;
   /** the city's clearest 2 weeks of the year, 1–52 */
   bestStart: number;
@@ -61,6 +63,7 @@ export function exploreItems(): ExploreItem[] {
       ko: shortCityName(city.ko, city.countryKo, "ko"),
       cEn: city.countryEn,
       cKo: city.countryKo,
+      cc: city.cc,
       region: city.region,
       bestStart: city.best[0][0],
       bestEnd: city.best[0][1],

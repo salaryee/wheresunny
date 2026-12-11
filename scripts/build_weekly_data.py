@@ -409,6 +409,7 @@ def main() -> None:
             "ko": c["ko"],
             "cEn": c["countryEn"],
             "cKo": c["countryKo"],
+            "cc": c["cc"],
             "r": c["region"],
             "la": c["lat"],
             "lo": c["lon"],

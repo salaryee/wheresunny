@@ -12,6 +12,7 @@ import { seasonFor, seasonLabel } from "@/lib/seasons";
 import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
 import { SiteHeader } from "./SiteHeader";
+import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import type { City, Lang, WeekCell } from "@/lib/types";
 
@@ -152,6 +153,7 @@ export function CompareClient({
                 {nameA}
               </div>
               <div className="mt-0.5 text-[12px] font-[680] text-muted">
+                <CountryFlag cc={a.cc} className="mr-[3px] align-[-1px]" />
                 {lang === "ko" ? a.countryKo : a.countryEn}
               </div>
             </div>
@@ -161,6 +163,7 @@ export function CompareClient({
                 {nameB}
               </div>
               <div className="mt-0.5 text-[12px] font-[680] text-muted">
+                <CountryFlag cc={b.cc} className="mr-[3px] align-[-1px]" />
                 {lang === "ko" ? b.countryKo : b.countryEn}
               </div>
             </div>
