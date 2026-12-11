@@ -39,5 +39,17 @@ export const baseMetadata: Metadata = {
     description: DESC_EN,
     images: ["/api/og?lang=en"],
   },
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+  // Google's search favicon needs a raster icon in a 48 px multiple (it ignores SVG),
+  // so the sun ships as .ico plus 48/96/192 PNG; iOS takes the 180 px touch icon
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };

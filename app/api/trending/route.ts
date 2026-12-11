@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { homeBoard, popularSlugs } from "@/lib/home-data";
 import { trendingCities, TRENDING_REVALIDATE, TRENDING_WINDOW_DAYS } from "@/lib/trending";
 import { CITY_BY_SLUG } from "@/lib/data";
 
@@ -14,8 +13,7 @@ export const dynamic = "force-dynamic";
  * copy while it refreshes, so Neon sees one query per five minutes per region.
  */
 export async function GET() {
-  const home = homeBoard("ko");
-  const items = await trendingCities(popularSlugs(home.board));
+  const items = await trendingCities();
 
   const body = {
     ok: true,

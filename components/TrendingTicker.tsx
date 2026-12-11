@@ -14,9 +14,9 @@ import type { Lang } from "@/lib/types";
  * as something to tap. At 360–390 px the sentence takes the whole width and the tail
  * is cut with an ellipsis rather than wrapped; a second line would push the board down.
  *
- * A number only appears once it is worth reading: a city with fewer than ten views
- * says "요즘 많이 찾아보는 곳이에요" instead, and a seat taken from the popular list
- * never pretends to have a count at all.
+ * Only cities with ten views or more appear, every one of them with its number; when
+ * none qualifies the row is not drawn at all, so the search box is never followed by
+ * an empty strip.
  */
 
 export type TickerItem = {
@@ -96,13 +96,8 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  const tail = item.showCount
-    ? lang === "ko"
-      ? `최근 1달 ${views}명이 확인했어요`
-      : `${views} checked this month`
-    : lang === "ko"
-      ? "요즘 많이 찾아보는 곳이에요"
-      : "Popular this month";
+  // every seat has ten views or more, so the sentence always carries the number
+  const tail = lang === "ko" ? `최근 1달 ${views}명이 확인했어요` : `${views} checked this month`;
   const hasCountry = Boolean(country) && country !== city;
   // only the top seat gets the flame; the rest are plain numbers
   const chip = lang === "ko" ? (item.rank === 1 ? "🔥 1위" : `${item.rank}위`) : `#${item.rank}`;

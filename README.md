@@ -56,9 +56,9 @@ any two cities can be compared week-for-week.
   when the reader has not chosen one; a Korean reader landing on `/` is sent to `/ko` unless they picked EN
   (`ws-lang` cookie or `?lang=en`). Nothing is stored.
 
-- **A line that knows what people are reading** — under the search box, the ten cities opened most in the last
-  month rise one at a time every three seconds (paused on hover or focus, tap opens the city). The count only
-  appears from ten views up; a quiet city says "요즘 많이 찾는 여행지" / "Trending destination" instead.
+- **A line that knows what people are reading** — under the search box, the cities opened most in the last month
+  rise one at a time every three seconds (paused on hover or focus, tap opens the city). Only a city with ten views
+  or more earns a seat, and every seat shows its number; with no such city yet, the row is not drawn at all.
 
 ## Stack
 
@@ -80,8 +80,8 @@ The one thing that cannot be precomputed is which cities people are looking at. 
 (`wheresunny_city_views`: slug, day, count) records one row per city per day — no IP, no user agent, no
 cookie — and the home screen's ticker reads the last 30 days from it behind a 5-minute cache, so Neon sees at
 most one `SUM … GROUP BY` per five minutes per region and the transfer stays in the low megabytes a month.
-A city only shows a number once it has ten views; below that, and for seats filled from the popular board,
-the line says "요즘 많이 찾아보는 곳이에요" instead of inventing a figure.
+Only cities with ten views or more appear, each with its number; when none qualifies the ticker is left out
+entirely rather than filled with a figure it cannot stand behind.
 
 - `POST /api/track` `{ slug }` — validated against the dataset, crawlers ignored, table created on first use.
 - `GET /api/trending` — the ticker's data as JSON, cached `s-maxage=300, stale-while-revalidate=600`.

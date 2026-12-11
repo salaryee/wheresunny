@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
 import { getCity } from "@/lib/data";
-import { cityIndex, homeBoard, popularSlugs } from "@/lib/home-data";
+import { cityIndex, homeBoard } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { resolveOriginSlug } from "@/lib/origin";
 import { DESC_EN, VALUE_EN } from "@/lib/metadata";
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export default async function Page({ searchParams }: { searchParams: { from?: string } }) {
   const from = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
   const home = homeBoard("en");
-  const trending = await trendingCities(popularSlugs(home.board));
+  const trending = await trendingCities();
 
   return (
     <>
