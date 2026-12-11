@@ -63,6 +63,13 @@ export default function About() {
             can move differently; countries the index does not cover show no season.
           </li>
           <li>
+            <b>“Where everyone goes”:</b> the home shortlist is 240 representative leisure destinations chosen ahead
+            of time, not a ranking of all 246. Order is how widely known the place is, plus or minus 0.15 for that
+            month’s arrival index — so Paris in its quiet month can sit below a similar city at its peak, but an
+            unknown name never climbs above a famous one. Countries without arrivals data show “popular pick” and no
+            season claim.
+          </li>
+          <li>
             <b>Shoulder season:</b> the first and last three weeks of the year’s dry window (weeks with ≤2 rainy days)
             — still clear, but before the crowds and prices of peak season. We use it to suggest a quieter alternative
             week.

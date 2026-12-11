@@ -10,9 +10,10 @@ Live target: **https://wheresunny.app**
 ## What it does
 
 Most weather sites answer “what is October like in Lisbon?”. WhereSunny answers the question travellers
-actually have: **which week of the year should I go?** The home screen runs the search in reverse — pick a
-week and a temperature/rain preference, and it ranks every destination by how clear that exact week is.
-City pages show the whole year as a 52-week heatmap, and any two cities can be compared week-for-week.
+actually have: **which week of the year should I go?** The home screen opens with the month people are booking —
+where everyone goes that month, whether it is their busy season, and whether it rains — then search for any city;
+a tap lands on that city's clearest week in that month. City pages show the whole year as a 52-week heatmap, and
+any two cities can be compared week-for-week.
 
 - **52 weekly bins per destination** (week 1 = Jan 1–7 … week 52 = Dec 24–31), each averaged over 10 years (~70 samples).
 - **Rainy days, not millimetres** — “7일 중 비 오는 날 0.6일”: the share of days with ≥1.0 mm precipitation × 7.
@@ -27,6 +28,12 @@ City pages show the whole year as a 52-week heatmap, and any two cities can be c
   better than the raw 10-year mean in 225 of 246 cities (`notes/wheresunny-model-backtest-2026-12-11.md`).
 - **Season index** — each city carries its country's 12 monthly TourismAPI arrival indexes; the 52-week grid
   marks peak (≥110) and quiet (≤90) months and the week screen names the season of that month.
+- **Where everyone goes** — the home board for next month: 인기 · 아시아 · 유럽 · 미주 · 오세아니아 tabs, 4–6 rows each.
+  The candidate pool is 240 curated leisure destinations (global draw + Korean outbound demand), ordered by how
+  well known each place is with the month's arrival index added as ±0.15 — fame leads, the season only reorders
+  near-ties, so an off-season Paris can slip below a city at its peak while an unknown name never rises. A row shows
+  the country's demand badge (busiest month / peak / average / quiet / no cover), the month's sky grade, rainy days
+  per week and the daytime high, and opens the clearest week *inside that month*.
 - **Clear & Shoulder ✦** — the first/last three weeks of a city's dry window: clear skies *before* peak season.
 - **1:1 comparison** — same week, two cities, shareable URL (`/compare/chiang-mai-vs-bangkok/w43`).
 
@@ -82,7 +89,7 @@ npm run data:fetch && npm run data:build       # same, via npm
 
 | Route | What it is |
 |---|---|
-| `/` · `/ko` | Destination-first home: search with per-row previews, departure city, week or “not sure when yet”, then the ranked week list with temperature + rain filters |
+| `/` · `/ko` | Destination-first home: departure city and search on top, then the next month's popular board (인기 · 아시아 · 유럽 · 미주 · 오세아니아) whose rows open the clearest week of that month |
 | `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
 | `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
 | `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: score, rainy-day dots, high/low, humidity, season, copy-link |
