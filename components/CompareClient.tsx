@@ -112,7 +112,7 @@ export function CompareClient({
           </Link>
           <div className="min-w-0 flex-1">
             <h1 className="m-0 text-[25px] font-[780] leading-[1.14] tracking-[-0.04em]">
-              {nameA} <span className="font-[500] text-[#A9B5C4]">{s.compare.vs}</span> {nameB}
+              {nameA} <span className="font-[500] text-[#71818F]">{s.compare.vs}</span> {nameB}
             </h1>
             <button
               type="button"

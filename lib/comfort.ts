@@ -50,8 +50,8 @@ export function comfortLabel(lang: Lang): string {
 /** tailwind text colour for a grade */
 export function gradeToneClass(rain: number, tmax?: number): string {
   const tone = gradeOf(rain, tmax).tone;
-  if (tone === "ideal") return "text-[#B26A00]";
-  if (tone === "clear") return "text-[#0E8A63]";
+  if (tone === "ideal") return "text-[#A86000]";
+  if (tone === "clear") return "text-[#0C7C58]";
   if (tone === "wet") return "text-[#3F6C93]";
   return "text-[#5A6678]";
 }
