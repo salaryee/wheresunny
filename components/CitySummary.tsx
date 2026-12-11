@@ -19,7 +19,6 @@ export function CitySummary({ city, lang }: { city: City; lang: Lang }) {
   const ko = lang === "ko";
   const months = monthLines(city, lang);
   const faqs = cityFaq(city, lang);
-  const year = 2027;
 
   return (
     <section
@@ -67,8 +66,8 @@ export function CitySummary({ city, lang }: { city: City; lang: Lang }) {
         </ul>
         <p className="mb-3 mt-0 text-[12px] font-medium leading-[1.5] text-[#5A6678]">
           {ko
-            ? `${year}년 52주 격자의 주간 값을 달별로 평균한 값이에요. 비 오는 날은 1mm 이상 온 날 기준이에요.`
-            : `Each month is the average of the weekly cells in the ${year} grid; a rainy day means 1 mm or more.`}
+            ? `52주 격자의 주간 값을 달별로 평균한 값이에요. 비 오는 날은 1mm 이상 온 날 기준이에요.`
+            : `Each month is the average of the year's weekly cells; a rainy day means 1 mm or more.`}
         </p>
       </details>
 
