@@ -488,7 +488,9 @@ function WeekView({
 
         {season ? (
           <p className="relative mb-0 mt-3 flex items-center gap-[6px] text-[12.5px] font-bold leading-[1.35] tracking-[-0.015em]">
-            <i aria-hidden="true" className={`inline-block h-[6px] w-[6px] shrink-0 rounded-full ${seasonDotClass(season.state)}`} />
+            {season.state !== "normal" ? (
+              <i aria-hidden="true" className={`inline-block h-[6px] w-[6px] shrink-0 rounded-full ${seasonDotClass(season.state)}`} />
+            ) : null}
             <span className={seasonToneClass(season.state)}>{seasonSentence(season, lang)}</span>
           </p>
         ) : null}

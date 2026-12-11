@@ -21,6 +21,8 @@ City pages show the whole year as a 52-week heatmap, and any two cities can be c
   everyday language ("7일 중 하루 정도"), never "0.6일".
 - **Grade by the sky, not the thermometer** — the 4 grades cut on rainy days per week (≤1 / ≤2 / ≤3.5 / more),
   with a guard so a 36 °C+ or freezing week is never sold as ☀️ 아주 맑음.
+- **Clearest 2 weeks** — the peak window is ranked by the new grade first (the weaker of its two weeks),
+  with the weather-fit score breaking ties, so the answer matches the colours in the grid.
 - **M1 model** — the 52-week curve is smoothed with a 3-week weighted kernel [0.25, 0.50, 0.25], which read
   better than the raw 10-year mean in 225 of 246 cities (`notes/wheresunny-model-backtest-2026-12-11.md`).
 - **Season index** — each city carries its country's 12 monthly TourismAPI arrival indexes; the 52-week grid

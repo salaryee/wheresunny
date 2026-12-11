@@ -39,9 +39,28 @@ export default function About() {
             your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”), never decimals.
           </li>
           <li>
+            <b>The four grades read the sky:</b> a week is graded by how many of its 7 days are likely rainy — up to 1
+            ☀️ Ideal, up to 2 🌤️ Mostly clear, up to 3.5 ⛅ Mixed skies, more 🌧️ Rainy. A week whose high is 36°C+ or
+            under 5°C is capped at 🌤️, so an extreme week is never sold as the clearest sky.
+          </li>
+          <li>
             <b>Weather fit (out of 100):</b> 60% dryness + 27% temperature comfort (best around 23.5°C, falls away
-            toward cold and heat) + 13% humidity comfort (penalised above 55% RH). We lead with the state, then the
-            number — 85+ ☀️ Ideal, 70–84 🌤️ Mostly clear, 50–69 ⛅ Mixed skies, under 50 🌧️ Rainy.
+            toward cold and heat) + 13% humidity comfort (penalised above 55% RH). It ranks weeks and reads as “84/100”
+            next to the grade.
+          </li>
+          <li>
+            <b>3-week smoothing:</b> each week’s rain, temperature and humidity are blended with the weeks either side
+            (0.25 · previous + 0.50 · week + 0.25 · next, wrapping at New Year). Over 2016–2025 it tracked the following
+            years better than the unsmoothed 10-year mean in 225 of 246 cities.
+          </li>
+          <li>
+            <b>The clearest 2 weeks:</b> the two-week window whose weaker week has the highest grade, with the
+            weather-fit score breaking ties — so the answer on top never contradicts the colours in the grid.
+          </li>
+          <li>
+            <b>Peak and off season:</b> each country’s 12 monthly arrival indexes (TourismAPI, 100 = an average month).
+            110 and up is peak season, 90 and below is quiet. It counts international arrivals, not airfares, so prices
+            can move differently; countries the index does not cover show no season.
           </li>
           <li>
             <b>Shoulder season:</b> the first and last three weeks of the year’s dry window (weeks with ≤2 rainy days)

@@ -39,8 +39,9 @@ export function seasonToneClass(state: SeasonState): string {
   return "text-[#5A6678]";
 }
 
-/** the small month-name dot in the 52-week grid */
+/** the small month-name dot in the 52-week grid — only the months worth marking */
 export function seasonDotClass(state: SeasonState): string {
   if (state === "peak") return "bg-[#D97706]";
-  return "bg-[#7FA6CC]";
+  if (state === "off") return "bg-[#7FA6CC]";
+  return "";
 }

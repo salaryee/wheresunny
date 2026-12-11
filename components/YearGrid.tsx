@@ -83,7 +83,7 @@ export function YearGrid({
                 }`}
               >
                 {monthName(month)}
-                {season ? (
+                {season && season.state !== "normal" ? (
                   <i
                     aria-hidden="true"
                     title={`${monthName(month)} ${lang === "ko" ? (season.state === "peak" ? "성수기" : "비수기") : season.state === "peak" ? "peak season" : "off season"}`}

@@ -218,17 +218,38 @@ def assign_badges(weeks: list[dict]) -> None:
         wk["peakLen"] = length
 
 
+def grade_rank(k: dict) -> int:
+    """3 아주 맑음 · 2 대체로 맑음 · 1 맑다 흐렸다 · 0 비 잦음.
+
+    The same cut the site draws (lib/comfort.ts): rainy days per week, with a 36C / 5C
+    guard so an extreme week never counts as the clearest sky.
+    """
+    if k["rain"] <= 1.0 and not (k["tmax"] >= 36 or k["tmax"] < 5):
+        return 3
+    if k["rain"] <= 2.0:
+        return 2
+    if k["rain"] <= 3.5:
+        return 1
+    return 0
+
+
 def best_windows(weeks: list[dict], count: int = 3) -> list[list[int]]:
-    """Top non-overlapping consecutive 2-week windows by mean Clear Score."""
+    """The clearest 2-week windows: the pair's weaker grade first, then comfort.
+
+    "가장 맑은 2주" has to be the clearest stretch on the same scale the grid draws, so a
+    window is ranked by the lower grade of its two weeks and only then by the mean Clear
+    Score. Cities with no clear week at all (a year-round rainy season) fall back to the
+    score, which is what they had before.
+    """
     n = len(weeks)
     cands = []
     for i in range(n):
         a, b = weeks[i], weeks[(i + 1) % n]
-        cands.append((round((a["score"] + b["score"]) / 2), i))
+        cands.append((min(grade_rank(a), grade_rank(b)), round((a["score"] + b["score"]) / 2), i))
     cands.sort(reverse=True)
     picked: list[tuple[int, int]] = []
     out: list[list[int]] = []
-    for score, i in cands:
+    for _rank, score, i in cands:
         span = {i, (i + 1) % n}
         if any(span & p for p in picked):
             continue

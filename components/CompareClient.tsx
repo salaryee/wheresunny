@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
-import { currentWeek, weekLabel, weekRange, weekYear } from "@/lib/format";
+import { currentWeek, monthIndex, weekLabel, weekRange, weekYear } from "@/lib/format";
 import { weekName } from "@/lib/v3";
 import { WeekSheet } from "./WeekSheet";
 import { gradeState, gradeToneClass } from "@/lib/comfort";
+import { seasonFor, seasonLabel } from "@/lib/seasons";
 import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
 import { SiteHeader } from "./SiteHeader";
@@ -31,25 +32,20 @@ function RainDots({ cell }: { cell: WeekCell }) {
   );
 }
 
-function SeasonPill({ cell, lang }: { cell: WeekCell; lang: Lang }) {
-  const s = t(lang);
-  if (cell.badge === "s") {
-    return (
-      <span className="inline-flex items-center rounded-md border border-amber-line bg-amber-soft px-2 py-[3px] text-[12px] font-[680] text-amber-deep">
-        {s.season.s}
-      </span>
-    );
+function SeasonCell({ city, week, lang }: { city: City; week: number; lang: Lang }) {
+  const season = seasonFor(city.season, monthIndex(week, weekYear(week)));
+  if (!season) {
+    return <span className="text-[12px] font-semibold text-[#8A97A8]">–</span>;
   }
-  if (cell.badge === "p") {
-    return (
-      <span className="inline-flex items-center rounded-md border border-line bg-[#F1F4F9] px-2 py-[3px] text-[12px] font-[680] text-muted">
-        {s.season.p}
-      </span>
-    );
-  }
+  const cls =
+    season.state === "peak"
+      ? "border-amber-line bg-amber-soft text-amber-deep"
+      : season.state === "off"
+        ? "border-[#DCE6F1] bg-[#E9F0F7] text-[#4E719A]"
+        : "border-line bg-[#F1F4F9] text-muted";
   return (
-    <span className="inline-flex items-center rounded-md border border-[#DCE6F1] bg-[#E9F0F7] px-2 py-[3px] text-[12px] font-[680] text-[#4E719A]">
-      {s.season[""]}
+    <span className={`inline-flex items-center rounded-md border px-2 py-[3px] text-[12px] font-[680] ${cls}`}>
+      {seasonLabel(season.state, lang)}
     </span>
   );
 }
@@ -234,10 +230,10 @@ export function CompareClient({
           <div className="grid grid-cols-[72px_1fr_1fr] items-center px-3 py-3">
             <div className="micro">{s.compare.seasonRow}</div>
             <div className="text-center">
-              <SeasonPill cell={ka} lang={lang} />
+              <SeasonCell city={a} week={week} lang={lang} />
             </div>
             <div className="border-l border-line-soft text-center">
-              <SeasonPill cell={kb} lang={lang} />
+              <SeasonCell city={b} week={week} lang={lang} />
             </div>
           </div>
         </div>
