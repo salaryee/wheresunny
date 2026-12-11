@@ -7,13 +7,16 @@ import type { Lang } from "@/lib/types";
 
 /**
  * The line under the search box: the ten destinations readers opened most in the
- * last month, one at a time, rising from below every three seconds. It is a single
- * 38 px row at 390 px, so the sentence has to be the whole width and the tail is
- * cut with an ellipsis rather than wrapped — a second line would push the board down.
+ * last month, one at a time, rising from below every three seconds.
+ *
+ * It is not a second search box: no card, no border — a bare 38 px row on the page
+ * background, with a small rank chip at the left and a `›` at the right so it reads
+ * as something to tap. At 360–390 px the sentence takes the whole width and the tail
+ * is cut with an ellipsis rather than wrapped; a second line would push the board down.
  *
  * A number only appears once it is worth reading: a city with fewer than ten views
- * says "요즘 많이 찾는 여행지" instead, and a seat taken from the popular list never
- * pretends to have a count at all.
+ * says "요즘 많이 찾아보는 곳이에요" instead, and a seat taken from the popular list
+ * never pretends to have a count at all.
  */
 
 export type TickerItem = {
@@ -59,7 +62,7 @@ export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items:
 
   return (
     <div
-      className="relative mt-[10px] h-[38px] w-full overflow-hidden rounded-[12px] border border-line bg-white shadow-[0_1px_2px_rgba(15,23,40,.04)]"
+      className="relative mt-[10px] h-[32px] w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -95,32 +98,39 @@ function Row({
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
   const tail = item.showCount
     ? lang === "ko"
-      ? `최근 한 달 ${views}명이 찾아봤어요`
-      : `${views} views this month`
+      ? `최근 1달 ${views}명이 확인했어요`
+      : `${views} checked this month`
     : lang === "ko"
-      ? "요즘 많이 찾는 여행지"
-      : "Trending destination";
+      ? "요즘 많이 찾아보는 곳이에요"
+      : "Popular this month";
+  const hasCountry = Boolean(country) && country !== city;
+  // only the top seat gets the flame; the rest are plain numbers
+  const chip = lang === "ko" ? (item.rank === 1 ? "🔥 1위" : `${item.rank}위`) : `#${item.rank}`;
 
   return (
     <Link
       href={`${base}/city/${item.slug}?from=${from}`}
       tabIndex={outgoing ? -1 : undefined}
       aria-hidden={outgoing ? "true" : undefined}
-      className={`absolute inset-0 flex items-center gap-[5px] px-[10px] no-underline ${className ?? ""}`}
+      className={`absolute inset-0 flex items-center gap-[6px] no-underline ${className ?? ""}`}
     >
       <span
-        className={`shrink-0 text-[12px] leading-none tracking-[-0.02em] tnum ${
-          item.rank <= 3 ? "font-extrabold text-[#A85B00]" : "font-bold text-[#64748B]"
+        className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[6px] px-[5px] py-[2px] text-[11px] font-extrabold leading-none tracking-[-0.02em] tnum ${
+          item.rank <= 3 ? "bg-[#FFF1D9] text-[#A85B00]" : "bg-[#F1F4F9] text-[#5A6678]"
         }`}
       >
-        {lang === "ko" ? `${item.rank}위` : `#${item.rank}`}
+        {chip}
       </span>
       <span className="min-w-0 flex-1 truncate whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#334155]">
         <CountryFlag cc={item.cc} className="mr-[3px] align-[-1px] text-[12px]" />
+        {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
         <span className="font-extrabold text-[#0F1728]">{city}</span>
-        {country && country !== city ? <span className="font-semibold text-[#5A6678]">{` · ${country}`}</span> : null}
+        {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
         <span className="font-medium text-[#475569]">{` · ${tail}`}</span>
       </span>
+      <svg className="shrink-0 text-[#A3ADBB]" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </Link>
   );
 }

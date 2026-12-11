@@ -81,7 +81,7 @@ The one thing that cannot be precomputed is which cities people are looking at. 
 cookie — and the home screen's ticker reads the last 30 days from it behind a 5-minute cache, so Neon sees at
 most one `SUM … GROUP BY` per five minutes per region and the transfer stays in the low megabytes a month.
 A city only shows a number once it has ten views; below that, and for seats filled from the popular board,
-the line says "요즘 많이 찾는 여행지" instead of inventing a figure.
+the line says "요즘 많이 찾아보는 곳이에요" instead of inventing a figure.
 
 - `POST /api/track` `{ slug }` — validated against the dataset, crawlers ignored, table created on first use.
 - `GET /api/trending` — the ticker's data as JSON, cached `s-maxage=300, stale-while-revalidate=600`.
