@@ -3,27 +3,54 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { MONTHS_EN, MONTHS_KO } from "@/lib/format";
+import { MONTHS_EN_LONG, MONTHS_KO } from "@/lib/format";
 import { tempValue } from "@/lib/origin";
-import { rainPerWeekText, v3 } from "@/lib/v3";
+import { BANDS, type Tone } from "@/lib/comfort";
+import { v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
 import { useUnit } from "./UnitProvider";
 import { SearchOverlay, type CityMeta, type OutlookMap } from "./SearchOverlay";
 import { OriginSheet } from "./OriginSheet";
-import type { BoardPick, BoardTab } from "@/lib/region-board";
+import type { BoardRow, BoardTab, DemandTone } from "@/lib/region-board";
 import type { Lang } from "@/lib/types";
 
 /**
  * One question, no settings: where are you going? Everything that used to sit
  * under it (week toggle, "no dates yet", the CTA) is gone — a tap on a chip, a
- * search result or a region row opens that city's 52-week screen directly.
+ * search result or a popular row opens that city's screen directly. A popular row
+ * opens the clearest week of the month the board is talking about, not the 52-week
+ * overview, so the tap lands on the answer the row just promised.
  */
+
+const DEMAND_CLASS: Record<DemandTone, string> = {
+  max: "bg-[#FFF1D6] text-[#7A4700]",
+  peak: "bg-[#FFF6E6] text-[#8A5200]",
+  normal: "bg-[#F1F4F9] text-[#475569]",
+  off: "bg-[#EDF3F9] text-[#35597F]",
+  none: "bg-[#F3F5F9] text-[#5A6678]",
+};
+
+const TONE_CLASS: Record<Tone | "cold", string> = {
+  ideal: "text-[#A86000]",
+  clear: "text-[#0C7C58]",
+  mixed: "text-[#5A6678]",
+  wet: "text-[#3F6C93]",
+  cold: "text-[#35597F]",
+};
+
+/** the month's rain in the row's own words: "비 거의 없음" · "주당 비 3일" */
+function rainSay(rain: number, lang: Lang): string {
+  if (rain < 0.35) return lang === "ko" ? "비 거의 없음" : "barely any rain";
+  if (rain >= 6.5) return lang === "ko" ? "거의 매일 비" : "rain almost daily";
+  const n = Math.round(rain);
+  return lang === "ko" ? `주당 비 ${n}일` : `~${n} rainy ${n === 1 ? "day" : "days"}/wk`;
+}
+
 export function HomeClient({
   lang,
   month,
   cityIndex,
   board,
-  initialTab,
   outlooks,
   initialFrom,
   hasFrom,
@@ -33,7 +60,6 @@ export function HomeClient({
   month: number;
   cityIndex: CityMeta[];
   board: BoardTab[];
-  initialTab: string;
   outlooks: OutlookMap;
   initialFrom: string;
   hasFrom: boolean;
@@ -44,12 +70,12 @@ export function HomeClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [search, setSearch] = useState(false);
   const [from, setFrom] = useState(initialFrom);
-  const [tabId, setTabId] = useState(initialTab);
+  const [tabId, setTabId] = useState(board[0]?.id ?? "popular");
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const originName = bySlug.get(from) ? (lang === "ko" ? bySlug.get(from)!.ko : bySlug.get(from)!.en) : from;
   const base = lang === "ko" ? "/ko" : "";
-  const monthName = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN[month];
+  const monthName = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN_LONG[month];
   const tab = board.find((t) => t.id === tabId) ?? board[0];
 
   useEffect(() => {
@@ -71,35 +97,44 @@ export function HomeClient({
     }
   };
 
-  const cityHref = (slug: string) => `${base}/city/${slug}?from=${from}`;
+  /** the clearest week of the month on the board, not the 52-week overview */
+  const rowHref = (r: BoardRow) => `${base}/city/${r.slug}?w=${r.week}&from=${from}`;
 
-  const row = (pick: BoardPick, tone: "good" | "wet") => {
-    const c = bySlug.get(pick.slug);
+  const row = (r: BoardRow) => {
+    const c = bySlug.get(r.slug);
     if (!c) return null;
+    const band = r.tone === "cold" ? { emoji: "❄️", label: s.coldSay } : { emoji: BANDS[r.tone].emoji, label: lang === "ko" ? BANDS[r.tone].ko : BANDS[r.tone].en };
     return (
       <Link
-        key={pick.slug}
-        href={cityHref(pick.slug)}
-        className="flex items-center gap-[10px] py-[10px] no-underline [&+&]:border-t [&+&]:border-line-soft"
+        key={r.slug}
+        href={rowHref(r)}
+        className="flex items-center gap-[10px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[16.5px] font-extrabold leading-[1.25] tracking-[-0.035em] text-[#0F1728]">
+          <span className="block truncate text-[16.5px] font-extrabold leading-[1.2] tracking-[-0.035em] text-[#0F1728]">
             {lang === "ko" ? c.ko : c.en}
           </span>
-          <span className="mt-[2px] block truncate text-[12px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#475569]">
-            {lang === "ko" ? c.cKo : c.cEn}
+          <span
+            className={`mt-[4px] inline-flex max-w-full items-center truncate rounded-[6px] px-[6px] py-[2px] text-[12px] font-bold leading-[1.3] tracking-[-0.01em] ${
+              DEMAND_CLASS[r.badge.tone]
+            }`}
+          >
+            {lang === "ko" ? r.badge.ko : r.badge.en}
           </span>
         </span>
         <span className="shrink-0 text-right">
-          <span className="block whitespace-nowrap text-[15.5px] font-bold leading-[1.2] tracking-[-0.03em] text-[#334155] tnum">
-            {tempValue(pick.hi, unit)}° / {tempValue(pick.lo, unit)}°
-          </span>
           <span
-            className={`mt-[3px] block whitespace-nowrap text-[12px] font-semibold leading-[1.2] tracking-[-0.01em] ${
-              tone === "wet" ? "text-[#35597F]" : "text-[#475569]"
+            className={`block whitespace-nowrap text-[13.5px] font-extrabold leading-[1.2] tracking-[-0.02em] ${
+              TONE_CLASS[r.tone]
             }`}
           >
-            {rainPerWeekText(pick.rain, lang)}
+            <span aria-hidden="true" className="mr-[3px]">
+              {band.emoji}
+            </span>
+            {band.label}
+          </span>
+          <span className="mt-[4px] block whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] text-[#475569] tnum">
+            {rainSay(r.rain, lang)} · {tempValue(r.hi, unit)}°
           </span>
         </span>
         <svg className="shrink-0 text-[#8A97A8]" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -155,10 +190,14 @@ export function HomeClient({
 
         {/* the whole year lives on the city screen; here is the month people are booking */}
         <section className="mt-[30px]">
-          <h2 className="m-0 text-[19px] font-extrabold tracking-[-0.038em]">{s.regionTitle(monthName)}</h2>
-          <p className="mb-0 mt-[5px] text-[13.5px] font-semibold tracking-[-0.015em] text-[#475569]">{s.nextMonthSub}</p>
+          <h2 className="m-0 text-[19px] font-extrabold leading-[1.3] tracking-[-0.038em] [word-break:keep-all] [text-wrap:balance]">
+            {s.popularTitle(monthName)}
+          </h2>
+          <p className="mb-0 mt-[5px] text-[13.5px] font-semibold leading-[1.45] tracking-[-0.015em] text-[#475569] [word-break:keep-all]">
+            {s.popularSub}
+          </p>
 
-          <div className="no-scrollbar -mx-5 mt-[13px] flex items-center gap-[6px] overflow-x-auto px-5">
+          <div className="no-scrollbar -mx-5 mt-[13px] flex items-center gap-[4px] overflow-x-auto px-5">
             {board.map((t) => {
               const on = t.id === tab.id;
               return (
@@ -167,7 +206,7 @@ export function HomeClient({
                   type="button"
                   onClick={() => setTabId(t.id)}
                   aria-pressed={on}
-                  className={`flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-full border px-3 text-[13px] font-bold leading-none tracking-[-0.02em] ${
+                  className={`flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-full border px-[10px] text-[12.5px] font-bold leading-none tracking-[-0.02em] ${
                     on
                       ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_6px_rgba(15,23,40,.18)]"
                       : "border-line bg-white text-[#334155]"
@@ -179,26 +218,11 @@ export function HomeClient({
             })}
           </div>
 
-          <div className="mt-[12px] flex flex-col gap-[10px]">
-            <div className="rounded-[20px] border border-[#F4DDB4] bg-[#FFFDF8] px-4 pb-[8px] pt-[13px] shadow-[0_1px_2px_rgba(168,91,0,.05)]">
-              <p className="m-0 flex items-center text-[13.5px] font-extrabold tracking-[-0.02em] text-[#8A5200]">
-                <span aria-hidden="true" className="mr-[5px] text-[15px] leading-none">
-                  ☀️
-                </span>
-                {s.goodGroup}
-              </p>
-              {tab.good.map((p) => row(p, "good"))}
-            </div>
-
-            <div className="rounded-[20px] border border-[#D9E5F0] bg-[#F7FAFD] px-4 pb-[8px] pt-[13px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
-              <p className="m-0 flex items-center text-[13.5px] font-extrabold tracking-[-0.02em] text-[#35597F]">
-                <span aria-hidden="true" className="mr-[5px] text-[15px] leading-none">
-                  🌧️
-                </span>
-                {s.wetGroup}
-              </p>
-              {tab.wet.map((p) => row(p, "wet"))}
-            </div>
+          <div className="mt-[12px] rounded-[20px] border border-line bg-white px-4 pb-[10px] pt-[2px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
+            {tab.rows.map((r) => row(r))}
+            <p className="m-0 mt-[2px] border-t border-line-soft pb-[2px] pt-[10px] text-[12px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#5A6678]">
+              {s.popularHint}
+            </p>
           </div>
 
           <Link
@@ -233,7 +257,7 @@ export function HomeClient({
         lang={lang}
         cityIndex={cityIndex}
         outlooks={outlooks}
-        onPick={(slug) => router.push(cityHref(slug))}
+        onPick={(slug) => router.push(`${base}/city/${slug}?from=${from}`)}
       />
     </div>
   );

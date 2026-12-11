@@ -1,20 +1,19 @@
 import { CITIES } from "./data";
 import { monthOutlook, nextMonth, roundTemp, signalFor, type SignalKey } from "./signal";
-import { regionBoard, tabForRegion, type BoardTab } from "./region-board";
+import { regionBoard, type BoardTab } from "./region-board";
 import type { Lang } from "./types";
 
 export type OutlookMap = Record<string, { k: SignalKey; hi: number; lo: number }>;
 
 /**
  * Everything the home screen needs, read once on the server from the same weekly
- * cells the city screen draws: next month's region board, the per-city outlook the
- * search list shows, and the tab that matches the departure city.
+ * cells the city screen draws: next month's popular board and the per-city outlook
+ * the search list shows.
  */
 export function homeBoard(
   lang: Lang,
-  fromSlug: string,
   now: Date = new Date()
-): { month: number; board: BoardTab[]; outlooks: OutlookMap; initialTab: string } {
+): { month: number; board: BoardTab[]; outlooks: OutlookMap } {
   const month = nextMonth(now);
 
   const outlooks: OutlookMap = {};
@@ -24,12 +23,7 @@ export function homeBoard(
     outlooks[c.slug] = { k: signalFor(o), hi: roundTemp(o.tmax), lo: roundTemp(o.tmin) };
   }
 
-  return {
-    month,
-    board: regionBoard(lang, month),
-    outlooks,
-    initialTab: tabForRegion(CITIES.find((c) => c.slug === fromSlug)?.region),
-  };
+  return { month, board: regionBoard(lang, month), outlooks };
 }
 
 export function cityIndex() {

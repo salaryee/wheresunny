@@ -7,7 +7,7 @@ import { resolveOriginSlug } from "@/lib/origin";
 export const metadata: Metadata = {
   title: "WhereSunny — find your clearest week to travel",
   description:
-    "Next month's weather for the places people actually go, plus the clearest 2 weeks of the year for 246 destinations. Weekly NASA data, not monthly averages.",
+    "Where everyone goes next month — its peak season and rain — plus the clearest 2 weeks of the year for 246 destinations. Weekly NASA data, not monthly averages.",
   alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function Page({ searchParams }: { searchParams: { from?: string } }) {
   const from = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
-  const home = homeBoard("en", from);
+  const home = homeBoard("en");
 
   return (
     <>
@@ -45,7 +45,6 @@ export default function Page({ searchParams }: { searchParams: { from?: string }
         month={home.month}
         cityIndex={cityIndex()}
         board={home.board}
-        initialTab={home.initialTab}
         outlooks={home.outlooks}
         initialFrom={from}
         hasFrom={Boolean(searchParams.from)}
