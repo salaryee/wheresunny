@@ -4,7 +4,7 @@ import { getCity } from "@/lib/data";
 import { cityIndex, homeBoard } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { resolveOriginSlug } from "@/lib/origin";
-import { DESC_KO, VALUE_KO } from "@/lib/metadata";
+import { DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   // absolute: the layout template would otherwise append "· WhereSunny" twice
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     images: [
       {
-        url: "/api/og?lang=ko",
+        url: ogImage("lang=ko"),
         width: 1200,
         height: 630,
         alt: VALUE_KO,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: VALUE_KO,
     description: DESC_KO,
-    images: ["/api/og?lang=ko"],
+    images: [ogImage("lang=ko")],
   },
 };
 

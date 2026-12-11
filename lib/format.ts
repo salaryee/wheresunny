@@ -157,35 +157,6 @@ export function coords(lat: number, lon: number): string {
   return `${Math.abs(lat).toFixed(2)}°${ns} ${Math.abs(lon).toFixed(2)}°${ew}`;
 }
 
-export function scoreColor(score: number): string {
-  // 20 deep blue -> 58 pale -> 72 neutral -> 82 light amber -> 100 amber
-  const stops: [number, string][] = [
-    [20, "#4C7EA8"],
-    [58, "#CFDCE8"],
-    [72, "#EDEFF2"],
-    [82, "#FADCA6"],
-    [100, "#F5A524"],
-  ];
-  if (score <= stops[0][0]) return stops[0][1];
-  if (score >= stops[stops.length - 1][0]) return stops[stops.length - 1][1];
-  for (let i = 0; i < stops.length - 1; i++) {
-    const [a, ca] = stops[i];
-    const [b, cb] = stops[i + 1];
-    if (score >= a && score <= b) {
-      const t = (score - a) / (b - a);
-      return mix(ca, cb, t);
-    }
-  }
-  return "#F5A524";
-}
-
-function mix(a: string, b: string, t: number): string {
-  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
-  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
-  const p = pa.map((v, i) => Math.round(v + (pb[i] - v) * t));
-  return `rgb(${p[0]}, ${p[1]}, ${p[2]})`;
-}
-
 export function beadClass(b: string): "sun" | "part" | "rain" {
   return b === "2" ? "rain" : b === "1" ? "part" : "sun";
 }

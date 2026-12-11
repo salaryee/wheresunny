@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { UnitProvider } from "@/components/UnitProvider";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import { baseMetadata, DESC_KO, VALUE_KO } from "@/lib/metadata";
+import { baseMetadata, DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...baseMetadata,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     images: [
       {
-        url: "/api/og?lang=ko",
+        url: ogImage("lang=ko"),
         width: 1200,
         height: 630,
         alt: VALUE_KO,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     ...baseMetadata.twitter,
     title: VALUE_KO,
     description: DESC_KO,
-    images: ["/api/og?lang=ko"],
+    images: [ogImage("lang=ko")],
   },
 };
 

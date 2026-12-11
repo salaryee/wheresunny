@@ -11,6 +11,14 @@ export const VALUE_KO = "WhereSunny — 비 때문에 여행 망치기 싫다면
 export const DESC_EN = `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops — before the peak-season crowds and prices arrive.`;
 export const DESC_KO = `월 평균이 아니라 주 단위 날씨. ${CITY_COUNT}개 여행지에서 비가 그치고 성수기 인파가 오기 전, 딱 그 주간을 찾아보세요.`;
 
+/* KakaoTalk, X and Telegram keep a share card under the URL it was scraped from,
+   for days, so a card that changed on the server still shows the picture those
+   scrapers first saw. The query is the only cache key they honour: bump OG_V
+   whenever the card itself changes. v=3 is the card that dropped the 100-point
+   weather-fit score for rainy days, millimetres and the grade. */
+export const OG_V = "3";
+export const ogImage = (query: string) => `/api/og?${query}&v=${OG_V}`;
+
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -26,7 +34,7 @@ export const baseMetadata: Metadata = {
     url: "/",
     images: [
       {
-        url: "/api/og?lang=en",
+        url: ogImage("lang=en"),
         width: 1200,
         height: 630,
         alt: VALUE_EN,
@@ -37,7 +45,7 @@ export const baseMetadata: Metadata = {
     card: "summary_large_image",
     title: VALUE_EN,
     description: DESC_EN,
-    images: ["/api/og?lang=en"],
+    images: [ogImage("lang=en")],
   },
   // Google's search favicon needs a raster icon in a 48 px multiple (it ignores SVG),
   // so the sun ships as .ico plus 48/96/192 PNG; iOS takes the 180 px touch icon

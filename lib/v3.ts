@@ -308,7 +308,7 @@ export const V = {
     listSub: "비가 적고 맑은 순서예요",
     seeAll: (n: number) => `${n}곳 모두 보기`,
     showLess: "접기",
-    countSub: (n: number) => `${n}곳 · 쾌적한 순서예요`,
+    countSub: (n: number) => `${n}곳 · 비가 적고 맑은 순서예요`,
     foot: "맑은 주간으로 골라도 하루이틀 비는 올 수 있어요. 그래도 비가 쏟아지는 우기·장마철만 피해도 여행 실패 확률은 확 줄어듭니다.",
     about: "소개",
     data: "데이터",

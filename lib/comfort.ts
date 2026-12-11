@@ -75,15 +75,6 @@ export function gradeRank(rain: number, mm: number, tmax?: number): 0 | 1 | 2 | 
   return tone === "ideal" ? 3 : tone === "clear" ? 2 : tone === "mixed" ? 1 : 0;
 }
 
-/** "쾌적 84점" · "84/100" — the number always reads as a score out of 100 */
-export function comfortScore(score: number, lang: Lang): string {
-  return lang === "ko" ? `쾌적 ${score}점` : `${score}/100`;
-}
-
-export function comfortLabel(lang: Lang): string {
-  return lang === "ko" ? "여행 쾌적도" : "Weather fit";
-}
-
 /** tailwind text colour for a grade (4.5:1+ on white) */
 export function gradeToneClass(rain: number, mm: number, tmax?: number): string {
   const tone = gradeOf(rain, mm, tmax).tone;

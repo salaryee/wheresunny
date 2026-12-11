@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
 import { compareSeo } from "@/lib/seo";
+import { ogImage } from "@/lib/metadata";
 
 export function generateMetadata({
   params,
@@ -25,7 +26,7 @@ export function generateMetadata({
       title,
       description,
       url: `/compare/${params.pair}/w${w}`,
-      images: [{ url: `/api/og?pair=${params.pair}&w=w${w}&lang=en`, width: 1200, height: 630 }],
+      images: [{ url: ogImage(`pair=${params.pair}&w=w${w}&lang=en`), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
   };

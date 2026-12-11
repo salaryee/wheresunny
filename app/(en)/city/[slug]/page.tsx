@@ -5,6 +5,7 @@ import { CITIES, getCity } from "@/lib/data";
 import { resolveOriginSlug, seriesOf } from "@/lib/origin";
 import { faqJsonLd } from "@/lib/city-faq";
 import { cityOverviewSeo, cityWeekSeo } from "@/lib/seo";
+import { ogImage } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ slug: c.slug }));
@@ -35,7 +36,7 @@ export function generateMetadata({
         title,
         description,
         url: `/city/${city.slug}`,
-        images: [{ url: `/api/og?city=${city.slug}&w=w${peakWeek}&lang=en`, width: 1200, height: 630 }],
+        images: [{ url: ogImage(`city=${city.slug}&w=w${peakWeek}&lang=en`), width: 1200, height: 630 }],
       },
       twitter: { card: "summary_large_image" },
     };
@@ -54,7 +55,7 @@ export function generateMetadata({
       title,
       description,
       url: `/city/${city.slug}?w=${w}`,
-      images: [{ url: `/api/og?city=${city.slug}&w=w${w}&lang=en`, width: 1200, height: 630 }],
+      images: [{ url: ogImage(`city=${city.slug}&w=w${w}&lang=en`), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
   };

@@ -5,42 +5,6 @@ import { beadClass, weekStart, WEEKDAYS_EN, WEEKDAYS_KO } from "@/lib/format";
 import { tempValue } from "@/lib/origin";
 import type { Badge as BadgeType, Lang } from "@/lib/types";
 
-export function ScoreRing({ score, size = 46 }: { score: number; size?: number }) {
-  const r = size === 46 ? 20 : size / 2 - 3;
-  const c = 2 * Math.PI * r;
-  const id = `g-${score}-${size}`;
-  return (
-    <div className="relative" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block -rotate-90">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFC456" />
-            <stop offset="100%" stopColor="#F09A16" />
-          </linearGradient>
-        </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#EEF2F7" strokeWidth={size === 46 ? 4 : 5} fill="none" />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke={score >= 72 ? `url(#${id})` : "#85A5C4"}
-          strokeWidth={size === 46 ? 4 : 5}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={c.toFixed(1)}
-          strokeDashoffset={(c * (1 - score / 100)).toFixed(1)}
-        />
-      </svg>
-      <div
-        className="absolute inset-0 grid place-items-center font-[790] tracking-[-0.04em] tnum"
-        style={{ fontSize: size === 46 ? 15.5 : 20 }}
-      >
-        {score}
-      </div>
-    </div>
-  );
-}
-
 export function ShoulderBadge({ badge, lang }: { badge: BadgeType; lang: Lang }) {
   if (badge === "s") {
     return (
