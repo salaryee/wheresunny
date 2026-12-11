@@ -14,6 +14,12 @@ function bucket(rain: number): 0 | 1 | 2 | 3 | 4 | "many" {
   return "many";
 }
 
+/** the same bucketing the reader sees, as a number (0 none … 6 daily) — comparisons use it */
+export function rainLevel(rain: number): number {
+  const b = bucket(rain);
+  return b === "many" ? 6 : b;
+}
+
 /** short form for a value field: "하루 정도" · "~1 day" */
 export function rainShort(rain: number, lang: Lang): string {
   const b = bucket(rain);
@@ -108,4 +114,11 @@ export function rainSentence2w(rain: number, lang: Lang): string {
 export function drierBy(diff: number, lang: Lang): string {
   const n = Math.max(1, Math.round(diff));
   return lang === "ko" ? `건조한 날이 ${n}일 더 많아요` : `${n} more dry ${n === 1 ? "day" : "days"}`;
+}
+
+/** compare banner/rows: "2일(23mm)" · "2 days (23 mm)" */
+export function rainMmShort(rain: number, mm: number, lang: Lang): string {
+  const n = Math.round(rain);
+  if (lang === "ko") return `${n}일(${Math.round(mm)}mm)`;
+  return `${n} ${n === 1 ? "day" : "days"} (${Math.round(mm)} mm)`;
 }

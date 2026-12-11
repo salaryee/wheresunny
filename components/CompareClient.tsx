@@ -9,22 +9,23 @@ import { weekName } from "@/lib/v3";
 import { WeekSheet } from "./WeekSheet";
 import { gradeOf, gradeToneClass } from "@/lib/comfort";
 import { seasonFor, seasonLabel } from "@/lib/seasons";
-import { drierBy, rainOf7 } from "@/lib/rain";
+import { rainLevel, rainMmShort } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
 import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import type { City, Lang, WeekCell } from "@/lib/types";
 
 function RainDots({ cell }: { cell: WeekCell }) {
   return (
-    <div className="flex items-center justify-center gap-[4px]">
+    <div className="flex items-center justify-center gap-[3px]">
       {Array.from({ length: 7 }).map((_, i) => {
         const b = cell.beads[i] ?? "0";
         return (
           <span
             key={i}
-            className={`block h-[13px] w-[13px] rounded-full ${
+            className={`block h-[10px] w-[10px] rounded-full ${
               b === "2" ? "bg-[#7096BF]" : b === "1" ? "bg-[#F3C782]" : "bg-[#F7C25C]"
             }`}
           />
@@ -74,9 +75,22 @@ export function CompareClient({
   const nameA = lang === "ko" ? a.ko : a.en;
   const nameB = lang === "ko" ? b.ko : b.en;
   const label = weekLabel(week, lang, year);
-  const diffRain = Math.abs(ka.rain - kb.rain);
-  const winner = ka.score >= kb.score + 3 ? a : kb.score >= ka.score + 3 ? b : null;
-  const winnerWeek = winner === a ? ka : kb;
+  /**
+   * The comparison answers one question — where will I get wet? — so the winner is
+   * the city with fewer rainy days, and only when the count is a tie does the rain
+   * total (then the grade) break it. The old 100-point comfort score decided the
+   * banner, and 67 vs 66 told a reader nothing about rain.
+   */
+  const dayA = rainLevel(ka.rain);
+  const dayB = rainLevel(kb.rain);
+  const mmGap = kb.mm - ka.mm;
+  // fewer rainy days decides — the same buckets the reader sees, so the sentence
+  // can never say "fewer days" over a row that shows more
+  const dayWinner = dayA === dayB ? null : dayA < dayB ? a : b;
+  const mmWinner = Math.abs(mmGap) >= 10 ? (mmGap > 0 ? a : b) : null;
+  const winner = dayWinner ?? mmWinner;
+  // one city drier by count, the other by volume: say both, don't pick a favourite
+  const split = dayWinner && mmWinner && dayWinner !== mmWinner ? { days: dayWinner, mm: mmWinner } : null;
 
   const bestA = a.best[0];
   const bestB = b.best[0];
@@ -85,17 +99,41 @@ export function CompareClient({
     document.title = `${nameA} ${s.compare.vs} ${nameB} · ${label} · WhereSunny`;
   }, [nameA, nameB, label, s.compare.vs]);
 
+  /** the shared text carries the answer, not just a link nobody taps */
+  const shareText = () => {
+    const gradeA = gradeOf(ka.rain, ka.mm, ka.tmax);
+    const gradeB = gradeOf(kb.rain, kb.mm, kb.tmax);
+    const url = `https://wheresunny.app/${lang === "ko" ? "ko/" : ""}compare/${a.slug}-vs-${b.slug}/w${week}`;
+    const head = split
+      ? s.compare.splitRain(label, split.days === a ? nameA : nameB, split.mm === a ? nameA : nameB)
+      : winner
+        ? s.compare.winsRain(label, winner === a ? nameA : nameB)
+        : s.compare.closeRain(label);
+    if (lang === "ko") {
+      return [
+        head,
+        `${nameA} 주당 비 ${rainMmShort(ka.rain, ka.mm, lang)} · ${gradeA.emoji} ${gradeA.ko}`,
+        `${nameB} 주당 비 ${rainMmShort(kb.rain, kb.mm, lang)} · ${gradeB.emoji} ${gradeB.ko}`,
+        url,
+      ].join("\n");
+    }
+    return [
+      head,
+      `${nameA} — ${rainMmShort(ka.rain, ka.mm, lang)} a week · ${gradeA.en}`,
+      `${nameB} — ${rainMmShort(kb.rain, kb.mm, lang)} a week · ${gradeB.en}`,
+      url,
+    ].join("\n");
+  };
+
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareText());
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2400);
     } catch {
       /* clipboard blocked */
     }
   };
-
-  const shareUrl = `wheresunny.app/${lang === "ko" ? "ko/" : ""}compare/${a.slug}-vs-${b.slug}/w${week}`;
 
   return (
     <div className="page-bg min-h-screen">
@@ -116,10 +154,13 @@ export function CompareClient({
             <h1 className="m-0 text-[25px] font-[780] leading-[1.14] tracking-[-0.04em]">
               {nameA} <span className="font-[500] text-[#71818F]">{s.compare.vs}</span> {nameB}
             </h1>
+            <p className="mb-0 mt-1 text-[13px] font-semibold leading-[1.4] text-[#475569] [word-break:keep-all]">
+              {s.compare.sub}
+            </p>
             <button
               type="button"
               onClick={() => setWeekSheet(true)}
-              className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569]"
+              className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569]"
             >
               {weekName(week, lang, year)} · {lang === "ko" ? "주간 바꿔 비교" : "compare another week"}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -134,12 +175,22 @@ export function CompareClient({
             <Trophy size={19} />
           </span>
           <div className="min-w-0">
-            <div className="text-[15px] font-[760] leading-[1.25] tracking-[-0.025em] text-[#6B4008]">
-              {winner ? s.compare.wins(lang === "ko" ? (winner === a ? a.ko : b.ko) : winner.en, label) : s.compare.onSame(label)}
+            <div className="text-[15px] font-[760] leading-[1.3] tracking-[-0.025em] text-[#6B4008] [word-break:keep-all] [text-wrap:balance]">
+              {split
+                ? s.compare.splitRain(
+                    label,
+                    lang === "ko" ? (split.days === a ? a.ko : b.ko) : split.days.en,
+                    lang === "ko" ? (split.mm === a ? a.ko : b.ko) : split.mm.en
+                  )
+                : winner
+                  ? s.compare.winsRain(label, lang === "ko" ? (winner === a ? a.ko : b.ko) : winner.en)
+                  : s.compare.closeRain(label)}
             </div>
-            <div className="mt-0.5 text-[12px] font-[600] text-[#8A6413]">
-              {diffRain >= 0.5 ? `${drierBy(diffRain, lang)} · ` : ""}
-              {s.compare.scoreVs(ka.score, kb.score)}
+            <div className="mt-0.5 text-[12px] font-[600] text-[#8A6413] tnum">
+              {s.compare.rainPair(
+                rainMmShort(ka.rain, ka.mm, lang),
+                rainMmShort(kb.rain, kb.mm, lang)
+              )}
             </div>
           </div>
         </section>
@@ -170,38 +221,34 @@ export function CompareClient({
           </div>
 
           <div className="grid grid-cols-[72px_1fr_1fr] items-center border-b border-line-soft px-3 py-3">
-            <div className="micro">{s.compare.scoreRow}</div>
+            <div className="micro">{s.compare.gradeRow}</div>
             <div className="text-center">
-              <div className={`text-[22px] font-[790] tracking-[-0.04em] tnum ${ka.score >= kb.score ? "text-amber-deep" : "text-ink2"}`}>
-                {ka.score}
-                <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
-              </div>
-              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(ka.rain, ka.mm, ka.tmax)}`}>
-                <WeatherGlyph tone={gradeOf(ka.rain, ka.mm, ka.tmax).tone} size={17} />
+              <div className={`flex items-center justify-center gap-[6px] text-[15px] font-[760] tracking-[-0.02em] ${gradeToneClass(ka.rain, ka.mm, ka.tmax)}`}>
+                <WeatherGlyph tone={gradeOf(ka.rain, ka.mm, ka.tmax).tone} size={20} />
                 {lang === "ko" ? gradeOf(ka.rain, ka.mm, ka.tmax).ko : gradeOf(ka.rain, ka.mm, ka.tmax).en}
               </div>
             </div>
             <div className="border-l border-line-soft text-center">
-              <div className={`text-[22px] font-[790] tracking-[-0.04em] tnum ${kb.score > ka.score ? "text-amber-deep" : "text-ink2"}`}>
-                {kb.score}
-                <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
-              </div>
-              <div className={`mt-[2px] flex items-center justify-center gap-[4px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(kb.rain, kb.mm, kb.tmax)}`}>
-                <WeatherGlyph tone={gradeOf(kb.rain, kb.mm, kb.tmax).tone} size={17} />
+              <div className={`flex items-center justify-center gap-[6px] text-[15px] font-[760] tracking-[-0.02em] ${gradeToneClass(kb.rain, kb.mm, kb.tmax)}`}>
+                <WeatherGlyph tone={gradeOf(kb.rain, kb.mm, kb.tmax).tone} size={20} />
                 {lang === "ko" ? gradeOf(kb.rain, kb.mm, kb.tmax).ko : gradeOf(kb.rain, kb.mm, kb.tmax).en}
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-[72px_1fr_1fr] items-center border-b border-line-soft px-3 py-3">
-            <div className="micro">{s.compare.rainyRow}</div>
+            <div className="micro">{s.compare.rainRow}</div>
             <div className="text-center">
               <RainDots cell={ka} />
-              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(ka.rain, lang)} · {Math.round(ka.mm)}mm</div>
+              <div className="mt-1 whitespace-nowrap text-[12px] font-[650] text-muted tnum">
+                {rainMmShort(ka.rain, ka.mm, lang)}
+              </div>
             </div>
             <div className="border-l border-line-soft text-center">
               <RainDots cell={kb} />
-              <div className="mt-1 text-[12px] font-[650] text-muted">{rainOf7(kb.rain, lang)} · {Math.round(kb.mm)}mm</div>
+              <div className="mt-1 whitespace-nowrap text-[12px] font-[650] text-muted tnum">
+                {rainMmShort(kb.rain, kb.mm, lang)}
+              </div>
             </div>
           </div>
 
@@ -262,13 +309,6 @@ export function CompareClient({
         <section className="card mt-4 px-4 py-4">
           <h2 className="m-0 text-[16px] font-[740] tracking-[-0.025em]">{s.compare.share}</h2>
           <p className="mb-0 mt-1 text-[13px] font-medium text-muted">{s.compare.shareSub}</p>
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-line bg-[#F7F9FC] px-3 py-2.5">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A97A8" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true">
-              <path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 10-5.7-5.7L11.5 6.8" />
-              <path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 105.7 5.7l1.5-1.5" />
-            </svg>
-            <span className="truncate text-[12.5px] font-medium text-ink2">{shareUrl}</span>
-          </div>
           <button
             type="button"
             onClick={copy}
@@ -283,7 +323,7 @@ export function CompareClient({
           <p className="mb-0 mt-2 text-center text-[12px] font-medium text-muted">{s.compare.copyNote}</p>
         </section>
 
-        <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">{s.compare.footer}</footer>
+        <SiteFooter lang={lang} className="mt-7" />
       </div>
 
       <WeekSheet

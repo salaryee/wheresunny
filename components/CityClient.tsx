@@ -36,6 +36,7 @@ import { countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type Holi
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
@@ -208,20 +209,7 @@ export function CityClient({
           />
         )}
 
-        <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
-          {s.foot}
-          <div className="mt-1.5 flex justify-center gap-3">
-            <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline">
-              {s.about}
-            </a>
-            <a href={`${base ? `${base}/about` : "/about"}#data`} className="text-[#475569] no-underline">
-              {s.data}
-            </a>
-            <a href={base ? `${base}/privacy` : "/privacy"} className="text-[#475569] no-underline">
-              {s.privacy}
-            </a>
-          </div>
-        </footer>
+        <SiteFooter lang={lang} className="mt-6" />
       </div>
 
       <OriginSheet

@@ -15,6 +15,7 @@ Usage: python3 scripts/verify_ui.py <base_url> <out_dir>
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 
@@ -23,6 +24,9 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3100"
 OUT = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/workspace/downloads/wheresunny-v5-live")
 OUT.mkdir(parents=True, exist_ok=True)
+# verify the public-holiday cells too: locally there are no Vercel IP headers, so the
+# reader's country can be pinned for the run
+GEO = os.environ.get("WS_GEO_COUNTRY", "")
 
 ROUTES = [
     ("home-ko", "/ko", True),
@@ -129,7 +133,11 @@ with sync_playwright() as p:
     browser = p.chromium.launch(args=["--force-color-profile=srgb", "--font-render-hinting=none", "--disable-lcd-text"])
     for name, path, full in ROUTES:
         width, height = (360, 780) if name.endswith("360") else (390, 844)
-        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2)
+        page = browser.new_page(
+            viewport={"width": width, "height": height},
+            device_scale_factor=2,
+            extra_http_headers={"x-vercel-ip-country": GEO} if GEO else {},
+        )
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(BASE + path, wait_until="networkidle")

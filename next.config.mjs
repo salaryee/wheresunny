@@ -20,6 +20,23 @@ const nextConfig = {
       { source: "/ko/city/bali-ubud", destination: "/ko/city/bali-seminyak", permanent: true },
       { source: "/ko/city/sokcho", destination: "/ko/city/gangneung", permanent: true },
       { source: "/ko/city/jerusalem", destination: "/ko/city/tel-aviv", permanent: true },
+      // seven cities are held out of v7 because the regional correction still paints
+      // their real wet season as clear (data/exclusions.json, notes/wheresunny-v7-
+      // exclusions-2026-12-11.md). Old city links land on the explorer instead of a 404.
+      { source: "/city/cusco", destination: "/destinations", permanent: true },
+      { source: "/city/galapagos", destination: "/destinations", permanent: true },
+      { source: "/city/madeira-funchal", destination: "/destinations", permanent: true },
+      { source: "/city/florianopolis", destination: "/destinations", permanent: true },
+      { source: "/ko/city/cusco", destination: "/ko/destinations", permanent: true },
+      { source: "/ko/city/galapagos", destination: "/ko/destinations", permanent: true },
+      { source: "/ko/city/madeira-funchal", destination: "/ko/destinations", permanent: true },
+      { source: "/ko/city/florianopolis", destination: "/ko/destinations", permanent: true },
+      { source: "/city/sao-paulo", destination: "/destinations", permanent: true },
+      { source: "/city/crete-chania", destination: "/destinations", permanent: true },
+      { source: "/city/lisbon", destination: "/destinations", permanent: true },
+      { source: "/ko/city/sao-paulo", destination: "/ko/destinations", permanent: true },
+      { source: "/ko/city/crete-chania", destination: "/ko/destinations", permanent: true },
+      { source: "/ko/city/lisbon", destination: "/ko/destinations", permanent: true },
     ];
   },
 };

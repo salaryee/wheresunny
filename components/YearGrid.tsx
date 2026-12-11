@@ -16,6 +16,13 @@ import type { City, Lang } from "@/lib/types";
  * without the legend. A dot beside a month name is that country's season: orange
  * when arrivals peak, blue when the month is quiet.
  *
+ * A week that overlaps the reader's own public holidays turns the whole cell into
+ * the pale red of a calendar holiday (wash #FFE8EA, 1px #FCA5A5 edge) instead of
+ * carrying a 6px dot: the dot was easy to miss at 26px and told you nothing about
+ * which weeks to plan around. The grade still reads from the icon — every glyph
+ * outline clears 4:1 on the wash (#C2410C 4.43:1, #64748B 4.08:1, #475569 6.49:1,
+ * #2563EB 4.43:1), checked in the same contrast pass as the normal cells.
+ *
  * `large` is the city screen's version: the grid is the main way into a week there,
  * so the squares and the month names grow, while the home/compare version stays compact.
  */
@@ -70,7 +77,12 @@ export function YearGrid({
         ))}
         {holidayWeeks && holidayWeeks.size > 0 && holidayLabel ? (
           <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#475569]">
-            <i className="inline-block h-[7px] w-[7px] rounded-full bg-[#DC2626] ring-[1.5px] ring-white" />
+            <i
+              aria-hidden="true"
+              className={`inline-block rounded-[4px] border border-[#FCA5A5] bg-[#FFE8EA] ${
+                large ? "h-[15px] w-[15px]" : "h-[14px] w-[14px]"
+              }`}
+            />
             {holidayLabel}
           </span>
         ) : null}
@@ -119,17 +131,15 @@ export function YearGrid({
                       holidayWeeks?.has(cell.w) ? (lang === "ko" ? " · 내 나라 공휴일" : " · your holiday") : ""
                     }`}
                     aria-current={on ? "true" : undefined}
-                    className={`relative grid place-items-center ${BAND_BG[cell.tone]} ${
-                      large ? "h-[34px] rounded-[9px]" : "h-[26px] rounded-[7px]"
-                    } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
+                    className={`relative grid place-items-center ${
+                      holidayWeeks?.has(cell.w)
+                        ? "border border-[#FCA5A5] bg-[#FFE8EA]"
+                        : `border border-transparent ${BAND_BG[cell.tone]}`
+                    } ${large ? "h-[34px] rounded-[9px]" : "h-[26px] rounded-[7px]"} ${
+                      on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""
+                    }`}
                   >
                     <WeatherGlyph tone={cell.tone} size={large ? 19 : 16} />
-                    {holidayWeeks?.has(cell.w) ? (
-                      <i
-                        aria-hidden="true"
-                        className="absolute right-[4px] top-[4px] h-[6px] w-[6px] rounded-full bg-[#DC2626] ring-[1.5px] ring-white/90"
-                      />
-                    ) : null}
                   </button>
                 );
               })}

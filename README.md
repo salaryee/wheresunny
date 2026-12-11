@@ -1,6 +1,6 @@
 # WhereSunny ☀️
 
-**Find your clearest week to travel.** Weekly weather, not monthly averages — 246 destinations, 52 weeks,
+**Find your clearest week to travel.** Weekly weather, not monthly averages — 239 destinations, 52 weeks,
 with rainy-day levels from the WMO 1991–2020 climate normals and week-to-week shape from 10 years of NASA data.
 
 Live target: **https://wheresunny.app**
@@ -23,9 +23,9 @@ any two cities can be compared week-for-week.
 - **Weather fit (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort, shown as a plain state
   first (☀️ 아주 맑음 / 🌤️ 대체로 맑음 / ⛅ 맑다 흐렸다 / 🌧️ 비 잦음) and the score second. Rainy days read as
   everyday language ("7일 중 하루 정도"), never "0.6일".
-- **Grade by the sky, not the thermometer** — the 4 grades read both rain axes: ☀️ ≤1 day and ≤20 mm, 🌤️ ≤2 days
-  and ≤40 mm, 🌧️ ≥4.5 days or (≥2 days and days × mm ≥ 90), ⛅ otherwise, with a guard so a 36 °C+ or freezing week
-  is never sold as ☀️ 아주 맑음. The same rule is mirrored in the build script (`sky_rank`), so the precomputed
+- **Grade by the sky, not the thermometer** — the 4 grades read both rain axes: ☀️ ≤1.5 days and ≤25 mm, 🌤️ ≤2.5
+  days and ≤50 mm (widened in v7 on the 2026 out-of-time check: +8 points of exact agreement), 🌧️ ≥4.5 days or
+  (≥2 days and days × mm ≥ 90), ⛅ otherwise, with a guard so a 36 °C+ or freezing week is never sold as ☀️ 아주 맑음. The same rule is mirrored in the build script (`sky_rank`), so the precomputed
   windows, the explorer order and every sentence follow the colour.
 - **Clearest 2 weeks** — the peak window is ranked by the new grade first (the weaker of its two weeks),
   with the weather-fit score breaking ties, so the answer matches the colours in the grid.
@@ -43,7 +43,7 @@ any two cities can be compared week-for-week.
   per week and the daytime high, and opens the clearest week *inside that month*.
 - **Clear & Shoulder ✦** — the first/last three weeks of a city's dry window: clear skies *before* peak season.
 - **1:1 comparison** — same week, two cities, shareable URL (`/compare/chiang-mai-vs-bangkok/w43`).
-- **246-city explorer** (`/destinations`) — search by city *or* country, filter by region, and pick a travel month:
+- **239-city explorer** (`/destinations`) — search by city *or* country, filter by region, and pick a travel month:
   cities are ranked by that month's sky (☀️ → 🌤️ → ⛅ → 🌧️, then fewest rainy days) with the month's icon, state and
   daytime high on each card, and every card names its country behind its flag (`🇻🇳 Vietnam`); with no month selected
   the list is grouped by region and each card carries the city's
@@ -82,7 +82,7 @@ NASA POWER daily point API
             ├─ scripts/climate_normals.py  both monthly levels from the normals,
             │                              NASA quantile threshold per city × month
             └─ public/data/w01..w52.json (per-week slices) · public/data/cities.json (picker index)
-scripts/verify_model_v6.py → 246 × 52-week audit of the two-axis grade (rule, level, copy)
+scripts/verify_model_v6.py → 239 × 52-week audit of the two-axis grade (rule, level, copy)
 scripts/verify_normals.py  → 246-city audit (rainy-day level, grade mix, season shape) + notes/ report
 scripts/fetch_holidays.py → public/data/holidays/{CC}.json  (Nager.Date, built once a year)
 ```
@@ -129,7 +129,7 @@ NOAA NCEI.
 | `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
 | `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
 | `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: score, rainy-day dots, high/low, humidity, season, copy-link |
-| `/destinations` · `/ko/destinations` | The 246-city explorer: city/country search, region filter, travel-month ranking |
+| `/destinations` · `/ko/destinations` | The 239-city explorer: city/country search, region filter, travel-month ranking |
 | `/api/geo` | Vercel IP country/city → departure city slug + °F/°C default (never stored) |
 | `/about` · `/ko/about` | Method, data source and privacy |
 | `/api/og` | Dynamic 1200×630 OG card (`?city=…&w=43&lang=ko` or `?pair=…`) |
@@ -174,7 +174,7 @@ No environment variables are required.
   NOAA NCEI — <https://www.ncei.noaa.gov/products/wmo-climate-normals> (attribution per the WMO Unified Data Policy)
 - Weather data: **NASA POWER** (public domain) — <https://power.larc.nasa.gov/>
 - Fonts: Inter (OFL), Pretendard (OFL)
-- Destination list: curated 246 resort/travel cities across 93 countries
+- Destination list: curated 246 resort/travel cities, 7 held out in v7 because the regional correction still paints their wet season as clear (`data/exclusions.json`)
 - Season index: **TourismAPI** (`/v1/seasons`, arrivals by country and month)
 
 WhereSunny is an independent project and is not affiliated with WMO, NOAA or NASA.

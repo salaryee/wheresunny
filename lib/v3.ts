@@ -19,6 +19,19 @@ export function withJosa(word: string, withBatchim: string, withoutBatchim: stri
   return `${word}${hasBatchim(word) ? withBatchim : withoutBatchim}`;
 }
 
+/**
+ * 6월로 / 12월로 / 3월 초로 / 2주차로 — the direction particle is not a plain
+ * 받침 test: ㄹ is a final consonant but takes 로, everything else with a final
+ * takes 으로. withJosa(word, "으로", "로") gets 세이셸으로 wrong.
+ */
+export function withDirection(word: string): string {
+  const last = word.trim().slice(-1);
+  const code = last.charCodeAt(0);
+  const hangul = code >= 0xac00 && code <= 0xd7a3;
+  const jong = hangul ? (code - 0xac00) % 28 : 0;
+  return `${word}${jong !== 0 && jong !== 8 ? "으로" : "로"}`;
+}
+
 /** the week as a traveller names it: 1월 3주차 · Dec 10 – 16 */
 export function weekName(w: number, lang: Lang, year: number): string {
   return lang === "ko" ? weekLabel(w, lang, year) : weekRangeShort(w, lang, year);
@@ -285,7 +298,7 @@ export const V = {
     q: "비 때문에 여행 망치기 싫다면",
     tagline: "비 없는 주간으로 여행 일정을 잡아보세요",
     search: "도시·나라 검색 (예: 방콕, 발리, 파리)",
-    searchHint: "도시 이름 일부만 쳐도 찾아드려요",
+    searchHint: (n: number) => `도시 이름 일부만 쳐도 찾아드려요 — ${n}곳`,
     whenQ: "언제 떠나면 가장 좋을까요?",
     unset: "아직 못 정했어요",
     weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
@@ -296,7 +309,7 @@ export const V = {
     seeAll: (n: number) => `${n}곳 모두 보기`,
     showLess: "접기",
     countSub: (n: number) => `${n}곳 · 쾌적한 순서예요`,
-    foot: "지난 10년 날씨로 비 없는 여행 일정을 찾아드려요",
+    foot: "맑은 주간으로 골라도 하루이틀 비는 올 수 있어요. 그래도 비가 쏟아지는 우기·장마철만 피해도 여행 실패 확률은 확 줄어듭니다.",
     about: "소개",
     data: "데이터",
     privacy: "개인정보",
@@ -306,10 +319,10 @@ export const V = {
     outfit: "옷차림",
     week7: "비 올 날이 언제인지",
     betterTitle: "더 맑은 주간",
-    betterMoveWet: (label: string) => `${label}로 옮기면 비 걱정이 줄어요`,
-    betterMoveWetSmall: (label: string) => `${label}로 옮기면 비가 조금 줄어요`,
-    betterMoveMixed: (label: string) => `${label}로 옮기면 일정이 편해요`,
-    betterClear: (label: string) => `${label}가 조금 더 맑아요`,
+    betterMoveWet: (label: string) => `${withDirection(label)} 옮기면 비 걱정이 줄어요`,
+    betterMoveWetSmall: (label: string) => `${withDirection(label)} 옮기면 비가 조금 줄어요`,
+    betterMoveMixed: (label: string) => `${withDirection(label)} 옮기면 일정이 편해요`,
+    betterClear: (label: string) => `${withJosa(label, "이", "가")} 조금 더 맑아요`,
     yearTitle: "언제 떠나면 가장 맑을까요?",
     yearNow: (label: string) => label,
     yearPick: "다른 주간 고르기",
@@ -365,11 +378,11 @@ export const V = {
     popularHint: "순위는 인지도에 이번 달 여행객 수를 더해 정했어요 · 도시를 누르면 그 달 가장 맑은 주간으로 가요",
     coldSay: "추위 대비",
     allPlaces: (n: number) => `${n}개 도시 월별 날씨 보며 고르기`,
-    allTitle: "여행지 246곳",
+    allTitle: (n: number) => `여행지 ${n}곳`,
     allSub: "지역별로 모았어요. 도시마다 가장 맑은 2주가 붙어 있어요.",
     explore: {
-      title: "어디든 비 안 오는 주간부터 찾아보세요",
-      sub: "여행할 달만 고르면, 246개 도시 중 가장 맑은 곳부터 바로 보여드려요",
+      title: (n: number) => `${n}곳 중 어디든, 비 안 오는 주간부터 찾아보세요`,
+      sub: (n: number) => `여행할 달만 고르면, ${n}개 도시 중 가장 맑은 곳부터 바로 보여드려요`,
       search: "도시·나라 검색 (예: 다낭, 베트남)",
       regionAll: "전체",
       when: "언제 가나요?",
@@ -397,7 +410,7 @@ export const V = {
     q: "Don't let rain ruin your trip",
     tagline: "Plan your dates around the driest weeks",
     search: "Search a city (e.g. Osaka, Bali)",
-    searchHint: "Part of a name is enough — 246 places",
+    searchHint: (n: number) => `Part of a name is enough — ${n} places`,
     whenQ: "When's the best week to go?",
     unset: "No dates yet",
     weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
@@ -408,7 +421,7 @@ export const V = {
     seeAll: (n: number) => `See all ${n} places`,
     showLess: "Show fewer",
     countSub: (n: number) => `${n} places · best weather first`,
-    foot: "10 years of weather data, so rain doesn't ruin your trip.",
+    foot: "Even in a sunny week, a brief shower can still happen. Still, dodging the monsoon season alone makes all the difference.",
     about: "About",
     data: "Data",
     privacy: "Privacy",
@@ -476,11 +489,11 @@ export const V = {
     popularHint: "Ranked by how well known a place is plus this month's arrivals · tap a city for its clearest week",
     coldSay: "Bundle up",
     allPlaces: (n: number) => `Browse ${n} cities by monthly weather`,
-    allTitle: "All 246 destinations",
+    allTitle: (n: number) => `All ${n} destinations`,
     allSub: "Grouped by region. Every city carries its clearest 2 weeks.",
     explore: {
-      title: "Find sunny weeks across 246 destinations",
-      sub: "Pick your travel month to see the driest, clearest spots first",
+      title: (n: number) => `Find sunny weeks across ${n} destinations`,
+      sub: (n: number) => `Pick your travel month to see the driest, clearest of ${n} destinations first`,
       search: "Search a city or country (e.g. Da Nang, Vietnam)",
       regionAll: "All",
       when: "When?",

@@ -11,6 +11,15 @@ type DataFile = {
     rainThresholdMm: number;
     model?: string;
     weekDefinition: string;
+    gradeRule?: string;
+    climateNormals?: {
+      stationCities?: number;
+      regionalCities?: number;
+      demotedStations?: string[];
+      bands?: Record<string, number>;
+    };
+    excluded?: { slug: string; ko?: string; en?: string; reason?: string }[];
+    brokenGridYears?: Record<string, number[]>;
   };
   cities: Omit<City, "season">[];
 };
@@ -36,6 +45,15 @@ export const SEASONS_META = SEASONS.meta;
 /** the city list with its country's 12 monthly arrival indexes joined on */
 export const CITIES: City[] = DATA.cities.map((c) => ({ ...c, season: SEASONS.countries[c.cc]?.m ?? null }));
 export const CITY_BY_SLUG = new Map(CITIES.map((c) => [c.slug, c]));
+
+/** how many destinations the site actually serves — every count in the copy reads this */
+export const CITY_COUNT = CITIES.length;
+/** cities whose rain level comes straight from their own WMO station */
+export const STATION_CITIES = META.climateNormals?.stationCities ?? CITY_COUNT;
+/** cities corrected by the region × month factor (station >150 km, or a broken row) */
+export const REGIONAL_CITIES = META.climateNormals?.regionalCities ?? 0;
+/** cities held out of the site because the model cannot describe them honestly */
+export const EXCLUDED_CITIES = META.excluded ?? [];
 
 export function getCity(slug: string): City | undefined {
   return CITY_BY_SLUG.get(slug);

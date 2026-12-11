@@ -61,6 +61,7 @@ PRCP_FACTOR_MIN_MM = 5.0
 
 @dataclass(frozen=True)
 class Day:
+    year: int  # observation year, so a broken grid-year can be dropped whole
     month: int  # month of the week this day belongs to (week start's month, 0-11)
     week: int  # 1-52
     pos: int  # 0-6 within the week
@@ -143,6 +144,7 @@ def load_days(slug: str, raw_dir: Path, years: list[int]) -> list[Day]:
                 start = jan1 + timedelta(days=7 * (week - 1))
                 out.append(
                     Day(
+                        year=year,
                         month=start.month - 1,
                         week=week,
                         pos=min(6, (d - start).days),

@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { MONTHS_EN, MONTHS_KO, monthIndex } from "@/lib/format";
+import { CITY_COUNT } from "@/lib/data";
 import { REGION_LABEL } from "@/lib/data-regions";
 import { tempValue } from "@/lib/origin";
 import { v3 } from "@/lib/v3";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import type { ExploreItem, ExploreMonth } from "@/lib/explore";
@@ -186,10 +188,10 @@ export function DestinationList({ lang, from, items }: { lang: Lang; from: strin
 
         <div className="pt-4">
           <h1 className="m-0 text-[24px] font-extrabold leading-[1.2] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] [text-wrap:balance]">
-            {s.explore.title}
+            {s.explore.title(CITY_COUNT)}
           </h1>
           <p className="mb-0 mt-2 text-[13.5px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all]">
-            {s.explore.sub}
+            {s.explore.sub(CITY_COUNT)}
           </p>
         </div>
 
@@ -301,17 +303,7 @@ export function DestinationList({ lang, from, items }: { lang: Lang; from: strin
           <div className="mt-2 grid grid-cols-2 gap-[6px]">{filtered.map(card)}</div>
         )}
 
-        <div className="mt-8 flex justify-center gap-4 text-[12px] font-semibold text-[#475569]">
-          <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline">
-            {s.about}
-          </a>
-          <a href={`${base ? `${base}/about` : "/about"}#data`} className="text-[#475569] no-underline">
-            {s.data}
-          </a>
-          <a href={base ? `${base}/privacy` : "/privacy"} className="text-[#475569] no-underline">
-            {s.privacy}
-          </a>
-        </div>
+        <SiteFooter lang={lang} className="mt-8" />
       </div>
     </div>
   );

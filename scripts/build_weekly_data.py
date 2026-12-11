@@ -39,6 +39,7 @@ import json
 import math
 import statistics
 import sys
+from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -66,9 +67,56 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data"
 PUBLIC = ROOT / "public" / "data"
+EXCLUSIONS_PATH = OUT / "exclusions.json"
 YEARS = list(range(2016, 2026))  # 10 complete years of observations
 RAIN_MM = 1.0
 SMOOTH = (0.25, 0.50, 0.25)  # M1: weight of (previous, current, next) week
+
+# ---------------------------------------------------------------- broken grid years
+def sane_years(days):
+    """Drop a city-year whose rain total is a broken NASA grid, not weather.
+
+    The 2026 out-of-time check found cities whose *annual* total was 10–15× the
+    city's climate (Singapore 41,892 mm, Naples 10,768 mm). The same failure exists
+    inside the 2016–2025 window this pipeline averages: Cagliari 2025 3,347 mm,
+    Havana 2024 2,199 mm, Positano 2025 1,362 mm. A year that brings more than 2.5×
+    the other years *and* at least 800 mm more is a broken series, and averaging it
+    in distorts both axes for that city. Drop the year, keep the rest.
+    """
+    totals: dict[int, float] = defaultdict(float)
+    counts: dict[int, int] = defaultdict(int)
+    for d in days:
+        totals[d.year] += d.precip
+        counts[d.year] += 1
+    years = sorted(totals)
+    dropped: list[int] = []
+    for y in years:
+        others = [totals[x] for x in years if x != y]
+        if len(others) < 3 or counts[y] < 300:
+            continue
+        base = statistics.fmean(others)
+        if totals[y] > 2.5 * base and totals[y] - base > 800:
+            dropped.append(y)
+    if not dropped:
+        return days, []
+    keep = [d for d in days if d.year not in set(dropped)]
+    return keep, sorted(dropped)
+
+
+def excluded_slugs() -> dict[str, dict]:
+    """Cities held out of the site because the model cannot describe them honestly.
+
+    Only the regional-correction tier can fail this way: a city whose nearest WMO
+    station is hundreds of km away (Cusco's is Arica, in the Atacama) takes its rain
+    level from a region×month factor, and for a handful of terrain outliers that
+    factor still reads the rainy season as mostly clear. Each entry carries the
+    published normals it was measured against, so the exclusion can be re-checked:
+    see notes/wheresunny-v7-exclusions-2026-12-11.md.
+    """
+    if not EXCLUSIONS_PATH.exists():
+        return {}
+    rows = json.loads(EXCLUSIONS_PATH.read_text())
+    return {r["slug"]: r for r in rows.get("excluded", [])}
 
 # ---------------------------------------------------------------- week bins
 def week_window(year: int, w: int):
@@ -186,10 +234,15 @@ def sky_rank(rain: float, mm: float, tmax: float) -> int:
     clear only when both are low, and rainy when it rains almost daily *or* when a
     few days bring a lot (days × mm ≥ 90). The 36°C / 5°C guard keeps an extreme
     week from being sold as the clearest sky.
+
+    v7 widened the clear cuts to R≤1.5 & P≤25 (☀️) and R≤2.5 & P≤50 (🌤️): a 10-year
+    mean compresses the year's spread, and the 2026 out-of-time check measured that
+    half a day more at each cut lifts exact agreement by 7–8 points without adding
+    serious misses (notes/wheresunny-2026-oot-validation-2026-12-11.md §6).
     """
-    if rain <= 1.0 and mm <= 20 and not (tmax >= 36 or tmax < 5):
+    if rain <= 1.5 and mm <= 25 and not (tmax >= 36 or tmax < 5):
         return 3
-    if rain <= 2.0 and mm <= 40:
+    if rain <= 2.5 and mm <= 50:
         return 2
     if rain >= 4.5 or (rain >= 2.0 and rain * mm >= 90):
         return 0
@@ -377,12 +430,30 @@ def build_city(
 
 def main() -> None:
     normals = load_normals()
-    missing = [d["slug"] for d in DESTINATIONS if d["slug"] not in normals]
+    dropped = excluded_slugs()
+    destinations = [d for d in DESTINATIONS if d["slug"] not in dropped]
+    if dropped:
+        missing_ex = [s for s in dropped if s not in {d["slug"] for d in DESTINATIONS}]
+        if missing_ex:
+            raise SystemExit(f"exclusions name unknown cities: {', '.join(sorted(missing_ex))}")
+        print(f"  held out of the site: {', '.join(sorted(dropped))}")
+
+    missing = [d["slug"] for d in destinations if d["slug"] not in normals]
     if missing:
         raise SystemExit(f"no climate normals for: {', '.join(missing)}")
 
     # pass 1: daily series + NASA's own monthly rain share (the baseline the normals correct)
-    days_by = {d["slug"]: load_days(d["slug"], RAW, YEARS) for d in DESTINATIONS}
+    raw_days = {d["slug"]: load_days(d["slug"], RAW, YEARS) for d in DESTINATIONS}
+    broken: dict[str, list[int]] = {}
+    days_by = {}
+    for slug, days in raw_days.items():
+        kept, years = sane_years(days)
+        days_by[slug] = kept
+        if years:
+            broken[slug] = years
+    if broken:
+        print("  broken grid years dropped: " + ", ".join(f"{s} {y}" for s, y in sorted(broken.items())))
+
     share_by = {slug: nasa_share(days) for slug, days in days_by.items()}
     region_of = {d["slug"]: d["region"] for d in DESTINATIONS}
     factors = regional_factors(share_by, region_of, normals)
@@ -395,12 +466,12 @@ def main() -> None:
     prcp_factors_by_region = precip_factors(nasa_mm, region_of, normals)
 
     cities = []
-    for i, dest in enumerate(DESTINATIONS, 1):
+    for i, dest in enumerate(destinations, 1):
         cities.append(
             build_city(dest, days_by[dest["slug"]], normals, factors, prcp_factors_by_region, demoted)
         )
         if i % 25 == 0:
-            print(f"  built {i}/{len(DESTINATIONS)}")
+            print(f"  built {i}/{len(destinations)}")
 
     OUT.mkdir(parents=True, exist_ok=True)
     PUBLIC.mkdir(parents=True, exist_ok=True)
@@ -423,8 +494,13 @@ def main() -> None:
             },
             "years": YEARS,
             "rainThresholdMm": RAIN_MM,
-            "model": "v6 · days × mm two-axis grade, M1 3-week smoothing 0.25/0.50/0.25",
-            "gradeRule": "ideal R≤1 & P≤20 · clear R≤2 & P≤40 · wet R≥4.5 or (R≥2 & R*P≥90) · mixed otherwise; tmax≥36 or <5 drops ideal to clear",
+            "model": "v7 · days × mm two-axis grade (widened clear cuts), M1 3-week smoothing 0.25/0.50/0.25",
+            "gradeRule": "ideal R≤1.5 & P≤25 · clear R≤2.5 & P≤50 · wet R≥4.5 or (R≥2 & R*P≥90) · mixed otherwise; tmax≥36 or <5 drops ideal to clear",
+            "brokenGridYears": broken,
+            "excluded": [
+                {"slug": s, "ko": dropped[s].get("ko"), "en": dropped[s].get("en"), "reason": dropped[s].get("reason")}
+                for s in sorted(dropped)
+            ],
             "weekDefinition": "week 1 = Jan 1-7, week 52 = Dec 24-31",
         },
         "cities": cities,

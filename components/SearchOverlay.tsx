@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { v3 } from "@/lib/v3";
+import { CITY_COUNT } from "@/lib/data";
 import { tempValue } from "@/lib/origin";
 import { POPULAR } from "@/lib/origin";
 import { useUnit } from "./UnitProvider";
@@ -156,7 +157,7 @@ export function SearchOverlay({
             </button>
           </div>
           <div className="px-[2px] text-[12.5px] font-semibold tracking-[-0.008em] text-[#475569]">
-            {vs.searchHint}
+            {vs.searchHint(CITY_COUNT)}
           </div>
         </div>
 

@@ -18,8 +18,33 @@ const BOTS =
 
 const YEAR = 60 * 60 * 24 * 365;
 
+/**
+ * Cities the site no longer serves (v7). Their city pages are redirected in
+ * next.config; a compare pair that names one has to be caught here, because the
+ * pair is a single URL segment (`cusco-vs-lima`) that redirects cannot enumerate.
+ */
+const HELD_OUT = new Set(["cusco", "galapagos", "madeira-funchal", "florianopolis", "sao-paulo", "crete-chania", "lisbon"]);
+
+function comparePairHeldOut(pathname: string): { ko: boolean } | null {
+  const m = /^(\/ko)?\/compare\/([^/]+)\//.exec(pathname);
+  if (!m) return null;
+  const i = m[2].indexOf("-vs-");
+  if (i < 0) return null;
+  const a = m[2].slice(0, i);
+  const b = m[2].slice(i + 4);
+  if (!HELD_OUT.has(a) && !HELD_OUT.has(b)) return null;
+  return { ko: Boolean(m[1]) };
+}
+
 export function middleware(req: NextRequest) {
   const { nextUrl } = req;
+  const pairGone = comparePairHeldOut(nextUrl.pathname);
+  if (pairGone) {
+    const to = nextUrl.clone();
+    to.pathname = pairGone.ko ? "/ko/destinations" : "/destinations";
+    to.search = "";
+    return NextResponse.redirect(to, 308);
+  }
   if (nextUrl.pathname !== "/") return NextResponse.next();
 
   const country = (req.headers.get("x-vercel-ip-country") || "").toUpperCase();
@@ -46,4 +71,4 @@ export function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/"] };
+export const config = { matcher: ["/", "/compare/:path*", "/ko/compare/:path*"] };

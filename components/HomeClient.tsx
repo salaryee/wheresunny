@@ -9,6 +9,7 @@ import { BANDS, type Tone } from "@/lib/comfort";
 import { getGeo } from "@/lib/geo-client";
 import { shortCityName, v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { useUnit } from "./UnitProvider";
@@ -291,20 +292,7 @@ export function HomeClient({
           </Link>
         </section>
 
-        <footer className="mt-[26px] text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
-          {s.foot}
-          <div className="mt-1.5 flex justify-center gap-3">
-            <a href={lang === "ko" ? "/ko/about" : "/about"} className="text-[#475569] no-underline underline-offset-2">
-              {s.about}
-            </a>
-            <a href={`${lang === "ko" ? "/ko/about" : "/about"}#data`} className="text-[#475569] no-underline underline-offset-2">
-              {s.data}
-            </a>
-            <a href={lang === "ko" ? "/ko/privacy" : "/privacy"} className="text-[#475569] no-underline underline-offset-2">
-              {s.privacy}
-            </a>
-          </div>
-        </footer>
+        <SiteFooter lang={lang} className="mt-[26px]" />
       </div>
 
       <OriginSheet open={originSheet} onClose={() => setOriginSheet(false)} lang={lang} value={from} onPick={chooseOrigin} />

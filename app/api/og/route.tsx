@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { getCity, resolvePair, resolveWeek } from "@/lib/data";
+import { getCity, resolvePair, resolveWeek, CITY_COUNT } from "@/lib/data";
 import { weekLabel, weekRange, weekYear } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
 import { rainShort } from "@/lib/rain";
@@ -38,8 +38,8 @@ export async function GET(req: Request) {
     title = lang === "ko" ? "가장 맑은 여행 주간" : "Find your clearest week";
     sub =
       lang === "ko"
-        ? "246개 여행지 · 52주 · WMO 평년값 + NASA 10년"
-        : "246 destinations · 52 weeks · WMO normals + NASA";
+        ? `${CITY_COUNT}개 여행지 · 52주 · WMO 평년값 + NASA 10년`
+        : `${CITY_COUNT} destinations · 52 weeks · WMO normals + NASA`;
     meta = lang === "ko" ? "월 평균이 아니라 주 단위 날씨" : "Weekly weather, not monthly averages";
   }
 

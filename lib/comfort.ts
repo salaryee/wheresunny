@@ -12,10 +12,19 @@ import type { Lang } from "./types";
  * 1991–2020 normals for the city's own station (see
  * notes/wheresunny-climate-consistent-model-2026-12-11.md, §0):
  *
- *   ☀️ ideal  rainy days ≤ 1.0  and  mm ≤ 20
- *   🌤️ clear  rainy days ≤ 2.0  and  mm ≤ 40
+ *   ☀️ ideal  rainy days ≤ 1.5  and  mm ≤ 25
+ *   🌤️ clear  rainy days ≤ 2.5  and  mm ≤ 50
  *   🌧️ wet    rainy days ≥ 4.5  or  (rainy days ≥ 2 and days × mm ≥ 90)
  *   ⛅ mixed  everything else
+ *
+ * v7 widened the two clear cuts by half a rainy day (1.0/2.0 → 1.5/2.5 days,
+ * 20/40 → 25/50 mm). The 2026 out-of-time check (notes/wheresunny-2026-oot-
+ * validation-2026-12-11.md, §6) showed a 10-year mean compresses the year's spread
+ * (SD 1.14 vs 1.91 days), so 39% of predicted weeks sit inside the 1–2 day band and
+ * the labels flip at the old cuts: ☀️ came out 22% of weeks where the observed
+ * share is 44%. Moving each cut half a day lifted exact agreement 38.5→46.5%
+ * (ground stations) and 41.4→46.5% (NASA, 246 cities) without adding a single
+ * serious miss (☀️/🌤️ weeks that were really wet stayed ~11%).
  *
  * Temperature only steps in as a guard, so a 38°C or a freezing week is never sold
  * as the clearest sky. The same rule is mirrored in
@@ -43,8 +52,8 @@ export const TONE_ORDER: Tone[] = ["ideal", "clear", "mixed", "wet"];
 
 /** the grade before the temperature guard — the two rain axes alone */
 export function toneOf(rain: number, mm: number): Tone {
-  if (rain <= 1.0 && mm <= 20) return "ideal";
-  if (rain <= 2.0 && mm <= 40) return "clear";
+  if (rain <= 1.5 && mm <= 25) return "ideal";
+  if (rain <= 2.5 && mm <= 50) return "clear";
   if (rain >= 4.5 || (rain >= 2.0 && rain * mm >= 90)) return "wet";
   return "mixed";
 }

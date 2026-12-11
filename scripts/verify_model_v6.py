@@ -4,8 +4,8 @@
 The site's grade lives in one rule (lib/comfort.ts `gradeOf`), and the weekly data
 must be able to draw it without a single contradiction:
 
-  ☀️ 아주 맑음   rainy days ≤ 1.0  and  mm ≤ 20   (unless tmax ≥ 36 or < 5 → 🌤️)
-  🌤️ 대체로 맑음 rainy days ≤ 2.0  and  mm ≤ 40
+  ☀️ 아주 맑음   rainy days ≤ 1.5  and  mm ≤ 25   (unless tmax ≥ 36 or < 5 → 🌤️)
+  🌤️ 대체로 맑음 rainy days ≤ 2.5  and  mm ≤ 50
   🌧️ 비 잦음     rainy days ≥ 4.5  or  (rainy days ≥ 2 and days × mm ≥ 90)
   ⛅ 맑다 흐렸다  everything else
 
@@ -45,9 +45,9 @@ EMOJI = {"ideal": "☀️", "clear": "🌤️", "mixed": "⛅", "wet": "🌧️"
 
 def rank(rain: float, mm: float, tmax: float) -> str:
     """The site's rule, verbatim."""
-    if rain <= 1.0 and mm <= 20 and not (tmax >= 36 or tmax < 5):
+    if rain <= 1.5 and mm <= 25 and not (tmax >= 36 or tmax < 5):
         return "ideal"
-    if rain <= 2.0 and mm <= 40:
+    if rain <= 2.5 and mm <= 50:
         return "clear"
     if rain >= 4.5 or (rain >= 2.0 and rain * mm >= 90):
         return "wet"
@@ -91,7 +91,7 @@ def main() -> None:
             counts[g] += 1
 
             # 2. rule
-            dry_week = rain <= 1.0 and mm <= 20
+            dry_week = rain <= 1.5 and mm <= 25
             downpour = mm >= 60 and rain >= 2.0
             if dry_week and g != "ideal":
                 expected = "clear" if (tmax >= 36 or tmax < 5) else "ideal"
@@ -101,9 +101,9 @@ def main() -> None:
                 violations.append({"slug": c["slug"], "w": k["w"], "kind": "downpour-not-rainy", "got": g, "rain": rain, "mm": mm})
             if rain >= 4.5 and g != "wet":
                 violations.append({"slug": c["slug"], "w": k["w"], "kind": "daily-rain-not-rainy", "got": g, "rain": rain, "mm": mm})
-            if rain <= 1.0 and g == "wet":
+            if rain <= 1.5 and g == "wet":
                 violations.append({"slug": c["slug"], "w": k["w"], "kind": "clear-days-sold-rainy", "rain": rain, "mm": mm})
-            if rain <= 2.0 and mm <= 40 and g == "wet":
+            if rain <= 2.5 and mm <= 50 and g == "wet":
                 violations.append({"slug": c["slug"], "w": k["w"], "kind": "light-week-sold-rainy", "rain": rain, "mm": mm})
 
             # 4. physical consistency of the two axes
@@ -139,8 +139,10 @@ def main() -> None:
 
     # 5. named cities
     by_slug = {c["slug"]: c for c in cities}
+    excluded = weekly["meta"].get("excluded", [])
+    excluded_present = [e["slug"] for e in excluded if e["slug"] in by_slug]
     named = {}
-    for slug in ["seoul", "busan", "jeju", "tokyo", "manila", "london", "mumbai", "cusco", "dubai", "bangkok", "singapore"]:
+    for slug in ["seoul", "busan", "jeju", "tokyo", "manila", "london", "mumbai", "hanoi", "dubai", "bangkok", "singapore"]:
         c = by_slug[slug]
         counts = {g: 0 for g in GRADES}
         months = []
@@ -180,7 +182,7 @@ def main() -> None:
         "london_nov_jan": window("london", [11, 12, 1]),
         "dubai_jan_mar": window("dubai", [1, 2, 3]),
         "mumbai_jun_sep": window("mumbai", [6, 7, 8, 9]),
-        "cusco_nov_mar": window("cusco", [11, 12, 1, 2, 3]),
+        "hanoi_jun_aug": window("hanoi", [6, 7, 8]),
         "singapore_nov_dec": window("singapore", [11, 12]),
     }
 
@@ -192,6 +194,9 @@ def main() -> None:
     summary = {
         "cities": len(cities),
         "weeks": total_weeks,
+        "excluded": len(excluded),
+        "excludedStillPresent": excluded_present,
+        "gradeRule": weekly["meta"].get("gradeRule"),
         "violations": len(violations),
         "violationKinds": {k: sum(1 for v in violations if v["kind"] == k) for k in sorted({v["kind"] for v in violations})},
         "consistencyNotes": len(consistency),
@@ -226,6 +231,8 @@ def main() -> None:
             f"| 🌧️ 주가 하나도 없는 도시 | {summary['citiesWithNoRainyWeek']} / {len(cities)} |",
             f"| ☀️ 주가 하나도 없는 도시 | {summary['citiesWithNoIdealWeek']} / {len(cities)} |",
             f"| 관측소 구간 연 mm 오차 중위(최대) | {summary['stationMmErrPctMedian']}% ({summary['stationMmErrPctMax']}%) |",
+            f"| 제외 도시 | {len(excluded)}곳 (남은 목록에 없음: {not excluded_present}) |",
+            f"| 등급 규칙 | {summary['gradeRule']} |",
             "",
             "## 명시 도시 주간 등급 수",
             "",

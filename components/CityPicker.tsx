@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Sheet } from "./Sheet";
 import { CountryFlag } from "./CountryFlag";
+import { CITY_COUNT } from "@/lib/data";
 import { REGIONS, REGION_LABEL } from "@/lib/data-regions";
 import { t } from "@/lib/i18n";
 import type { Lang } from "@/lib/types";
@@ -67,7 +68,7 @@ export function CityPicker({
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={s.city.searchPlaceholder}
+            placeholder={s.city.searchPlaceholder(CITY_COUNT)}
             className="w-full bg-transparent text-[14px] font-medium text-ink outline-none placeholder:text-muted"
           />
         </label>

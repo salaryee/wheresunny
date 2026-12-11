@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/lib/data";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
-    "How WhereSunny builds 52 weeks of rainy-day data for 246 destinations from WMO 1991–2020 climate normals and 10 years of NASA POWER daily data, what the weather fit score means, and what we do not collect.",
+    `How WhereSunny builds 52 weeks of rainy-day data for ${CITY_COUNT} destinations from WMO 1991–2020 climate normals and 10 years of NASA POWER daily data, what the weather fit score means, and what we do not collect.`,
   alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -28,25 +29,34 @@ export default function About() {
           <li>
             <b>Rainy-day levels — WMO 1991–2020 climate normals:</b> each city’s monthly “days with ≥1 mm of
             precipitation”, as submitted by national weather services to WMO and distributed by NOAA NCEI. They match
-            the published national figures (Tokyo 102.5 days, Seoul 79.7). 209 of the 246 destinations take the normal
-            from a station within 150 km; the other 37 (station too far, or a broken station row) take the region ×
-            month correction measured at neighbouring normals stations, applied to NASA.
+            the published national figures (Tokyo 102.5 days, Seoul 79.7). {STATION_CITIES} of the {CITY_COUNT} destinations
+            take the normal from a station within 150 km; the other {REGIONAL_CITIES} (station too far, or a broken
+            station row) take the region × month correction measured at neighbouring normals stations, applied to NASA.
           </li>
           <li>
             <b>How much falls — the same station's WMO precipitation normal (PRCP):</b> the month's total precipitation
             is divided by the month's days and summed over the week, then smoothed with the same 3-week kernel as the
             rainy-day axis. Both axes come from the same station and period, so they cannot describe two different
-            climates; the 37 far-station cities take the same region × month correction on both axes (Mumbai keeps a
+            climates; the {REGIONAL_CITIES} far-station cities take the same region × month correction on both axes (Mumbai keeps a
             monsoon, not a desert station's 250 mm a year).
           </li>
           <li>
             <b>Week-to-week shape, temperature and humidity — NASA POWER:</b> <code className="text-[12px]">T2M_MAX</code>,{" "}
             <code className="text-[12px]">T2M_MIN</code>, <code className="text-[12px]">PRECTOTCORR</code>,{" "}
-            <code className="text-[12px]">RH2M</code> daily values for 10 complete years (2016–2025), 246 destinations.
+            <code className="text-[12px]">RH2M</code> daily values for 10 complete years (2016–2025), {CITY_COUNT} destinations.
             NASA over-counts rainy days by a median 39% (Manila ×2.4, Bangkok ×1.8), so only the monthly rainy-day
             count is set by the normals; the wet days that remain are the city’s own wettest days, which keeps the
             weekly rise and fall and the day-of-week pattern intact. NASA decides which week is clearer; the normals
             decide how many rainy days a month really has.
+          </li>
+          <li>
+            <b>Cities we leave out — {EXCLUDED_CITIES.length}:</b> where the nearest normals station sits hundreds of
+            kilometres away in a different climate (Cusco’s is in the Chilean desert; Galápagos takes an Andean
+            station), the region correction still paints a real wet season as clear. Checking the twelve monthly
+            rainfall values against the published climate tables, {EXCLUDED_CITIES.length} cities
+            ({EXCLUDED_CITIES.map((c) => c.en).join(", ")}) show their wettest months as “mostly clear”, so they are
+            held out of the list instead of being sold as sunny. Cities the correction gets right — Da Nang, Bali,
+            Mumbai — stay.
           </li>
           <li>
             <b>Weeks:</b> week 1 = Jan 1–7, week 52 = Dec 24–31. Every weekly value is the average of ~70 days (10
@@ -58,8 +68,8 @@ export default function About() {
             never decimals.
           </li>
           <li>
-            <b>The four grades read two axes — how often it rains and how much falls:</b> ☀️ Ideal is 1 rainy day or
-            fewer <i>and</i> 20 mm or less in the week; 🌤️ Mostly clear is 2 days or fewer and 40 mm or less. 🌧️ Rainy is
+            <b>The four grades read two axes — how often it rains and how much falls:</b> ☀️ Ideal is 1.5 rainy days or
+            fewer <i>and</i> 25 mm or less in the week; 🌤️ Mostly clear is 2.5 days or fewer and 50 mm or less. 🌧️ Rainy is
             rain almost daily (4.5+ days) <i>or</i> a few days that bring a lot (2+ days and days × mm ≥ 90); anything
             else is ⛅ Mixed. A week whose high is 36°C+ or under 5°C is capped at 🌤️, so an extreme week is never sold
             as the clearest sky.
@@ -72,7 +82,7 @@ export default function About() {
           <li>
             <b>3-week smoothing:</b> each week’s rain, temperature and humidity are blended with the weeks either side
             (0.25 · previous + 0.50 · week + 0.25 · next, wrapping at New Year). Over 2016–2025 it tracked the following
-            years better than the unsmoothed 10-year mean in 225 of 246 cities.
+            years better than the unsmoothed 10-year mean in 225 of the 246 cities tested.
           </li>
           <li>
             <b>The clearest 2 weeks:</b> the two-week window whose weaker week has the highest grade, with the
@@ -86,7 +96,7 @@ export default function About() {
           <li>
             <b>“Where everyone goes”:</b> the home shortlist shows up to 10 numbered rows per tab from a pool of 240
             representative leisure destinations chosen ahead
-            of time, not a ranking of all 246. Order is how widely known the place is, plus or minus 0.15 for that
+            of time, not a ranking of every city. Order is how widely known the place is, plus or minus 0.15 for that
             month’s arrival index — so Paris in its quiet month can sit below a similar city at its peak, but an
             unknown name never climbs above a famous one. Countries without arrivals data show “popular pick” and no
             season claim.
