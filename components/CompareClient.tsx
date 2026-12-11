@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
 import { currentWeek, monthIndex, weekLabel, weekRange, weekYear } from "@/lib/format";
-import { v3, weekName } from "@/lib/v3";
+import { weekName } from "@/lib/v3";
 import { WeekSheet } from "./WeekSheet";
 import { gradeOf, gradeToneClass } from "@/lib/comfort";
 import { seasonFor, seasonLabel } from "@/lib/seasons";
@@ -280,10 +280,7 @@ export function CompareClient({
           <p className="mb-0 mt-2 text-center text-[12px] font-medium text-muted">{s.compare.copyNote}</p>
         </section>
 
-        <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
-          {s.compare.footer}
-          <p className="mb-0 mt-[6px] text-[12px] font-semibold text-[#475569]">{v3(lang).sources}</p>
-        </footer>
+        <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">{s.compare.footer}</footer>
       </div>
 
       <WeekSheet

@@ -337,7 +337,6 @@ export const V = {
     gridTapHint: "칸을 누르면 그 주간으로 바로 가요",
     gridBack: "언제 가면 좋을까?",
     wetNote: (label: string) => `비가 가장 많은 때는 ${withJosa(label, "이에요", "예요")}`,
-    sources: "날씨 출처: WMO 1991–2020 기후평년값(각국 기상청 · NOAA NCEI) + NASA POWER",
   },
   en: {
     originChip: (origin: string) => `From ${origin}`,
@@ -441,7 +440,6 @@ export const V = {
     gridTapHint: "Tap a square to open that week",
     gridBack: "When to go",
     wetNote: (label: string) => `Wettest stretch: ${label}`,
-    sources: "Weather: WMO 1991–2020 climate normals (national services via NOAA NCEI) + NASA POWER",
   },
 } as const;
 

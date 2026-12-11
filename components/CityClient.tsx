@@ -211,7 +211,6 @@ export function CityClient({
 
         <footer className="mt-6 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
           {s.foot}
-          <p className="mb-0 mt-[6px] text-[12px] font-semibold leading-[1.6] text-[#475569]">{s.sources}</p>
           <div className="mt-1.5 flex justify-center gap-3">
             <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline">
               {s.about}
