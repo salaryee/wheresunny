@@ -55,8 +55,9 @@ function rainSay(rain: number, lang: Lang): string {
   if (rain >= 6.5) return lang === "ko" ? "거의 매일 비" : "rain almost daily";
   const n = Math.round(rain);
   // "wet days" rather than "rainy days": the row has to hold a rank, a city, a country
-  // and this line at 360 px without pushing anything out
-  return lang === "ko" ? `주당 비 ${n}일` : `~${n} wet ${n === 1 ? "day" : "days"}/wk`;
+  // and this line at 360 px without pushing anything out. "per week" lives in the
+  // section subtitle so the row keeps its width.
+  return lang === "ko" ? `주당 비 ${n}일` : `~${n} wet ${n === 1 ? "day" : "days"}`;
 }
 
 export function HomeClient({
@@ -138,11 +139,11 @@ export function HomeClient({
       <Link
         key={r.slug}
         href={rowHref(r)}
-        className="flex items-center gap-[6px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
+        className="flex items-center gap-[10px] py-[11px] no-underline [&+&]:border-t [&+&]:border-line-soft"
       >
         {/* ranks 1–3 carry the warm ink, 4–10 stay quiet grey — contrast ≥4.5:1 on white for both */}
         <span
-          className={`w-[14px] shrink-0 text-right text-[13px] leading-none tracking-[-0.02em] tnum ${
+          className={`w-[18px] shrink-0 text-right text-[13px] leading-none tracking-[-0.02em] tnum ${
             rank <= 3 ? "font-extrabold text-[#A85B00]" : "font-bold text-[#64748B]"
           }`}
         >

@@ -421,7 +421,7 @@ export const V = {
       cold: { emoji: "❄️", label: "Bundle up" },
     } as Record<SignalKey, { emoji: string; label: string }>,
     popularTitle: (month: string) => `Where everyone goes in ${month} — will it rain?`,
-    popularSub: "Peak travel season and 10-year rain records, side by side",
+    popularSub: "Rainy days a week, peak season and 10-year records side by side",
     popularHint: "Ranked by how well known a place is plus this month's arrivals · tap a city for its clearest week",
     coldSay: "Bundle up",
     allPlaces: (n: number) => `See all ${n} places`,
