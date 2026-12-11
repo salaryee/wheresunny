@@ -135,8 +135,8 @@ export function WeekSheet({
 
       <p className="mb-0 mt-[11px] text-[12px] font-semibold leading-[1.5] text-[#475569]">
         {lang === "ko"
-          ? "주간을 누르면 그 주 날씨로 바로 바뀌어요"
-          : "Tap a week to see its weather"}
+          ? "주간을 고르면 아래 내용이 그 주로 바로 바뀌어요"
+          : "Pick a week and everything below follows it"}
         {note ? ` · ${note}` : ""}
       </p>
       <div className="h-[6px]" aria-hidden="true" />

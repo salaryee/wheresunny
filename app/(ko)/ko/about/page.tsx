@@ -21,7 +21,7 @@ export default function AboutKo() {
         </h1>
         <p className="mt-3 text-[13.5px] leading-[1.65] text-ink2">
           보통 날씨 사이트는 “10월 평균 21도”라고 알려줍니다. 그런데 10월 1주차와 4주차는 완전히 다른 여행이 되는 곳이
-          많아요. WhereSunny는 1년을 52주로 쪼개서, 비가 그치고 성수기 인파가 오기 전 딱 그 주간을 골라드립니다.
+          많아요. WhereSunny는 1년을 52주로 쪼개서, 비가 그치고 성수기 인파가 오기 전 딱 그 주간을 골라드려요.
         </p>
 
         <h2 id="data" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">

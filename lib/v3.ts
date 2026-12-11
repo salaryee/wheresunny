@@ -220,6 +220,8 @@ export function conclusionFor(score: number, rain: number, tmax: number): Conclu
 /** per-week rain in the when-cards: 7일 내내 비 · rain almost daily */
 export function perWeekRain(rain: number, lang: Lang): string {
   if (rain >= 6.5) return lang === "ko" ? "7일 내내 비" : "rain almost daily";
+  // "Rarely a week" read as broken English under the hero — say what it means
+  if (lang !== "ko" && rain < 0.35) return "barely any rain";
   return lang === "ko" ? `주당 비 ${rainShort(rain, lang)}` : `${rainShort(rain, lang)} a week`;
 }
 
@@ -268,7 +270,7 @@ export const V = {
     weekRain: "일주일 비",
     wkRain: "주당 비",
     outfit: "옷차림",
-    week7: "7일 날씨",
+    week7: "비 올 날이 언제인지",
     betterTitle: "더 맑은 주간",
     betterMoveWet: (label: string) => `${label}로 옮기면 비 걱정이 줄어요`,
     betterMoveWetSmall: (label: string) => `${label}로 옮기면 비가 조금 줄어요`,
@@ -321,7 +323,7 @@ export const V = {
     popularSub: "사람이 몰리는 달인지, 비가 잦은 달인지 한 번에 봐요",
     popularHint: "순위는 인지도에 이번 달 여행객 수를 더해 정했어요 · 도시를 누르면 그 달 가장 맑은 주간으로 가요",
     coldSay: "추위 대비",
-    allPlaces: (n: number) => `${n}곳 모두 보기`,
+    allPlaces: (n: number) => `${n}개 도시 월별 날씨 보며 고르기`,
     allTitle: "여행지 246곳",
     allSub: "지역별로 모았어요. 도시마다 가장 맑은 2주가 붙어 있어요.",
     explore: {
@@ -343,8 +345,8 @@ export const V = {
     heroWhenTag: "1년 중 가장 맑은 2주",
     whenTitle: "언제 가면 좋을까요?",
     whenSub: "가장 맑을 때, 덜 붐빌 때, 피할 때 — 세 가지만 골랐어요",
-    gridTitle: (from: string, to: string) => `${from}부터 52주 날씨`,
-    gridTapHint: "칸을 누르면 그 주간으로 바로 가요",
+    gridTitle: "1년 중 비 없는 주간을 한눈에 골라보세요",
+    gridTapHint: "궁금한 주간을 누르면 옷차림·연휴까지 바로 확인해요",
     gridBack: "언제 가면 좋을까?",
     wetNote: (label: string) => `비가 가장 많은 때는 ${withJosa(label, "이에요", "예요")}`,
   },
@@ -372,7 +374,7 @@ export const V = {
     weekRain: "Rain / week",
     wkRain: "Rain a week",
     outfit: "What to wear",
-    week7: "The next 7 days",
+    week7: "Which days get rain",
     betterTitle: "A clearer week",
     betterMoveWet: (label: string) => `Move to ${label} and leave the rain behind`,
     betterMoveWetSmall: (label: string) => `Move to ${label} for a little less rain`,
@@ -421,10 +423,10 @@ export const V = {
       cold: { emoji: "❄️", label: "Bundle up" },
     } as Record<SignalKey, { emoji: string; label: string }>,
     popularTitle: (month: string) => `Where everyone goes in ${month} — will it rain?`,
-    popularSub: "Rainy days a week, peak season and 10-year records side by side",
+    popularSub: "Peak season or rainy season? See both before you book.",
     popularHint: "Ranked by how well known a place is plus this month's arrivals · tap a city for its clearest week",
     coldSay: "Bundle up",
-    allPlaces: (n: number) => `See all ${n} places`,
+    allPlaces: (n: number) => `Browse ${n} cities by monthly weather`,
     allTitle: "All 246 destinations",
     allSub: "Grouped by region. Every city carries its clearest 2 weeks.",
     explore: {
@@ -446,8 +448,8 @@ export const V = {
     heroWhenTag: "The 2 clearest weeks of the year",
     whenTitle: "When should you go?",
     whenSub: "The clearest stretch, the quieter one, and the one to skip",
-    gridTitle: (from: string, to: string) => `52 weeks from ${from}`,
-    gridTapHint: "Tap a square to open that week",
+    gridTitle: "Pick a rain-free week at a glance",
+    gridTapHint: "Tap any week to see what to pack — and whether a holiday falls in it",
     gridBack: "When to go",
     wetNote: (label: string) => `Wettest stretch: ${label}`,
   },

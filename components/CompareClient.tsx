@@ -121,7 +121,7 @@ export function CompareClient({
               onClick={() => setWeekSheet(true)}
               className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#475569]"
             >
-              {weekName(week, lang, year)} · {lang === "ko" ? "다른 주간 보기" : "change week"}
+              {weekName(week, lang, year)} · {lang === "ko" ? "주간 바꿔 비교" : "compare another week"}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

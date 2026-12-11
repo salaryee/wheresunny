@@ -4,11 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
-  MONTHS_EN,
-  MONTHS_KO,
   WEEKDAYS_EN,
   WEEKDAYS_KO,
-  kstMonth,
   monthIndex,
   weekRangeShort,
   weekStart,
@@ -270,9 +267,6 @@ function OverviewView({
   const { peak, alt, wet } = plan;
   const year = weekYear(peak.a);
   const band = gradeOf(peak.rain, peak.tmax);
-  const month = kstMonth();
-  const fromLabel = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN[month];
-  const toLabel = lang === "ko" ? MONTHS_KO[(month + 11) % 12] : MONTHS_EN[(month + 11) % 12];
 
   /** the country's arrival season for the month each window opens in */
   const seasonOf = (w: number): Season | null => seasonFor(city.season, monthIndex(w, weekYear(w)));
@@ -378,7 +372,7 @@ function OverviewView({
 
       <section className="mt-[30px]">
         <h2 className="m-0 text-[19px] font-extrabold tracking-[-0.038em] text-[#0F1728]">
-          {s.gridTitle(fromLabel, toLabel)}
+          {s.gridTitle}
         </h2>
         <p className="mb-0 mt-[5px] text-[12.5px] font-semibold tracking-[-0.012em] text-[#475569]">{s.gridTapHint}</p>
         <div className="mt-3 rounded-[20px] border border-line bg-white px-5 pb-[15px] pt-4 shadow-[0_1px_2px_rgba(15,23,40,.04)]">
@@ -444,9 +438,6 @@ function WeekView({
   const delta = tempDelta(k.tmax, o.tmax, unit);
   const cityName = lang === "ko" ? city.ko : city.en;
   const base = lang === "ko" ? "/ko" : "";
-  const month = kstMonth();
-  const fromLabel = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN[month];
-  const toLabel = lang === "ko" ? MONTHS_KO[(month + 11) % 12] : MONTHS_EN[(month + 11) % 12];
 
   const days = Array.from({ length: 7 }).map((_, i) => {
     const d = weekStart(week, year);
@@ -605,7 +596,7 @@ function WeekView({
       <section className="mt-[30px]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
           <h3 className="m-0 min-w-0 text-[19px] font-extrabold tracking-[-0.038em] text-[#0F1728]">
-            {s.gridTitle(fromLabel, toLabel)}
+            {s.gridTitle}
           </h3>
           <Link
             href={`${base}/city/${city.slug}?from=${origin.meta.slug}`}
