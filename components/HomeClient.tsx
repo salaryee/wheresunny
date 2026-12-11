@@ -7,7 +7,7 @@ import { MONTHS_EN_LONG, MONTHS_KO } from "@/lib/format";
 import { tempValue } from "@/lib/origin";
 import { BANDS, type Tone } from "@/lib/comfort";
 import { getGeo } from "@/lib/geo-client";
-import { v3 } from "@/lib/v3";
+import { shortCityName, v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
 import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { useUnit } from "./UnitProvider";
@@ -133,6 +133,7 @@ export function HomeClient({
     const band = r.tone === "cold" ? { label: s.coldSay } : { label: lang === "ko" ? BANDS[r.tone].ko : BANDS[r.tone].en };
     const tone = r.tone as GlyphTone;
     const country = lang === "ko" ? c.cKo : c.cEn;
+    const cityName = shortCityName(lang === "ko" ? c.ko : c.en, country, lang);
     return (
       <Link
         key={r.slug}
@@ -149,7 +150,7 @@ export function HomeClient({
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[16.5px] font-extrabold leading-[1.2] tracking-[-0.035em] text-[#0F1728]">
-            {lang === "ko" ? c.ko : c.en}
+            {cityName}
           </span>
           <span className="mt-[4px] flex min-w-0 items-center gap-[6px]">
             <span

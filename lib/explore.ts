@@ -2,6 +2,7 @@ import { CITIES } from "./data";
 import { gradeOf, type Tone } from "./comfort";
 import { monthOutlook } from "./signal";
 import { clearestWeekInMonth } from "./region-board";
+import { shortCityName } from "./v3";
 
 /**
  * The compact explorer index for /destinations: one row per city with the 12 monthly
@@ -56,8 +57,8 @@ export function exploreItems(): ExploreItem[] {
     const peak = city.weeks[a - 1];
     return {
       slug: city.slug,
-      en: city.en,
-      ko: city.ko,
+      en: shortCityName(city.en, city.countryEn, "en"),
+      ko: shortCityName(city.ko, city.countryKo, "ko"),
       cEn: city.countryEn,
       cKo: city.countryKo,
       region: city.region,

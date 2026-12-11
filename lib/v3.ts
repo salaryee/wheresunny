@@ -23,6 +23,16 @@ export function weekName(w: number, lang: Lang, year: number): string {
   return lang === "ko" ? weekLabel(w, lang, year) : weekRangeShort(w, lang, year);
 }
 
+/** "Cyprus · Limassol" next to a "Cyprus" country label would read twice; drop the prefix */
+export function shortCityName(name: string, country: string, lang: Lang): string {
+  const sep = lang === "ko" ? " " : " · ";
+  if (country && name.startsWith(country + sep)) {
+    const rest = name.slice(country.length + sep.length).trim();
+    if (rest) return rest;
+  }
+  return name;
+}
+
 /** "서울보다" · "vs Seoul" — the departure comparison label */
 export function originVs(lang: Lang, originName: string): string {
   return lang === "ko" ? `${originName}보다` : `vs ${originName}`;
