@@ -1,7 +1,7 @@
 # WhereSunny ☀️
 
 **Find your clearest week to travel.** Weekly weather, not monthly averages — 246 destinations, 52 weeks,
-10 years of real NASA weather data.
+with rainy-day levels from the WMO 1991–2020 climate normals and week-to-week shape from 10 years of NASA data.
 
 Live target: **https://wheresunny.app**
 
@@ -16,7 +16,9 @@ a tap lands on that city's clearest week in that month. City pages show the whol
 any two cities can be compared week-for-week.
 
 - **52 weekly bins per destination** (week 1 = Jan 1–7 … week 52 = Dec 24–31), each averaged over 10 years (~70 samples).
-- **Rainy days, not millimetres** — “7일 중 비 오는 날 0.6일”: the share of days with ≥1.0 mm precipitation × 7.
+- **Rainy days, not millimetres** — “7일 중 비 오는 날 0.6일”: the month's share of days with ≥1 mm rain, set by the
+  WMO 1991–2020 normal, × 7. NASA alone over-counts rainy days by a median 39%, so its daily series supplies the
+  week-to-week shape and the normals supply the level (`scripts/climate_normals.py`).
 - **Weather fit (0–100)** — 60% dryness + 27% temperature comfort + 13% humidity comfort, shown as a plain state
   first (☀️ 아주 맑음 / 🌤️ 대체로 맑음 / ⛅ 맑다 흐렸다 / 🌧️ 비 잦음) and the score second. Rainy days read as
   everyday language ("7일 중 하루 정도"), never "0.6일".
@@ -28,7 +30,7 @@ any two cities can be compared week-for-week.
   better than the raw 10-year mean in 225 of 246 cities (`notes/wheresunny-model-backtest-2026-12-11.md`).
 - **Season index** — each city carries its country's 12 monthly TourismAPI arrival indexes; the 52-week grid
   marks peak (≥110) and quiet (≤90) months and the week screen names the season of that month.
-- **Where everyone goes** — the home board for next month: 인기 · 아시아 · 유럽 · 미주 · 오세아니아 tabs, 4–6 rows each.
+- **Where everyone goes** — the home board for next month: 인기 · 아시아 · 유럽 · 미주 · 오세아니아 tabs, up to 10 rows each.
   The candidate pool is 240 curated leisure destinations (global draw + Korean outbound demand), ordered by how
   well known each place is with the month's arrival index added as ±0.15 — fame leads, the season only reorders
   near-ties, so an off-season Paris can slip below a city at its peak while an unknown name never rises. A row shows
@@ -56,11 +58,14 @@ only that week's slice (`public/data/w43.json`, ≈25 KB / ≈6 KB gzipped).
 ## Data pipeline
 
 ```
+WMO 1991–2020 climate normals (DP01, via NOAA NCEI)   data/normals/station_normals_246.json
 NASA POWER daily point API
   └─ scripts/fetch_nasa_power.py   → data/raw/<slug>.json   (cached, resumable, 429-aware)
        └─ scripts/build_weekly_data.py → data/weekly.json      (build-time dataset)
-                                        public/data/w01..w52.json (per-week slices)
-                                        public/data/cities.json   (picker index)
+            ├─ scripts/climate_normals.py  monthly level from the normals,
+            │                              NASA quantile threshold per city × month
+            └─ public/data/w01..w52.json (per-week slices) · public/data/cities.json (picker index)
+scripts/verify_normals.py → 246-city audit (level, grade, season shape) + notes/ report
 ```
 
 ```bash
@@ -70,20 +75,27 @@ TOURISMAPI_KEY="$TOURISMAPI_KEY" python3 scripts/fetch_seasons.py   # monthly se
 npm run data:fetch && npm run data:build       # same, via npm
 ```
 
-**Source:** `https://power.larc.nasa.gov/api/temporal/daily/point` with `T2M_MAX`, `T2M_MIN`,
-`PRECTOTCORR`, `RH2M` for **2016–2025** (10 complete years), one request per destination.
+**Sources:** NASA POWER `https://power.larc.nasa.gov/api/temporal/daily/point` with `T2M_MAX`, `T2M_MIN`,
+`PRECTOTCORR`, `RH2M` for **2016–2025** (10 complete years), one request per destination; and the **WMO
+Climatological Standard Normals 1991–2020** (parameter DP01, days ≥1 mm) distributed by NOAA NCEI.
 `data/raw/` is git-ignored — it is fully reproducible from the API.
 
 **Method notes**
 
 - Week bins are fixed 7-day windows from Jan 1, so a “week” is comparable across years and cities.
-- A day counts as rainy at **≥1.0 mm** of precipitation (NASA POWER daily corrected precipitation).
+- A day counts as rainy at **≥1.0 mm** of precipitation. For each city × month the threshold on the city's own
+  daily series is chosen so the rainy-day share equals the WMO normal (`DP01 / days in month`). 209 cities use a
+  station ≤150 km away; 37 use the region × month median (normal / NASA) measured at neighbouring stations,
+  applied to NASA — the >150 km tier plus two stations whose published rows are broken (Larnaca, Athalassa).
 - Temperature comfort peaks at 23.5 °C and falls off smoothly toward cold and heat; humidity is penalised
   above 55 % RH.
 - The dry window is the longest circular run of weeks with ≤2 rainy days; its first and last three weeks are
   “Clear & Shoulder”, the interior is “Peak season”.
-- NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km): neighbouring resorts can share a cell. This is regional
-  weather, not a hyper-local forecast, and it deliberately carries no air-quality or crowd data.
+- NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km) and a normals station usually sits a few km from the city:
+  neighbouring resorts can share a cell. This is regional weather, not a hyper-local forecast, and it deliberately
+  carries no air-quality or crowd data.
+- The 246-city audit (`python3 scripts/verify_normals.py --md …`) checks every city's monthly level, grade mix and
+  season shape; the latest run is `notes/wheresunny-normals-246-audit-2026-12-11.md`.
 
 ## Pages
 
@@ -115,6 +127,8 @@ Visual + interaction checks at 390 px (start a server first):
 npx next start -p 3100
 python3 scripts/capture.py  http://127.0.0.1:3100     # screenshots → downloads/wheresunny-app/
 python3 scripts/interact.py http://127.0.0.1:3100     # 14 behaviour checks (week switch, filters, °F, compare flow)
+python3 scripts/verify_ui.py http://127.0.0.1:3100 downloads/wheresunny-v5-live
+                              # overflow / <12 px text / 4.5:1 contrast / grid geometry at 390 and 360
 ```
 
 ## Deploy
@@ -129,9 +143,11 @@ No environment variables are required.
 
 ## Credits
 
+- Rainy-day normals: **WMO Climate Normals 1991–2020**, submitted by national weather services, distributed by
+  NOAA NCEI — <https://www.ncei.noaa.gov/products/wmo-climate-normals> (attribution per the WMO Unified Data Policy)
 - Weather data: **NASA POWER** (public domain) — <https://power.larc.nasa.gov/>
 - Fonts: Inter (OFL), Pretendard (OFL)
 - Destination list: curated 246 resort/travel cities across 93 countries
 - Season index: **TourismAPI** (`/v1/seasons`, arrivals by country and month)
 
-WhereSunny is an independent project and is not affiliated with NASA.
+WhereSunny is an independent project and is not affiliated with WMO, NOAA or NASA.

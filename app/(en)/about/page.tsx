@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
-    "How WhereSunny builds 52 weekly weather normals for 246 destinations from 10 years of NASA POWER data, what the 100-point weather fit score means, and what we do not collect.",
+    "How WhereSunny builds 52 weeks of rainy-day data for 246 destinations from WMO 1991–2020 climate normals and 10 years of NASA POWER daily data, what the weather fit score means, and what we do not collect.",
   alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -14,7 +14,7 @@ export default function About() {
       <div className="mx-auto w-full max-w-screen px-5 pb-14">
         <SiteHeader lang="en" />
 
-        <h1 className="mt-4 text-[28px] font-[770] leading-[1.15] tracking-[-0.038em]">Weekly weather, not monthly averages</h1>
+        <h1 className="mt-4 text-[28px] font-[770] leading-[1.15] tracking-[-0.038em]">Not the monthly average — the week the rain stops</h1>
         <p className="mt-3 text-[13.5px] leading-[1.6] text-ink2">
           Weather sites tell you “October averages 21°C”. But the first week of October and the fourth week of October
           can be completely different trips. WhereSunny splits the year into 52 weeks so you can pick the exact week the
@@ -26,17 +26,29 @@ export default function About() {
         </h2>
         <ul className="mt-2 space-y-2 pl-4 text-[13px] leading-[1.6] text-ink2">
           <li>
-            <b>Source:</b> NASA POWER daily point API — <code className="text-[12px]">T2M_MAX</code>,{" "}
+            <b>Rainy-day levels — WMO 1991–2020 climate normals:</b> each city’s monthly “days with ≥1 mm of
+            precipitation”, as submitted by national weather services to WMO and distributed by NOAA NCEI. They match
+            the published national figures (Tokyo 102.5 days, Seoul 79.7). 209 of the 246 destinations take the normal
+            from a station within 150 km; the other 37 (station too far, or a broken station row) take the region ×
+            month correction measured at neighbouring normals stations, applied to NASA.
+          </li>
+          <li>
+            <b>Week-to-week shape, temperature and humidity — NASA POWER:</b> <code className="text-[12px]">T2M_MAX</code>,{" "}
             <code className="text-[12px]">T2M_MIN</code>, <code className="text-[12px]">PRECTOTCORR</code>,{" "}
-            <code className="text-[12px]">RH2M</code> — for 10 complete years (2016–2025), 246 destinations.
+            <code className="text-[12px]">RH2M</code> daily values for 10 complete years (2016–2025), 246 destinations.
+            NASA over-counts rainy days by a median 39% (Manila ×2.4, Bangkok ×1.8), so only the monthly rainy-day
+            count is set by the normals; the wet days that remain are the city’s own wettest days, which keeps the
+            weekly rise and fall and the day-of-week pattern intact. NASA decides which week is clearer; the normals
+            decide how many rainy days a month really has.
           </li>
           <li>
             <b>Weeks:</b> week 1 = Jan 1–7, week 52 = Dec 24–31. Every weekly value is the average of ~70 days (10
             years × 7 days).
           </li>
           <li>
-            <b>Rainy days:</b> the share of days with at least 1.0 mm of precipitation, multiplied by 7 — “how many of
-            your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”), never decimals.
+            <b>Rainy days:</b> the month’s share of days with at least 1 mm of rain, set to the WMO normal, multiplied
+            by 7 — “how many of your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”),
+            never decimals.
           </li>
           <li>
             <b>The four grades read the sky:</b> a week is graded by how many of its 7 days are likely rainy — up to 1
@@ -75,8 +87,10 @@ export default function About() {
             week.
           </li>
           <li>
-            <b>Grid note:</b> NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km), so neighbouring resorts can share a
-            cell. We treat it as regional weather, not a hyper-local forecast.
+            <b>Limits:</b> NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km), so neighbouring resorts can share a cell,
+            and a normals station usually sits a few kilometres from the city. Coastal versus inland microclimates are
+            not resolved. Islands (Bali, Lombok, Phu Quoc) sometimes rely on a station across the water, so their error
+            runs larger than mainland cities in the same climate.
           </li>
         </ul>
 
@@ -99,8 +113,17 @@ export default function About() {
           . We usually reply within 2–3 days.
         </p>
 
-        <p className="mt-8 text-[12.5px] font-semibold text-[#475569]">
-          Data: NASA POWER (public domain). WhereSunny is an independent project — not affiliated with NASA.
+        <p className="mt-8 text-[12.5px] font-semibold leading-[1.7] text-[#475569]">
+          Data: WMO Climate Normals 1991–2020 (submitted by national weather services, distributed by{" "}
+          <a
+            href="https://www.ncei.noaa.gov/products/wmo-climate-normals"
+            className="text-sky underline underline-offset-2"
+            rel="noopener"
+          >
+            NOAA NCEI
+          </a>
+          ) + NASA POWER (public domain). Attribution follows the WMO Unified Data Policy (2021). WhereSunny is an
+          independent project — not affiliated with WMO, NOAA or NASA.
         </p>
 
         <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">

@@ -9,7 +9,7 @@ export const baseMetadata: Metadata = {
     template: "%s · WhereSunny",
   },
   description:
-    "Weekly weather, not monthly averages. 246 destinations, 52 weeks, 10 years of NASA weather data — find the week when the rain stops and the crowds haven't arrived.",
+    "Weekly weather, not monthly averages. 246 destinations, 52 weeks, WMO climate normals with 10 years of NASA data — find the week when the rain stops and the crowds haven't arrived.",
   openGraph: {
     type: "website",
     siteName: "WhereSunny",

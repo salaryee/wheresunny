@@ -133,7 +133,7 @@ export function TempPair({
   return (
     <span className={className}>
       <span className="tnum">{f(tmax)}°</span>
-      <span className={light ? "px-[1px] font-medium text-[#C3CDD9]" : "px-[1px] font-medium text-[#C3CDD9]"}>/</span>
+      <span className={light ? "px-[1px] font-medium text-[#64748B]" : "px-[1px] font-medium text-[#64748B]"}>/</span>
       <span className="tnum">{f(tmin)}°</span>
       <span className="ml-px text-[12px] font-semibold tracking-normal text-muted">{unit === "c" ? "C" : "F"}</span>
     </span>

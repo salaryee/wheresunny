@@ -73,7 +73,8 @@ export function DestinationList({ lang, from }: { lang: Lang; from: string }) {
           </section>
         ))}
 
-        <div className="mt-8 flex justify-center gap-4 text-[12px] font-semibold text-[#475569]">
+        <p className="mb-0 mt-8 text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">{s.sources}</p>
+        <div className="mt-2 flex justify-center gap-4 text-[12px] font-semibold text-[#475569]">
           <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline">
             {s.about}
           </a>

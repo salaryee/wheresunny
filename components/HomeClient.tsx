@@ -8,6 +8,7 @@ import { tempValue } from "@/lib/origin";
 import { BANDS, type Tone } from "@/lib/comfort";
 import { v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
+import { WeatherGlyph, type GlyphTone } from "./WeatherGlyph";
 import { useUnit } from "./UnitProvider";
 import { SearchOverlay, type CityMeta, type OutlookMap } from "./SearchOverlay";
 import { OriginSheet } from "./OriginSheet";
@@ -36,6 +37,15 @@ const TONE_CLASS: Record<Tone | "cold", string> = {
   mixed: "text-[#5A6678]",
   wet: "text-[#3F6C93]",
   cold: "text-[#35597F]",
+};
+
+/** the drawn glyph takes the row's own ink colour, so it reads as part of the label */
+const ROW_INK: Record<Tone | "cold", string> = {
+  ideal: "text-[#3D1F00]",
+  clear: "text-[#5A3200]",
+  mixed: "text-[#2F4A63]",
+  wet: "text-[#0E2C42]",
+  cold: "text-[#1B4A63]",
 };
 
 /** the month's rain in the row's own words: "비 거의 없음" · "주당 비 3일" */
@@ -103,7 +113,8 @@ export function HomeClient({
   const row = (r: BoardRow) => {
     const c = bySlug.get(r.slug);
     if (!c) return null;
-    const band = r.tone === "cold" ? { emoji: "❄️", label: s.coldSay } : { emoji: BANDS[r.tone].emoji, label: lang === "ko" ? BANDS[r.tone].ko : BANDS[r.tone].en };
+    const band = r.tone === "cold" ? { label: s.coldSay } : { label: lang === "ko" ? BANDS[r.tone].ko : BANDS[r.tone].en };
+    const tone = r.tone as GlyphTone;
     return (
       <Link
         key={r.slug}
@@ -128,8 +139,8 @@ export function HomeClient({
               TONE_CLASS[r.tone]
             }`}
           >
-            <span aria-hidden="true" className="mr-[3px]">
-              {band.emoji}
+            <span className={`mr-[3px] inline-flex translate-y-[2px] items-center ${ROW_INK[r.tone]}`}>
+              <WeatherGlyph tone={tone} size={15} />
             </span>
             {band.label}
           </span>
@@ -197,7 +208,8 @@ export function HomeClient({
             {s.popularSub}
           </p>
 
-          <div className="no-scrollbar -mx-5 mt-[13px] flex items-center gap-[4px] overflow-x-auto px-5">
+          {/* five equal tabs: at 360 px “Oceania” ends before the edge, so nothing is clipped */}
+          <div className="mt-[13px] flex w-full items-center gap-[3px]">
             {board.map((t) => {
               const on = t.id === tab.id;
               return (
@@ -206,7 +218,7 @@ export function HomeClient({
                   type="button"
                   onClick={() => setTabId(t.id)}
                   aria-pressed={on}
-                  className={`flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-full border px-[10px] text-[12.5px] font-bold leading-none tracking-[-0.02em] ${
+                  className={`flex h-[34px] min-w-0 flex-1 items-center justify-center truncate rounded-full border px-[2px] text-[12.5px] font-bold leading-none tracking-[-0.03em] ${
                     on
                       ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_6px_rgba(15,23,40,.18)]"
                       : "border-line bg-white text-[#334155]"
@@ -235,6 +247,7 @@ export function HomeClient({
 
         <footer className="mt-[26px] text-center text-[12px] font-semibold leading-[1.6] text-[#475569]">
           {s.foot}
+          <p className="mb-0 mt-[6px] text-[12px] font-semibold leading-[1.6] text-[#475569]">{s.sources}</p>
           <div className="mt-1.5 flex justify-center gap-3">
             <a href={lang === "ko" ? "/ko/about" : "/about"} className="text-[#475569] no-underline underline-offset-2">
               {s.about}

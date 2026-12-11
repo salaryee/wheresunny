@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "What WhereSunny stores, how Google AdSense cookies and ads settings work, Vercel Analytics, our NASA POWER data notice, and how to reach us.",
+    "What WhereSunny stores, how Google AdSense cookies and ads settings work, Vercel Analytics, our WMO climate normals and NASA POWER data notice, and how to reach us.",
   alternates: { canonical: "/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
 };
 
@@ -71,9 +71,11 @@ export default function Privacy() {
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">5. Weather data</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
-          Every weather figure is a weekly average of NASA POWER daily observations from 2016–2025. These are 10-year
-          normals, not forecasts, so an actual travel day can differ. NASA POWER is public data; WhereSunny is an
-          independent project and is not affiliated with NASA.
+          Rainy-day counts follow the WMO Climate Normals 1991–2020 (days with ≥1 mm, submitted by national weather
+          services and distributed by NOAA NCEI); the week-to-week shape, temperature and humidity are weekly averages
+          of NASA POWER daily observations from 2016–2025. These are long-term normals, not forecasts, so an actual
+          travel day can differ. Both sources are public data and are credited per the WMO Unified Data Policy.
+          WhereSunny is an independent project and is not affiliated with WMO, NOAA or NASA.
         </p>
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">6. Children</h2>

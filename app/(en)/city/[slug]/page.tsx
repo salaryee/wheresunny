@@ -60,7 +60,7 @@ export function generateMetadata({
   const description = `${city.en} (${city.countryEn}) ${label}: ${rainSentence(
     k.rain,
     "en"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${gradeOf(k.rain, k.tmax).en}). 52 weeks of NASA weekly normals.`;
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${gradeOf(k.rain, k.tmax).en}). 52 weeks: WMO climate normals with NASA weekly shape.`;
   return {
     title,
     description,

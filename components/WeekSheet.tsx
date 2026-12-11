@@ -2,7 +2,8 @@
 
 import { Fragment } from "react";
 import { Sheet } from "./Sheet";
-import { BAND_BG, BAND_LEGEND, gradeOf } from "@/lib/comfort";
+import { BAND_BG, BAND_INK, BAND_LEGEND, gradeOf } from "@/lib/comfort";
+import { WeatherGlyph } from "./WeatherGlyph";
 import { kstMonth, monthIndex, monthsFrom, weekLabel, weekOfMonth, weekRangeShort } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { Lang, WeekCell } from "@/lib/types";
@@ -51,10 +52,12 @@ export function WeekSheet({
   return (
     <Sheet open={open} onClose={onClose} title={s.home.pickWeek} subtitle={s.home.pickWeekSub}>
       {/* the colour key comes first, so the grid below reads immediately */}
-      <div className="mb-[10px] flex flex-wrap items-center gap-x-3 gap-y-[6px]">
+      <div className="mb-[10px] flex flex-wrap items-center gap-x-2.5 gap-y-[6px]">
         {BAND_LEGEND.map((l) => (
           <span key={l.tone} className="inline-flex items-center gap-[5px] text-[12px] font-semibold text-[#475569]">
-            <i className={`inline-block h-[11px] w-[11px] rounded-[3.5px] ${BAND_BG[l.tone]}`} />
+            <i className={`grid h-[17px] w-[17px] place-items-center rounded-[4px] ${BAND_BG[l.tone]} ${BAND_INK[l.tone]}`}>
+              <WeatherGlyph tone={l.tone} size={14} />
+            </i>
             {lang === "ko" ? l.ko : l.en}
           </span>
         ))}

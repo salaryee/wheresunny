@@ -11,3 +11,7 @@ next-env.d.ts
 data/raw/
 
 .next-server.log
+
+# python caches
+__pycache__/
+*.pyc

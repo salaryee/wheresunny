@@ -64,12 +64,13 @@ export const BAND_BG: Record<Tone, string> = {
   wet: "bg-[#9BB7D2]",
 };
 
-/** the mini weather icon drawn inside a coloured cell, dark enough to read on it */
+/** the mini weather icon drawn inside a coloured cell, dark enough to read on it
+ *  (all four pairs clear 7:1 — checked in scripts/check_contrast.mjs) */
 export const BAND_INK: Record<Tone, string> = {
-  ideal: "text-[#5A3000]",
-  clear: "text-[#7A4A00]",
-  mixed: "text-[#3E5570]",
-  wet: "text-[#1B3448]",
+  ideal: "text-[#3D1F00]",
+  clear: "text-[#5A3200]",
+  mixed: "text-[#2F4A63]",
+  wet: "text-[#0E2C42]",
 };
 
 /** legend rows in the same order the eye scans them: clearest first */

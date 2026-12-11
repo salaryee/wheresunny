@@ -43,13 +43,17 @@ export type BoardTab = { id: string; label: string; rows: BoardRow[] };
 
 type TabDef = { id: string; ko: string; en: string; regions: string[] | null; take: number };
 
-/** the five tabs, in the order they are shown; "전체 인기" is the default */
+/**
+ * The five tabs, in the order they are shown; "전체 인기" is the default.
+ * Every tab is a working list now: up to ten rows (as many as the tab's pool can
+ * give), so switching tabs never changes how much of the board is visible.
+ */
 const TABS: TabDef[] = [
-  { id: "popular", ko: "전체 인기", en: "Popular", regions: null, take: 6 },
-  { id: "asia", ko: "아시아", en: "Asia", regions: ["southeast-asia", "east-asia", "south-asia", "middle-east"], take: 5 },
-  { id: "europe", ko: "유럽", en: "Europe", regions: ["europe"], take: 5 },
-  { id: "americas", ko: "미주", en: "Americas", regions: ["north-america", "latin-america", "caribbean"], take: 5 },
-  { id: "oceania", ko: "오세아니아", en: "Oceania", regions: ["oceania"], take: 5 },
+  { id: "popular", ko: "전체 인기", en: "Popular", regions: null, take: 10 },
+  { id: "asia", ko: "아시아", en: "Asia", regions: ["southeast-asia", "east-asia", "south-asia", "middle-east"], take: 10 },
+  { id: "europe", ko: "유럽", en: "Europe", regions: ["europe"], take: 10 },
+  { id: "americas", ko: "미주", en: "Americas", regions: ["north-america", "latin-america", "caribbean"], take: 10 },
+  { id: "oceania", ko: "오세아니아", en: "Oceania", regions: ["oceania"], take: 10 },
 ];
 
 /**
@@ -385,11 +389,11 @@ export function regionBoard(lang: Lang, month: number): BoardTab[] {
   return TABS.map((tab, i) => {
     const ranked = pools[i]
       .map((e) => ({ ...e, score: e.score + demandBonus(e.city.season, month) }))
-      .sort((a, b) => b.score - a.score || a.order - b.order)
-      .slice(0, tab.take);
+      .sort((a, b) => b.score - a.score || a.order - b.order);
 
     const rows: BoardRow[] = [];
     for (const { city } of ranked) {
+      if (rows.length >= tab.take) break;
       const o = monthOutlook(city, month);
       if (!o) continue;
       const tone: Tone | "cold" =

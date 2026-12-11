@@ -38,8 +38,8 @@ export async function GET(req: Request) {
     title = lang === "ko" ? "가장 맑은 여행 주간" : "Find your clearest week";
     sub =
       lang === "ko"
-        ? "246개 여행지 · 52주 · NASA 10년 주간 평균"
-        : "246 destinations · 52 weeks · 10 years of NASA data";
+        ? "246개 여행지 · 52주 · WMO 평년값 + NASA 10년"
+        : "246 destinations · 52 weeks · WMO normals + NASA";
     meta = lang === "ko" ? "월 평균이 아니라 주 단위 날씨" : "Weekly weather, not monthly averages";
   }
 
@@ -142,7 +142,7 @@ export async function GET(req: Request) {
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "24px", color: "#8A97A8" }}>
           <div style={{ display: "flex" }}>wheresunny.app</div>
-          <div style={{ display: "flex" }}>{lang === "ko" ? "10년 NASA 주간 평균" : "10 years of NASA weekly normals"}</div>
+          <div style={{ display: "flex" }}>{lang === "ko" ? "WMO 평년값 + NASA 10년" : "WMO normals + 10 years of NASA"}</div>
         </div>
       </div>
     ),

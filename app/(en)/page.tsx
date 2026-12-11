@@ -7,7 +7,7 @@ import { resolveOriginSlug } from "@/lib/origin";
 export const metadata: Metadata = {
   title: "WhereSunny — find your clearest week to travel",
   description:
-    "Where everyone goes next month — its peak season and rain — plus the clearest 2 weeks of the year for 246 destinations. Weekly NASA data, not monthly averages.",
+    "Where everyone goes next month — its peak season and rain — plus the clearest 2 weeks of the year for 246 destinations. WMO climate normals and NASA weekly data, not monthly averages.",
   alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",

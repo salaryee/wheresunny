@@ -7,7 +7,10 @@ years (2016-2025) of daily values, then smooth the 52-week curve with the M1
 notes/wheresunny-model-backtest-2026-12-11.md — it beat the raw mean in 225 of
 246 cities):
 
-  * rain probability  = share of days with PRECTOTCORR >= 1.0 mm
+  * rain probability  = share of days at or above the month's rain threshold.
+                        The threshold is set from the WMO 1991–2020 climate
+                        normal for that city×month (climate_normals.py), because
+                        NASA over-counts rainy days by a median 39%.
   * rainy days        = rain probability x 7  ("how many of your 7 days will
                         likely be rained out")
   * tmax / tmin / rh  = 10-year mean of the daily maximum / minimum / humidity
@@ -16,7 +19,8 @@ notes/wheresunny-model-backtest-2026-12-11.md — it beat the raw mean in 225 of
                         (the clear window before peak season crowds)
   * beads             = per-day-of-trip outlook (sun / partly / rain)
 
-Nothing here is invented: every number is derived from the NASA POWER series.
+Nothing here is invented: every number is derived from the NASA POWER series,
+with the monthly rain level from the WMO/NOAA normals.
 Outputs:
 
   data/weekly.json           full dataset used at build time
@@ -35,6 +39,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from destinations import DESTINATIONS  # noqa: E402
+from climate_normals import (  # noqa: E402
+    DAYS_IN_MONTH,
+    NORMALS_SOURCE,
+    implausible_stations,
+    load_days,
+    load_normals,
+    monthly_precip,
+    nasa_share,
+    regional_factors,
+    target_shares,
+    threshold_for,
+    week_series,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -44,19 +61,11 @@ YEARS = list(range(2016, 2026))  # 10 complete years of observations
 RAIN_MM = 1.0
 SMOOTH = (0.25, 0.50, 0.25)  # M1: weight of (previous, current, next) week
 
-MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-
-
 # ---------------------------------------------------------------- week bins
-def week_window(year: int, w: int) -> tuple[date, date]:
+def week_window(year: int, w: int):
     start = date(year, 1, 1) + timedelta(days=7 * (w - 1))
     end = min(start + timedelta(days=6), date(year, 12, 31))
     return start, end
-
-
-def week_label_date(start: date) -> tuple[int, int]:
-    """(month 1-12, week-of-month 1-5) for a week start date."""
-    return start.month, 1 + (start.day - 1) // 7
 
 
 # ---------------------------------------------------------------- score
@@ -68,59 +77,29 @@ def clear_score(rain_prob: float, tmean: float, rh: float) -> int:
     return max(1, min(100, round(raw)))
 
 
-def bead_of(prob: float) -> str:
-    if prob >= 0.5:
-        return "2"  # rain
-    if prob >= 0.25:
-        return "1"  # partly
-    return "0"  # sun
-
-
 # ---------------------------------------------------------------- aggregation
 def load_raw(slug: str) -> dict:
     return json.loads((RAW / f"{slug}.json").read_text())
 
 
-def city_weeks(dest: dict) -> tuple[list[dict], float]:
+def city_weeks(dest: dict, days, normals: dict, factors: dict, demoted: set[str]) -> tuple[list[dict], float, dict]:
+    """52 raw weeks for one city, with the monthly rain level set by the normals."""
     raw = load_raw(dest["slug"])
-    params = raw["properties"]["parameter"]
-    tmax, tmin, prec, rh = (params["T2M_MAX"], params["T2M_MIN"], params["PRECTOTCORR"], params["RH2M"])
     elev = raw.get("geometry", {}).get("coordinates", [None, None, None])[2]
-
-    weeks = []
-    for w in range(1, 53):
-        t_max, t_min, h_vals = [], [], []
-        rain_days = 0
-        day_total = 0
-        pos_rain = [0] * 7
-        pos_total = [0] * 7
-        for y in YEARS:
-            start, end = week_window(y, w)
-            d = start
-            i = 0
-            while d <= end:
-                key = d.strftime("%Y%m%d")
-                i += 1
-                v_max, v_min, v_p, v_h = tmax.get(key), tmin.get(key), prec.get(key), rh.get(key)
-                if None not in (v_max, v_min, v_p, v_h) and v_max > -900 and v_p > -900:
-                    t_max.append(v_max)
-                    t_min.append(v_min)
-                    h_vals.append(v_h)
-                    wet = 1 if v_p >= RAIN_MM else 0
-                    rain_days += wet
-                    day_total += 1
-                    idx = min(i - 1, 6)
-                    pos_rain[idx] += wet
-                    pos_total[idx] += 1
-                d += timedelta(days=1)
-        p = rain_days / day_total if day_total else 0.0
-        tm = statistics.fmean(t_max)
-        tn = statistics.fmean(t_min)
-        hh = statistics.fmean(h_vals)
-        beads = "".join(bead_of(pos_rain[i] / pos_total[i]) for i in range(7))
-        # unrounded: the 3-week smoothing runs on these before anything is shown
-        weeks.append({"w": w, "rainProb": p, "tmax": tm, "tmin": tn, "rh": hh, "beads": beads})
-    return weeks, elev
+    nasa = nasa_share(days)
+    shares, mode = target_shares(dest["slug"], nasa, normals, factors, dest["region"], demoted)
+    buckets = monthly_precip(days)
+    thresholds = [threshold_for(buckets[m], shares[m]) for m in range(12)]
+    weeks = week_series(days, thresholds)
+    n = normals[dest["slug"]]
+    info = {
+        "band": n["band"],
+        "station": n["station"],
+        "dist": round(n["dist_km"], 1),
+        "annual": n["annual"],
+        "mode": mode,
+    }
+    return weeks, elev, info
 
 
 def smooth_weeks(weeks: list[dict]) -> list[dict]:
@@ -321,8 +300,8 @@ def week_extras(weeks: list[dict]) -> None:
         k["next"] = {"rain": nxt["rain"], "score": nxt["score"]}
 
 
-def build_city(dest: dict) -> dict:
-    raw_weeks, elev = city_weeks(dest)
+def build_city(dest: dict, days, normals: dict, factors: dict, demoted: set[str]) -> dict:
+    raw_weeks, elev, climate = city_weeks(dest, days, normals, factors, demoted)
     weeks = round_weeks(smooth_weeks(raw_weeks))
     assign_badges(weeks)
     week_extras(weeks)
@@ -340,6 +319,7 @@ def build_city(dest: dict) -> dict:
         "lat": round(dest["lat"], 2),
         "lon": round(dest["lon"], 2),
         "elev": int(round(elev)) if isinstance(elev, (int, float)) else None,
+        "climate": climate,
         "weeks": weeks,
         "best": best,
         "worstWeek": scored[-1]["w"] if scored else 1,
@@ -348,19 +328,46 @@ def build_city(dest: dict) -> dict:
 
 
 def main() -> None:
+    normals = load_normals()
+    missing = [d["slug"] for d in DESTINATIONS if d["slug"] not in normals]
+    if missing:
+        raise SystemExit(f"no climate normals for: {', '.join(missing)}")
+
+    # pass 1: daily series + NASA's own monthly rain share (the baseline the normals correct)
+    days_by = {d["slug"]: load_days(d["slug"], RAW, YEARS) for d in DESTINATIONS}
+    share_by = {slug: nasa_share(days) for slug, days in days_by.items()}
+    region_of = {d["slug"]: d["region"] for d in DESTINATIONS}
+    factors = regional_factors(share_by, region_of, normals)
+    nasa_annual = {slug: sum(shares[m] * DAYS_IN_MONTH[m] for m in range(12)) for slug, shares in share_by.items()}
+    demoted = implausible_stations(normals, nasa_annual)
+    if demoted:
+        print(f"  stations judged unusable, handled by region: {', '.join(sorted(demoted))}")
+
     cities = []
     for i, dest in enumerate(DESTINATIONS, 1):
-        cities.append(build_city(dest))
+        cities.append(build_city(dest, days_by[dest["slug"]], normals, factors, demoted))
         if i % 25 == 0:
             print(f"  built {i}/{len(DESTINATIONS)}")
 
     OUT.mkdir(parents=True, exist_ok=True)
     PUBLIC.mkdir(parents=True, exist_ok=True)
 
+    bands: dict[str, int] = {}
+    for c in cities:
+        bands[c["climate"]["band"]] = bands.get(c["climate"]["band"], 0) + 1
     payload = {
         "meta": {
             "generated": date.today().isoformat(),
             "source": "NASA POWER daily point API (T2M_MAX, T2M_MIN, PRECTOTCORR, RH2M)",
+            "climateNormals": {
+                "source": NORMALS_SOURCE,
+                "period": "1991-2020",
+                "method": "monthly DP01 sets the rainy-day share; the city's own NASA daily quantile sets the threshold, so week-to-week shape survives",
+                "stationCities": sum(1 for c in cities if c["climate"]["mode"] == "station"),
+                "regionalCities": sum(1 for c in cities if c["climate"]["mode"] == "regional"),
+                "demotedStations": sorted(demoted),
+                "bands": bands,
+            },
             "years": YEARS,
             "rainThresholdMm": RAIN_MM,
             "model": "M1 · 3-week weighted smoothing 0.25/0.50/0.25",

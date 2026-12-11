@@ -7,7 +7,7 @@ import { resolveOriginSlug } from "@/lib/origin";
 export const metadata: Metadata = {
   title: "가장 맑은 여행 주간 찾기",
   description:
-    "다음 달에 많이 가는 여행지의 성수기와 비 오는 날, 246개 여행지의 가장 맑은 2주. 월 평균이 아니라 NASA 10년 주간 데이터로 한눈에 봅니다.",
+    "다음 달에 많이 가는 여행지의 성수기와 비 오는 날, 246개 여행지의 가장 맑은 2주. 월 평균이 아니라 WMO 평년값과 NASA 10년 주간 데이터로 한눈에 봅니다.",
   alternates: { canonical: "/ko", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",

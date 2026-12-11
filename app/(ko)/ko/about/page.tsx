@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "WhereSunny 소개",
   description:
-    "NASA POWER 10년 데이터로 246개 여행지의 52주 주간 날씨 평균을 만드는 방법, 여행 쾌적도의 정의, 어깨 시즌 기준, 수집하지 않는 정보와 문의처.",
+    "WMO 1991–2020 기후평년값과 NASA POWER 10년 일자료로 246개 여행지의 52주 비 오는 날을 만드는 방법, 여행 쾌적도의 정의, 수집하지 않는 정보와 문의처.",
   alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -15,9 +15,9 @@ export default function AboutKo() {
         <SiteHeader lang="ko" />
 
         <h1 className="mt-4 text-[28px] font-[770] leading-[1.16] tracking-[-0.038em]">
-          월 평균이 아니라,
+          10월 평균 말고,
           <br />
-          주 단위 날씨
+          비가 그치는 그 주
         </h1>
         <p className="mt-3 text-[13.5px] leading-[1.65] text-ink2">
           보통 날씨 사이트는 “10월 평균 21도”라고 알려줍니다. 그런데 10월 1주차와 4주차는 완전히 다른 여행이 되는 곳이
@@ -29,15 +29,24 @@ export default function AboutKo() {
         </h2>
         <ul className="mt-2 space-y-2 pl-4 text-[13px] leading-[1.65] text-ink2">
           <li>
-            <b>출처:</b> NASA POWER 일별 포인트 API — 최고기온·최저기온·강수량·상대습도, 2016~2025년 10년, 246개
-            여행지.
+            <b>비 오는 날의 기준 — WMO 1991–2020 기후평년값:</b> 각국 기상청이 WMO에 제출하고 NOAA NCEI가 배포하는
+            “일강수 1mm 이상 일수”를 씁니다. 도쿄 102.5일, 서울 79.7일처럼 국가 공표값과 같은 값이에요. 246곳 중
+            209곳은 150km 이내 관측소의 평년값을 그대로 쓰고, 관측소가 멀거나 원본 값이 이상한 37곳은 같은 권역·같은
+            달 관측소들의 보정계수를 NASA에 적용해 비 오는 날 수를 맞춥니다.
+          </li>
+          <li>
+            <b>주간 흐름·기온·습도 — NASA POWER:</b> 최고기온·최저기온·강수량·상대습도 일별 값을 2016~2025년
+            10년치, 246개 여행지에 대해 받아 씁니다. NASA는 비 오는 날을 평균 39% 과다 계산해서(마닐라 2.4배,
+            방콕 1.8배), 월별 “비 오는 날 수”만 평년값에 맞추고 주별 흐름과 요일별 패턴은 NASA 일자료를 그대로
+            살립니다. 그래서 52주 안에서 어느 주가 더 맑은지는 NASA가, 한 달에 비가 며칠 오는지는 기상청 평년값이
+            결정해요.
           </li>
           <li>
             <b>주 정의:</b> 1주차 = 1월 1~7일, 52주차 = 12월 24~31일. 각 주간 값은 10년 × 7일, 약 70일의 평균이에요.
           </li>
           <li>
-            <b>비 오는 날:</b> 일강수량 1.0mm 이상인 날의 비율 × 7 — “7일 중 며칠이 비로 날아갈지”. 화면에서는
-            소수점 대신 “7일 중 하루 정도”처럼 일상 말로 보여드려요.
+            <b>비 오는 날:</b> 그 달 비 오는 날(1mm 이상)의 비율을 WMO 평년값에 맞춘 뒤 × 7 — “7일 중 며칠이
+            비로 날아갈지”. 화면에서는 소수점 대신 “7일 중 하루 정도”처럼 일상 말로 보여드려요.
           </li>
           <li>
             <b>4등급은 하늘 기준이에요:</b> 그 주 7일 중 비 오는 날로 나눠요 — 1일 이하 ☀️ 아주 맑음, 2일 이하 🌤️
@@ -73,8 +82,9 @@ export default function AboutKo() {
             시작하는 시기라, 사람이 덜 붐비는 대안 주간을 고를 때 씁니다.
           </li>
           <li>
-            <b>격자 한계:</b> NASA POWER는 약 55×69km 격자예요. 가까운 휴양지끼리는 같은 격자에 들어갈 수 있어, 아주
-            좁은 지역의 미기후까지는 반영되지 않습니다.
+            <b>한계:</b> NASA POWER는 약 55×69km 격자라 가까운 휴양지끼리 같은 격자에 들어갈 수 있고, 평년값 관측소도
+            보통 도시에서 수 km 떨어져 있어요. 그래서 해안과 내륙, 산지의 아주 좁은 미기후까지는 반영되지 않습니다.
+            섬(발리·롬복·푸꾸옥 등)은 바다 건너 관측소를 쓰는 경우가 있어 같은 기후대의 육지보다 오차가 큽니다.
           </li>
         </ul>
 
@@ -97,8 +107,17 @@ export default function AboutKo() {
           으로 보내주세요. 보통 2~3일 안에 답변드려요.
         </p>
 
-        <p className="mt-8 text-[12.5px] font-semibold text-[#475569]">
-          데이터: NASA POWER(퍼블릭 도메인). WhereSunny는 NASA와 무관한 독립 프로젝트입니다.
+        <p className="mt-8 text-[12.5px] font-semibold leading-[1.7] text-[#475569]">
+          데이터: WMO 기후평년값 1991–2020(각국 기상청 제출 · NOAA NCEI 배포,{" "}
+          <a
+            href="https://www.ncei.noaa.gov/products/wmo-climate-normals"
+            className="text-sky underline underline-offset-2"
+            rel="noopener"
+          >
+            ncei.noaa.gov
+          </a>
+          ) + NASA POWER(퍼블릭 도메인). WMO 통합데이터정책(2021)에 따라 출처를 표기합니다. WhereSunny는 WMO·NOAA·NASA와
+          무관한 독립 프로젝트입니다.
         </p>
 
         <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">

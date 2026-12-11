@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/SiteHeader";
 export const metadata = {
   title: "개인정보 처리방침",
-  description: "WhereSunny가 저장하는 정보, Google AdSense 쿠키와 광고 설정, Vercel Analytics, NASA POWER 데이터 고지, 문의처를 정리했습니다.",
+  description: "WhereSunny가 저장하는 정보, Google AdSense 쿠키와 광고 설정, Vercel Analytics, WMO 기후평년값·NASA POWER 데이터 고지, 문의처를 정리했습니다.",
   alternates: { canonical: "/ko/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
 };
 
@@ -72,9 +72,10 @@ export default function PrivacyKo() {
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">5. 날씨 데이터</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
-          모든 날씨 값은 NASA POWER의 2016–2025년 일별 관측을 주 단위로 평균한 값이에요. 예보가 아니라 10년 평균이므로
-          실제 여행 날의 날씨와 다를 수 있어요. NASA POWER 데이터는 공개 자료이며, 서비스는 NASA와 무관한 독립
-          프로젝트예요.
+          비 오는 날 수는 WMO 기후평년값 1991–2020(각국 기상청이 제출하고 NOAA NCEI가 배포하는 일강수 1mm 이상 일수)을
+          기준으로 하고, 주별 흐름·기온·습도는 NASA POWER의 2016–2025년 일별 관측을 주 단위로 평균한 값이에요. 예보가
+          아니라 장기 평균이므로 실제 여행 날의 날씨와 다를 수 있어요. 두 자료 모두 공개 자료이고, WMO 통합데이터정책에
+          따라 출처를 표기합니다. 서비스는 WMO·NOAA·NASA와 무관한 독립 프로젝트예요.
         </p>
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">6. 아동의 개인정보</h2>

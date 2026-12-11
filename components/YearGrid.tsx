@@ -47,22 +47,26 @@ export function YearGrid({
 
   return (
     <div>
-      <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 ${large ? "mb-3.5" : "mb-3"}`}>
+      <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-2 ${large ? "mb-3.5" : "mb-3"}`}>
         {BAND_LEGEND.map((l) => (
           <span
             key={l.tone}
-            className={`inline-flex items-center gap-1.5 font-semibold text-[#475569] ${large ? "text-[12.5px]" : "text-[12px]"}`}
+            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#475569]"
           >
             <i
-              className={`inline-block rounded-[3.5px] ${BAND_BG[l.tone]} ${large ? "h-[12px] w-[12px]" : "h-[11px] w-[11px]"}`}
-            />
+              className={`grid place-items-center rounded-[4px] ${BAND_BG[l.tone]} ${BAND_INK[l.tone]} ${
+                large ? "h-[18px] w-[18px]" : "h-[16px] w-[16px]"
+              }`}
+            >
+              <WeatherGlyph tone={l.tone} size={large ? 15 : 14} />
+            </i>
             {lang === "ko" ? l.ko : l.en}
           </span>
         ))}
       </div>
 
       <div
-        className={`grid items-center ${large ? "gap-x-[6px] gap-y-[6px]" : "gap-x-[5px] gap-y-[5px]"}`}
+        className={`grid items-center ${large ? "gap-x-[6px] gap-y-[7px]" : "gap-x-[5px] gap-y-[5px]"}`}
         style={{ gridTemplateColumns: `${hasSeason ? (large ? 46 : 40) : large ? 40 : 34}px repeat(5, minmax(0, 1fr))` }}
         role="grid"
         aria-label={lang === "ko" ? "1년 주간 날씨 한눈에 보기" : "The year's weekly weather at a glance"}
@@ -103,10 +107,10 @@ export function YearGrid({
                     aria-label={`${monthName(month)} ${lingua(lang, col)} · ${cell.label}`}
                     aria-current={on ? "true" : undefined}
                     className={`grid place-items-center ${BAND_BG[cell.tone]} ${BAND_INK[cell.tone]} ${
-                      large ? "h-[28px] rounded-[8px]" : "h-[22px] rounded-[6px]"
+                      large ? "h-[34px] rounded-[9px]" : "h-[26px] rounded-[7px]"
                     } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
                   >
-                    <WeatherGlyph tone={cell.tone} size={large ? 14 : 13} />
+                    <WeatherGlyph tone={cell.tone} size={large ? 18 : 15} />
                   </button>
                 );
               })}

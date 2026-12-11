@@ -60,7 +60,7 @@ export function generateMetadata({
   const description = `${city.ko}(${city.countryKo}) ${label}: ${rainSentence(
     k.rain,
     "ko"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${gradeOf(k.rain, k.tmax).ko}). NASA 10년 주간 평균.`;
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${gradeOf(k.rain, k.tmax).ko}). WMO 평년값·NASA 10년 주간 평균.`;
   return {
     title,
     description,
