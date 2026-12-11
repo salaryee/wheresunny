@@ -34,6 +34,8 @@ export interface City {
   best: [number, number, number][]; // [startWeek, endWeek, meanScore]
   worstWeek: number;
   bestWeek: number;
+  /** TourismAPI's 12 monthly arrival indexes for the city's country, or null when uncovered */
+  season: number[] | null;
 }
 
 export interface WeekRow {

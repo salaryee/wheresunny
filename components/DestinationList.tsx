@@ -8,7 +8,7 @@ import { SiteHeader } from "./SiteHeader";
 import type { Lang } from "@/lib/types";
 
 /**
- * The only place all 250 destinations are listed side by side — the quiet
+ * The only place all 246 destinations are listed side by side — the quiet
  * "see all places" route under the home board. Every row carries the city's own
  * clearest 2 weeks, so the list is still an answer, not just an index.
  */

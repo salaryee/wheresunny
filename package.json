@@ -2,7 +2,7 @@
   "name": "wheresunny",
   "version": "1.0.0",
   "private": true,
-  "description": "WhereSunny — find your clearest week to travel. Weekly weather normals for 250 destinations.",
+  "description": "WhereSunny — find your clearest week to travel. Weekly weather normals for 246 destinations.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "data:fetch": "python3 scripts/fetch_nasa_power.py",
-    "data:build": "python3 scripts/build_weekly_data.py"
+    "data:build": "python3 scripts/build_weekly_data.py",
+    "data:seasons": "python3 scripts/fetch_seasons.py"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

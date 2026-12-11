@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "WhereSunny 소개",
   description:
-    "NASA POWER 10년 데이터로 250개 여행지의 52주 주간 날씨 평균을 만드는 방법, 여행 쾌적도의 정의, 어깨 시즌 기준, 수집하지 않는 정보와 문의처.",
+    "NASA POWER 10년 데이터로 246개 여행지의 52주 주간 날씨 평균을 만드는 방법, 여행 쾌적도의 정의, 어깨 시즌 기준, 수집하지 않는 정보와 문의처.",
   alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -29,7 +29,7 @@ export default function AboutKo() {
         </h2>
         <ul className="mt-2 space-y-2 pl-4 text-[13px] leading-[1.65] text-ink2">
           <li>
-            <b>출처:</b> NASA POWER 일별 포인트 API — 최고기온·최저기온·강수량·상대습도, 2016~2025년 10년, 250개
+            <b>출처:</b> NASA POWER 일별 포인트 API — 최고기온·최저기온·강수량·상대습도, 2016~2025년 10년, 246개
             여행지.
           </li>
           <li>

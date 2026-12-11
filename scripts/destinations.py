@@ -1,6 +1,6 @@
 """WhereSunny destination master list.
 
-250 resort / travel destinations. `lat`/`lon` are the city-centre coordinates used
+246 resort / travel destinations. `lat`/`lon` are the city-centre coordinates used
 for the NASA POWER point request (POWER grid is 0.5deg x 0.625deg, so a few km of
 error does not change the grid cell meaningfully).
 
@@ -341,8 +341,8 @@ _ALL = [
 ]
 
 
-# The product ships exactly 250 destinations. These 57 were cut from the working
-# list to keep the set at 250 and to lead with the strongest resort/travel picks.
+# The product ships exactly 246 unique NASA grid cells. These 57 were cut from the
+# working list to keep the set curated and to lead with the strongest resort picks.
 _DROP = set("""
 hua-hin kanchanaburi khao-lak pai hue sapa hualien kenting nikko beppu karuizawa
 nagoya dalian harbin zhangjiajie macau ulaanbaatar thimphu varanasi udaipur kochi ella
@@ -350,8 +350,17 @@ riyadh jeddah muscat bodrum fes casablanca agadir johannesburg durban accra addi
 djerba windhoek oxford bath manchester penzance galway strasbourg annecy hamburg freiburg
 innsbruck lucerne geneva turin bologna catania thessaloniki corfu hvar bratislava sofia
 tirana portland""".split())
-DESTINATIONS = [d for d in _ALL if d["slug"] not in _DROP]
-assert len(_ALL) - len(DESTINATIONS) == len(_DROP)
+# Four destinations sit in the same NASA POWER 0.5° grid cell as another one, so their
+# daily series are identical. Shipping both would show the same 52-week forecast under
+# two names; the representative city keeps the page and the old URL redirects to it.
+_DUPLICATE_GRID = {
+    "hoi-an": "da-nang",
+    "bali-ubud": "bali-seminyak",
+    "sokcho": "gangneung",
+    "jerusalem": "tel-aviv",
+}
+DESTINATIONS = [d for d in _ALL if d["slug"] not in _DROP and d["slug"] not in _DUPLICATE_GRID]
+assert len(_ALL) - len(DESTINATIONS) == len(_DROP) + len(_DUPLICATE_GRID)
 
 
 def main() -> None:

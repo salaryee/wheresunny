@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
-    "How WhereSunny builds 52 weekly weather normals for 250 destinations from 10 years of NASA POWER data, what the 100-point weather fit score means, and what we do not collect.",
+    "How WhereSunny builds 52 weekly weather normals for 246 destinations from 10 years of NASA POWER data, what the 100-point weather fit score means, and what we do not collect.",
   alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
@@ -28,7 +28,7 @@ export default function About() {
           <li>
             <b>Source:</b> NASA POWER daily point API — <code className="text-[12px]">T2M_MAX</code>,{" "}
             <code className="text-[12px]">T2M_MIN</code>, <code className="text-[12px]">PRECTOTCORR</code>,{" "}
-            <code className="text-[12px]">RH2M</code> — for 10 complete years (2016–2025), 250 destinations.
+            <code className="text-[12px]">RH2M</code> — for 10 complete years (2016–2025), 246 destinations.
           </li>
           <li>
             <b>Weeks:</b> week 1 = Jan 1–7, week 52 = Dec 24–31. Every weekly value is the average of ~70 days (10

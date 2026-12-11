@@ -4,7 +4,7 @@ import { getCity } from "@/lib/data";
 import { resolveOriginSlug } from "@/lib/origin";
 
 export const metadata: Metadata = {
-  title: "All 250 destinations",
+  title: "All 246 destinations",
   description:
     "Every WhereSunny destination by region, each with its two clearest weeks of the year. 52 weeks of weekly NASA normals.",
   alternates: { canonical: "/destinations", languages: { en: "/destinations", ko: "/ko/destinations" } },

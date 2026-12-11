@@ -7,14 +7,14 @@ import { resolveOriginSlug } from "@/lib/origin";
 export const metadata: Metadata = {
   title: "WhereSunny — find your clearest week to travel",
   description:
-    "Next month's weather for the places people actually go, plus the clearest 2 weeks of the year for 250 destinations. Weekly NASA data, not monthly averages.",
+    "Next month's weather for the places people actually go, plus the clearest 2 weeks of the year for 246 destinations. Weekly NASA data, not monthly averages.",
   alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
   openGraph: {
     type: "website",
     siteName: "WhereSunny",
     title: "WhereSunny — find your clearest week to travel",
     description:
-      "Weekly weather for 250 destinations. Pick the week the rain stops, before peak season.",
+      "Weekly weather for 246 destinations. Pick the week the rain stops, before peak season.",
     url: "/",
     images: [
       {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WhereSunny — find your clearest week to travel",
     description:
-      "Weekly weather for 250 destinations. Pick the week the rain stops, before peak season.",
+      "Weekly weather for 246 destinations. Pick the week the rain stops, before peak season.",
     images: ["/api/og?lang=en"],
   },
 };
@@ -59,7 +59,7 @@ export default function Page({ searchParams }: { searchParams: { from?: string }
             name: "WhereSunny",
             url: "https://wheresunny.app",
             description:
-              "Weekly weather for 250 destinations — next month's outlook and each city's clearest 2 weeks of the year.",
+              "Weekly weather for 246 destinations — next month's outlook and each city's clearest 2 weeks of the year.",
           }),
         }}
       />

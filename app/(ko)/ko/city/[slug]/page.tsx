@@ -4,7 +4,7 @@ import { CityClient } from "@/components/CityClient";
 import { CITIES, getCity } from "@/lib/data";
 import { dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
-import { comfortBand } from "@/lib/comfort";
+import { gradeOf } from "@/lib/comfort";
 import { resolveOriginSlug, seriesOf } from "@/lib/origin";
 import { rainSentence, rainSentence2w, rainShort } from "@/lib/rain";
 
@@ -33,7 +33,7 @@ export function generateMetadata({
       plan.peak.rain,
       "ko"
     )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, 쾌적도 ${plan.peak.score}점 (${
-      comfortBand(plan.peak.score).ko
+      gradeOf(plan.peak.rain, plan.peak.tmax).ko
     }). 가장 맑은 때, 덜 붐비는 때, 피해야 할 우기를 52주 색깔 표로 한눈에.`;
     return {
       title,
@@ -60,7 +60,7 @@ export function generateMetadata({
   const description = `${city.ko}(${city.countryKo}) ${label}: ${rainSentence(
     k.rain,
     "ko"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${comfortBand(k.score).ko}). NASA 10년 주간 평균.`;
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, 쾌적도 ${k.score}점 (${gradeOf(k.rain, k.tmax).ko}). NASA 10년 주간 평균.`;
   return {
     title,
     description,

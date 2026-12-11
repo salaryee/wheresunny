@@ -2,13 +2,19 @@
 
 import { Fragment } from "react";
 import { MONTHS_EN, MONTHS_KO, kstMonth, monthIndex, monthsFrom, weekOfMonth } from "@/lib/format";
-import { BAND_BG, BAND_LEGEND, comfortBand } from "@/lib/comfort";
+import { BAND_BG, BAND_INK, BAND_LEGEND, gradeOf } from "@/lib/comfort";
+import { seasonFor, seasonDotClass } from "@/lib/seasons";
+import { WeatherGlyph } from "./WeatherGlyph";
 import type { City, Lang } from "@/lib/types";
 
 /**
  * The whole year on one screen: 12 month rows × 5 week-of-month columns,
  * in Korean words rather than a W1–W4 axis. The rows start at the month it is now,
  * so the coming weeks are the first thing you see. Tap a cell to move to that week.
+ *
+ * Each cell carries its grade colour and a mini weather icon, so the grid reads
+ * without the legend. A dot beside a month name is that country's season: orange
+ * when arrivals peak, blue when the month is quiet.
  *
  * `large` is the city screen's version: the grid is the main way into a week there,
  * so the squares and the month names grow, while the home/compare version stays compact.
@@ -32,11 +38,12 @@ export function YearGrid({
   for (let w = 1; w <= 52; w++) {
     const m = monthIndex(w, year);
     const col = weekOfMonth(w, year);
-    const band = comfortBand(city.weeks[w - 1].score);
+    const band = gradeOf(city.weeks[w - 1].rain, city.weeks[w - 1].tmax);
     cells.set(`${m}-${col}`, { w, tone: band.tone, label: lang === "ko" ? band.ko : band.en });
   }
   const ordered = monthsFrom(kstMonth());
   const monthName = (m: number) => (lang === "ko" ? MONTHS_KO[m] : MONTHS_EN[m]);
+  const hasSeason = Array.isArray(city.season);
 
   return (
     <div>
@@ -56,7 +63,7 @@ export function YearGrid({
 
       <div
         className={`grid items-center ${large ? "gap-x-[6px] gap-y-[6px]" : "gap-x-[5px] gap-y-[5px]"}`}
-        style={{ gridTemplateColumns: `${large ? 40 : 34}px repeat(5, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `${hasSeason ? (large ? 46 : 40) : large ? 40 : 34}px repeat(5, minmax(0, 1fr))` }}
         role="grid"
         aria-label={lang === "ko" ? "1년 주간 날씨 한눈에 보기" : "The year's weekly weather at a glance"}
       >
@@ -66,35 +73,61 @@ export function YearGrid({
             {lang === "ko" ? `${n}주` : `wk ${n}`}
           </span>
         ))}
-        {ordered.map((month) => (
-          <Fragment key={month}>
-            <span
-              className={`whitespace-nowrap font-bold leading-none text-[#334155] ${
-                large ? "text-[13.5px]" : "text-[13px]"
-              }`}
-            >
-              {monthName(month)}
-            </span>
-            {[1, 2, 3, 4, 5].map((col) => {
-              const cell = cells.get(`${month}-${col}`);
-              if (!cell) return <span key={col} aria-hidden="true" />;
-              const on = cell.w === week;
-              return (
-                <button
-                  key={col}
-                  type="button"
-                  onClick={() => onPick(cell.w)}
-                  aria-label={`${monthName(month)} ${lingua(lang, col)} · ${cell.label}`}
-                  aria-current={on ? "true" : undefined}
-                  className={`${BAND_BG[cell.tone]} ${
-                    large ? "h-[28px] rounded-[8px]" : "h-[22px] rounded-[6px]"
-                  } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
-                />
-              );
-            })}
-          </Fragment>
-        ))}
+        {ordered.map((month) => {
+          const season = seasonFor(city.season, month);
+          return (
+            <Fragment key={month}>
+              <span
+                className={`flex items-center gap-[3px] whitespace-nowrap font-bold leading-none text-[#334155] ${
+                  large ? "text-[13.5px]" : "text-[13px]"
+                }`}
+              >
+                {monthName(month)}
+                {season ? (
+                  <i
+                    aria-hidden="true"
+                    title={`${monthName(month)} ${lang === "ko" ? (season.state === "peak" ? "성수기" : "비수기") : season.state === "peak" ? "peak season" : "off season"}`}
+                    className={`inline-block h-[5px] w-[5px] shrink-0 rounded-full ${seasonDotClass(season.state)}`}
+                  />
+                ) : null}
+              </span>
+              {[1, 2, 3, 4, 5].map((col) => {
+                const cell = cells.get(`${month}-${col}`);
+                if (!cell) return <span key={col} aria-hidden="true" />;
+                const on = cell.w === week;
+                return (
+                  <button
+                    key={col}
+                    type="button"
+                    onClick={() => onPick(cell.w)}
+                    aria-label={`${monthName(month)} ${lingua(lang, col)} · ${cell.label}`}
+                    aria-current={on ? "true" : undefined}
+                    className={`grid place-items-center ${BAND_BG[cell.tone]} ${BAND_INK[cell.tone]} ${
+                      large ? "h-[28px] rounded-[8px]" : "h-[22px] rounded-[6px]"
+                    } ${on ? "outline outline-2 outline-offset-1 outline-[#0F1728]" : ""}`}
+                  >
+                    <WeatherGlyph tone={cell.tone} size={large ? 14 : 13} />
+                  </button>
+                );
+              })}
+            </Fragment>
+          );
+        })}
       </div>
+
+      {hasSeason ? (
+        <p className="mb-0 mt-[11px] flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold text-[#475569]">
+          <span className="inline-flex items-center gap-[5px]">
+            <i className="inline-block h-[5px] w-[5px] rounded-full bg-[#D97706]" />
+            {lang === "ko" ? "성수기" : "Peak season"}
+          </span>
+          <span className="inline-flex items-center gap-[5px]">
+            <i className="inline-block h-[5px] w-[5px] rounded-full bg-[#7FA6CC]" />
+            {lang === "ko" ? "비수기" : "Off season"}
+          </span>
+          <span>{lang === "ko" ? "월별 · 국가 방문객 지수" : "by month · country arrivals"}</span>
+        </p>
+      ) : null}
     </div>
   );
 }

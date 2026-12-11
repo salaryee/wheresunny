@@ -9,12 +9,15 @@ import {
   WEEKDAYS_EN,
   WEEKDAYS_KO,
   kstMonth,
+  monthIndex,
   weekRangeShort,
   weekStart,
   weekYear,
 } from "@/lib/format";
 import { bestPlan, betterWeek } from "@/lib/best";
-import { comfortBand } from "@/lib/comfort";
+import { gradeOf } from "@/lib/comfort";
+import { seasonDotClass, seasonFor, seasonSentence, seasonToneClass } from "@/lib/seasons";
+import type { Season } from "@/lib/seasons";
 import { rainShort } from "@/lib/rain";
 import { deltaText, outfitTransition, tempDelta } from "@/lib/origin";
 import {
@@ -246,18 +249,30 @@ function OverviewView({
   const plan = useMemo(() => bestPlan(city), [city]);
   const { peak, alt, wet } = plan;
   const year = weekYear(peak.a);
-  const band = comfortBand(peak.score);
+  const band = gradeOf(peak.rain, peak.tmax);
   const month = kstMonth();
   const fromLabel = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN[month];
   const toLabel = lang === "ko" ? MONTHS_KO[(month + 11) % 12] : MONTHS_EN[(month + 11) % 12];
 
-  const windows: { key: "peak" | "alt" | "wet"; icon: string; title: string; span: string; detail: string; best?: boolean }[] = [
+  /** the country's arrival season for the month each window opens in */
+  const seasonOf = (w: number): Season | null => seasonFor(city.season, monthIndex(w, weekYear(w)));
+
+  const windows: {
+    key: "peak" | "alt" | "wet";
+    icon: string;
+    title: string;
+    span: string;
+    detail: string;
+    season: Season | null;
+    best?: boolean;
+  }[] = [
     {
       key: "peak",
       icon: "☀️",
       title: s.bestPeak,
       span: spanShort(peak.a, peak.b, lang, year),
       detail: perWeekRain(peak.rain, lang),
+      season: seasonOf(peak.a),
       best: true,
     },
     {
@@ -266,6 +281,7 @@ function OverviewView({
       title: s.bestAlt,
       span: spanShort(alt.a, alt.b, lang, year),
       detail: perWeekRain(alt.rain, lang),
+      season: seasonOf(alt.a),
     },
     {
       key: "wet",
@@ -273,6 +289,7 @@ function OverviewView({
       title: s.bestWet,
       span: spanShort(wet.a, wet.b, lang, year),
       detail: perWeekRain(wet.rain, lang),
+      season: seasonOf(wet.a),
     },
   ];
 
@@ -324,6 +341,11 @@ function OverviewView({
                   <span className="shrink-0 whitespace-nowrap text-[12px] font-bold tracking-[-0.02em] text-[#475569] tnum">{w.span}</span>
                 </span>
                 <span className="mt-1 block text-[13px] font-semibold leading-[1.35] text-[#475569] tnum">{w.detail}</span>
+                {w.season ? (
+                  <span className={`mt-[3px] block text-[12.5px] font-bold leading-[1.3] tracking-[-0.015em] ${seasonToneClass(w.season.state)}`}>
+                    {seasonSentence(w.season, lang)}
+                  </span>
+                ) : null}
               </span>
               <svg className="shrink-0 text-[#64748B]" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -378,7 +400,8 @@ function WeekView({
     tmax: origin.series.tmax[week - 1],
     tmin: origin.series.tmin[week - 1],
   };
-  const band = comfortBand(k.score);
+  const band = gradeOf(k.rain, k.tmax);
+  const season = seasonFor(city.season, monthIndex(week, year));
   const conclusion = conclusionFor(k.score, k.rain, k.tmax);
   const urgent = conclusion === "wet" || conclusion === "mixed";
   const alt = useMemo(() => betterWeek(city, week), [city, week]);
@@ -462,6 +485,13 @@ function WeekView({
             </b>
           </div>
         </div>
+
+        {season ? (
+          <p className="relative mb-0 mt-3 flex items-center gap-[6px] text-[12.5px] font-bold leading-[1.35] tracking-[-0.015em]">
+            <i aria-hidden="true" className={`inline-block h-[6px] w-[6px] shrink-0 rounded-full ${seasonDotClass(season.state)}`} />
+            <span className={seasonToneClass(season.state)}>{seasonSentence(season, lang)}</span>
+          </p>
+        ) : null}
 
         <div className="relative mt-3 flex items-center gap-[10px] rounded-[14px] border border-[#FBE5BE] bg-[#FFF7E8] px-[14px] py-[13px]">
           <span className="shrink-0 text-[12.5px] font-extrabold leading-[1.3] text-[#A85B00]">{s.outfit}</span>

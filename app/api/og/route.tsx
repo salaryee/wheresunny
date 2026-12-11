@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getCity, resolvePair, resolveWeek } from "@/lib/data";
 import { weekLabel, weekRange, weekYear } from "@/lib/format";
-import { comfortBand } from "@/lib/comfort";
+import { gradeOf } from "@/lib/comfort";
 import { rainShort } from "@/lib/rain";
 
 export const runtime = "nodejs";
@@ -38,8 +38,8 @@ export async function GET(req: Request) {
     title = lang === "ko" ? "가장 맑은 여행 주간" : "Find your clearest week";
     sub =
       lang === "ko"
-        ? "250개 여행지 · 52주 · NASA 10년 주간 평균"
-        : "250 destinations · 52 weeks · 10 years of NASA data";
+        ? "246개 여행지 · 52주 · NASA 10년 주간 평균"
+        : "246 destinations · 52 weeks · 10 years of NASA data";
     meta = lang === "ko" ? "월 평균이 아니라 주 단위 날씨" : "Weekly weather, not monthly averages";
   }
 
@@ -64,7 +64,7 @@ export async function GET(req: Request) {
       const name = lang === "ko" ? city.ko : city.en;
       title = name;
       big = String(k.score);
-      sub = `${comfortBand(k.score)[lang]} · ${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
+      sub = `${gradeOf(k.rain, k.tmax)[lang]} · ${weekLabel(w, lang, year)} · ${weekRange(w, lang, year)}`;
       meta =
         lang === "ko"
           ? `${city.countryKo} · 비는 ${rainShort(k.rain, "ko")} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`

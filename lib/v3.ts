@@ -312,7 +312,7 @@ export const V = {
     goodGroup: "여행하기 딱 좋아요",
     wetGroup: "비 잦아 조심하세요",
     allPlaces: (n: number) => `${n}곳 모두 보기`,
-    allTitle: "여행지 250곳",
+    allTitle: "여행지 246곳",
     allSub: "지역별로 모았어요. 도시를 누르면 1년 52주 날씨가 바로 보여요.",
 
     /* the city screen, 52 weeks first */
@@ -329,7 +329,7 @@ export const V = {
     q: "Where are you heading?",
     tagline: "Pick the clearest week — skip the rainy ones before you book.",
     search: "Search a city or country",
-    searchHint: "Part of a name is enough — 250 places",
+    searchHint: "Part of a name is enough — 246 places",
     whenQ: "When's the best week to go?",
     unset: "No dates yet",
     weekHint: (range: string, outlook: string) => `${range} · ${outlook}`,
@@ -401,7 +401,7 @@ export const V = {
     goodGroup: "Great time to go",
     wetGroup: "Rainy — be careful",
     allPlaces: (n: number) => `See all ${n} places`,
-    allTitle: "All 250 destinations",
+    allTitle: "All 246 destinations",
     allSub: "Grouped by region. Tap a city for its 52-week year.",
 
     /* the city screen, 52 weeks first */

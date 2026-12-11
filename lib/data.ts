@@ -1,4 +1,5 @@
 import weeklyJson from "@/data/weekly.json";
+import seasonsJson from "@/data/seasons.json";
 import type { City, WeekRow } from "./types";
 import { monthIndex, weekOfMonth } from "./format";
 
@@ -8,15 +9,32 @@ type DataFile = {
     source: string;
     years: number[];
     rainThresholdMm: number;
+    model?: string;
     weekDefinition: string;
   };
-  cities: City[];
+  cities: Omit<City, "season">[];
+};
+
+type SeasonsFile = {
+  meta: {
+    generated: string;
+    source: string;
+    measure: string;
+    dataAsOf: string | null;
+    delayedTo: string | null;
+    index: string | null;
+    countries: number;
+  };
+  countries: Record<string, { name: string; m: number[] }>;
 };
 
 const DATA = weeklyJson as unknown as DataFile;
+const SEASONS = seasonsJson as unknown as SeasonsFile;
 
 export const META = DATA.meta;
-export const CITIES: City[] = DATA.cities;
+export const SEASONS_META = SEASONS.meta;
+/** the city list with its country's 12 monthly arrival indexes joined on */
+export const CITIES: City[] = DATA.cities.map((c) => ({ ...c, season: SEASONS.countries[c.cc]?.m ?? null }));
 export const CITY_BY_SLUG = new Map(CITIES.map((c) => [c.slug, c]));
 
 export function getCity(slug: string): City | undefined {

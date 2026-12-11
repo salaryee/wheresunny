@@ -2,7 +2,10 @@
 """Turn the cached NASA POWER daily series into WhereSunny's static week data.
 
 For every destination and every one of the 52 weeks of the year we average 10
-years (2016-2025) of daily values:
+years (2016-2025) of daily values, then smooth the 52-week curve with the M1
+3-week weighted kernel [0.25 · w-1 + 0.50 · w + 0.25 · w+1] (see
+notes/wheresunny-model-backtest-2026-12-11.md — it beat the raw mean in 225 of
+246 cities):
 
   * rain probability  = share of days with PRECTOTCORR >= 1.0 mm
   * rainy days        = rain probability x 7  ("how many of your 7 days will
@@ -39,6 +42,7 @@ OUT = ROOT / "data"
 PUBLIC = ROOT / "public" / "data"
 YEARS = list(range(2016, 2026))  # 10 complete years of observations
 RAIN_MM = 1.0
+SMOOTH = (0.25, 0.50, 0.25)  # M1: weight of (previous, current, next) week
 
 MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -114,19 +118,54 @@ def city_weeks(dest: dict) -> tuple[list[dict], float]:
         tn = statistics.fmean(t_min)
         hh = statistics.fmean(h_vals)
         beads = "".join(bead_of(pos_rain[i] / pos_total[i]) for i in range(7))
-        weeks.append(
+        # unrounded: the 3-week smoothing runs on these before anything is shown
+        weeks.append({"w": w, "rainProb": p, "tmax": tm, "tmin": tn, "rh": hh, "beads": beads})
+    return weeks, elev
+
+
+def smooth_weeks(weeks: list[dict]) -> list[dict]:
+    """M1: 3-week weighted smoothing, circular over the year (week 52 wraps to week 1).
+
+    Weather in a week is not independent of the weeks beside it, so the noisy 10-year
+    mean is smoothed with [0.25, 0.50, 0.25]. The week's own daily beads stay untouched:
+    they describe which day of the week tends to rain, not the week's totals.
+    """
+    n = len(weeks)
+    out = []
+    for i, k in enumerate(weeks):
+        prev, nxt = weeks[(i - 1) % n], weeks[(i + 1) % n]
+        a, b, c = SMOOTH
+        out.append(
             {
-                "w": w,
+                "w": k["w"],
+                "rainProb": a * prev["rainProb"] + b * k["rainProb"] + c * nxt["rainProb"],
+                "tmax": a * prev["tmax"] + b * k["tmax"] + c * nxt["tmax"],
+                "tmin": a * prev["tmin"] + b * k["tmin"] + c * nxt["tmin"],
+                "rh": a * prev["rh"] + b * k["rh"] + c * nxt["rh"],
+                "beads": k["beads"],
+            }
+        )
+    return out
+
+
+def round_weeks(weeks: list[dict]) -> list[dict]:
+    """Score and the wire values, computed from the smoothed curve."""
+    out = []
+    for k in weeks:
+        p, tm, tn, hh = k["rainProb"], k["tmax"], k["tmin"], k["rh"]
+        out.append(
+            {
+                "w": k["w"],
                 "score": clear_score(p, (tm + tn) / 2, hh),
                 "rain": round(p * 7, 1),
                 "rainProb": round(p, 3),
                 "tmax": round(tm, 1),
                 "tmin": round(tn, 1),
                 "rh": round(hh),
-                "beads": beads,
+                "beads": k["beads"],
             }
         )
-    return weeks, elev
+    return out
 
 
 # ---------------------------------------------------------------- seasons
@@ -262,7 +301,8 @@ def week_extras(weeks: list[dict]) -> None:
 
 
 def build_city(dest: dict) -> dict:
-    weeks, elev = city_weeks(dest)
+    raw_weeks, elev = city_weeks(dest)
+    weeks = round_weeks(smooth_weeks(raw_weeks))
     assign_badges(weeks)
     week_extras(weeks)
     verdicts(weeks)
@@ -302,6 +342,7 @@ def main() -> None:
             "source": "NASA POWER daily point API (T2M_MAX, T2M_MIN, PRECTOTCORR, RH2M)",
             "years": YEARS,
             "rainThresholdMm": RAIN_MM,
+            "model": "M1 · 3-week weighted smoothing 0.25/0.50/0.25",
             "weekDefinition": "week 1 = Jan 1-7, week 52 = Dec 24-31",
         },
         "cities": cities,

@@ -4,7 +4,7 @@ import { CityClient } from "@/components/CityClient";
 import { CITIES, getCity } from "@/lib/data";
 import { dayRangeText, fortnights, weekLabel, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
-import { comfortBand } from "@/lib/comfort";
+import { gradeOf } from "@/lib/comfort";
 import { resolveOriginSlug, seriesOf } from "@/lib/origin";
 import { rainSentence, rainSentence2w, rainShort } from "@/lib/rain";
 
@@ -34,7 +34,7 @@ export function generateMetadata({
       "en"
     )}, ${Math.round(plan.peak.tmax)}° / ${Math.round(plan.peak.tmin)}°C, weather fit ${
       plan.peak.score
-    }/100 (${comfortBand(plan.peak.score).en}). The peak, shoulder and wet weeks on one 52-week map.`;
+    }/100 (${gradeOf(plan.peak.rain, plan.peak.tmax).en}). The peak, shoulder and wet weeks on one 52-week map.`;
     return {
       title,
       description,
@@ -60,7 +60,7 @@ export function generateMetadata({
   const description = `${city.en} (${city.countryEn}) ${label}: ${rainSentence(
     k.rain,
     "en"
-  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${comfortBand(k.score).en}). 52 weeks of NASA weekly normals.`;
+  )}, ${Math.round(k.tmax)}° / ${Math.round(k.tmin)}°C, weather fit ${k.score}/100 (${gradeOf(k.rain, k.tmax).en}). 52 weeks of NASA weekly normals.`;
   return {
     title,
     description,

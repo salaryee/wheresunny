@@ -2,10 +2,10 @@
 
 import { Fragment } from "react";
 import { Sheet } from "./Sheet";
-import { BAND_BG, BAND_LEGEND, comfortBand } from "@/lib/comfort";
+import { BAND_BG, BAND_LEGEND, gradeOf } from "@/lib/comfort";
 import { kstMonth, monthIndex, monthsFrom, weekLabel, weekOfMonth, weekRangeShort } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import type { Lang } from "@/lib/types";
+import type { Lang, WeekCell } from "@/lib/types";
 
 /**
  * The week picker: the whole year as a 12-month × 5-week colour grid, starting at
@@ -20,7 +20,7 @@ export function WeekSheet({
   value,
   onPick,
   current,
-  scores,
+  cells,
   note,
 }: {
   open: boolean;
@@ -30,8 +30,8 @@ export function WeekSheet({
   value: number;
   onPick: (w: number) => void;
   current: number;
-  /** 52 weather-fit scores of the destination (index 0 = week 1); null while loading */
-  scores?: number[] | null;
+  /** 52 weekly cells of the destination (index 0 = week 1); null while loading */
+  cells?: WeekCell[] | null;
   /** optional line under the grid — used on the compare page to name whose weather is shown */
   note?: string;
 }) {
@@ -44,8 +44,9 @@ export function WeekSheet({
     cellWeek.set(`${monthIndex(w, year)}-${weekOfMonth(w, year)}`, w);
   }
 
-  const scoreOf = (w: number) => (scores && typeof scores[w - 1] === "number" ? scores[w - 1] : null);
-  const selectedBand = scoreOf(value) !== null ? comfortBand(scoreOf(value)!) : null;
+  const cellOf = (w: number) => (cells && cells[w - 1]) || null;
+  const selected = cellOf(value);
+  const selectedBand = selected ? gradeOf(selected.rain, selected.tmax) : null;
 
   return (
     <Sheet open={open} onClose={onClose} title={s.home.pickWeek} subtitle={s.home.pickWeekSub}>
@@ -93,8 +94,8 @@ export function WeekSheet({
             {[1, 2, 3, 4, 5].map((col) => {
               const w = cellWeek.get(`${m}-${col}`);
               if (!w) return <span key={col} aria-hidden="true" />;
-              const sc = scoreOf(w);
-              const band = sc !== null ? comfortBand(sc) : null;
+              const cell = cellOf(w);
+              const band = cell ? gradeOf(cell.rain, cell.tmax) : null;
               const on = w === value;
               return (
                 <button

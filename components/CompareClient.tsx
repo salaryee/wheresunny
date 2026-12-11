@@ -7,7 +7,7 @@ import { t } from "@/lib/i18n";
 import { currentWeek, weekLabel, weekRange, weekYear } from "@/lib/format";
 import { weekName } from "@/lib/v3";
 import { WeekSheet } from "./WeekSheet";
-import { comfortState, comfortToneClass } from "@/lib/comfort";
+import { gradeState, gradeToneClass } from "@/lib/comfort";
 import { drierBy, rainOf7 } from "@/lib/rain";
 import { HumidityBar, TempPair, Trophy } from "./primitives";
 import { SiteHeader } from "./SiteHeader";
@@ -176,8 +176,8 @@ export function CompareClient({
                 {ka.score}
                 <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${comfortToneClass(ka.score)}`}>
-                {comfortState(ka.score, lang)}
+              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(ka.rain, ka.tmax)}`}>
+                {gradeState(ka.rain, ka.tmax, lang)}
               </div>
             </div>
             <div className="border-l border-line-soft text-center">
@@ -185,8 +185,8 @@ export function CompareClient({
                 {kb.score}
                 <span className="ml-[1px] text-[12px] font-[650] tracking-normal text-muted">/100</span>
               </div>
-              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${comfortToneClass(kb.score)}`}>
-                {comfortState(kb.score, lang)}
+              <div className={`mt-[1px] text-[12px] font-[740] tracking-[-0.01em] ${gradeToneClass(kb.rain, kb.tmax)}`}>
+                {gradeState(kb.rain, kb.tmax, lang)}
               </div>
             </div>
           </div>
@@ -291,7 +291,7 @@ export function CompareClient({
         year={year}
         value={week}
         current={currentWeek()}
-        scores={a.weeks.map((c) => c.score)}
+        cells={a.weeks}
         note={lang === "ko" ? `${nameA} 날씨 기준` : `${nameA}'s weather`}
         onPick={(w) => router.push(`${base}/compare/${a.slug}-vs-${b.slug}/w${w}`)}
       />

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { MONTHS_EN, MONTHS_KO } from "@/lib/format";
-import { POPULAR, tempValue } from "@/lib/origin";
+import { tempValue } from "@/lib/origin";
 import { rainPerWeekText, v3 } from "@/lib/v3";
 import { SiteHeader } from "./SiteHeader";
 import { useUnit } from "./UnitProvider";
@@ -12,11 +12,6 @@ import { SearchOverlay, type CityMeta, type OutlookMap } from "./SearchOverlay";
 import { OriginSheet } from "./OriginSheet";
 import type { BoardPick, BoardTab } from "@/lib/region-board";
 import type { Lang } from "@/lib/types";
-
-function shortName(name: string, lang: Lang): string {
-  const head = name.split(" · ")[0];
-  return lang === "ko" ? head.split(" ")[0] : head;
-}
 
 /**
  * One question, no settings: where are you going? Everything that used to sit
@@ -156,22 +151,6 @@ export function HomeClient({
             </svg>
             <span className="truncate text-[15px] font-medium tracking-[-0.015em] text-[#475569]">{s.search}</span>
           </button>
-
-          <div className="no-scrollbar -mx-5 mt-[11px] flex items-center gap-[6px] overflow-x-auto px-5">
-            {POPULAR[lang].map((slug) => {
-              const c = bySlug.get(slug);
-              if (!c) return null;
-              return (
-                <Link
-                  key={slug}
-                  href={cityHref(slug)}
-                  className="flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-white px-3 text-[13.5px] font-bold leading-none tracking-[-0.02em] text-[#334155] no-underline"
-                >
-                  {shortName(lang === "ko" ? c.ko : c.en, lang)}
-                </Link>
-              );
-            })}
-          </div>
         </section>
 
         {/* the whole year lives on the city screen; here is the month people are booking */}

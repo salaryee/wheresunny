@@ -9,13 +9,13 @@ export const baseMetadata: Metadata = {
     template: "%s · WhereSunny",
   },
   description:
-    "Weekly weather, not monthly averages. 250 destinations, 52 weeks, 10 years of NASA weather data — find the week when the rain stops and the crowds haven't arrived.",
+    "Weekly weather, not monthly averages. 246 destinations, 52 weeks, 10 years of NASA weather data — find the week when the rain stops and the crowds haven't arrived.",
   openGraph: {
     type: "website",
     siteName: "WhereSunny",
     title: "WhereSunny — find your clearest week to travel",
     description:
-      "Weekly weather for 250 destinations. Pick the week the rain stops, before peak season.",
+      "Weekly weather for 246 destinations. Pick the week the rain stops, before peak season.",
     url: "/",
     images: [
       {
@@ -30,7 +30,7 @@ export const baseMetadata: Metadata = {
     card: "summary_large_image",
     title: "WhereSunny — find your clearest week to travel",
     description:
-      "Weekly weather for 250 destinations. Pick the week the rain stops, before peak season.",
+      "Weekly weather for 246 destinations. Pick the week the rain stops, before peak season.",
     images: ["/api/og?lang=en"],
   },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
