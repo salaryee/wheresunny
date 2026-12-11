@@ -2,7 +2,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata = {
   title: "Privacy Policy",
   description:
-    "What WhereSunny stores, how Google AdSense cookies and ads settings work, Vercel Analytics, our WMO climate normals and NASA POWER data notice, and how to reach us.",
+    "What WhereSunny stores, how Google AdSense cookies and ads settings work, Vercel Analytics and Google Analytics usage statistics, our WMO climate normals and NASA POWER data notice, and how to reach us.",
   alternates: { canonical: "/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
 };
 
@@ -37,10 +37,21 @@ export default function Privacy() {
           They never leave your device, and clearing your browser data removes them.
         </p>
 
-        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">3. Usage analytics (Vercel Analytics)</h2>
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">3. Usage analytics (Vercel Analytics and Google Analytics)</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
           We use Vercel Analytics to see which pages are opened. It runs without cookies and reports aggregate page views
           and coarse country-level information. It does not identify individual visitors or build profiles.
+        </p>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          We also use Google Analytics 4 (GA4, measurement ID <b className="whitespace-nowrap">G-HT3F8VQVTD</b>) to see
+          which pages and destinations are read, which pages a visit moves to next, and roughly which country and device
+          type it comes from. GA4 works with cookies set by this site (names beginning <b>_ga</b>) and sends the page you
+          opened and the measurement ID to Google; it is not sent your name or any account details, because the site has
+          no accounts. You can block these cookies in your browser settings or with{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout" className="text-sky underline underline-offset-2" rel="noopener">
+            Google’s Analytics opt-out add-on
+          </a>
+          .
         </p>
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">4. Advertising (Google AdSense)</h2>

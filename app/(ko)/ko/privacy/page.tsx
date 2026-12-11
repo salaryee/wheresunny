@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/SiteHeader";
 export const metadata = {
   title: "개인정보 처리방침",
-  description: "WhereSunny가 저장하는 정보, Google AdSense 쿠키와 광고 설정, Vercel Analytics, WMO 기후평년값·NASA POWER 데이터 고지, 문의처를 정리했습니다.",
+  description: "WhereSunny가 저장하는 정보, Google AdSense 쿠키와 광고 설정, Vercel Analytics·Google Analytics 이용 통계, WMO 기후평년값·NASA POWER 데이터 고지, 문의처를 정리했습니다.",
   alternates: { canonical: "/ko/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
 };
 
@@ -36,11 +36,21 @@ export default function PrivacyKo() {
           도시예요. 이 값은 이용자의 기기 밖으로 전송되지 않으며, 브라우저 데이터를 지우면 함께 사라져요.
         </p>
 
-        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">3. 이용 통계(Vercel Analytics)</h2>
+        <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">3. 이용 통계(Vercel Analytics·Google Analytics)</h2>
         <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
           페이지가 얼마나 열리는지 보기 위해 Vercel Analytics를 사용해요. 이 도구는 쿠키를 쓰지 않고 개인을 식별하지
           않는 집계 방식으로 동작하며, 방문한 페이지와 대략적인 국가 수준의 정보만 모아요. 개별 이용자를 추적하거나
           프로필을 만들지 않아요.
+        </p>
+        <p className="mt-2 text-[13.5px] leading-[1.65] text-ink2">
+          어떤 페이지와 여행지를 보는지, 다음에 어느 페이지로 이동하는지, 대략 어느 나라·기기에서 접속하는지를 보기 위해
+          Google Analytics 4(GA4, 측정 ID <b className="whitespace-nowrap">G-HT3F8VQVTD</b>)도 사용해요. GA4는 이 사이트가
+          설정하는 쿠키(이름이 <b>_ga</b>로 시작)를 쓰고, 열린 페이지 주소와 측정 ID를 Google로 보내요. 사이트에 계정이
+          없으므로 이름이나 계정 정보는 전달되지 않아요. 브라우저 설정에서 쿠키를 막거나{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout" className="text-sky underline underline-offset-2" rel="noopener">
+            Google 애널리틱스 차단 부가기능
+          </a>
+          으로 거부할 수 있어요.
         </p>
 
         <h2 className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">4. 광고(Google AdSense)</h2>

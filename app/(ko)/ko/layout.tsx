@@ -2,6 +2,7 @@ import "../../globals.css";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { UnitProvider } from "@/components/UnitProvider";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { baseMetadata, DESC_KO, VALUE_KO } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function KoLayout({ children }: { children: React.ReactNode }) {
       <body>
         <UnitProvider>{children}</UnitProvider>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );
