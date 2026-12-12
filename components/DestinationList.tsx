@@ -182,7 +182,7 @@ export function DestinationList({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} wide />
+        <SiteHeader lang={lang} wide segmented />
 
         <div className="pt-4 lg:pt-6">
           <h1 className="m-0 max-w-[42rem] text-[24px] font-extrabold leading-[1.2] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] [text-wrap:balance] sm:text-[30px]">
