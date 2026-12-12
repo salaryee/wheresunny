@@ -75,6 +75,8 @@ export type ReverseRow = {
   rain: number;
   /** daytime high in this month */
   hi: number;
+  /** the month's weather-fit score, 0–100 — printed beside the rain figure */
+  comfort: number;
   /** the clearest week of this month — where the row opens */
   week: number;
 };

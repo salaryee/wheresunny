@@ -76,6 +76,13 @@ function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>
 /** places whose country column is a qualifier beside the name, not a country (see lib/labels) */
 const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
 
+/**
+ * The reverse board opens with six places and grows by six on each tap — 6 → 12 → 24 —
+ * then folds back to six. Every month already arrives with its full 24 rows from the
+ * server, so a tap never waits on a request.
+ */
+const REVERSE_FIRST = 6;
+
 export function HomeClient({
   lang,
   month,
@@ -105,11 +112,21 @@ export function HomeClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [tabId, setTabId] = useState(tabs[0]?.id ?? "popular");
   const [revMonth, setRevMonth] = useState(month);
+  const [revShown, setRevShown] = useState(REVERSE_FIRST);
   const picked = useRef(false);
 
   const originName = bySlug.has(from) ? placeOf(bySlug.get(from)!, lang).name : from;
   const tab = tabs.find((t) => t.id === tabId) ?? tabs[0];
   const rev = reverse.find((r) => r.m === revMonth) ?? reverse[0];
+  const revTotal = rev?.rows.length ?? 0;
+  const revRows = rev ? rev.rows.slice(0, revShown) : [];
+  const revMore = revShown < revTotal;
+
+  /** a new month always starts folded to six, whatever the last one was reading */
+  const pickRevMonth = (m: number) => {
+    setRevMonth(m);
+    setRevShown(REVERSE_FIRST);
+  };
 
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
   const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
@@ -284,7 +301,7 @@ export function HomeClient({
                 <button
                   key={r.m}
                   type="button"
-                  onClick={() => setRevMonth(r.m)}
+                  onClick={() => pickRevMonth(r.m)}
                   aria-pressed={on}
                   className={`inline-flex h-[44px] items-center justify-center rounded-[12px] border text-[13px] font-bold leading-none tracking-[-0.02em] transition-colors ${
                     on
@@ -308,7 +325,7 @@ export function HomeClient({
               </p>
 
               <div className="mt-[10px] grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
-                {rev.rows.map((row, i) => (
+                {revRows.map((row, i) => (
                   <Link
                     key={row.slug}
                     href={`${base}/city/${row.slug}?w=${row.week}&from=${from}`}
@@ -344,15 +361,26 @@ export function HomeClient({
                     </span>
                     <span className="shrink-0 text-right">
                       <span className="block whitespace-nowrap text-[11.5px] font-bold leading-none tracking-[-0.01em] text-[#0F1728] tnum">
-                        {rainDaysText(row.rain, lang)}
+                        {ko ? `쾌적도 ${row.comfort}점` : `Comfort ${row.comfort}`}
                       </span>
                       <span className="mt-[3px] block whitespace-nowrap text-[11px] font-semibold leading-none tracking-[-0.01em] text-[#475569] tnum">
-                        {ko ? "낮" : "High"} {tempValue(row.hi, unit)}°
+                        {rainDaysText(row.rain, lang)} · {ko ? "낮" : "High"} {tempValue(row.hi, unit)}°
                       </span>
                     </span>
                   </Link>
                 ))}
               </div>
+
+              {revTotal > REVERSE_FIRST ? (
+                <button
+                  type="button"
+                  onClick={() => setRevShown(revMore ? Math.min(revTotal, revShown + REVERSE_FIRST) : REVERSE_FIRST)}
+                  aria-expanded={revMore}
+                  className="mt-[10px] flex h-[44px] w-full items-center justify-center rounded-[14px] border border-[#E5E8EB] bg-white text-[13px] font-bold tracking-[-0.02em] text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+                >
+                  {revMore ? copy.reverseMore(revShown, revTotal) : copy.reverseLess}
+                </button>
+              ) : null}
             </div>
           ) : null}
         </section>

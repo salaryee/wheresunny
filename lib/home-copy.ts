@@ -38,6 +38,9 @@ export type HomeCopy = {
   reverseSub: string;
   reverseHead: (month: string) => string;
   reverseHint: string;
+  /** `더보기 (6/24) ▾` — how many are shown now, of how many the month has */
+  reverseMore: (shown: number, total: number) => string;
+  reverseLess: string;
   trust: string;
   places: (n: number) => string;
 };
@@ -73,9 +76,11 @@ const KO: HomeCopy = {
   dryBadge: (span) => `${span} 가장 맑음`,
   seeDetail: "52주 상세 보기",
   reverseTitle: "🗓️ 휴가 날짜는 정해졌는데 어디 갈지 고민이라면?",
-  reverseSub: "떠나고 싶은 달을 선택하면 그달에 비가 가장 적게 오는 도시 순위를 보여드려요.",
+  reverseSub: "달을 고르면 그달이 가장 맑고 쾌적한 도시를 보여드려요.",
   reverseHead: (month) => `${month}에 가장 맑은 곳`,
-  reverseHint: "비 오는 날이 적은 순서예요 · 누르면 그 달 가장 맑은 주간으로 가요",
+  reverseHint: "쾌적도와 그달의 계절 변화를 함께 본 순위예요 · 누르면 그 달 가장 맑은 주간으로 가요",
+  reverseMore: (shown, total) => `더보기 (${shown}/${total}) ▾`,
+  reverseLess: "접기 ▴",
   trust:
     "WhereSunny는 100% 기상 예보가 아닌, NASA POWER 최근 10년(2016–2025) 일별 강수 데이터와 WMO 30년 기후 평년값(1991–2020)을 기반으로 비 맞을 확률이 낮은 주간을 안내합니다.",
   places: (n) => `${n}개 도시 전체 보기`,
@@ -112,9 +117,11 @@ const EN: HomeCopy = {
   dryBadge: (span) => `Driest ${span}`,
   seeDetail: "See all 52 weeks",
   reverseTitle: "🗓️ Already have dates? Find where it's driest",
-  reverseSub: "Pick the month you can travel and see which places get the least rain that month.",
+  reverseSub: "Pick your month and see where it is sunniest and most comfortable then.",
   reverseHead: (month) => `Driest places in ${month}`,
-  reverseHint: "Fewest rainy days first · tap a place for its clearest week that month",
+  reverseHint: "Ranked by comfort and how dry that month is for each place · tap for its clearest week",
+  reverseMore: (shown, total) => `Show more (${shown}/${total}) ▾`,
+  reverseLess: "Show less ▴",
   trust:
     "WhereSunny is a historical probability guide—not a guaranteed forecast—powered by 10 years of daily NASA POWER data (2016–2025) and 30-year WMO climate normals (1991–2020).",
   places: (n) => `Browse all ${n} cities`,

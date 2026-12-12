@@ -1,6 +1,5 @@
 import { CITIES } from "./data";
-import { nextMonth } from "./signal";
-import { gradeRank } from "./comfort";
+import { monthOutlook, nextMonth, type MonthOutlook } from "./signal";
 import { clearestWeekInMonth, popularPool } from "./region-board";
 import { placeOf } from "./labels";
 import { timingOf, type CityTiming } from "./timing";
@@ -30,8 +29,8 @@ const TABS: { id: string; ko: string; en: string; regions: string[] | null }[] =
 
 /** six cards per tab: two rows at `lg:grid-cols-3`, and a scroll a phone can finish */
 const TAKE = 6;
-/** the reverse board answers with nine places — three rows of three on a desktop */
-const REVERSE_TAKE = 9;
+/** the reverse board carries up to 24 places a month; the client reveals them 6 → 12 → 24 */
+const REVERSE_TAKE = 24;
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -73,34 +72,71 @@ export function timingFeed(lang: Lang): TimingTab[] {
 }
 
 /**
- * "The dates are set — where is it dry?" For each month, the shortlist ranked by the
- * same two-axis grade the rest of the site uses, then by rainy days. A month that is
- * freezing is not a "dry" answer, so it drops out instead of topping the list with
- * Moscow in January.
+ * How good a place is *this* month, on the three things a "where should I go in
+ * {month}" answer is made of:
+ *
+ *  · comfort — the month's weather-fit score (0–100), the same number the city page
+ *    prints, worth up to 45 points. Rainy days alone are not enough: a dry month that
+ *    is 39°C is not a month a traveller wants.
+ *  · seasonal contrast — the weekly rainy days this month gives up against the city's
+ *    own wettest week of the year, up to three days, 20 points. This is what separates
+ *    "it happens to be dry here" from "this is *the* month to go": a desert that is dry
+ *    in all twelve months scores nothing here, while the Andaman coast in January, its
+ *    monsoon five rainy days a week behind it, earns the whole 20.
+ *  · fame — the popular pool's booking weight (1.6–3.05), 25 points across its span, so
+ *    a name travellers recognise wins a near-tie against a name they do not.
+ *
+ * A month whose daytime high is above 34°C or below 12°C loses 20 points: however
+ * little it rains, it is pushed behind the months a traveller can actually use.
+ */
+const REVERSE_WEIGHT = { comfort: 45, contrast: 20, contrastSpan: 3, fame: 25, extreme: 20 };
+const FAME_FLOOR = 1.6;
+const FAME_SPAN = 1.45;
+
+/** one city, with the twelve months resolved once instead of once per month */
+type Candidate = { city: City; fame: number; wettest: number; months: (MonthOutlook | null)[] };
+
+function monthScore(o: MonthOutlook, c: Candidate): number {
+  const contrast = Math.min(REVERSE_WEIGHT.contrastSpan, Math.max(0, c.wettest - o.rain));
+  const s =
+    (REVERSE_WEIGHT.comfort * o.score) / 100 +
+    (REVERSE_WEIGHT.fame * (c.fame - FAME_FLOOR)) / FAME_SPAN +
+    (REVERSE_WEIGHT.contrast * contrast) / REVERSE_WEIGHT.contrastSpan;
+  return o.tmax > 34 || o.tmax < 12 ? s - REVERSE_WEIGHT.extreme : s;
+}
+
+/**
+ * "The dates are set — where is it dry?" Every destination in the pool, every month,
+ * ranked by the score above, so each month surfaces the places that are clear *then*
+ * rather than the same handful of all-year deserts.
  */
 export function reverseBoard(lang: Lang): ReverseMonth[] {
-  const pool = popularPool();
+  const candidates: Candidate[] = popularPool().map(({ city, score }) => ({
+    city,
+    fame: score,
+    wettest: Math.max(...city.weeks.map((w) => w.rain)),
+    months: Array.from({ length: 12 }, (_, m) => monthOutlook(city, m)),
+  }));
+
   return Array.from({ length: 12 }, (_, m) => {
-    const rows = pool
-      .map(({ city }) => ({ city, cell: timingOf(city).months[m] }))
-      .filter(({ cell }) => cell.hi >= 5)
-      .sort(
-        (a, b) =>
-          gradeRank(b.cell.rain, b.cell.mm, b.cell.hi) - gradeRank(a.cell.rain, a.cell.mm, a.cell.hi) ||
-          a.cell.rain - b.cell.rain ||
-          a.cell.mm - b.cell.mm
-      )
+    const rows = candidates
+      .flatMap((c) => {
+        const o = c.months[m];
+        return o ? [{ c, o, rank: monthScore(o, c) }] : [];
+      })
+      .sort((a, b) => b.rank - a.rank || b.o.score - a.o.score || a.o.rain - b.o.rain)
       .slice(0, REVERSE_TAKE)
-      .map(({ city, cell }) => {
-        const { name, country } = placeOf(city, lang);
+      .map(({ c, o }) => {
+        const { name, country } = placeOf(c.city, lang);
         return {
-          slug: city.slug,
+          slug: c.city.slug,
           name,
           country,
-          cc: city.cc,
-          rain: r1(cell.rain),
-          hi: Math.round(cell.hi),
-          week: clearestWeekInMonth(city, m),
+          cc: c.city.cc,
+          rain: r1(o.rain),
+          hi: Math.round(o.tmax),
+          comfort: Math.round(o.score),
+          week: clearestWeekInMonth(c.city, m),
         };
       });
     return { m, rows };

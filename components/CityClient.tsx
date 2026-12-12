@@ -3,15 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { monthIndex, toUnit, weekYear } from "@/lib/format";
+import { toUnit, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
 import { timingOf } from "@/lib/timing";
 import { gradeOf } from "@/lib/comfort";
 import { rainDaysText } from "@/lib/timing-words";
-import { spanShort, withJosa } from "@/lib/v3";
+import { withJosa } from "@/lib/v3";
 import { placeOf } from "@/lib/labels";
 import { outfitTransition, tempDelta } from "@/lib/origin";
-import { seasonFor, seasonSentence, seasonToneClass } from "@/lib/seasons";
 import { climateLine, inRun, packTips, rainValue, shareLine, weekDates, weekShort, weekTitle } from "@/lib/city-week";
 import { cityCopy } from "@/lib/city-copy";
 import { runLabel } from "@/lib/timing-words";
@@ -422,7 +421,7 @@ export function CityClient({
                       </b>
                     </span>
                     <span className="mt-[6px] block min-h-[30px] text-[12px] font-bold leading-[1.25] tracking-[-0.02em] text-[#334155] tnum sm:min-h-[15px]">
-                      {card.key === "sunny" ? runLabel(card.a, card.b, lang) : spanShort(card.a, card.b, lang, weekYear(card.a))}
+                      {runLabel(card.a, card.b, lang)}
                     </span>
                     <span className="mt-[2px] block text-[11.5px] font-semibold leading-[1.3] text-[#5A6678] tnum">
                       {rainValue(card.rain, lang)}
@@ -591,7 +590,6 @@ function WeekPanel({
 }) {
   const k = city.weeks[week - 1];
   const band = gradeOf(k.rain, k.mm, k.tmax);
-  const season = seasonFor(city.season, monthIndex(week, year));
   const originMax = originSeries.tmax[week - 1];
   const delta = tempDelta(k.tmax, originMax, unit);
   const outfit = outfitTransition(k.tmax, originMax);
@@ -628,9 +626,6 @@ function WeekPanel({
           <WeatherGlyph tone={band.tone} size={13} />
           {lang === "ko" ? band.ko : band.en}
         </span>
-        {season ? (
-          <span className={`text-[11.5px] font-bold tracking-[-0.015em] ${seasonToneClass(season.state)}`}>{seasonSentence(season, lang)}</span>
-        ) : null}
       </div>
 
       <div className="mt-[11px] grid grid-cols-3 rounded-[16px] bg-[#F6F8FC] px-0.5 py-[12px]">

@@ -42,17 +42,22 @@ export function weekName(w: number, lang: Lang): string {
   return lang === "ko" ? `${MONTHS_KO[m]} ${k}주` : `${MONTHS_EN[m]} W${k}`;
 }
 
-/** `2월 3주 ~ 4월 2주` · `2월 3~4주` · `Feb W3 – Apr W2` · `Feb W3–W4` */
+/**
+ * `2월 3주 ~ 4월 2주` · `2월 3~4주` · `Feb W3 – Apr W2` · `Feb W3–W4`
+ *
+ * The one way a run of weeks is named on the home and city screens — the same shape on
+ * all three when-cards, so `2월 말–3월 초` and `10월 2-3주차` never sit beside it.
+ */
 export function runLabel(a: number, b: number, lang: Lang): string {
   const ma = monthIndex(a, TIMING_YEAR);
   const mb = monthIndex(b, TIMING_YEAR);
   const wa = weekOfMonth(a, TIMING_YEAR);
   const wb = weekOfMonth(b, TIMING_YEAR);
   if (lang === "ko") {
-    if (ma === mb) return `${MONTHS_KO[ma]} ${wa}~${wb}주`;
+    if (ma === mb) return wa === wb ? `${MONTHS_KO[ma]} ${wa}주` : `${MONTHS_KO[ma]} ${wa}~${wb}주`;
     return `${MONTHS_KO[ma]} ${wa}주 ~ ${MONTHS_KO[mb]} ${wb}주`;
   }
-  if (ma === mb) return `${MONTHS_EN[ma]} W${wa}–W${wb}`;
+  if (ma === mb) return wa === wb ? `${MONTHS_EN[ma]} W${wa}` : `${MONTHS_EN[ma]} W${wa}–W${wb}`;
   return `${MONTHS_EN[ma]} W${wa} – ${MONTHS_EN[mb]} W${wb}`;
 }
 

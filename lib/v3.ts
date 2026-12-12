@@ -109,21 +109,6 @@ export function spanPhrase(a: number, b: number, lang: Lang, year: number): stri
   return `${MONTHS_EN[sm]} W${wa} – ${MONTHS_EN[em]} W${wb}`;
 }
 
-/** the same window in the tight right-hand column of the when-cards */
-export function spanShort(a: number, b: number, lang: Lang, year: number): string {
-  const s = weekStart(a, year);
-  const e = weekStart(b, year);
-  e.setUTCDate(e.getUTCDate() + 6);
-  const sm = s.getUTCMonth();
-  const em = e.getUTCMonth();
-  if (lang === "ko") {
-    if (sm === em) return `${MONTHS_KO[sm]} ${weekOfMonth(a, year)}–${weekOfMonth(b, year)}주차`;
-    return `${MONTHS_KO[sm]} 말–${MONTHS_KO[em]} 초`;
-  }
-  if (sm === em) return `${MONTHS_EN[sm]} wk ${weekOfMonth(a, year)}–${weekOfMonth(b, year)}`;
-  return `${MONTHS_EN[sm]} ${s.getUTCDate()}–${MONTHS_EN[em]} ${e.getUTCDate()}`;
-}
-
 /** the tight name used inside a headline: 8월 말 · late Aug */
 export function spanVerdict(a: number, lang: Lang, year: number): string {
   const s = weekStart(a, year);
