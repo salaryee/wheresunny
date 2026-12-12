@@ -67,6 +67,54 @@ function rainSay(rain: number, mm: number, lang: Lang): string {
   return lang === "ko" ? `주당 비 ${n}일` : `~${n} wet ${n === 1 ? "day" : "days"}`;
 }
 
+/**
+ * The ticker's rows arrive from the server render; when that render had nothing to
+ * say (a prerendered page can be built while the table is unreachable, and nothing on
+ * it is re-run per reader), the same list is asked for once from /api/trending — the
+ * JSON endpoint the CDN holds for five minutes — and drawn as soon as it lands.
+ *
+ * The names come from the city index this page already carries, so the fallback row is
+ * worded exactly like the rendered one: short English name, country, flag.
+ */
+type TrendingSeed = {
+  slug: string;
+  rank: number;
+  views: number;
+  showCount: boolean;
+  ko?: string;
+  en?: string;
+  countryKo?: string;
+  countryEn?: string;
+  cc?: string;
+};
+
+/** one row of `/api/trending` — the endpoint answers with names already resolved */
+type TrendingApi = { ok: boolean; items?: TrendingSeed[] };
+
+function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityMeta>): TickerItem[] {
+  return rows.flatMap((t) => {
+    const c = bySlug.get(t.slug);
+    const ko = c?.ko ?? t.ko ?? "";
+    const enFull = c?.en ?? t.en ?? "";
+    if (!ko && !enFull) return [];
+    const cKo = c?.cKo ?? t.countryKo ?? "";
+    const cEn = c?.cEn ?? t.countryEn ?? "";
+    return [
+      {
+        slug: t.slug,
+        rank: t.rank,
+        views: t.views,
+        showCount: t.showCount,
+        ko,
+        en: shortCityName(enFull, cEn, "en"),
+        cKo,
+        cEn,
+        cc: c?.cc ?? t.cc ?? "",
+      },
+    ];
+  });
+}
+
 export function HomeClient({
   lang,
   month,
@@ -102,12 +150,25 @@ export function HomeClient({
   const monthName = lang === "ko" ? MONTHS_KO[month] : MONTHS_EN_LONG[month];
   const tab = board.find((t) => t.id === tabId) ?? board[0];
 
-  const tickerItems: TickerItem[] = trending.flatMap((t) => {
-    const c = bySlug.get(t.slug);
-    if (!c) return [];
-    const country = lang === "ko" ? c.cKo : c.cEn;
-    return [{ ...t, ko: c.ko, en: shortCityName(c.en, country, "en"), cKo: c.cKo, cEn: c.cEn, cc: c.cc }];
-  });
+  const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
+  const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
+
+  useEffect(() => {
+    if (trending.length > 0) return;
+    let live = true;
+    fetch("/api/trending")
+      .then((r) => (r.ok ? (r.json() as Promise<TrendingApi>) : null))
+      .then((d) => {
+        if (!live || !d?.items?.length) return;
+        setLateTicker(toTickerItems(d.items, bySlug));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [trending.length, bySlug]);
+
+  const tickerItems = renderedTicker.length > 0 ? renderedTicker : lateTicker;
 
   // The departure is never remembered. A new window or a reload asks the network where
   // the reader is and starts from that city (Vercel's IP city, else their country's

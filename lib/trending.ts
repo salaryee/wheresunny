@@ -15,6 +15,13 @@ import { topCityViews, viewsDbConfigured } from "./views-db";
  * The Neon read sits behind a 5-minute Data Cache entry: the table is asked at most
  * once per region per five minutes no matter how many page views arrive, which keeps
  * the transfer in the low megabytes a month.
+ *
+ * A failed read is never cached. If the table cannot be asked — a cold Neon branch, a
+ * revoked URL, a timeout, or a build step that has no connection string — the read
+ * throws, nothing is stored, and the caller goes on with an empty list. The difference
+ * matters: a cached empty list means "nobody opened a city in a month" and would keep
+ * the ticker off the screen for a full cache window (and, on a prerendered page, far
+ * longer than that), while a thrown read simply means "ask again next time".
  */
 
 export const TRENDING_WINDOW_DAYS = 30;
@@ -32,23 +39,28 @@ export type TrendingCity = {
 };
 
 const readTopViews = unstable_cache(
+  // no try/catch inside: a throw leaves the Data Cache untouched, an empty array would
+  // be stored as an answer. v4 discards the entries earlier builds wrote as [] (the
+  // reason the home screen shipped without its ticker).
   async (): Promise<{ slug: string; views: number }[]> => {
-    if (!viewsDbConfigured()) return [];
-    try {
-      return await topCityViews(TRENDING_SIZE, TRENDING_WINDOW_DAYS);
-    } catch {
-      // a cold Neon branch, a revoked URL or a timeout must never break the home
-      // screen: the section is simply absent for one cache window
-      return [];
-    }
+    if (!viewsDbConfigured()) throw new Error("DB_NOT_CONFIGURED");
+    return await topCityViews(TRENDING_SIZE, TRENDING_WINDOW_DAYS);
   },
-  ["wheresunny-trending-30d-v3"],
+  ["wheresunny-trending-30d-v4"],
   { revalidate: TRENDING_REVALIDATE, tags: ["wheresunny-trending"] }
 );
 
 export async function trendingCities(size = TRENDING_SIZE): Promise<TrendingCity[]> {
+  let rows: { slug: string; views: number }[];
+  try {
+    rows = await readTopViews();
+  } catch {
+    // the home screen never breaks over the ticker; the client asks /api/trending
+    // once by itself when the render arrived without a list (components/HomeClient)
+    return [];
+  }
   const out: TrendingCity[] = [];
-  for (const row of await readTopViews()) {
+  for (const row of rows) {
     if (out.length >= size) break;
     if (!CITY_BY_SLUG.has(row.slug)) continue;
     if (row.views < TRENDING_MIN_SHOWN) continue;
