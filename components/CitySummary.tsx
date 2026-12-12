@@ -15,16 +15,17 @@ import { WeatherGlyph } from "./WeatherGlyph";
  * The same questions and answers go into the page's FAQPage JSON-LD
  * (`lib/city-faq.ts` `faqJsonLd`), so what Google indexes matches what is on the page.
  */
-export function CitySummary({ city, lang }: { city: City; lang: Lang }) {
+export function CitySummary({ city, lang, months: withMonths = true }: { city: City; lang: Lang; months?: boolean }) {
   const ko = lang === "ko";
   const months = monthLines(city, lang);
   const faqs = cityFaq(city, lang);
 
   return (
     <section
-      aria-label={ko ? "12개월 요약과 자주 묻는 질문" : "Twelve-month summary and questions"}
+      aria-label={withMonths ? (ko ? "12개월 요약과 자주 묻는 질문" : "Twelve-month summary and questions") : ko ? "자주 묻는 질문" : "Questions travellers ask"}
       className="mt-7 overflow-hidden rounded-[18px] border border-line bg-white"
     >
+      {withMonths ? (
       <details className="group px-4">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-3 text-[13px] font-bold tracking-[-0.015em] text-[#334155] [&::-webkit-details-marker]:hidden">
           <span>
@@ -70,8 +71,9 @@ export function CitySummary({ city, lang }: { city: City; lang: Lang }) {
             : `Each month is the average of the year's weekly cells; a rainy day means 1 mm or more.`}
         </p>
       </details>
+      ) : null}
 
-      <details className="group border-t border-line-soft px-4">
+      <details className={`group px-4 ${withMonths ? "border-t border-line-soft" : ""}`}>
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-3 text-[13px] font-bold tracking-[-0.015em] text-[#334155] [&::-webkit-details-marker]:hidden">
           <span>
             {ko ? "자주 묻는 질문" : "Questions travellers ask"}

@@ -25,7 +25,7 @@ export function canNativeShare(): boolean {
 }
 
 /** clipboard API where it exists (https, has permission), else the old selection trick */
-async function copyText(value: string): Promise<boolean> {
+export async function copyToClipboard(value: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(value);
@@ -61,5 +61,5 @@ export async function shareLink(input: ShareInput): Promise<ShareOutcome> {
       // a browser that advertises share but refuses it falls through to the clipboard
     }
   }
-  return (await copyText(`${input.text}\n${input.url}`)) ? "copied" : "failed";
+  return (await copyToClipboard(`${input.text}\n${input.url}`)) ? "copied" : "failed";
 }

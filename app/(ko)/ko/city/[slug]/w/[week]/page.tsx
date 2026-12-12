@@ -61,5 +61,5 @@ export default function Page({ params }: { params: { slug: string; week: string 
   const w = weekParam(params.week);
   if (!w) notFound();
 
-  return <CityScreen city={city} lang="ko" view="week" week={w} />;
+  return <CityScreen city={city} lang="ko" week={w} />;
 }

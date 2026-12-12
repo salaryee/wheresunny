@@ -48,7 +48,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(city, "en")) }} />
-      <CityScreen city={city} lang="en" view="overview" week={1} />
+      <CityScreen city={city} lang="en" />
     </>
   );
 }
