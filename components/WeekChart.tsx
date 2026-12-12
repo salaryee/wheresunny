@@ -279,7 +279,7 @@ export function WeekChart({
               {lang === "ko" ? `${week}주차` : `Week ${week}`} · {weekDatesShort(week, lang, year)}
             </span>
             <span className="block sm:ml-1.5 sm:inline">
-              · {rainValue(weeks[week - 1].rain, lang)} · {lang === "ko" ? "낮" : "High"} {toUnit(weeks[week - 1].tmax, unit)}° /{" "}
+              {rainValue(weeks[week - 1].rain, lang)} · {lang === "ko" ? "낮" : "High"} {toUnit(weeks[week - 1].tmax, unit)}° /{" "}
               {lang === "ko" ? "밤" : "Low"} {toUnit(weeks[week - 1].tmin, unit)}°
             </span>
           </span>
