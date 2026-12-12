@@ -14,7 +14,7 @@ export function UnitToggle() {
           type="button"
           onClick={() => setUnit(u)}
           aria-pressed={unit === u}
-          className={`min-w-[30px] rounded-full px-0 py-[4px] text-[12px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
+          className={`min-h-[36px] min-w-[34px] rounded-full px-[6px] text-[12px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
             unit === u ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
           }`}
         >
@@ -71,7 +71,7 @@ export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?
               hrefLang={l}
               aria-current={on ? "page" : undefined}
               onClick={(e) => go(e, target, l)}
-              className={`inline-flex h-[26px] min-w-[30px] items-center justify-center rounded-full px-[6px] text-[11.5px] font-[750] leading-none tracking-[-0.01em] no-underline transition-colors ${
+              className={`inline-flex h-[30px] min-w-[34px] items-center justify-center rounded-full px-[8px] text-[11.5px] font-[750] leading-none tracking-[-0.01em] no-underline transition-colors ${
                 on ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
               }`}
             >
