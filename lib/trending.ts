@@ -6,11 +6,11 @@ import { topCityViews, viewsDbConfigured } from "./views-db";
  * What the home screen's ticker shows: the destinations readers actually opened in
  * the last month — and nothing else.
  *
- * A city earns its seat with ten views or more. Below that the line has no honest
- * number to print, and a seat borrowed from a popularity list would dress up a guess
- * as a measurement, so a quiet city simply does not appear. When no city reaches ten,
- * the list is empty and the ticker is not drawn at all — no empty row under the
- * search box.
+ * A single view is enough for a seat: the ten most-opened cities are taken by rank,
+ * and every one of them prints its number, however small. A seat borrowed from a
+ * popularity list would dress up a guess as a measurement, so a city with no view at
+ * all simply does not appear. When nothing has been opened yet, the list is empty and
+ * the ticker is not drawn at all — no empty row under the search box.
  *
  * The Neon read sits behind a 5-minute Data Cache entry: the table is asked at most
  * once per region per five minutes no matter how many page views arrive, which keeps
@@ -20,8 +20,8 @@ import { topCityViews, viewsDbConfigured } from "./views-db";
 export const TRENDING_WINDOW_DAYS = 30;
 export const TRENDING_SIZE = 10;
 export const TRENDING_REVALIDATE = 300;
-/** below this the count reads as a lonely street rather than a trend, so the city is left out */
-export const TRENDING_MIN_SHOWN = 10;
+/** one look is already a reading; only a city nobody opened is left out */
+export const TRENDING_MIN_SHOWN = 1;
 
 export type TrendingCity = {
   slug: string;

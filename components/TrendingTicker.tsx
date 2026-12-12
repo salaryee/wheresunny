@@ -14,9 +14,8 @@ import type { Lang } from "@/lib/types";
  * as something to tap. At 360–390 px the sentence takes the whole width and the tail
  * is cut with an ellipsis rather than wrapped; a second line would push the board down.
  *
- * Only cities with ten views or more appear, every one of them with its number; when
- * none qualifies the row is not drawn at all, so the search box is never followed by
- * an empty strip.
+ * Every city with even one view appears, with its number; when nothing has been opened
+ * yet the row is not drawn at all, so the search box is never followed by an empty strip.
  */
 
 export type TickerItem = {
@@ -58,7 +57,7 @@ export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items:
   const cur = slide.cur % count;
   const current = items[cur] ?? items[0];
 
-  const label = lang === "ko" ? "최근 한 달 가장 많이 찾은 여행지" : "Most-viewed destinations this month";
+  const label = lang === "ko" ? "최근 가장 많이 찾은 여행지" : "Most-viewed destinations recently";
 
   return (
     <div
@@ -96,8 +95,8 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  // every seat has ten views or more, so the sentence always carries the number
-  const tail = lang === "ko" ? `최근 1달 ${views}명이 확인했어요` : `${views} checked this month`;
+  // every seat has at least one view, so the sentence always carries the number
+  const tail = lang === "ko" ? `최근 ${views}명이 확인했어요` : `${views} checked recently`;
   const hasCountry = Boolean(country) && country !== city;
   // only the top seat gets the flame; the rest are plain numbers
   const chip = lang === "ko" ? (item.rank === 1 ? "🔥 1위" : `${item.rank}위`) : `#${item.rank}`;

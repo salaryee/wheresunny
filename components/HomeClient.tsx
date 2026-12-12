@@ -82,7 +82,7 @@ export function HomeClient({
   cityIndex: CityMeta[];
   board: BoardTab[];
   outlooks: OutlookMap;
-  /** last month's most-opened cities, filled to ten from the popular board */
+  /** the ten cities opened most in the last 30 days, each with its real count */
   trending: { slug: string; rank: number; views: number; showCount: boolean }[];
   initialFrom: string;
   hasFrom: boolean;
