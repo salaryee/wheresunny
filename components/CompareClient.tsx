@@ -16,6 +16,7 @@ import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { canNativeShare, shareLink } from "./share";
+import { trackGaEvent } from "@/lib/ga";
 import type { City, Lang, WeekCell } from "@/lib/types";
 
 function RainDots({ cell }: { cell: WeekCell }) {
@@ -107,6 +108,16 @@ export function CompareClient({
     document.title = `${nameA} ${s.compare.vs} ${nameB} · ${label} · WhereSunny`;
   }, [nameA, nameB, label, s.compare.vs]);
 
+  // every route into a comparison ends on this screen — the picker on a city screen,
+  // a shared link, a search result — so the mount is where one comparison is counted,
+  // once, instead of twice on the way in
+  useEffect(() => {
+    trackGaEvent("compare_cities", {
+      cities: `${a.slug},${b.slug}`,
+      lang,
+    });
+  }, [a.slug, b.slug, lang]);
+
   /** the shared text carries the answer, not just a link nobody taps */
   const shareText = () => {
     const gradeA = gradeOf(ka.rain, ka.mm, ka.tmax);
@@ -137,6 +148,13 @@ export function CompareClient({
       title: `${nameA} ${s.compare.vs} ${nameB} · ${label} · WhereSunny`,
       text: shareText(),
       url,
+    });
+    trackGaEvent("share", {
+      method: canNativeShare() ? "native" : "clipboard",
+      content_type: "compare",
+      item_id: `${a.slug}-vs-${b.slug}`,
+      lang,
+      result: outcome,
     });
     if (outcome === "copied") {
       setCopied(true);

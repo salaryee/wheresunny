@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CountryFlag } from "./CountryFlag";
+import { trackGaEvent } from "@/lib/ga";
 import type { Lang } from "@/lib/types";
 
 /**
@@ -106,6 +107,17 @@ function Row({
       href={`${base}/city/${item.slug}?from=${from}`}
       tabIndex={outgoing ? -1 : undefined}
       aria-hidden={outgoing ? "true" : undefined}
+      onClick={
+        outgoing
+          ? undefined
+          : () =>
+              trackGaEvent("ticker_click", {
+                city_slug: item.slug,
+                rank: item.rank,
+                views: item.views,
+                lang,
+              })
+      }
       className={`absolute inset-0 flex items-center gap-[6px] no-underline ${className ?? ""}`}
     >
       <span

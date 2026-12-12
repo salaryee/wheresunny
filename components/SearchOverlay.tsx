@@ -6,6 +6,7 @@ import { v3 } from "@/lib/v3";
 import { CITY_COUNT } from "@/lib/data";
 import { tempValue } from "@/lib/origin";
 import { POPULAR } from "@/lib/origin";
+import { trackGaEvent } from "@/lib/ga";
 import { useUnit } from "./UnitProvider";
 import { CountryFlag } from "./CountryFlag";
 import { SignalTag } from "./Signal";
@@ -76,6 +77,15 @@ export function SearchOverlay({
   if (!open) return null;
 
   const pick = (slug: string) => {
+    // what was typed travels with the tap, so a search that ends in a city can be read back;
+    // a tap on a popular row is not a search and says so
+    const term = q.trim();
+    trackGaEvent("select_city", {
+      search_term: term,
+      city_slug: slug,
+      lang,
+      source: term ? "search" : "popular",
+    });
     onPick(slug);
     onClose();
   };

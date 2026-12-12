@@ -42,7 +42,8 @@ import { CitySummary } from "./CitySummary";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
-import { shareLink } from "./share";
+import { canNativeShare, shareLink } from "./share";
+import { trackGaEvent } from "@/lib/ga";
 import { t } from "@/lib/i18n";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
 
@@ -189,6 +190,13 @@ export function CityClient({
 
   const onShare = async () => {
     const outcome = await shareLink({ ...shareCopy(), url: window.location.href });
+    trackGaEvent("share", {
+      method: canNativeShare() ? "native" : "clipboard",
+      content_type: "city",
+      item_id: city.slug,
+      lang,
+      result: outcome,
+    });
     if (outcome === "copied") flash(ui.share.copied);
     else if (outcome === "failed") flash(ui.share.failed);
   };
