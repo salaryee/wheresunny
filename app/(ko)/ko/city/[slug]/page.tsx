@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CityScreen } from "@/components/CityScreen";
 import { CITIES, getCity } from "@/lib/data";
 import { faqJsonLd } from "@/lib/city-faq";
+import { timingOf } from "@/lib/timing";
 import { cityOverviewSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
 
@@ -23,7 +24,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!city) return { title: "여행지를 찾을 수 없어요" };
 
   const { title, description } = cityOverviewSeo(city, "ko");
-  const peakWeek = city.best[0][0];
+  // the week the page itself calls the driest (`timingOf(city).dry`), so the card
+  // and the body name the same stretch of the year
+  const dryWeek = timingOf(city).dry.a;
   return {
     title,
     description,
@@ -35,7 +38,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       title,
       description,
       url: `/ko/city/${city.slug}`,
-      images: [{ url: ogImage(`city=${city.slug}&w=w${peakWeek}&lang=ko`), width: 1200, height: 630 }],
+      images: [{ url: ogImage(`city=${city.slug}&w=w${dryWeek}&lang=ko`), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
   };

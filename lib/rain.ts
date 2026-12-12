@@ -43,6 +43,21 @@ export function rainShort(rain: number, lang: Lang): string {
   return `~${n} days`;
 }
 
+/**
+ * The rain inside a multi-week dry window, as one clause that sits after a comma:
+ * "주당 비는 하루 정도" · "about 1 rainy day a week" · "barely any rain".
+ * `rainShort` alone cannot be dropped into a sentence — "Rarely of rain a week" —
+ * so every page and metadata line describing the dry run uses this instead.
+ */
+export function dryWindowRain(rain: number, lang: Lang): string {
+  const b = bucket(rain);
+  if (lang === "ko") return b === 0 ? "주당 비는 거의 없음" : `주당 비는 ${rainShort(rain, "ko")}`;
+  if (b === 0) return "barely any rain";
+  if (b === 4 || b === "many") return "rain most days";
+  const n = Math.round(rain);
+  return `about ${n} rainy ${n === 1 ? "day" : "days"} a week`;
+}
+
 /** the week, as a sentence: "7일 중 하루 정도 비가 와요" */
 export function rainSentence(rain: number, lang: Lang): string {
   const b = bucket(rain);

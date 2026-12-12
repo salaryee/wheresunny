@@ -1,8 +1,9 @@
 import type { City, Lang } from "./types";
-import { bestPlan } from "./best";
-import { dayRangeText, fortnights, monthIndex, weekYear } from "./format";
+import { monthIndex } from "./format";
 import { gradeOf } from "./comfort";
-import { rainShort } from "./rain";
+import { dryWindowRain, rainShort } from "./rain";
+import { timingOf } from "./timing";
+import { runLabel } from "./timing-words";
 import { wetWindowLabel, withJosa } from "./v3";
 
 /**
@@ -13,7 +14,8 @@ import { wetWindowLabel, withJosa } from "./v3";
  * text for the reader who typed "오사카 우기" into a search box, and the same strings
  * feed the FAQPage JSON-LD in `app/**\/city/[slug]/page.tsx`, so what Google reads is
  * exactly what a person can open and read. Nothing here is new data: the months are
- * averages of the same weekly cells, the answers come from `bestPlan` and the same
+ * averages of the same weekly cells, the driest answer is `timingOf(city).dry` — the
+ * same run the city page prints under its name — and the wet answer the same
  * wet-window label the grid uses.
  */
 
@@ -77,10 +79,10 @@ export function monthLineText(row: MonthLine, lang: Lang): string {
 export type Faq = { q: string; a: string };
 
 export function cityFaq(city: City, lang: Lang): Faq[] {
-  const plan = bestPlan(city);
-  const year = weekYear(plan.peak.a);
-  const range = dayRangeText(fortnights(plan.peak.a, year).start, fortnights(plan.peak.a, year).end, lang);
-  const peakGrade = gradeOf(plan.peak.rain, plan.peak.mm, plan.peak.tmax);
+  const dry = timingOf(city).dry;
+  const weeks = dry.len;
+  const span = runLabel(dry.a, dry.b, lang);
+  const dryGrade = gradeOf(dry.rain, dry.mm, dry.hi);
   const wet = wetWindowLabel(city, lang);
   const name = lang === "ko" ? city.ko : city.en;
 
@@ -88,9 +90,9 @@ export function cityFaq(city: City, lang: Lang): Faq[] {
     return [
       {
         q: `${name}에서 비가 가장 적은 주간은 언제인가요?`,
-        a: `가장 맑은 2주는 ${range}. 이 기간 주당 비는 ${rainShort(plan.peak.rain, "ko")}, 낮 최고 ${Math.round(
-          plan.peak.tmax
-        )}° · 밤 최저 ${Math.round(plan.peak.tmin)}°C로 ${peakGrade.emoji} ${peakGrade.ko} 등급입니다.`,
+        a: `비가 가장 적은 ${weeks}주는 ${span}. 이 기간 ${dryWindowRain(dry.rain, "ko")}, 낮 최고 ${Math.round(
+          dry.hi
+        )}° · 밤 최저 ${Math.round(dry.lo)}°C로 ${dryGrade.emoji} ${dryGrade.ko} 등급입니다.`,
       },
       {
         q: `${name} 여행에서 피해야 할 우기는 언제인가요?`,
@@ -107,9 +109,9 @@ export function cityFaq(city: City, lang: Lang): Faq[] {
   return [
     {
       q: `When is the driest week to visit ${name}?`,
-      a: `The clearest two weeks are ${range}: about ${rainShort(plan.peak.rain, "en")} of rain a week, highs of ${Math.round(
-        plan.peak.tmax
-      )}°C and lows of ${Math.round(plan.peak.tmin)}°C — ${peakGrade.en}.`,
+      a: `The driest ${weeks} weeks are ${span}: ${dryWindowRain(dry.rain, "en")}, daytime highs of ${Math.round(
+        dry.hi
+      )}°C and nights of ${Math.round(dry.lo)}°C — ${dryGrade.en}.`,
     },
     {
       q: `When is the rainy season in ${name}?`,

@@ -1,8 +1,9 @@
 import type { City, Lang } from "./types";
-import { bestPlan } from "./best";
-import { dayRangeText, fortnights, weekLabel, weekYear } from "./format";
+import { weekLabel, weekYear } from "./format";
 import { gradeOf } from "./comfort";
-import { rainMmShort, rainSentence, rainShort } from "./rain";
+import { dryWindowRain, rainMmShort, rainSentence, rainShort } from "./rain";
+import { timingOf } from "./timing";
+import { runLabel } from "./timing-words";
 
 /**
  * The strings Google shows, built in one place so they can be tested in one place.
@@ -15,30 +16,34 @@ import { rainMmShort, rainSentence, rainShort } from "./rain";
  *
  * `scripts/verify_josa.mjs` renders every one of these for every city and week, so a
  * particle in a title is checked like a particle on the page.
+ *
+ * The overview's "driest weeks" are `timingOf(city).dry` — the run the city page
+ * itself prints under the name. It used to be the precomputed two-week `city.best`,
+ * which named a different stretch than the body for 105 of the 239 cities (Hong Kong
+ * said November here and December–January on the page).
  */
 
 export function cityOverviewSeo(city: City, lang: Lang): { title: string; description: string } {
-  const plan = bestPlan(city);
-  const year = weekYear(plan.peak.a);
-  const days = fortnights(plan.peak.a, year);
-  const range = dayRangeText(days.start, days.end, lang);
-  const hi = Math.round(plan.peak.tmax);
-  const lo = Math.round(plan.peak.tmin);
+  const dry = timingOf(city).dry;
+  const weeks = dry.len;
+  const span = runLabel(dry.a, dry.b, lang);
+  const hi = Math.round(dry.hi);
+  const lo = Math.round(dry.lo);
   if (lang === "ko") {
     return {
       title: `${city.ko} 건기·우기 및 여행 최적기 — 비 없는 주간 찾기`,
-      description: `${city.ko}(${city.countryKo}) 건기·우기와 여행 최적기: 가장 맑은 2주는 ${range}. 이 기간 주당 비는 ${rainShort(
-        plan.peak.rain,
+      description: `${city.ko}(${city.countryKo}) 건기·우기와 여행 최적기: 비가 가장 적은 ${weeks}주는 ${span}. 이 기간 ${dryWindowRain(
+        dry.rain,
         "ko"
       )}, 낮 최고 ${hi}° · 밤 최저 ${lo}°C. 비 오는 날과 기온을 1월부터 52주로 나눈 표에서 한눈에 보고, 피해야 할 우기까지 확인하세요.`,
     };
   }
   return {
     title: `Best Time to Visit ${city.en} — Driest Weeks & Rainy Season`,
-    description: `${city.en} (${city.countryEn}) dry season, rainy season and best time to go: the clearest two weeks are ${range}, ${rainShort(
-      plan.peak.rain,
+    description: `${city.en} (${city.countryEn}) dry season, rainy season and best time to go: the driest ${weeks} weeks are ${span}, ${dryWindowRain(
+      dry.rain,
       "en"
-    )} of rain a week, highs of ${hi}°C and lows of ${lo}°C. Week-by-week rainy days and temperatures from 1 January, not monthly averages.`,
+    )}, daytime highs of ${hi}°C and nights of ${lo}°C. Week-by-week rainy days and temperatures from 1 January, not monthly averages.`,
   };
 }
 
