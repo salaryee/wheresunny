@@ -19,6 +19,34 @@ const BOTS =
 const YEAR = 60 * 60 * 24 * 365;
 
 /**
+ * How long the CDN may keep each page. The same table lives in next.config.mjs —
+ * and this copy is the one that counts on Vercel: a page here is rendered by a
+ * function, and a function's own `Cache-Control: private, no-store` outranks the
+ * header next.config sets, while a header set in middleware lands on the response
+ * that actually leaves the platform. Pages that are prerendered (prerendered about
+ * and privacy) take the next.config value instead, which is the same number.
+ *
+ * Nothing a page prints depends on the reader, so this is safe for everyone: the
+ * departure city, °C/°F and the holiday list all arrive client-side.
+ */
+const CACHE_RULES: { test: RegExp; value: string }[] = [
+  // the home board is this month's; the ticker behind it is at most five minutes old
+  { test: /^\/(ko)?$/, value: "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" },
+  // city screens: 52 weeks of normals, rebuilt only when the dataset is rebuilt
+  { test: /^(\/ko)?\/city\/[^/]+$/, value: "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800" },
+  // a head-to-head of two cities in one week never changes
+  { test: /^(\/ko)?\/compare\/[^/]+\/[^/]+$/, value: "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000" },
+  // the explorer re-orders by month
+  { test: /^(\/ko)?\/destinations$/, value: "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400" },
+  { test: /^(\/ko)?\/(about|privacy)$/, value: "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000" },
+];
+
+function cacheHeader(pathname: string): string | null {
+  for (const rule of CACHE_RULES) if (rule.test.test(pathname)) return rule.value;
+  return null;
+}
+
+/**
  * Cities the site no longer serves (v7). Their city pages are redirected in
  * next.config; a compare pair that names one has to be caught here, because the
  * pair is a single URL segment (`cusco-vs-lima`) that redirects cannot enumerate.
@@ -45,23 +73,33 @@ export function middleware(req: NextRequest) {
     to.search = "";
     return NextResponse.redirect(to, 308);
   }
-  if (nextUrl.pathname !== "/") return NextResponse.next();
+
+  /** a page that is the same for every reader leaves here cacheable */
+  const withCache = (res: NextResponse) => {
+    if (req.method === "GET") {
+      const value = cacheHeader(nextUrl.pathname);
+      if (value) res.headers.set("cache-control", value);
+    }
+    return res;
+  };
+
+  if (nextUrl.pathname !== "/") return withCache(NextResponse.next());
 
   const country = (req.headers.get("x-vercel-ip-country") || "").toUpperCase();
-  if (country !== "KR") return NextResponse.next();
+  if (country !== "KR") return withCache(NextResponse.next());
 
   const ua = req.headers.get("user-agent") || "";
-  if (BOTS.test(ua)) return NextResponse.next();
+  if (BOTS.test(ua)) return withCache(NextResponse.next());
 
   const lang = nextUrl.searchParams.get("lang");
   const cookie = req.cookies.get("ws-lang")?.value;
 
   if (lang === "en") {
-    const res = NextResponse.next();
+    const res = withCache(NextResponse.next());
     res.cookies.set("ws-lang", "en", { path: "/", maxAge: YEAR, sameSite: "lax" });
     return res;
   }
-  if (cookie === "en") return NextResponse.next();
+  if (cookie === "en") return withCache(NextResponse.next());
 
   const to = nextUrl.clone();
   to.pathname = "/ko";
@@ -71,4 +109,6 @@ export function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/", "/compare/:path*", "/ko/compare/:path*"] };
+export const config = {
+  matcher: ["/", "/city/:path*", "/destinations", "/compare/:path*", "/about", "/privacy", "/ko/:path*"],
+};
