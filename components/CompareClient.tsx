@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { currentWeek, monthIndex, weekLabel, weekYear } from "@/lib/format";
 import { weekName } from "@/lib/v3";
@@ -40,37 +40,85 @@ import type { City, Lang } from "@/lib/types";
 const COLOR_A = "#C2721A";
 const COLOR_B = "#1D6FD0";
 
-/** at 390 px the chart is 358 px wide; the viewBox keeps the type from stretching */
+/**
+ * The 52-week chart: rainy days on the left axis, daytime highs on the right one.
+ *
+ * It is drawn in CSS pixels, not in a fixed 720-unit viewBox, so the month names and
+ * axis figures are the same 10 px on a 324 px phone card as on a wide one instead of
+ * shrinking to five. The two panels—rain above, temperature below—are split by a
+ * labelled band, so the temperature lines can never read as values below a rain zero.
+ */
 function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number; lang: Lang }) {
   const s = t(lang);
   const c = s.compare;
+  const { unit } = useUnit();
   const nameA = lang === "ko" ? a.ko : a.en;
   const nameB = lang === "ko" ? b.ko : b.en;
-  const W = 720;
-  const H = 300;
-  const padL = 26;
-  const padR = 14;
+
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [cssW, setCssW] = useState(720);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const read = () => setCssW(el.clientWidth || 720);
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const W = Math.max(280, Math.round(cssW));
+  const narrow = W < 520;
+  const H = narrow ? 268 : 300;
+  const padL = 24;
+  const padR = 36;
   const padT = 14;
-  const padB = 28;
-  const rainH = (H - padT - padB) * 0.62;
-  const tempH = (H - padT - padB) * 0.38 - 12;
-  const tempTop = padT + rainH + 12;
+  const padB = 30;
+  const gap = 24; // the labelled divider between the rain panel and the temperature panel
+  const plotH = H - padT - padB;
+  const rainH = Math.round((plotH - gap) * 0.6);
+  const tempH = plotH - gap - rainH;
+  const tempTop = padT + rainH + gap;
+  const bandY = padT + rainH;
+  const axis = { fontSize: 10, fontWeight: 700, fill: "#8A97A8" } as const;
+
   // the temperature panel scales to the two cities, not to a fixed 0–40, so twenty
   // degrees between them is a visible gap rather than two flat lines at the floor
   const temps = [...a.weeks, ...b.weeks].map((k) => k.tmax);
-  const tLo = Math.min(...temps) - 2;
-  const tHi = Math.max(...temps) + 2;
+  const loC = Math.min(...temps) - 2;
+  const hiC = Math.max(...temps) + 2;
+  // the scale lives in the unit the reader chose, so °F ticks are round numbers too
+  const toUnit = (v: number) => (unit === "c" ? v : v * 1.8 + 32);
+  const loU = toUnit(loC);
+  const hiU = toUnit(hiC);
+  const steps = unit === "c" ? [10, 5, 4, 2] : [20, 10, 5];
+  const maxTicks = narrow ? 4 : 5;
+  // the sparsest step that still puts two round figures in the panel; a pair 40° apart
+  // keeps its five tens rather than a wall of twos
+  let step = 0;
+  for (const st of steps) {
+    const n = Math.floor(hiU / st) - Math.ceil(loU / st) + 1;
+    if (n >= 2 && n <= maxTicks) {
+      step = st;
+      break;
+    }
+    if (!step && n >= 2) step = st;
+  }
+  if (!step) step = steps[steps.length - 1];
+  const ticks: number[] = [];
+  for (let i = Math.ceil(loU / step); i * step <= hiU + 1e-9; i += 1) ticks.push(i * step);
+
   const x = (w: number) => padL + ((w - 1) / 51) * (W - padL - padR);
   const rainY = (r: number) => padT + (1 - Math.min(7, Math.max(0, r)) / 7) * rainH;
-  const tempY = (v: number) => tempTop + (1 - (Math.min(tHi, Math.max(tLo, v)) - tLo) / (tHi - tLo)) * tempH;
+  const tempY = (u: number) => tempTop + (1 - (Math.min(hiU, Math.max(loU, u)) - loU) / (hiU - loU)) * tempH;
 
   const line = (pick: (i: number) => number, y: (v: number) => number) =>
     Array.from({ length: 52 }, (_, i) => `${i === 0 ? "M" : "L"}${x(i + 1).toFixed(1)},${y(pick(i)).toFixed(1)}`).join(" ");
 
   const rainA = line((i) => a.weeks[i].rain, rainY);
   const rainB = line((i) => b.weeks[i].rain, rainY);
-  const tempA = line((i) => a.weeks[i].tmax, tempY);
-  const tempB = line((i) => b.weeks[i].tmax, tempY);
+  const tempA = line((i) => toUnit(a.weeks[i].tmax), tempY);
+  const tempB = line((i) => toUnit(b.weeks[i].tmax), tempY);
 
   // one tick per month, at the week its first day falls in
   const months = Array.from({ length: 12 }, (_, m) => {
@@ -79,7 +127,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
   }).filter((v): v is number => typeof v === "number");
 
   return (
-    <div>
+    <div ref={boxRef}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-bold tracking-[-0.01em] text-[#475569]">
         <span className="inline-flex items-center gap-[5px]">
           <i className="block h-[3px] w-[14px] rounded-full" style={{ background: COLOR_A }} />
@@ -94,36 +142,58 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
 
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="mt-[6px] h-auto w-full"
+        className="mt-[6px] block h-auto w-full"
+        style={{ aspectRatio: `${W} / ${H}` }}
         role="img"
         aria-label={`${c.chartTitle}: ${nameA} ${c.chartRain} · ${c.chartTemp} / ${nameB} ${c.chartRain} · ${c.chartTemp}`}
       >
         {/* month bands, so the eye can find a season without counting weeks */}
         {months.map((w, i) => (
           <g key={w}>
-            <line x1={x(w)} x2={x(w)} y1={padT} y2={H - padB} stroke="#E8EDF4" strokeWidth={1} />
+            <line x1={x(w)} x2={x(w)} y1={padT} y2={tempTop + tempH} stroke="#EDF1F7" strokeWidth={1} />
             {i % 2 === 0 ? (
-              <text x={x(w) + 3} y={H - padB + 13} fontSize={10} fill="#8A97A8" fontWeight={700}>
+              <text x={x(w) + 3} y={H - padB + 14} {...axis}>
                 {lang === "ko" ? `${i + 1}월` : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i]}
               </text>
             ) : null}
           </g>
         ))}
-        <line x1={padL} x2={W - padR} y1={padT + rainH} y2={padT + rainH} stroke="#E8EDF4" strokeWidth={1} />
-        <line x1={padL} x2={W - padR} y1={tempTop + tempH} y2={tempTop + tempH} stroke="#EFF3F8" strokeWidth={1} />
-        <text x={padL - 6} y={padT + 8} fontSize={9.5} fill="#94A3B8" textAnchor="end" fontWeight={700}>
+
+        {/* the selected week, drawn under the lines */}
+        <rect x={x(week) - 3} y={padT} width={6} height={tempH + (tempTop - padT)} fill="#0F1728" opacity={0.06} rx={2} />
+        <line x1={x(week)} x2={x(week)} y1={padT} y2={tempTop + tempH} stroke="#0F1728" strokeWidth={1.4} strokeDasharray="3 3" opacity={0.5} />
+
+        {/* the divider: rain ends at 0 above it, the temperature scale starts below it */}
+        <rect x={padL} y={bandY} width={W - padL - padR} height={gap} fill="#F7F9FC" />
+        <line x1={padL} x2={W - padR} y1={bandY} y2={bandY} stroke="#DCE4EE" strokeWidth={1} />
+        <line x1={padL} x2={W - padR} y1={tempTop} y2={tempTop} stroke="#DCE4EE" strokeWidth={1} />
+        <text x={padL + 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#94A3B8">
+          {lang === "ko" ? "주당 비 오는 날" : "Rainy days / wk"}
+        </text>
+        <text x={W - padR - 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#94A3B8" textAnchor="end">
+          {lang === "ko" ? `낮 기온 °${unit.toUpperCase()}` : `Daytime high °${unit.toUpperCase()}`}
+        </text>
+
+        {/* left axis: rainy days */}
+        <text x={padL - 6} y={padT + 9} {...axis} fill="#94A3B8" textAnchor="end">
           7
         </text>
-        <text x={padL - 6} y={padT + rainH} fontSize={9.5} fill="#94A3B8" textAnchor="end" fontWeight={700}>
+        <text x={padL - 6} y={bandY + 3.5} {...axis} fill="#94A3B8" textAnchor="end">
           0
         </text>
 
-        {/* the selected week, drawn under the lines */}
-        <rect x={x(week) - 3} y={padT} width={6} height={H - padT - padB} fill="#0F1728" opacity={0.06} rx={2} />
-        <line x1={x(week)} x2={x(week)} y1={padT} y2={H - padB} stroke="#0F1728" strokeWidth={1.4} strokeDasharray="3 3" opacity={0.5} />
+        {/* right axis: the real daytime-high scale of these two cities */}
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={W - padR} x2={W - padR + 4} y1={tempY(t)} y2={tempY(t)} stroke="#C9D3DF" strokeWidth={1} />
+            <text x={W - padR + 7} y={tempY(t) + 3.5} {...axis} textAnchor="start">
+              {Math.round(t)}°
+            </text>
+          </g>
+        ))}
 
-        <path d={tempA} fill="none" stroke={COLOR_A} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.75} />
-        <path d={tempB} fill="none" stroke={COLOR_B} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.75} />
+        <path d={tempA} fill="none" stroke={COLOR_A} strokeWidth={1.7} strokeDasharray="4 4" opacity={0.75} />
+        <path d={tempB} fill="none" stroke={COLOR_B} strokeWidth={1.7} strokeDasharray="4 4" opacity={0.75} />
         <path d={rainA} fill="none" stroke={COLOR_A} strokeWidth={2.4} strokeLinecap="round" />
         <path d={rainB} fill="none" stroke={COLOR_B} strokeWidth={2.4} strokeLinecap="round" />
 
@@ -280,7 +350,7 @@ export function CompareClient({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} wide showUnit={false} />
+        <SiteHeader lang={lang} wide segmented showUnit={false} />
 
         <div className="pt-4 sm:pt-5">
           <Link
