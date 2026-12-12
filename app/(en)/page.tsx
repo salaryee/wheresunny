@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { cityIndex, homeBoard } from "@/lib/home-data";
+import { cityIndex, homeData } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_EN, VALUE_EN, ogImage } from "@/lib/metadata";
 
 /**
- * The board is this month's and the ticker is five minutes old at most, so the page
- * is rebuilt every five minutes and served from the edge in between. Nothing here
- * reads a search parameter: `?from=` is applied in the browser (components/visit.ts).
+ * The index, the timing cards and the reverse board are all built once per
+ * revalidation; only the views ticker is re-read. Nothing here reads a search
+ * parameter: `?from=` is applied in the browser (components/visit.ts).
  */
 export const revalidate = 300;
 
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const from = defaultOrigin("en");
-  const home = homeBoard("en");
+  const home = homeData("en");
   const trending = await trendingCities();
 
   return (
@@ -50,9 +50,9 @@ export default async function Page() {
       <HomeClient
         lang="en"
         month={home.month}
+        tabs={home.tabs}
+        reverse={home.reverse}
         cityIndex={cityIndex()}
-        board={home.board}
-        outlooks={home.outlooks}
         trending={trending}
         initialFrom={from}
       />

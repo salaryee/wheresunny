@@ -372,18 +372,27 @@ function demandBonus(months: number[] | null, month: number): number {
   return Math.max(-0.15, Math.min(0.15, (index - 100) / 60));
 }
 
-type Entry = { city: City; score: number; order: number };
+export type Entry = { city: City; score: number; order: number };
 
-function poolFor(regions: string[] | null): Entry[] {
+/**
+ * The curated leisure pool, fame-first, outbound only (a reader departs from Korea).
+ * Exported because the home timing feed and the reverse-destination board both draw
+ * from the same shortlist the popular board does — one definition, three screens.
+ */
+export function popularPool(): Entry[] {
   const out: Entry[] = [];
   for (const city of CITIES) {
     const fame = FAME.get(city.slug);
     if (fame === undefined || fame <= 0) continue;
     if (city.cc === "KR") continue; // the reader departs from here; keep the board outbound
-    if (regions && !regions.includes(city.region)) continue;
     out.push({ city, score: fame, order: PRIORITY.get(city.slug) ?? 999 });
   }
   return out;
+}
+
+function poolFor(regions: string[] | null): Entry[] {
+  const all = popularPool();
+  return regions ? all.filter((e) => regions.includes(e.city.region)) : all;
 }
 
 export function regionBoard(lang: Lang, month: number): BoardTab[] {

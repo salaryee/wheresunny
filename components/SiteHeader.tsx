@@ -5,17 +5,62 @@ import { LangToggle, UnitToggle } from "./Toggles";
 import type { Lang } from "@/lib/types";
 
 /**
- * The same fixed header on every page: the sun logo (a tap goes home) and the
- * °C/°F and EN/KO controls. Sub-page back buttons sit below it, next to the title,
- * so nothing ever pushes the logo out of place.
+ * The same fixed header on every page: the sun logo (a tap goes home), then the
+ * controls that page needs.
+ *
+ * On the wide home layout the header spans `max-w-6xl` like the cards under it and
+ * carries the departure city, so the reader can change it without hunting for a chip
+ * further down; on the narrow detail pages it keeps its old 440 px frame and the
+ * °C/°F switch, so nothing there moves.
  */
-export function SiteHeader({ lang }: { lang: Lang }) {
+export function SiteHeader({
+  lang,
+  wide = false,
+  segmented = false,
+  origin,
+}: {
+  lang: Lang;
+  /** align to the home's `max-w-6xl` container instead of the 440 px page frame */
+  wide?: boolean;
+  /** draw KO · EN as a two-segment switch instead of a single link */
+  segmented?: boolean;
+  /** the departure picker, shown in place of the unit switch when the page has one */
+  origin?: { name: string; prefix: string; ariaLabel: string; onClick: () => void };
+}) {
+  const gutter = wide ? "-mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" : "-mx-5 px-5";
   return (
-    <header className="sticky top-0 z-30 -mx-5 flex h-14 items-center justify-between gap-[10px] border-b border-line/60 bg-bg/85 px-5 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-30 flex h-14 items-center justify-between gap-[10px] border-b border-line/60 bg-bg/85 backdrop-blur-md ${gutter}`}
+    >
       <Brand lang={lang} />
-      <div className="flex items-center gap-[10px]">
-        <UnitToggle />
-        <LangToggle lang={lang} />
+      <div className="flex min-w-0 items-center gap-[8px]">
+        {origin ? (
+          <button
+            type="button"
+            onClick={origin.onClick}
+            aria-label={origin.ariaLabel}
+            className="inline-flex h-[34px] max-w-[146px] min-w-0 items-center gap-[4px] rounded-full border border-line bg-white pl-[9px] pr-[8px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)]"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <path
+                d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21Z"
+                stroke="#5A6678"
+                strokeWidth="1.9"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="10.4" r="2.3" stroke="#5A6678" strokeWidth="1.9" />
+            </svg>
+            <span className="min-w-0 truncate">
+              {origin.prefix}: {origin.name}
+            </span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#5A6678" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        ) : (
+          <UnitToggle />
+        )}
+        <LangToggle lang={lang} segmented={segmented} />
       </div>
     </header>
   );

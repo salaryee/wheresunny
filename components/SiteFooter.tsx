@@ -10,16 +10,35 @@ import type { Lang } from "@/lib/types";
  * week. It now says what the reader is actually getting: rainy *seasons* are
  * avoidable, individual days are not, and that alone is what decides whether a trip
  * fails. Links stay where they were, directly under it.
+ *
+ * `wide` matches the home's `max-w-6xl` column; `note={false}` is for the home, which
+ * carries the data note as its own card above and would otherwise say it twice.
  */
-export function SiteFooter({ lang, className = "" }: { lang: Lang; className?: string }) {
+export function SiteFooter({
+  lang,
+  className = "",
+  wide = false,
+  note = true,
+}: {
+  lang: Lang;
+  className?: string;
+  wide?: boolean;
+  note?: boolean;
+}) {
   const s = v3(lang);
   const base = lang === "ko" ? "/ko" : "";
   return (
     <footer className={`mt-6 text-center ${className}`}>
-      <p className="mx-auto m-0 max-w-[340px] text-[12.5px] font-semibold leading-[1.6] tracking-[-0.012em] text-[#475569] [word-break:keep-all] [text-wrap:balance]">
-        {s.foot}
-      </p>
-      <div className="mt-2 flex justify-center gap-3 text-[12px] font-semibold leading-[1.6]">
+      {note ? (
+        <p
+          className={`mx-auto m-0 text-[12.5px] font-semibold leading-[1.6] tracking-[-0.012em] text-[#475569] [word-break:keep-all] [text-wrap:balance] ${
+            wide ? "max-w-[520px]" : "max-w-[340px]"
+          }`}
+        >
+          {s.foot}
+        </p>
+      ) : null}
+      <div className={`flex justify-center gap-3 text-[12px] font-semibold leading-[1.6] ${note ? "mt-2" : ""}`}>
         <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline underline-offset-2">
           {s.about}
         </a>

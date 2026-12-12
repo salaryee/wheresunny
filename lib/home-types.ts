@@ -1,0 +1,101 @@
+/**
+ * The wire shape of the home screen: what the server computes once per revalidation
+ * and the browser draws. Kept apart from the modules that read `data/weekly.json`, so
+ * a client component can `import type` from here without pulling the dataset in.
+ */
+
+/** one month of a city, averaged over the weeks that start in it */
+export type MonthCell = {
+  /** 0–11 */
+  m: number;
+  /** rainy days in a 7-day week */
+  rain: number;
+  /** rain total of a week (mm) — used for grading, never printed on the home screen */
+  mm: number;
+  /** daytime high, °C */
+  hi: number;
+  /** night low, °C */
+  lo: number;
+  /** 0 dry · 1 middling · 2 wet, from the two-axis grade (days × mm) */
+  tone: 0 | 1 | 2;
+};
+
+/** a run of consecutive weeks, e.g. the driest 4–14 weeks of the year */
+export type TimingWindow = {
+  /** first week, 1–52 */
+  a: number;
+  /** last week, 1–52 (may be before `a` when the run crosses New Year) */
+  b: number;
+  /** weeks in the run */
+  len: number;
+  /** mean rainy days per week over the run */
+  rain: number;
+  /** mean rain per week (mm) */
+  mm: number;
+  /** mean daytime high over the run */
+  hi: number;
+  /** mean night low over the run */
+  lo: number;
+  /** the quietest and wettest single week inside the run */
+  minRain: number;
+  maxRain: number;
+};
+
+export type TimingCard = {
+  slug: string;
+  /** the city, as this page's language says it */
+  name: string;
+  /** the country or region qualifier, already resolved (도시국가 · 미국령 · SAR …) */
+  country: string;
+  cc: string;
+  months: MonthCell[];
+  dry: TimingWindow;
+  wet: TimingWindow;
+  /** weekly rainy days stay within this band all year */
+  minRain: number;
+  maxRain: number;
+  /** true: `우기 주의` would be a lie — rain barely changes across the year */
+  even: boolean;
+  /** the clearest week inside the driest run — the week the card opens */
+  week: number;
+};
+
+export type TimingTab = {
+  id: string;
+  label: string;
+  cards: TimingCard[];
+};
+
+export type ReverseRow = {
+  slug: string;
+  name: string;
+  country: string;
+  cc: string;
+  /** rainy days per week in this month */
+  rain: number;
+  /** daytime high in this month */
+  hi: number;
+  /** the clearest week of this month — where the row opens */
+  week: number;
+};
+
+export type ReverseMonth = {
+  /** 0–11 */
+  m: number;
+  rows: ReverseRow[];
+};
+
+/** the search index entry, small enough to preload whole */
+export type CityIndexEntry = {
+  slug: string;
+  en: string;
+  ko: string;
+  cEn: string;
+  cKo: string;
+  cc: string;
+  lat: number;
+  best: number;
+  /** first and last week of the driest run, for the `최적기` badge */
+  dryA: number;
+  dryB: number;
+};

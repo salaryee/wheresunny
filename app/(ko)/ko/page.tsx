@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { cityIndex, homeBoard } from "@/lib/home-data";
+import { cityIndex, homeData } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
 
-/** 이번 달 보드 + 5분짜리 티커 — 5분마다 다시 만들고 그 사이엔 CDN이 서빙해요 */
+/**
+ * 검색 인덱스·타이밍 카드·월별 역탐색은 모두 빌드 시점에 한 번 계산되고, 순위 티커만
+ * 5분마다 새로 읽어요. 그 사이엔 CDN이 그대로 서빙합니다.
+ */
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -39,16 +42,16 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const from = defaultOrigin("ko");
-  const home = homeBoard("ko");
+  const home = homeData("ko");
   const trending = await trendingCities();
 
   return (
     <HomeClient
       lang="ko"
       month={home.month}
+      tabs={home.tabs}
+      reverse={home.reverse}
       cityIndex={cityIndex()}
-      board={home.board}
-      outlooks={home.outlooks}
       trending={trending}
       initialFrom={from}
     />

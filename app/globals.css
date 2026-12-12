@@ -78,6 +78,11 @@ body {
   background-attachment: fixed;
 }
 
+/* the home screen's flat canvas: one colour, no wash, so the cards carry the page */
+.home-bg {
+  background-color: #f9fafb;
+}
+
 @layer components {
   .card {
     @apply rounded-card border border-line bg-card shadow-card;

@@ -29,31 +29,66 @@ export function UnitToggle() {
  * EN / KO switch. The destination path comes from the pathname and any query
  * (week, departure city) is carried over at click time, so this works on pages
  * that are rendered before a request — including the static about and privacy pages.
+ *
+ * `segmented` draws both languages as a two-part switch, which is what the wide home
+ * header has room for; the plain link is unchanged everywhere else.
  */
-export function LangToggle({ lang }: { lang: Lang }) {
+export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?: boolean }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const isKo = pathname.startsWith("/ko");
-  const target = isKo ? pathname.replace(/^\/ko/, "") || "/" : `/ko${pathname === "/" ? "" : pathname}`;
+  const enPath = isKo ? pathname.replace(/^\/ko/, "") || "/" : pathname;
+  const koPath = isKo ? pathname : `/ko${pathname === "/" ? "" : pathname}`;
 
+  const go = (e: React.MouseEvent, target: string, chosen: Lang) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    // remember the choice, so the IP-based Korean redirect never overrides it
+    document.cookie = `ws-lang=${chosen}; path=/; max-age=31536000; samesite=lax`;
+    try {
+      localStorage.setItem("ws-lang", chosen);
+    } catch {
+      /* private mode */
+    }
+    const qs = window.location.search;
+    router.push(qs ? `${target}${qs}` : target);
+  };
+
+  if (segmented) {
+    return (
+      <div
+        className="flex items-center rounded-full bg-[#EDF1F7] p-[2px]"
+        role="group"
+        aria-label={lang === "ko" ? "언어" : "Language"}
+      >
+        {(["ko", "en"] as const).map((l) => {
+          const on = lang === l;
+          const target = l === "ko" ? koPath : enPath;
+          return (
+            <a
+              key={l}
+              href={target}
+              hrefLang={l}
+              aria-current={on ? "page" : undefined}
+              onClick={(e) => go(e, target, l)}
+              className={`inline-flex h-[26px] min-w-[30px] items-center justify-center rounded-full px-[6px] text-[11.5px] font-[750] leading-none tracking-[-0.01em] no-underline transition-colors ${
+                on ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
+              }`}
+            >
+              {l.toUpperCase()}
+            </a>
+          );
+        })}
+      </div>
+    );
+  }
+
+  const target = isKo ? enPath : koPath;
   return (
     <a
       href={target}
       hrefLang={isKo ? "en" : "ko"}
-      onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        // remember the choice, so the IP-based Korean redirect never overrides it
-        const chosen = isKo ? "en" : "ko";
-        document.cookie = `ws-lang=${chosen}; path=/; max-age=31536000; samesite=lax`;
-        try {
-          localStorage.setItem("ws-lang", chosen);
-        } catch {
-          /* private mode */
-        }
-        const qs = window.location.search;
-        router.push(qs ? `${target}${qs}` : target);
-      }}
+      onClick={(e) => go(e, target, isKo ? "en" : "ko")}
       className="flex items-center gap-[3px] text-[12.5px] font-[650] tracking-[-0.01em] text-ink2"
     >
       {lang === "ko" ? "EN" : "KO"}
