@@ -97,10 +97,10 @@ export async function addCityViews(counts: Map<string, number>): Promise<void> {
 export type CityViewTotal = { slug: string; views: number };
 
 /**
- * The last 30 days, summed per city. A view counts for the day it happened on, so
- * "최근 한 달" means today and the 29 days before it.
+ * The last `windowDays` days, summed per city. A view counts for the day it happened on,
+ * so a 7-day window means today and the six days before it.
  */
-export async function topCityViews(limit: number, windowDays = 30): Promise<CityViewTotal[]> {
+export async function topCityViews(limit: number, windowDays = 7): Promise<CityViewTotal[]> {
   const pool = getPool();
   if (!pool) return [];
   await ensureViewsSchema();

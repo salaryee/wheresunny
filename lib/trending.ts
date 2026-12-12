@@ -3,8 +3,13 @@ import { CITY_BY_SLUG } from "./data";
 import { topCityViews, viewsDbConfigured } from "./views-db";
 
 /**
- * What the home screen's ticker shows: the destinations readers actually opened in
- * the last month — and nothing else.
+ * What the home screen's ticker shows: the destinations readers actually opened this
+ * week — and nothing else.
+ *
+ * Seven days, not thirty: the row is the live picture of where readers are going right
+ * now, and a month of views buries today's under a fortnight of old ones. The count that
+ * sits beside each city is therefore a weekly one, and a city that was read a fortnight
+ * ago has left the row.
  *
  * A single view is enough for a seat: the ten most-opened cities are taken by rank,
  * and every one of them prints its number, however small. A seat borrowed from a
@@ -19,12 +24,12 @@ import { topCityViews, viewsDbConfigured } from "./views-db";
  * A failed read is never cached. If the table cannot be asked — a cold Neon branch, a
  * revoked URL, a timeout, or a build step that has no connection string — the read
  * throws, nothing is stored, and the caller goes on with an empty list. The difference
- * matters: a cached empty list means "nobody opened a city in a month" and would keep
+ * matters: a cached empty list means "nobody opened a city this week" and would keep
  * the ticker off the screen for a full cache window (and, on a prerendered page, far
  * longer than that), while a thrown read simply means "ask again next time".
  */
 
-export const TRENDING_WINDOW_DAYS = 30;
+export const TRENDING_WINDOW_DAYS = 7;
 export const TRENDING_SIZE = 10;
 export const TRENDING_REVALIDATE = 300;
 /** one look is already a reading; only a city nobody opened is left out */
@@ -33,20 +38,21 @@ export const TRENDING_MIN_SHOWN = 1;
 export type TrendingCity = {
   slug: string;
   rank: number;
-  /** views in the last 30 days — always at least TRENDING_MIN_SHOWN */
+  /** views in the last seven days — always at least TRENDING_MIN_SHOWN */
   views: number;
   showCount: boolean;
 };
 
 const readTopViews = unstable_cache(
   // no try/catch inside: a throw leaves the Data Cache untouched, an empty array would
-  // be stored as an answer. v4 discards the entries earlier builds wrote as [] (the
-  // reason the home screen shipped without its ticker).
+  // be stored as an answer. v5 discards the entries earlier builds wrote as [] (the
+  // reason the home screen shipped without its ticker) and the 30-day window's entries,
+  // which would otherwise keep last month's ranking in front of the weekly one.
   async (): Promise<{ slug: string; views: number }[]> => {
     if (!viewsDbConfigured()) throw new Error("DB_NOT_CONFIGURED");
     return await topCityViews(TRENDING_SIZE, TRENDING_WINDOW_DAYS);
   },
-  ["wheresunny-trending-30d-v4"],
+  ["wheresunny-trending-7d-v5"],
   { revalidate: TRENDING_REVALIDATE, tags: ["wheresunny-trending"] }
 );
 
