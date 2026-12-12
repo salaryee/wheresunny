@@ -8,12 +8,15 @@ import type { Lang } from "@/lib/types";
 
 /**
  * The line under the search box: the ten destinations readers opened most in the
- * last month, one at a time, rising from below every three seconds.
+ * last seven days, one at a time, rising from below every three seconds.
  *
  * It is not a second search box: no card, no border — a bare 38 px row on the page
  * background, with a small rank chip at the left and a `›` at the right so it reads
- * as something to tap. At 360–390 px the sentence takes the whole width and the tail
- * is cut with an ellipsis rather than wrapped; a second line would push the board down.
+ * as something to tap. The three parts sit together in the middle rather than spread to
+ * the edges: a row whose chip is at one end and its city at the other makes the eye
+ * travel the whole width to read one line. At 360–390 px a long sentence fills the width
+ * and the tail is cut with an ellipsis rather than wrapped; a second line would push the
+ * board down.
  *
  * Every city with even one view appears, with its number; when nothing has been opened
  * yet the row is not drawn at all, so the search box is never followed by an empty strip.
@@ -118,7 +121,7 @@ function Row({
                 lang,
               })
       }
-      className={`absolute inset-0 flex items-center gap-[6px] no-underline ${className ?? ""}`}
+      className={`absolute inset-0 flex items-center justify-center gap-[6px] no-underline ${className ?? ""}`}
     >
       <span
         className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[6px] px-[5px] py-[2px] text-[11px] font-extrabold leading-none tracking-[-0.02em] tnum ${
@@ -127,8 +130,8 @@ function Row({
       >
         {chip}
       </span>
-      <span className="min-w-0 flex-1 truncate whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#334155]">
-        <CountryFlag cc={item.cc} className="mr-[3px] align-[-1px] text-[12px]" />
+      <span className="min-w-0 truncate whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#334155]">
+        <CountryFlag cc={item.cc} className="mr-[3px] text-[12px]" />
         {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
         <span className="font-extrabold text-[#0F1728]">{city}</span>
         {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
