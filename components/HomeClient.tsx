@@ -54,6 +54,9 @@ function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>
     if (!c) return [];
     const ko = placeOf(c, "ko");
     const en = placeOf(c, "en");
+    // the ticker reads "국가 도시 · 최근 N명", where a city-state's qualifier would
+    // come out as "도시국가 싱가포르" — the line wants a place, not the label rule
+    const bare = QUALIFIER_CC.has(c.cc);
     return [
       {
         slug: t.slug,
@@ -62,13 +65,16 @@ function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>
         showCount: t.showCount,
         ko: ko.name,
         en: en.name,
-        cKo: ko.country,
-        cEn: en.country,
+        cKo: bare ? "" : ko.country,
+        cEn: bare ? "" : en.country,
         cc: c.cc,
       },
     ];
   });
 }
+
+/** places whose country column is a qualifier beside the name, not a country (see lib/labels) */
+const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
 
 export function HomeClient({
   lang,
@@ -206,12 +212,9 @@ export function HomeClient({
                 {copy.timingSub}
               </p>
             </div>
-            <div className="hidden shrink-0 sm:block">
-              <UnitToggle />
-            </div>
           </div>
 
-          <div className="mt-[12px] flex flex-wrap items-center gap-x-[12px] gap-y-[6px] text-[11px] font-semibold leading-none tracking-[-0.01em] text-[#475569]">
+          <div className="mt-[12px] flex flex-wrap items-center gap-x-[12px] gap-y-[8px] text-[11px] font-semibold leading-none tracking-[-0.01em] text-[#475569]">
             {copy.legend.map((label, i) => (
               <span key={label} className="inline-flex items-center gap-[5px]">
                 <i className={`block h-[6px] w-[16px] rounded-full ${BAR[i as 0 | 1 | 2]}`} />
@@ -219,6 +222,9 @@ export function HomeClient({
               </span>
             ))}
             <span className="text-[#94A3B8]">{copy.legendNote}</span>
+            <div className="ml-auto">
+              <UnitToggle />
+            </div>
           </div>
 
           {/* the tabs stay reachable while the cards scroll past them */}
