@@ -18,6 +18,7 @@ export function SiteHeader({
   wide = false,
   segmented = false,
   origin,
+  showUnit = true,
 }: {
   lang: Lang;
   /** align to the home's `max-w-6xl` container instead of the 440 px page frame */
@@ -26,6 +27,8 @@ export function SiteHeader({
   segmented?: boolean;
   /** the departure picker, shown in place of the unit switch when the page has one */
   origin?: { name: string; prefix: string; ariaLabel: string; onClick: () => void };
+  /** false when the page puts its own °C/°F switch in a control row just below */
+  showUnit?: boolean;
 }) {
   const gutter = wide ? "-mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" : "-mx-5 px-5";
   return (
@@ -57,9 +60,9 @@ export function SiteHeader({
               <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#5A6678" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-        ) : (
+        ) : showUnit ? (
           <UnitToggle />
-        )}
+        ) : null}
         <LangToggle lang={lang} segmented={segmented} />
       </div>
     </header>

@@ -47,17 +47,22 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
   const nameA = lang === "ko" ? a.ko : a.en;
   const nameB = lang === "ko" ? b.ko : b.en;
   const W = 720;
-  const H = 250;
-  const padL = 40;
+  const H = 300;
+  const padL = 26;
   const padR = 14;
-  const padT = 16;
-  const padB = 30;
-  const rainH = (H - padT - padB) * 0.6;
-  const tempH = (H - padT - padB) * 0.4 - 10;
-  const tempTop = padT + rainH + 10;
+  const padT = 14;
+  const padB = 28;
+  const rainH = (H - padT - padB) * 0.62;
+  const tempH = (H - padT - padB) * 0.38 - 12;
+  const tempTop = padT + rainH + 12;
+  // the temperature panel scales to the two cities, not to a fixed 0–40, so twenty
+  // degrees between them is a visible gap rather than two flat lines at the floor
+  const temps = [...a.weeks, ...b.weeks].map((k) => k.tmax);
+  const tLo = Math.min(...temps) - 2;
+  const tHi = Math.max(...temps) + 2;
   const x = (w: number) => padL + ((w - 1) / 51) * (W - padL - padR);
   const rainY = (r: number) => padT + (1 - Math.min(7, Math.max(0, r)) / 7) * rainH;
-  const tempY = (v: number) => tempTop + (1 - Math.min(38, Math.max(-6, v) + 6) / 44) * tempH;
+  const tempY = (v: number) => tempTop + (1 - (Math.min(tHi, Math.max(tLo, v)) - tLo) / (tHi - tLo)) * tempH;
 
   const line = (pick: (i: number) => number, y: (v: number) => number) =>
     Array.from({ length: 52 }, (_, i) => `${i === 0 ? "M" : "L"}${x(i + 1).toFixed(1)},${y(pick(i)).toFixed(1)}`).join(" ");
@@ -105,16 +110,11 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
           </g>
         ))}
         <line x1={padL} x2={W - padR} y1={padT + rainH} y2={padT + rainH} stroke="#E8EDF4" strokeWidth={1} />
-        <text x={4} y={padT + 8} fontSize={9.5} fill="#8A97A8" fontWeight={700}>
-          {c.chartRain}
-        </text>
-        <text x={4} y={tempTop + 8} fontSize={9.5} fill="#8A97A8" fontWeight={700}>
-          {c.chartTemp}
-        </text>
-        <text x={padL - 6} y={padT + 4} fontSize={9.5} fill="#94A3B8" textAnchor="end">
+        <line x1={padL} x2={W - padR} y1={tempTop + tempH} y2={tempTop + tempH} stroke="#EFF3F8" strokeWidth={1} />
+        <text x={padL - 6} y={padT + 8} fontSize={9.5} fill="#94A3B8" textAnchor="end" fontWeight={700}>
           7
         </text>
-        <text x={padL - 6} y={padT + rainH} fontSize={9.5} fill="#94A3B8" textAnchor="end">
+        <text x={padL - 6} y={padT + rainH} fontSize={9.5} fill="#94A3B8" textAnchor="end" fontWeight={700}>
           0
         </text>
 
@@ -280,7 +280,7 @@ export function CompareClient({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} wide />
+        <SiteHeader lang={lang} wide showUnit={false} />
 
         <div className="pt-4 sm:pt-5">
           <Link
