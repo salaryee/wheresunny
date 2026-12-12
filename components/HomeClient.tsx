@@ -241,7 +241,7 @@ export function HomeClient({
                     type="button"
                     onClick={() => setTabId(t.id)}
                     aria-pressed={on}
-                    className={`inline-flex h-[40px] shrink-0 items-center rounded-full border px-[13px] text-[13px] font-bold leading-none tracking-[-0.02em] transition-colors ${
+                    className={`inline-flex h-[44px] shrink-0 items-center rounded-full border px-[14px] text-[13px] font-bold leading-none tracking-[-0.02em] transition-colors ${
                       on
                         ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
                         : "border-[#E5E8EB] bg-white text-[#334155] hover:border-[#CBD5E1]"
