@@ -34,6 +34,8 @@ const CACHE_RULES: { test: RegExp; value: string }[] = [
   { test: /^\/(ko)?$/, value: "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" },
   // city screens: 52 weeks of normals, rebuilt only when the dataset is rebuilt
   { test: /^(\/ko)?\/city\/[^/]+$/, value: "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800" },
+  // one week of one city (where a `?w=` link lands): a week of normals never changes
+  { test: /^(\/ko)?\/city\/[^/]+\/w\/\d{1,2}$/, value: "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000" },
   // a head-to-head of two cities in one week never changes
   { test: /^(\/ko)?\/compare\/[^/]+\/[^/]+$/, value: "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000" },
   // the explorer re-orders by month
@@ -72,6 +74,22 @@ export function middleware(req: NextRequest) {
     to.pathname = pairGone.ko ? "/ko/destinations" : "/destinations";
     to.search = "";
     return NextResponse.redirect(to, 308);
+  }
+
+  /**
+   * `?w=20` on a city screen becomes the week page `/city/bangkok/w/20` — the address
+   * in the bar does not change (this is a rewrite, not a redirect), so every link
+   * shared so far keeps working, while the page behind it can be a cached one.
+   */
+  const week = nextUrl.searchParams.get("w");
+  if (week && /^[1-9]\d?$/.test(week) && Number(week) <= 52 && /^(\/ko)?\/city\/[^/]+$/.test(nextUrl.pathname)) {
+    const to = nextUrl.clone();
+    to.pathname = `${nextUrl.pathname}/w/${week}`;
+    to.searchParams.delete("w");
+    const res = NextResponse.rewrite(to);
+    // the week page's own rule, not the overview's: this response is that page
+    if (req.method === "GET") res.headers.set("cache-control", "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000");
+    return res;
   }
 
   /** a page that is the same for every reader leaves here cacheable */

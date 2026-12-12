@@ -38,6 +38,9 @@ const nextConfig = {
       // city screens: 52 weeks of normals, rebuilt only when the dataset is rebuilt
       { source: "/city/:slug", headers: cache(300, 86400, 604800) },
       { source: "/ko/city/:slug", headers: cache(300, 86400, 604800) },
+      // one week of one city, where a `?w=` link lands (middleware rewrites it here)
+      { source: "/city/:slug/w/:week", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/city/:slug/w/:week", headers: cache(3600, 604800, 2592000) },
       // a head-to-head of two cities in one week never changes
       { source: "/compare/:pair/:week", headers: cache(3600, 604800, 2592000) },
       { source: "/ko/compare/:pair/:week", headers: cache(3600, 604800, 2592000) },

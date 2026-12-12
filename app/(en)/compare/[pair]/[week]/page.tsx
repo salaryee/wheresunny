@@ -5,6 +5,12 @@ import { resolvePair, resolveWeek } from "@/lib/data";
 import { compareSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
 
+export const revalidate = 604800;
+
+export function generateStaticParams() {
+  return [] as { pair: string; week: string }[];
+}
+
 export function generateMetadata({
   params,
 }: {

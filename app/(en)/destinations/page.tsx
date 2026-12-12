@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { DestinationList } from "@/components/DestinationList";
 import { exploreItems } from "@/lib/explore";
-import { getCity, CITY_COUNT } from "@/lib/data";
-import { resolveOriginSlug } from "@/lib/origin";
+import { CITY_COUNT } from "@/lib/data";
+import { defaultOrigin } from "@/lib/origin";
+
+/** the explorer re-orders by month; the page itself is the same for every reader */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Find sunny weeks across ${CITY_COUNT} destinations`,
@@ -11,7 +14,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/destinations", languages: { en: "/destinations", ko: "/ko/destinations" } },
 };
 
-export default function Page({ searchParams }: { searchParams: { from?: string } }) {
-  const from = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
-  return <DestinationList lang="en" from={from} items={exploreItems()} />;
+export default function Page() {
+  return <DestinationList lang="en" initialFrom={defaultOrigin("en")} items={exploreItems()} />;
 }

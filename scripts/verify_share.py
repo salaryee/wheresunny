@@ -10,7 +10,8 @@ report land in downloads/wheresunny-share/.
 
 Checks
   1. cache-control: every page and JSON file the reader's browser loads is publicly
-     cacheable at the edge, and the two per-reader endpoints are not.
+     cacheable at the edge, and the two per-reader endpoints are not. A page can only
+     carry it if it is prerenderable, so `?w=` must also answer as the week page.
   2. share (fallback): a browser without a share sheet copies the link and says
      "링크 복사됨" / "Link copied".
   3. share (native): with a share sheet, the button hands over the place, the week and
@@ -38,8 +39,10 @@ HEADERS = {
     "/": "s-maxage=300",
     "/ko": "s-maxage=300",
     "/city/bangkok": "s-maxage=86400",
-    "/city/bangkok?w=20": "s-maxage=86400",
     "/ko/city/bangkok": "s-maxage=86400",
+    # a week is its own prerendered-at-first-visit page, and `?w=` is rewritten to it
+    "/ko/city/bangkok/w/20": "s-maxage=604800",
+    "/ko/city/bangkok?w=20": "s-maxage=604800",
     COMPARE_KO: "s-maxage=604800",
     "/destinations": "s-maxage=3600",
     "/about": "s-maxage=604800",

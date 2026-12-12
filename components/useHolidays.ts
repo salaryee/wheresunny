@@ -10,8 +10,6 @@ import type { HolidayFile } from "@/lib/holidays";
  * a static JSON per country. No holiday API is called at runtime.
  */
 
-const geoPromise = { current: getGeo() };
-
 const files = new Map<string, Promise<HolidayFile | null>>();
 
 function holidayFile(code: string): Promise<HolidayFile | null> {
@@ -27,9 +25,11 @@ function holidayFile(code: string): Promise<HolidayFile | null> {
 
 export function useGeo(): GeoInfo | null {
   const [geo, setGeo] = useState<GeoInfo | null>(null);
+  // asked for in the effect, never at module load: this component also renders on the
+  // server, and a no-store fetch there turns a prerendered page dynamic at runtime
   useEffect(() => {
     let live = true;
-    geoPromise.current.then((g) => {
+    getGeo().then((g) => {
       if (live) setGeo(g);
     });
     return () => {

@@ -94,13 +94,14 @@ opened yet the ticker is left out entirely rather than filled with a figure it c
 Nothing a page prints depends on who is asking: the departure city, °C/°F and the holiday file all arrive
 client-side (`/api/geo`, `localStorage`) after the HTML is already up. So every page and every data file is public
 and cacheable at the edge (`next.config.mjs` → `headers`), and a traffic spike costs one origin render per URL per
-window instead of one per reader. `?w=` and `?from=` stay part of the cache key, so a shared week link keeps its own
-entry; a deployment purges the edge anyway, which is what `stale-while-revalidate` leans on.
+window instead of one per reader. A shared week link (`?w=20`) keeps its own cache entry; a deployment purges the
+edge anyway, which is what `stale-while-revalidate` leans on.
 
 | Route | `s-maxage` | `stale-while-revalidate` | why |
 |---|---|---|---|
 | `/` · `/ko` | 300 | 3600 | the board is this month's, the ticker is five minutes old at most |
 | `/city/[slug]` (both languages) | 86400 | 604800 | 52 weeks of normals, rebuilt only with the dataset |
+| `/city/[slug]/w/[week]` (where `?w=` lands) | 604800 | 2592000 | one week of normals never changes |
 | `/compare/[pair]/[week]` | 604800 | 2592000 | one head-to-head never changes |
 | `/destinations` | 3600 | 86400 | re-orders by month |
 | `/data/*.json` | 86400 | 604800 | the week slices the finder fetches |
@@ -108,6 +109,15 @@ entry; a deployment purges the edge anyway, which is what `stale-while-revalidat
 | `/api/trending` | 300 | 600 | the Neon read behind it is cached for five minutes |
 | `/api/og` | 86400 | 604800 | addressed by city, week, lang and `OG_V` |
 | `/api/geo` · `/api/track` | — | — | per reader: `private, no-store` / `no-store` |
+
+Next to the header table, a page has to be prerenderable for any of it to matter: Next puts
+`private, no-store` on a page it renders per request, and on Vercel that value survives both the
+`next.config` header and the middleware one. So no page reads a search parameter — `?from=` is
+read in the browser (`components/visit.ts`), `?w=20` is rewritten to `/city/[slug]/w/[week]`—
+and every page carries `revalidate` (home 5 min, explorer 1 h, city 1 day, a week or a comparison
+7 days). A city-week nobody has opened yet is built on the first request and kept from then on,
+which is also how the 8-language pages in `notes/wheresunny-i18n-25k-design.md` are meant to be
+served.
 
 `/api/og` sets its own header, in lower case, because `ImageResponse` already ships a `cache-control` — a second one
 from `next.config.mjs` would travel beside it as a conflicting value. `/api/track` logs a failed write
@@ -172,8 +182,8 @@ NOAA NCEI.
 | Route | What it is |
 |---|---|
 | `/` · `/ko` | Destination-first home: departure city and search on top, then the next month's popular board (인기 · 아시아 · 유럽 · 미주 · 오세아니아) whose rows open the clearest week of that month |
-| `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
-| `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
+| `/city/[slug]` · `/ko/city/[slug]` | The 52-week overview: origin → destination temperature jump and packing shift, the three windows (clearest / clear & quieter / wettest), the marked 52-week heatmap, one-tap share |
+| `/city/[slug]/w/[week]` · `/ko/city/[slug]/w/[week]` | One week: sky grade, 7-day dots, rain verdict, alternative-week nudge, packing chips, compare CTA. A `?w=20` link is rewritten here by middleware, so shared addresses keep working while the page behind them is held at the edge |
 | `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: sky grade, rainy-day dots, high/low, humidity, season, one-tap share (share sheet on a phone, the result and link on the clipboard elsewhere) |
 | `/destinations` · `/ko/destinations` | The 239-city explorer: city/country search, region filter, travel-month ranking |
 | `/api/geo` | Vercel IP country/city → departure city slug + °F/°C default (never stored) |
@@ -190,7 +200,7 @@ Week tokens accept `w43` or a human label such as `oct-w4`; `/c/:pair/:week` red
 npm install
 npm run dev          # http://localhost:3000
 npm run typecheck    # tsc --noEmit
-npm run build        # production build (509 pages)
+npm run build        # production build (492 prerendered pages + a week page per first visit)
 ```
 
 Visual + interaction checks at 390 px (start a server first):

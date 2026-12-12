@@ -5,6 +5,17 @@ import { resolvePair, resolveWeek } from "@/lib/data";
 import { compareSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
 
+/**
+ * A week of two cities never changes, so the answer is built the first time anyone
+ * asks for it and kept: `generateStaticParams` is empty on purpose (that is what puts
+ * the route in on-demand ISR mode rather than per-request rendering).
+ */
+export const revalidate = 604800;
+
+export function generateStaticParams() {
+  return [] as { pair: string; week: string }[];
+}
+
 export function generateMetadata({
   params,
 }: {

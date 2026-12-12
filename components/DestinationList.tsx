@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MONTHS_EN, MONTHS_KO, monthIndex } from "@/lib/format";
 import { CITY_COUNT } from "@/lib/data";
 import { REGION_LABEL } from "@/lib/data-regions";
@@ -12,6 +12,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
+import { readFromParam } from "./visit";
 import type { ExploreItem, ExploreMonth } from "@/lib/explore";
 import type { Lang } from "@/lib/types";
 
@@ -80,10 +81,25 @@ function bestWindowLabel(item: ExploreItem, lang: Lang): string {
   return v3(lang).explore.recommended(a, b);
 }
 
-export function DestinationList({ lang, from, items }: { lang: Lang; from: string; items: ExploreItem[] }) {
+export function DestinationList({
+  lang,
+  initialFrom,
+  items,
+}: {
+  lang: Lang;
+  initialFrom: string;
+  items: ExploreItem[];
+}) {
   const s = v3(lang);
   const { unit } = useUnit();
   const base = lang === "ko" ? "/ko" : "";
+
+  // the departure a link named rides in the address bar, not in the page
+  const [from, setFrom] = useState(initialFrom);
+  useEffect(() => {
+    const named = readFromParam();
+    if (named && items.some((it) => it.slug === named)) setFrom(named);
+  }, [items]);
 
   const [q, setQ] = useState("");
   const [region, setRegion] = useState("all");

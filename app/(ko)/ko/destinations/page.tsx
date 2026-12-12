@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { DestinationList } from "@/components/DestinationList";
 import { exploreItems } from "@/lib/explore";
-import { getCity, CITY_COUNT } from "@/lib/data";
-import { resolveOriginSlug } from "@/lib/origin";
+import { CITY_COUNT } from "@/lib/data";
+import { defaultOrigin } from "@/lib/origin";
+
+/** 달을 고르면 순서가 바뀌는 화면 — 페이지 자체는 모두에게 같아요 */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "어디든 비 안 오는 주간부터 찾아보세요",
@@ -11,7 +14,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ko/destinations", languages: { en: "/destinations", ko: "/ko/destinations" } },
 };
 
-export default function Page({ searchParams }: { searchParams: { from?: string } }) {
-  const from = resolveOriginSlug(searchParams.from, "ko", (slug) => Boolean(getCity(slug)));
-  return <DestinationList lang="ko" from={from} items={exploreItems()} />;
+export default function Page() {
+  return <DestinationList lang="ko" initialFrom={defaultOrigin("ko")} items={exploreItems()} />;
 }

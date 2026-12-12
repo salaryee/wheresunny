@@ -18,6 +18,8 @@ const FALLBACK: GeoInfo = { country: null, city: null, slug: null, unit: "c", ko
 let cached: Promise<GeoInfo> | null = null;
 
 export function getGeo(): Promise<GeoInfo> {
+  // the browser is the only place this question has an answer
+  if (typeof window === "undefined") return Promise.resolve(FALLBACK);
   if (!cached) {
     cached = fetch("/api/geo", { cache: "no-store" })
       .then((r) => (r.ok ? (r.json() as Promise<GeoInfo>) : FALLBACK))

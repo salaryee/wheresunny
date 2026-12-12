@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { getCity } from "@/lib/data";
 import { cityIndex, homeBoard } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
-import { resolveOriginSlug } from "@/lib/origin";
+import { defaultOrigin } from "@/lib/origin";
 import { DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
+
+/** 이번 달 보드 + 5분짜리 티커 — 5분마다 다시 만들고 그 사이엔 CDN이 서빙해요 */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   // absolute: the layout template would otherwise append "· WhereSunny" twice
@@ -35,8 +37,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Page({ searchParams }: { searchParams: { from?: string } }) {
-  const from = resolveOriginSlug(searchParams.from, "ko", (slug) => Boolean(getCity(slug)));
+export default async function Page() {
+  const from = defaultOrigin("ko");
   const home = homeBoard("ko");
   const trending = await trendingCities();
 
@@ -49,7 +51,6 @@ export default async function Page({ searchParams }: { searchParams: { from?: st
       outlooks={home.outlooks}
       trending={trending}
       initialFrom={from}
-      hasFrom={Boolean(searchParams.from)}
     />
   );
 }

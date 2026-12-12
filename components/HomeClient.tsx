@@ -16,6 +16,7 @@ import { useUnit } from "./UnitProvider";
 import { SearchOverlay, type CityMeta, type OutlookMap } from "./SearchOverlay";
 import { TrendingTicker, type TickerItem } from "./TrendingTicker";
 import { OriginSheet } from "./OriginSheet";
+import { readFromParam } from "./visit";
 import type { BoardRow, BoardTab, DemandTone } from "@/lib/region-board";
 import type { Lang } from "@/lib/types";
 
@@ -74,7 +75,6 @@ export function HomeClient({
   outlooks,
   trending,
   initialFrom,
-  hasFrom,
 }: {
   lang: Lang;
   /** next month in Korea, 0–11 */
@@ -85,7 +85,6 @@ export function HomeClient({
   /** the ten cities opened most in the last 30 days, each with its real count */
   trending: { slug: string; rank: number; views: number; showCount: boolean }[];
   initialFrom: string;
-  hasFrom: boolean;
 }) {
   const s = v3(lang);
   const router = useRouter();
@@ -121,8 +120,17 @@ export function HomeClient({
     }
   }, []);
 
+  // a link can name the departure (`?from=`); the address bar is the only place it
+  // lives, so it is read here and wins over the IP city
   useEffect(() => {
-    if (hasFrom) return;
+    const named = readFromParam();
+    if (named && bySlug.has(named)) {
+      picked.current = true;
+      setFrom(named);
+    }
+  }, [bySlug]);
+
+  useEffect(() => {
     let live = true;
     getGeo().then((d) => {
       if (live && !picked.current && d.slug && bySlug.has(d.slug)) setFrom(d.slug);
@@ -130,7 +138,7 @@ export function HomeClient({
     return () => {
       live = false;
     };
-  }, [hasFrom, bySlug]);
+  }, [bySlug]);
 
   /** a pick lasts for this tab's journey only: it rides in the links (?from=), never in storage */
   const chooseOrigin = (slug: string) => {

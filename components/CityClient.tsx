@@ -41,6 +41,7 @@ import { SiteFooter } from "./SiteFooter";
 import { CitySummary } from "./CitySummary";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
+import { readFromParam } from "./visit";
 import { shareLink } from "./share";
 import { t } from "@/lib/i18n";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
@@ -62,7 +63,6 @@ export function CityClient({
   initialWeek,
   origin,
   originSeries,
-  hasFrom,
 }: {
   city: City;
   lang: Lang;
@@ -71,8 +71,6 @@ export function CityClient({
   initialWeek: number;
   origin: CityMetaLite;
   originSeries: Series;
-  /** the URL named a departure city, so the reader's own IP must not override it */
-  hasFrom: boolean;
 }) {
   const s = v3(lang);
   const ui = t(lang);
@@ -88,6 +86,8 @@ export function CityClient({
   const toastTimer = useRef<number | null>(null);
   /** the departure this screen settled on itself — a later server render must not undo it */
   const localOrigin = useRef(false);
+  /** the departure a link named (`?from=`), read from the address bar after mount */
+  const urlFrom = useRef<string | null>(null);
   const geo = useGeo();
   const holidayFile = useCountryHolidays(geo);
   const holidayLabel = geo?.country ? (lang === "ko" ? `${countryKo(geo.country)} 공휴일` : `${geo.country} holidays`) : "";
@@ -112,10 +112,10 @@ export function CityClient({
     setOriginState({ meta: origin, series: originSeries });
   }, [origin, originSeries]);
 
-  // Most visits arrive from a link that knows nothing about the reader, so a screen
-  // without ?from= asks where they are: the IP city from /api/geo becomes the departure.
-  // A new window or a reload lands here again and asks again — a tap in this tab is the
-  // only thing that moves it, and it travels in the links (?from=), not in storage.
+  // The page itself is the same for every reader, so the departure is worked out here:
+  // `?from=` in the address bar first (a board row or the ticker named it), otherwise
+  // the IP city from /api/geo. A new window or a reload asks again — a tap in this tab
+  // is the only thing that moves it, and it travels in the links, not in storage.
   useEffect(() => {
     try {
       localStorage.removeItem("ws-from");
@@ -125,8 +125,12 @@ export function CityClient({
   }, []);
 
   useEffect(() => {
-    if (hasFrom || localOrigin.current) return;
-    const slug = geo?.slug;
+    if (urlFrom.current === null) {
+      const named = readFromParam();
+      if (named) urlFrom.current = named;
+    }
+    if (localOrigin.current) return;
+    const slug = urlFrom.current ?? geo?.slug;
     if (!slug || slug === originState.meta.slug) return;
     let live = true;
     fetch(`/api/series/${slug}`)
@@ -145,7 +149,7 @@ export function CityClient({
     return () => {
       live = false;
     };
-  }, [geo, hasFrom, originState.meta.slug]);
+  }, [geo, originState.meta.slug]);
 
   const flash = (message: string) => {
     setToast(message);

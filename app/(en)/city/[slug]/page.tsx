@@ -1,49 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CityClient } from "@/components/CityClient";
+import { CityScreen } from "@/components/CityScreen";
 import { CITIES, getCity } from "@/lib/data";
-import { resolveOriginSlug, seriesOf } from "@/lib/origin";
 import { faqJsonLd } from "@/lib/city-faq";
-import { cityOverviewSeo, cityWeekSeo } from "@/lib/seo";
+import { cityOverviewSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
+
+/**
+ * The 52-week overview — the URL a city is shared and indexed by. It carries no
+ * search parameters, so it is prerendered once per city and served from the edge.
+ * A week is a path of its own: `/city/bangkok/w/20` (on-demand ISR), which is where
+ * a `?w=20` link is rewritten to in middleware.
+ */
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams: { w?: string };
-}): Metadata {
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const city = getCity(params.slug);
   if (!city) return { title: "Destination not found" };
 
-  // no week in the URL: this is the "when to go" screen
-  if (!Number(searchParams.w)) {
-    const { title, description } = cityOverviewSeo(city, "en");
-    const peakWeek = city.best[0][0];
-    return {
-      title,
-      description,
-      alternates: {
-        canonical: `/city/${city.slug}`,
-        languages: { en: `/city/${city.slug}`, ko: `/ko/city/${city.slug}` },
-      },
-      openGraph: {
-        title,
-        description,
-        url: `/city/${city.slug}`,
-        images: [{ url: ogImage(`city=${city.slug}&w=w${peakWeek}&lang=en`), width: 1200, height: 630 }],
-      },
-      twitter: { card: "summary_large_image" },
-    };
-  }
-
-  const w = Math.min(52, Math.max(1, Number(searchParams.w)));
-  const { title, description } = cityWeekSeo(city, w, "en");
+  const { title, description } = cityOverviewSeo(city, "en");
+  const peakWeek = city.best[0][0];
   return {
     title,
     description,
@@ -54,50 +34,21 @@ export function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `/city/${city.slug}?w=${w}`,
-      images: [{ url: ogImage(`city=${city.slug}&w=w${w}&lang=en`), width: 1200, height: 630 }],
+      url: `/city/${city.slug}`,
+      images: [{ url: ogImage(`city=${city.slug}&w=w${peakWeek}&lang=en`), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },
   };
 }
 
-export default function Page({
-  params,
-  searchParams,
-}: {
-  params: { slug: string };
-  searchParams: { w?: string; from?: string; mode?: string };
-}) {
+export default function Page({ params }: { params: { slug: string } }) {
   const city = getCity(params.slug);
   if (!city) notFound();
-  const view = Number(searchParams.w) ? "week" : "overview";
-  const w = Math.min(52, Math.max(1, Number(searchParams.w) || 1));
-  const originSlug = resolveOriginSlug(searchParams.from, "en", (slug) => Boolean(getCity(slug)));
-  const originCity = getCity(originSlug)!;
 
   return (
     <>
-      {view === "overview" ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(city, "en")) }}
-        />
-      ) : null}
-      <CityClient
-      city={city}
-      lang="en"
-      view={view}
-      initialWeek={w}
-      origin={{
-        slug: originCity.slug,
-        en: originCity.en,
-        ko: originCity.ko,
-        cEn: originCity.countryEn,
-        cKo: originCity.countryKo,
-      }}
-      originSeries={seriesOf(originCity)}
-      hasFrom={Boolean(searchParams.from)}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(city, "en")) }} />
+      <CityScreen city={city} lang="en" view="overview" week={1} />
     </>
   );
 }
