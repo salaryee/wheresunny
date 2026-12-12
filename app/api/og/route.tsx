@@ -313,7 +313,10 @@ export async function GET(req: Request) {
         // ImageResponse carries by default instead of being sent beside it: the card is
         // addressed by city, week, lang and a version (lib/metadata.ts OG_V), so a day
         // at the edge costs nothing and no reader ever waits for a render
-        "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        // `max-age` is the one Vercel keeps on a function response (it drops s-maxage), and
+        // the edge reads it as the CDN lifetime; the URL carries a version (OG_V), so a day
+        // is safe and a reader never waits on a render
+        "cache-control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
       },
     }
   );

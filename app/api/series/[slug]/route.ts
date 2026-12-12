@@ -17,6 +17,6 @@ export async function GET(_req: Request, { params }: { params: { slug: string } 
       cKo: city.countryKo,
       series: seriesOf(city),
     },
-    { headers: { "cache-control": "public, max-age=300, s-maxage=604800, stale-while-revalidate=2592000" } }
+    { headers: { "cache-control": "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000" } }
   );
 }

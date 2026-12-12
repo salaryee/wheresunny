@@ -54,9 +54,9 @@ const nextConfig = {
       // the week slices the finder fetches: one file per week, ~25 KB, never per reader
       { source: "/data/:path*", headers: cache(300, 86400, 604800) },
       // a departure city's 52-week series, read when the reader changes their origin
-      { source: "/api/series/:slug", headers: cache(300, 604800, 2592000) },
+      { source: "/api/series/:slug", headers: cache(3600, 604800, 2592000) },
       // the ticker's JSON: the Neon read behind it is cached for five minutes
-      { source: "/api/trending", headers: cache(60, 300, 600) },
+      { source: "/api/trending", headers: cache(300, 300, 600) },
       // (/api/og sets its own — ImageResponse already ships a cache-control, and a
       //  second one from here would travel beside it as a conflicting value)
       // …and these two belong to the reader in front of us, so never held anywhere

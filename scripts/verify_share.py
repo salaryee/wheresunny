@@ -3,6 +3,9 @@
 Usage:
     python3 scripts/verify_share.py                        # against http://127.0.0.1:3100
     python3 scripts/verify_share.py https://wheresunny.app # the live deployment
+    python3 scripts/verify_share.py https://wheresunny.app --no-track
+                                                           # skip the view counter, so a
+                                                           # check never adds a real look
 
 Headers are read over plain HTTP (works against `next start` and the deployed site);
 the share buttons are driven at 390 px in Chromium and their screenshots plus a JSON
@@ -26,7 +29,9 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3100").rstrip("/")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+BASE = (ARGS[0] if ARGS else "http://127.0.0.1:3100").rstrip("/")
+SKIP_TRACK = "--no-track" in sys.argv
 OUT = pathlib.Path("/workspace/downloads/wheresunny-share")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -34,22 +39,25 @@ CITY_KO = "/ko/city/bangkok?w=20"
 CITY_EN = "/city/bangkok?w=20"
 COMPARE_KO = "/ko/compare/chiang-mai-vs-bangkok/w43"
 
-# path → the directive the response must carry
-HEADERS = {
-    "/": "s-maxage=300",
-    "/ko": "s-maxage=300",
-    "/city/bangkok": "s-maxage=86400",
-    "/ko/city/bangkok": "s-maxage=86400",
-    # a week is its own prerendered-at-first-visit page, and `?w=` is rewritten to it
-    "/ko/city/bangkok/w/20": "s-maxage=604800",
-    "/ko/city/bangkok?w=20": "s-maxage=604800",
-    COMPARE_KO: "s-maxage=604800",
-    "/destinations": "s-maxage=3600",
-    "/about": "s-maxage=604800",
-    "/data/w20.json": "s-maxage=86400",
-    "/api/series/seoul": "s-maxage=604800",
-    "/api/trending": "s-maxage=300",
-    "/api/og?lang=en&v=3": "s-maxage=86400",
+# path → the lifetime the response must carry (seconds), or a directive it must carry.
+# `s-maxage` is what a prerendered page keeps and `max-age` is what Vercel keeps on a
+# function response (it drops s-maxage); either one is the edge's lifetime, so the
+# check asks for the number, not for which of the two spellings carries it.
+HEADERS: dict[str, int | str] = {
+    "/": 300,
+    "/ko": 300,
+    "/city/bangkok": 86400,
+    "/ko/city/bangkok": 86400,
+    # a week is its own page, built on first visit, and `?w=` is rewritten to it
+    "/ko/city/bangkok/w/20": 604800,
+    "/ko/city/bangkok?w=20": 604800,
+    COMPARE_KO: 604800,
+    "/destinations": 3600,
+    "/about": 604800,
+    "/data/w20.json": 86400,
+    "/api/series/seoul": 3600,
+    "/api/trending": 300,
+    "/api/og?lang=en&v=3": 86400,
     "/api/geo": "no-store",
 }
 
@@ -69,12 +77,11 @@ for path, want in HEADERS.items():
     except Exception as exc:  # noqa: BLE001 — a failing route is the finding
         report["headers"][path] = {"ok": False, "error": str(exc)}
         continue
-    report["headers"][path] = {
-        "ok": status == 200 and want in cache,
-        "status": status,
-        "want": want,
-        "cache-control": cache,
-    }
+    if isinstance(want, int):
+        ok = status == 200 and "public" in cache and f"={want}" in cache
+    else:
+        ok = status == 200 and want in cache
+    report["headers"][path] = {"ok": ok, "status": status, "want": want, "cache-control": cache}
 
 
 def shoot(page, name, clip=None):
@@ -134,7 +141,17 @@ with sync_playwright() as p:
     # back arrow and the search overlay are all client-side), so the looks of one
     # visit must leave together. Playwright drives the browser, which the counter
     # deliberately ignores, so the flag is cleared for this page only.
-    page5 = ctx.new_page()
+    if SKIP_TRACK:
+        report["track"]["skipped"] = "no-track"
+    page5 = ctx.new_page() if not SKIP_TRACK else None
+    if page5 is None:
+        browser.close()
+        failures = [p for p, r in report["headers"].items() if not r.get("ok")]
+        report["headers_ok"] = not failures
+        report["failures"] = failures
+        (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        sys.exit(0 if report["headers_ok"] else 1)
     page5.add_init_script("Object.defineProperty(navigator, 'webdriver', { get: () => false });")
     posts = []
     page5.on(
