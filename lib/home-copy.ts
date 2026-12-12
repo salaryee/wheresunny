@@ -9,7 +9,10 @@ import type { Lang } from "./types";
 export type Chip = { slug: string; label: string };
 
 export type HomeCopy = {
-  heroTitle: string;
+  /** the question, on its own line */
+  heroTitleLead: string;
+  /** what we answer, on the lines below it */
+  heroTitleRest: string;
   heroSub: string;
   searchPlaceholder: string;
   searchHint: string;
@@ -40,7 +43,8 @@ export type HomeCopy = {
 };
 
 const KO: HomeCopy = {
-  heroTitle: "어디로 떠나시나요? 비 안 오는 주간부터 알려드릴게요",
+  heroTitleLead: "어디로 떠나시나요?",
+  heroTitleRest: "비 안 오는 주간부터 알려드릴게요",
   heroSub: "과거 10년 기상 데이터로 1년을 52주로 분석해 여행 중 비 맞을 확률이 가장 낮은 시기를 찾아드려요.",
   searchPlaceholder: "도시나 나라 검색 (예: 다낭, 방콕, 발리, 도쿄)",
   searchHint: "도시 이름 일부만 쳐도 바로 찾아드려요",
@@ -78,7 +82,8 @@ const KO: HomeCopy = {
 };
 
 const EN: HomeCopy = {
-  heroTitle: "Pick your destination. We'll find the driest weeks.",
+  heroTitleLead: "Pick your destination.",
+  heroTitleRest: "We'll find the driest weeks.",
   heroSub: "52-week rainfall analysis from 10 years of NASA data so you book when rain is least likely.",
   searchPlaceholder: "Search a city or country (e.g., Bangkok, Bali, Tokyo)",
   searchHint: "Part of a name is enough",

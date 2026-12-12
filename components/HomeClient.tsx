@@ -185,8 +185,11 @@ export function HomeClient({
 
         <section className="pt-4 lg:pt-8">
           <div className="mx-auto w-full max-w-2xl text-center">
-            <h1 className="m-0 text-[26px] font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] [text-wrap:balance] sm:text-[30px] lg:text-[34px]">
-              {copy.heroTitle}
+            {/* the sentence break is deliberate: "비 안 / 오는" from a balanced wrap
+                reads as a typo, so the question gets its own line */}
+            <h1 className="m-0 text-[26px] font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] sm:text-[30px] lg:text-[34px]">
+              <span className="block">{copy.heroTitleLead}</span>
+              <span className="block">{copy.heroTitleRest}</span>
             </h1>
             <p className="m-0 mt-[9px] text-[13.5px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all] [text-wrap:balance] sm:text-[14.5px]">
               {copy.heroSub}
