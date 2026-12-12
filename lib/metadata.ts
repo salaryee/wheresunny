@@ -5,8 +5,8 @@ export const SITE_URL = "https://wheresunny.app";
 
 /* The value line is the title everywhere: people share this site to say "stop
    losing trips to rain", not to hear about weekly normals. */
-export const VALUE_EN = "WhereSunny — Don't let rain ruin your trip";
-export const VALUE_KO = "WhereSunny — 비 때문에 여행 망치기 싫다면";
+export const VALUE_EN = "WhereSunny — Don't Let Rain Ruin Your Trip | Weekly Travel Weather";
+export const VALUE_KO = `WhereSunny — 비 때문에 여행 망치기 싫다면 | ${CITY_COUNT}개 여행지 주간 날씨`;
 
 export const DESC_EN = `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops — before the peak-season crowds and prices arrive.`;
 export const DESC_KO = `월 평균이 아니라 주 단위 날씨. ${CITY_COUNT}개 여행지에서 비가 그치고 성수기 인파가 오기 전, 딱 그 주간을 찾아보세요.`;
@@ -17,8 +17,9 @@ export const DESC_KO = `월 평균이 아니라 주 단위 날씨. ${CITY_COUNT}
    whenever the card itself changes. v=3 is the card that dropped the 100-point
    weather-fit score for rainy days, millimetres and the grade. v=4 is the one that
    says `10월 3주 · 주당 비 3일 · 31°/24°C`, shrinks a long city name to one line and
-   gives a dry-but-cold week the winter pill. */
-export const OG_V = "4";
+   gives a dry-but-cold week the winter pill. v=5 says `비 없는 주간으로` on the Korean
+   home card. */
+export const OG_V = "5";
 export const ogImage = (query: string) => `/api/og?${query}&v=${OG_V}`;
 
 export const baseMetadata: Metadata = {

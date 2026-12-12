@@ -133,7 +133,7 @@ export async function GET(req: Request) {
   // one card, three shapes: home promise · one city's week · two cities head to head
   let kind: "home" | "city" | "compare" = "home";
   let title = lang === "ko" ? "비 때문에 여행 망치기 싫다면" : "Don't let rain ruin your trip";
-  let sub = lang === "ko" ? "비 없는 날로 여행 일정을 잡아보세요" : "Plan around rain-free weeks";
+  let sub = lang === "ko" ? "비 없는 주간으로 여행 일정을 잡아보세요" : "Plan around rain-free weeks";
   let badge = "";
   let line = "";
   let slug = "home";
