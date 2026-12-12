@@ -1,7 +1,8 @@
 import { CITIES } from "./data";
 import { gradeOf, type Tone } from "./comfort";
 import { monthOutlook } from "./signal";
-import { clearestWeekInMonth } from "./region-board";
+import { clearestWeekInMonth, fameOf } from "./region-board";
+import { timingOf } from "./timing";
 import { shortCityName } from "./v3";
 
 /**
@@ -35,10 +36,16 @@ export type ExploreItem = {
   /** ISO 3166-1 alpha-2 of the city's country, for the flag next to the country name */
   cc: string;
   region: string;
-  /** the city's clearest 2 weeks of the year, 1–52 */
+  /** the city's clearest run of weeks of the year, 1–52 */
   bestStart: number;
   bestEnd: number;
   bestTone: Tone | "cold";
+  /** the best run in numbers: rainy days a week, and its mean high / low */
+  rain: number;
+  hi: number;
+  lo: number;
+  /** the booking weight of the popular pool (0 for a city outside it) */
+  fame: number;
   /** index 0 = January */
   months: ExploreMonth[];
 };
@@ -58,8 +65,8 @@ export function exploreItems(): ExploreItem[] {
       };
     });
 
-    const [a] = city.best[0];
-    const peak = city.weeks[a - 1];
+    // the badge and the card's rain/temperature figures name the same run
+    const dry = timingOf(city).dry;
     return {
       slug: city.slug,
       en: shortCityName(city.en, city.countryEn, "en"),
@@ -68,9 +75,13 @@ export function exploreItems(): ExploreItem[] {
       cKo: city.countryKo,
       cc: city.cc,
       region: city.region,
-      bestStart: city.best[0][0],
-      bestEnd: city.best[0][1],
-      bestTone: peak.tmax <= 5 ? "cold" : gradeOf(peak.rain, peak.mm, peak.tmax).tone,
+      bestStart: dry.a,
+      bestEnd: dry.b,
+      bestTone: dry.hi <= 5 ? "cold" : gradeOf(dry.rain, dry.mm, dry.hi).tone,
+      rain: Math.round(dry.rain * 10) / 10,
+      hi: Math.round(dry.hi),
+      lo: Math.round(dry.lo),
+      fame: fameOf(city.slug),
       months,
     };
   });

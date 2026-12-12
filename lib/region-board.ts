@@ -374,6 +374,11 @@ function demandBonus(months: number[] | null, month: number): number {
 
 export type Entry = { city: City; score: number; order: number };
 
+/** the pool's booking weight for one slug — 0 for a city outside the curated pool */
+export function fameOf(slug: string): number {
+  return FAME.get(slug) ?? 0;
+}
+
 /**
  * The curated leisure pool, fame-first, outbound only (a reader departs from Korea).
  * Exported because the home timing feed and the reverse-destination board both draw

@@ -3,6 +3,7 @@ import { DestinationList } from "@/components/DestinationList";
 import { exploreItems } from "@/lib/explore";
 import { CITY_COUNT } from "@/lib/data";
 import { defaultOrigin } from "@/lib/origin";
+import { kstMonth } from "@/lib/format";
 
 /** 달을 고르면 순서가 바뀌는 화면 — 페이지 자체는 모두에게 같아요 */
 export const revalidate = 3600;
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DestinationList lang="ko" initialFrom={defaultOrigin("ko")} items={exploreItems()} />;
+  return <DestinationList lang="ko" initialFrom={defaultOrigin("ko")} items={exploreItems()} month={kstMonth()} />;
 }

@@ -3,6 +3,7 @@ import { DestinationList } from "@/components/DestinationList";
 import { exploreItems } from "@/lib/explore";
 import { CITY_COUNT } from "@/lib/data";
 import { defaultOrigin } from "@/lib/origin";
+import { kstMonth } from "@/lib/format";
 
 /** the explorer re-orders by month; the page itself is the same for every reader */
 export const revalidate = 3600;
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DestinationList lang="en" initialFrom={defaultOrigin("en")} items={exploreItems()} />;
+  return <DestinationList lang="en" initialFrom={defaultOrigin("en")} items={exploreItems()} month={kstMonth()} />;
 }
