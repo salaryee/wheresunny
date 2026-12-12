@@ -116,8 +116,8 @@ export default function AboutKo() {
       <DocSection id="contact" title="문의">
         <P>
           서비스, 데이터 정정, 제휴 문의는{" "}
-          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
-            todayoung2022@gmail.com
+          <a href="mailto:wheresunnyapp@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            wheresunnyapp@gmail.com
           </a>
           으로 보내주세요. 보통 2~3일 안에 답변드려요.
         </P>

@@ -132,8 +132,8 @@ export default function Privacy() {
       <DocSection id="contact" title="9. Contact">
         <P>
           Questions about privacy or the data:{" "}
-          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
-            todayoung2022@gmail.com
+          <a href="mailto:wheresunnyapp@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            wheresunnyapp@gmail.com
           </a>
           .
         </P>

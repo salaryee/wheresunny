@@ -190,8 +190,8 @@ export default function DataKo() {
       <DocSection id="corrections" title="9. 정정 요청">
         <P>
           아는 도시의 숫자가 이상하면 도시와 주를 적어 보내주세요. 관측소 평년값과 대조해 확인할게요:{" "}
-          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
-            todayoung2022@gmail.com
+          <a href="mailto:wheresunnyapp@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            wheresunnyapp@gmail.com
           </a>
           . WhereSunny는 WMO·NOAA·NASA와 무관한 독립 프로젝트예요.
         </P>

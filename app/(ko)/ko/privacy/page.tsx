@@ -127,8 +127,8 @@ export default function PrivacyKo() {
       <DocSection id="contact" title="9. 문의">
         <P>
           개인정보나 데이터에 관한 문의는{" "}
-          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
-            todayoung2022@gmail.com
+          <a href="mailto:wheresunnyapp@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            wheresunnyapp@gmail.com
           </a>
           으로 보내주세요.
         </P>

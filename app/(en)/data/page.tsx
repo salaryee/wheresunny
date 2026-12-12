@@ -195,8 +195,8 @@ export default function DataPage() {
         <P>
           If a figure looks wrong for a city you know, tell us with the city and the week and we will check it against the
           station normals:{" "}
-          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
-            todayoung2022@gmail.com
+          <a href="mailto:wheresunnyapp@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            wheresunnyapp@gmail.com
           </a>
           . WhereSunny is an independent project, not affiliated with WMO, NOAA or NASA.
         </P>

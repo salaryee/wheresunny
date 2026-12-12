@@ -121,8 +121,8 @@ export default function About() {
       <DocSection id="contact" title="Contact">
         <P>
           Questions about the service, a data correction, or partnership:{" "}
-          <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
-            todayoung2022@gmail.com
+          <a href="mailto:wheresunnyapp@gmail.com" className="font-semibold text-sky underline underline-offset-2">
+            wheresunnyapp@gmail.com
           </a>
           . We usually reply within 2–3 days.
         </P>
