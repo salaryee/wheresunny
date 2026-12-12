@@ -42,7 +42,7 @@ export function SiteFooter({
         <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline underline-offset-2">
           {s.about}
         </a>
-        <a href={`${base ? `${base}/about` : "/about"}#data`} className="text-[#475569] no-underline underline-offset-2">
+        <a href={base ? `${base}/data` : "/data"} className="text-[#475569] no-underline underline-offset-2">
           {s.data}
         </a>
         <a href={base ? `${base}/privacy` : "/privacy"} className="text-[#475569] no-underline underline-offset-2">

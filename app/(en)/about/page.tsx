@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/lib/data";
-import { SiteHeader } from "@/components/SiteHeader";
+import { CITY_COUNT } from "@/lib/data";
+import { DocCard, DocPage, DocSection, InLink, OutLink, P, UL } from "@/components/DocPage";
 import credits from "@/data/og-credits.json";
 
 type Photo = { slug: string; en: string; ko: string; artist: string; license: string; licenseUrl: string; source: string };
@@ -21,130 +21,86 @@ function photoGroups(lang: "en" | "ko") {
 export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
-    `How WhereSunny builds 52 weeks of rainy-day data for ${CITY_COUNT} destinations from WMO 1991–2020 climate normals and 10 years of NASA POWER daily data, where the photographs come from, and what we do not collect.`,
+    `Why WhereSunny splits the year into 52 weeks instead of monthly averages, what the ${CITY_COUNT}-destination guide can and cannot tell you, where the photographs come from, and how to reach us.`,
   alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
 };
 
 export default function About() {
   const groups = photoGroups("en");
   return (
-    <div className="page-bg min-h-screen">
-      <div className="mx-auto w-full max-w-screen px-5 pb-14">
-        <SiteHeader lang="en" />
+    <DocPage
+      lang="en"
+      title="Not the monthly average — the week the rain stops"
+      lede="Weather sites tell you “October averages 21°C”. But the first week of October and the fourth week can be completely different trips. WhereSunny splits the year into 52 weeks so you can pick the exact week the rain stops — before peak season crowds arrive."
+    >
+      <DocSection id="why" title="Why it exists">
+        <P>
+          Almost every travel-weather page answers the wrong question. “What is Bali like in January?” is a monthly average,
+          and a monthly average hides the thing that decides a trip: whether the seven days you booked are the wet ones.
+          Monsoon coasts swing from five rainy days a week to none inside the same month, and the dry window moves by a few
+          weeks from year to year.
+        </P>
+        <P>
+          So the site is built the other way around. Every destination is drawn as 52 real calendar weeks, each one a
+          10-year normal, and the screen asks the two questions a traveller actually has: <b>when should I go</b> (a city,
+          its driest weeks) and <b>where should I go in the month I have</b> (the reverse board). It is free, has no
+          accounts, and is an independent project — not affiliated with WMO, NOAA or NASA.
+        </P>
+      </DocSection>
 
-        <h1 className="mt-4 text-[28px] font-[770] leading-[1.15] tracking-[-0.038em]">Not the monthly average — the week the rain stops</h1>
-        <p className="mt-3 text-[13.5px] leading-[1.6] text-ink2">
-          Weather sites tell you “October averages 21°C”. But the first week of October and the fourth week of October
-          can be completely different trips. WhereSunny splits the year into 52 weeks so you can pick the exact week the
-          rain stops — before peak season crowds arrive.
-        </p>
+      <DocSection id="features" title="What you can do">
+        <DocCard>
+          <UL>
+            <li>
+              <b>Search any of the {CITY_COUNT} destinations</b> and land on its clearest week in the month you have.
+            </li>
+            <li>
+              <b>See the whole year at once</b> — a 52-week grid, the clearest two weeks, the wet season to avoid, and a
+              quieter shoulder week just before the crowds.
+            </li>
+            <li>
+              <b>Start from a month instead of a place</b> — the monthly board ranks the destinations that are clear *that
+              month*, not the deserts that are dry all year.
+            </li>
+            <li>
+              <b>Compare two cities week for week</b> — rainy days, temperature and comfort side by side, on the same seven
+              days.
+            </li>
+            <li>
+              <b>Know the season</b> — each country’s arrival index says whether your week is peak, average or quiet.
+            </li>
+          </UL>
+        </DocCard>
+      </DocSection>
 
-        <h2 id="data" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
-          Data &amp; method
-        </h2>
-        <ul className="mt-2 space-y-2 pl-4 text-[13px] leading-[1.6] text-ink2">
-          <li>
-            <b>Rainy-day levels — WMO 1991–2020 climate normals:</b> each city’s monthly “days with ≥1 mm of
-            precipitation”, as submitted by national weather services to WMO and distributed by NOAA NCEI. They match
-            the published national figures (Tokyo 102.5 days, Seoul 79.7). {STATION_CITIES} of the {CITY_COUNT} destinations
-            take the normal from a station within 150 km; the other {REGIONAL_CITIES} (station too far, or a broken
-            station row) take the region × month correction measured at neighbouring normals stations, applied to NASA.
-          </li>
-          <li>
-            <b>How much falls — the same station's WMO precipitation normal (PRCP):</b> the month's total precipitation
-            is divided by the month's days and summed over the week, then smoothed with the same 3-week kernel as the
-            rainy-day axis. Both axes come from the same station and period, so they cannot describe two different
-            climates; the {REGIONAL_CITIES} far-station cities take the same region × month correction on both axes (Mumbai keeps a
-            monsoon, not a desert station's 250 mm a year).
-          </li>
-          <li>
-            <b>Week-to-week shape, temperature and humidity — NASA POWER:</b> <code className="text-[12px]">T2M_MAX</code>,{" "}
-            <code className="text-[12px]">T2M_MIN</code>, <code className="text-[12px]">PRECTOTCORR</code>,{" "}
-            <code className="text-[12px]">RH2M</code> daily values for 10 complete years (2016–2025), {CITY_COUNT} destinations.
-            NASA over-counts rainy days by a median 39% (Manila ×2.4, Bangkok ×1.8), so only the monthly rainy-day
-            count is set by the normals; the wet days that remain are the city’s own wettest days, which keeps the
-            weekly rise and fall and the day-of-week pattern intact. NASA decides which week is clearer; the normals
-            decide how many rainy days a month really has.
-          </li>
-          <li>
-            <b>Cities we leave out — {EXCLUDED_CITIES.length}:</b> where the nearest normals station sits hundreds of
-            kilometres away in a different climate (Cusco’s is in the Chilean desert; Galápagos takes an Andean
-            station), the region correction still paints a real wet season as clear. Checking the twelve monthly
-            rainfall values against the published climate tables, {EXCLUDED_CITIES.length} cities
-            ({EXCLUDED_CITIES.map((c) => c.en).join(", ")}) show their wettest months as “mostly clear”, so they are
-            held out of the list instead of being sold as sunny. Cities the correction gets right — Da Nang, Bali,
-            Mumbai — stay.
-          </li>
-          <li>
-            <b>Weeks:</b> week 1 = Jan 1–7, week 52 = Dec 24–31. Every weekly value is the average of ~70 days (10
-            years × 7 days).
-          </li>
-          <li>
-            <b>Rainy days:</b> the month’s share of days with at least 1 mm of rain, set to the WMO normal, multiplied
-            by 7 — “how many of your seven days are likely rained out”. On screen we say it plainly (“~1 of 7 days”),
-            never decimals.
-          </li>
-          <li>
-            <b>The four grades read two axes — how often it rains and how much falls:</b> ☀️ Ideal is 1.5 rainy days or
-            fewer <i>and</i> 25 mm or less in the week; 🌤️ Mostly clear is 2.5 days or fewer and 50 mm or less. 🌧️ Rainy is
-            rain almost daily (4.5+ days) <i>or</i> a few days that bring a lot (2+ days and days × mm ≥ 90); anything
-            else is ⛅ Mixed. A week whose high is 36°C+ or under 5°C is capped at 🌤️, so an extreme week is never sold
-            as the clearest sky.
-          </li>
+      <DocSection id="how" title="How the numbers are built">
+        <P>
+          Rainy-day levels come from the WMO 1991–2020 climate normals (days with ≥ 1 mm, submitted by national weather
+          services and distributed by NOAA NCEI); week-to-week shape, temperature and humidity are weekly averages of NASA
+          POWER daily data from 2016–2025. The two rain axes — how often it rains and how much falls — decide the four
+          grades, and a 0–100 trip comfort score ranks the weeks. The full method, the thresholds, the comfort formula and
+          the update schedule are on the <InLink href="/data">data page</InLink>.
+        </P>
+      </DocSection>
 
-          <li>
-            <b>3-week smoothing:</b> each week’s rain, temperature and humidity are blended with the weeks either side
-            (0.25 · previous + 0.50 · week + 0.25 · next, wrapping at New Year). Over 2016–2025 it tracked the following
-            years better than the unsmoothed 10-year mean in 225 of the 246 cities tested.
-          </li>
-          <li>
-            <b>The clearest 2 weeks:</b> the two-week window whose weaker week has the highest grade — when two
-            windows tie, the drier and more comfortable pair wins — so the answer on top never contradicts the colours
-            in the grid.
-          </li>
-          <li>
-            <b>Peak and off season:</b> each country’s 12 monthly arrival indexes (TourismAPI, 100 = an average month).
-            110 and up is peak season, 90 and below is quiet. It counts international arrivals, not airfares, so prices
-            can move differently; countries the index does not cover show no season.
-          </li>
-          <li>
-            <b>“Where everyone goes”:</b> the home shortlist shows up to 10 numbered rows per tab from a pool of 240
-            representative leisure destinations chosen ahead
-            of time, not a ranking of every city. Order is how widely known the place is, plus or minus 0.15 for that
-            month’s arrival index — so Paris in its quiet month can sit below a similar city at its peak, but an
-            unknown name never climbs above a famous one. Countries without arrivals data show “popular pick” and no
-            season claim.
-          </li>
-          <li>
-            <b>Shoulder season:</b> the first and last three weeks of the year’s dry window (weeks with ≤2 rainy days)
-            — still clear, but before the crowds and prices of peak season. We use it to suggest a quieter alternative
-            week.
-          </li>
-          <li>
-            <b>Limits:</b> NASA POWER is a 0.5° × 0.625° grid (~55 × 69 km), so neighbouring resorts can share a cell,
-            and a normals station usually sits a few kilometres from the city. Coastal versus inland microclimates are
-            not resolved. Islands (Bali, Lombok, Phu Quoc) sometimes rely on a station across the water, so their error
-            runs larger than mainland cities in the same climate.
-          </li>
-        </ul>
+      <DocSection id="limits" title="What it can and cannot promise">
+        <P>
+          WhereSunny is a <b>historical probability guide, not a forecast</b>. A week that reads ☀️ 아주 맑음 still carries a
+          small chance of rain; the site tells you which week of the year is least likely to be rained out, not that your
+          holiday will be dry. NASA’s grid is coarse (~55 × 69 km) and a normals station sits a few kilometres from the city,
+          so coastal and inland microclimates are not resolved. Prices are not part of the model: the season index counts
+          arrivals, so airfares can move differently.
+        </P>
+      </DocSection>
 
-        <h2 id="photos" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
-          Photos
-        </h2>
-        <p className="mt-2 text-[13px] leading-[1.6] text-ink2">
-          Every travel card and share image uses a photograph from{" "}
-          <a
-            href="https://commons.wikimedia.org/"
-            className="text-sky underline underline-offset-2"
-            rel="noopener"
-          >
-            Wikimedia Commons
-          </a>
-          , cropped to 1200×630 and resized — nothing added, nothing painted over. CC BY and CC BY-SA photos need their
-          author named, so they are listed below with the licence and a link to the original file. CC0 and public-domain
-          photos need no credit and are left out of the list.
-        </p>
-        <ul className="mt-3 columns-1 gap-x-8 text-[11.5px] leading-[1.55] text-[#475569] sm:columns-2">
+      <DocSection id="photos" title="Photos">
+        <P>
+          Every travel card and share image uses a photograph from <OutLink href="https://commons.wikimedia.org/">Wikimedia Commons</OutLink>,
+          cropped to 1200×630 and resized — nothing added, nothing painted over. CC BY and CC BY-SA photos need their author
+          named, so they are listed below with the licence and a link to the original file. CC0 and public-domain photos need
+          no credit and are left out of the list.
+        </P>
+        <ul className="columns-1 gap-x-8 text-[11.5px] font-medium leading-[1.55] text-[#475569] sm:columns-2">
           {groups.map((g) => (
             <li key={`${g.artist}-${g.license}`} className="mb-1 break-inside-avoid">
               <span className="font-semibold text-ink2">{g.artist}</span>
@@ -152,64 +108,34 @@ export default function About() {
               {g.items.map((it, i) => (
                 <span key={it.source}>
                   {i > 0 ? ", " : ""}
-                  <a href={it.source} className="text-sky underline underline-offset-2" rel="noopener">
-                    {it.name}
-                  </a>
+                  <OutLink href={it.source}>{it.name}</OutLink>
                 </span>
               ))}
               {" · "}
-              {g.licenseUrl ? (
-                <a href={g.licenseUrl} className="text-sky underline underline-offset-2" rel="noopener">
-                  {g.license}
-                </a>
-              ) : (
-                g.license
-              )}
+              {g.licenseUrl ? <OutLink href={g.licenseUrl}>{g.license}</OutLink> : g.license}
             </li>
           ))}
         </ul>
+      </DocSection>
 
-        <h2 id="privacy" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
-          Privacy
-        </h2>
-        <p className="mt-2 text-[13px] leading-[1.6] text-ink2">
-          No accounts, no sign-up, no cookies, no analytics profiles. The only things stored are °C/°F and your departure
-          city, kept in your own browser’s local storage. Ads, where shown, are clearly labelled.
-        </p>
-
-        <h2 id="contact" className="mt-8 text-[18px] font-[730] tracking-[-0.025em]">
-          Contact
-        </h2>
-        <p className="mt-2 text-[13px] leading-[1.65] text-ink2">
+      <DocSection id="contact" title="Contact">
+        <P>
           Questions about the service, a data correction, or partnership:{" "}
           <a href="mailto:todayoung2022@gmail.com" className="font-semibold text-sky underline underline-offset-2">
             todayoung2022@gmail.com
           </a>
           . We usually reply within 2–3 days.
-        </p>
-
-        <p className="mt-8 text-[12.5px] font-semibold leading-[1.7] text-[#475569]">
-          Data: WMO Climate Normals 1991–2020 (submitted by national weather services, distributed by{" "}
-          <a
-            href="https://www.ncei.noaa.gov/products/wmo-climate-normals"
-            className="text-sky underline underline-offset-2"
-            rel="noopener"
-          >
-            NOAA NCEI
-          </a>
-          ) + NASA POWER (public domain) + Nager.Date public holidays. Attribution follows the WMO Unified Data
-          Policy (2021). WhereSunny is an independent project — not affiliated with WMO, NOAA or NASA.
-        </p>
-
-        <div className="mt-4 flex gap-4 text-[12.5px] font-semibold">
-          <a href="/privacy" className="text-sky">
-            Privacy Policy
-          </a>
-          <a href="/ko/about" className="text-sky">
-            한국어로 보기 →
-          </a>
+        </P>
+        <P className="text-[12.5px] font-semibold leading-[1.7] text-[#475569]">
+          Data: WMO Climate Normals 1991–2020 (via <OutLink href="https://www.ncei.noaa.gov/products/wmo-climate-normals">NOAA NCEI</OutLink>) +
+          NASA POWER (public domain) + Nager.Date public holidays. Attribution follows the WMO Unified Data Policy (2021).
+        </P>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] font-semibold">
+          <InLink href="/data">Data &amp; sources</InLink>
+          <InLink href="/privacy">Privacy policy</InLink>
+          <InLink href="/ko/about">한국어로 보기 →</InLink>
         </div>
-      </div>
-    </div>
+      </DocSection>
+    </DocPage>
   );
 }
