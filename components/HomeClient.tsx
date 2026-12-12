@@ -82,6 +82,7 @@ const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
  * server, so a tap never waits on a request.
  */
 const REVERSE_FIRST = 6;
+const REVERSE_SECOND = 12;
 
 export function HomeClient({
   lang,
@@ -121,6 +122,7 @@ export function HomeClient({
   const revTotal = rev?.rows.length ?? 0;
   const revRows = rev ? rev.rows.slice(0, revShown) : [];
   const revMore = revShown < revTotal;
+  const revNext = revShown < REVERSE_SECOND ? REVERSE_SECOND : revTotal;
 
   /** a new month always starts folded to six, whatever the last one was reading */
   const pickRevMonth = (m: number) => {
@@ -374,8 +376,8 @@ export function HomeClient({
               {revTotal > REVERSE_FIRST ? (
                 <button
                   type="button"
-                  onClick={() => setRevShown(revMore ? Math.min(revTotal, revShown + REVERSE_FIRST) : REVERSE_FIRST)}
-                  aria-expanded={revMore}
+                  onClick={() => setRevShown(revMore ? Math.min(revTotal, revNext) : REVERSE_FIRST)}
+                  aria-expanded={revShown > REVERSE_FIRST}
                   className="mt-[10px] flex h-[44px] w-full items-center justify-center rounded-[14px] border border-[#E5E8EB] bg-white text-[13px] font-bold tracking-[-0.02em] text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
                 >
                   {revMore ? copy.reverseMore(revShown, revTotal) : copy.reverseLess}
