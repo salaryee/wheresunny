@@ -65,14 +65,32 @@ export function ensureViewsSchema(): Promise<void> {
 
 /** one view of one city, counted against today */
 export async function addCityView(slug: string): Promise<void> {
+  await addCityViews(new Map([[slug, 1]]));
+}
+
+/**
+ * A whole visit's looks in one statement: slug → how many times it was opened.
+ * One upsert per request keeps a traffic spike to one round trip per reader
+ * instead of one per screen. The rows are written as plain placeholders (the same
+ * construct this table was born with) so no array encoding sits between the visit
+ * and the count.
+ */
+export async function addCityViews(counts: Map<string, number>): Promise<void> {
   const pool = getPool();
   if (!pool) throw new Error("DB_NOT_CONFIGURED");
+  if (counts.size === 0) return;
   await ensureViewsSchema();
+  const rows = [...counts.entries()];
+  const values: unknown[] = [];
+  const tuples = rows.map(([slug, views], i) => {
+    values.push(slug, views);
+    return `($${i * 2 + 1}, CURRENT_DATE, $${i * 2 + 2})`;
+  });
   await pool.query(
     `INSERT INTO wheresunny_city_views (slug, view_date, views)
-     VALUES ($1, CURRENT_DATE, 1)
-     ON CONFLICT (slug, view_date) DO UPDATE SET views = wheresunny_city_views.views + 1`,
-    [slug]
+     VALUES ${tuples.join(", ")}
+     ON CONFLICT (slug, view_date) DO UPDATE SET views = wheresunny_city_views.views + EXCLUDED.views`,
+    values
   );
 }
 

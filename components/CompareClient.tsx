@@ -15,6 +15,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
+import { canNativeShare, shareLink } from "./share";
 import type { City, Lang, WeekCell } from "@/lib/types";
 
 function RainDots({ cell }: { cell: WeekCell }) {
@@ -72,6 +73,9 @@ export function CompareClient({
   const ka = a.weeks[week - 1];
   const kb = b.weeks[week - 1];
   const [copied, setCopied] = useState(false);
+  /** the share sheet is only offered after mount, so the server HTML and the
+   *  first client render cannot disagree about the button's label */
+  const [sharing, setSharing] = useState(false);
   const nameA = lang === "ko" ? a.ko : a.en;
   const nameB = lang === "ko" ? b.ko : b.en;
   const label = weekLabel(week, lang, year);
@@ -96,6 +100,10 @@ export function CompareClient({
   const bestB = b.best[0];
 
   useEffect(() => {
+    setSharing(canNativeShare());
+  }, []);
+
+  useEffect(() => {
     document.title = `${nameA} ${s.compare.vs} ${nameB} · ${label} · WhereSunny`;
   }, [nameA, nameB, label, s.compare.vs]);
 
@@ -103,7 +111,6 @@ export function CompareClient({
   const shareText = () => {
     const gradeA = gradeOf(ka.rain, ka.mm, ka.tmax);
     const gradeB = gradeOf(kb.rain, kb.mm, kb.tmax);
-    const url = `https://wheresunny.app/${lang === "ko" ? "ko/" : ""}compare/${a.slug}-vs-${b.slug}/w${week}`;
     const head = split
       ? s.compare.splitRain(label, split.days === a ? nameA : nameB, split.mm === a ? nameA : nameB)
       : winner
@@ -114,24 +121,26 @@ export function CompareClient({
         head,
         `${nameA} 주당 비 ${rainMmShort(ka.rain, ka.mm, lang)} · ${gradeA.emoji} ${gradeA.ko}`,
         `${nameB} 주당 비 ${rainMmShort(kb.rain, kb.mm, lang)} · ${gradeB.emoji} ${gradeB.ko}`,
-        url,
       ].join("\n");
     }
     return [
       head,
       `${nameA} — ${rainMmShort(ka.rain, ka.mm, lang)} a week · ${gradeA.en}`,
       `${nameB} — ${rainMmShort(kb.rain, kb.mm, lang)} a week · ${gradeB.en}`,
-      url,
     ].join("\n");
   };
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(shareText());
+  /** one tap: the share sheet on a phone, the clipboard (with the link) elsewhere */
+  const onShare = async () => {
+    const url = `https://wheresunny.app/${lang === "ko" ? "ko/" : ""}compare/${a.slug}-vs-${b.slug}/w${week}`;
+    const outcome = await shareLink({
+      title: `${nameA} ${s.compare.vs} ${nameB} · ${label} · WhereSunny`,
+      text: shareText(),
+      url,
+    });
+    if (outcome === "copied") {
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
-    } catch {
-      /* clipboard blocked */
     }
   };
 
@@ -311,14 +320,20 @@ export function CompareClient({
           <p className="mb-0 mt-1 text-[13px] font-medium text-muted">{s.compare.shareSub}</p>
           <button
             type="button"
-            onClick={copy}
+            onClick={onShare}
             className="mt-3 flex h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#0B6FE8] text-[14.5px] font-[700] text-white shadow-[0_8px_20px_-10px_rgba(11,111,232,.8)]"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
-              <path d="M15.5 8.5v-2a2.5 2.5 0 00-2.5-2.5H6.5A2.5 2.5 0 004 6.5V13a2.5 2.5 0 002.5 2.5h2" />
-            </svg>
-            {copied ? s.compare.copied : s.compare.copy}
+            {sharing ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
+                <path d="M15.5 8.5v-2a2.5 2.5 0 00-2.5-2.5H6.5A2.5 2.5 0 004 6.5V13a2.5 2.5 0 002.5 2.5h2" />
+              </svg>
+            )}
+            {copied ? s.compare.copied : sharing ? s.compare.send : s.compare.copy}
           </button>
           <p className="mb-0 mt-2 text-center text-[12px] font-medium text-muted">{s.compare.copyNote}</p>
         </section>

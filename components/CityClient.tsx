@@ -41,6 +41,8 @@ import { SiteFooter } from "./SiteFooter";
 import { CitySummary } from "./CitySummary";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
+import { shareLink } from "./share";
+import { t } from "@/lib/i18n";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
 
 type OriginState = { meta: CityMetaLite; series: Series };
@@ -73,6 +75,8 @@ export function CityClient({
   hasFrom: boolean;
 }) {
   const s = v3(lang);
+  const ui = t(lang);
+  const { unit } = useUnit();
   const router = useRouter();
   const base = lang === "ko" ? "/ko" : "";
 
@@ -80,7 +84,8 @@ export function CityClient({
   const [picker, setPicker] = useState(false);
   const [originSheet, setOriginSheet] = useState(false);
   const [originState, setOriginState] = useState<OriginState>({ meta: origin, series: originSeries });
-  const [copied, setCopied] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<number | null>(null);
   /** the departure this screen settled on itself — a later server render must not undo it */
   const localOrigin = useRef(false);
   const geo = useGeo();
@@ -142,14 +147,46 @@ export function CityClient({
     };
   }, [geo, hasFrom, originState.meta.slug]);
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard blocked */
+  const flash = (message: string) => {
+    setToast(message);
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2200);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
+  /**
+   * What a friend receives: the place, the week and the three numbers that decide
+   * the trip — never a bare URL. The share sheet takes it on a phone; a desktop
+   * browser copies the same line and link.
+   */
+  const shareCopy = () => {
+    const w = view === "week" ? week : city.best[0][0];
+    const k = city.weeks[w - 1];
+    const band = gradeOf(k.rain, k.mm, k.tmax);
+    const weather = `${band.emoji} ${lang === "ko" ? band.ko : band.en}`;
+    const rain = perWeekRain(k.rain, lang, k.mm);
+    const when = weekName(w, lang, weekYear(w));
+    const temps =
+      lang === "ko"
+        ? `낮 ${tempValue(k.tmax, unit)}° / 밤 ${tempValue(k.tmin, unit)}°`
+        : `High ${tempValue(k.tmax, unit)}° / Low ${tempValue(k.tmin, unit)}°`;
+    if (view === "week") {
+      return { title: `${cityName} ${when} · WhereSunny`, text: [weather, rain, temps].join(" · ") };
     }
+    const [a, b] = city.best[0];
+    const best = lang === "ko" ? `가장 맑은 2주 ${spanShort(a, b, lang, weekYear(a))}` : `Clearest 2 weeks: ${spanShort(a, b, lang, weekYear(a))}`;
+    return { title: `${cityName} · WhereSunny`, text: [best, rain, weather].join(" · ") };
+  };
+
+  const onShare = async () => {
+    const outcome = await shareLink({ ...shareCopy(), url: window.location.href });
+    if (outcome === "copied") flash(ui.share.copied);
+    else if (outcome === "failed") flash(ui.share.failed);
   };
 
   /** week changes stay on this screen: no reload, the whole page redraws for the new week */
@@ -188,9 +225,13 @@ export function CityClient({
       <div className="mx-auto w-full max-w-screen px-5 pb-[30px]">
         <SiteHeader lang={lang} />
 
-        {copied ? (
-          <div className="fixed left-1/2 top-16 z-40 -translate-x-1/2 rounded-full bg-[#0F1728] px-3 py-1.5 text-[12px] font-semibold text-white shadow-lg">
-            {lang === "ko" ? "링크를 복사했어요" : "Link copied"}
+        {toast ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#0F1728] px-4 py-2 text-[12.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(15,23,40,.6)]"
+          >
+            {toast}
           </div>
         ) : null}
 
@@ -221,8 +262,8 @@ export function CityClient({
           </div>
           <button
             type="button"
-            onClick={copy}
-            aria-label={lang === "ko" ? "공유" : "Share"}
+            onClick={onShare}
+            aria-label={ui.share.action}
             className="mt-[4px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">

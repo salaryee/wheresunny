@@ -84,8 +84,39 @@ most one `SUM … GROUP BY` per five minutes per region and the transfer stays i
 Only cities with at least one view appear — the ten most-opened — each with its number; when nothing has been
 opened yet the ticker is left out entirely rather than filled with a figure it cannot stand behind.
 
-- `POST /api/track` `{ slug }` — validated against the dataset, crawlers ignored, table created on first use.
+- `POST /api/track` `{ slugs: ["bangkok", "jeju"] }` — validated against the dataset, crawlers ignored, table created on
+  first use. One request carries a whole visit (the client collects looks for three seconds and hands the rest over with
+  `sendBeacon` on page hide); counts are per look, never deduplicated. A single `{ slug }` is still accepted.
 - `GET /api/trending` — the ticker's data as JSON, cached `s-maxage=300, stale-while-revalidate=600`.
+
+## Caching
+
+Nothing a page prints depends on who is asking: the departure city, °C/°F and the holiday file all arrive
+client-side (`/api/geo`, `localStorage`) after the HTML is already up. So every page and every data file is public
+and cacheable at the edge (`next.config.mjs` → `headers`), and a traffic spike costs one origin render per URL per
+window instead of one per reader. `?w=` and `?from=` stay part of the cache key, so a shared week link keeps its own
+entry; a deployment purges the edge anyway, which is what `stale-while-revalidate` leans on.
+
+| Route | `s-maxage` | `stale-while-revalidate` | why |
+|---|---|---|---|
+| `/` · `/ko` | 300 | 3600 | the board is this month's, the ticker is five minutes old at most |
+| `/city/[slug]` (both languages) | 86400 | 604800 | 52 weeks of normals, rebuilt only with the dataset |
+| `/compare/[pair]/[week]` | 604800 | 2592000 | one head-to-head never changes |
+| `/destinations` | 3600 | 86400 | re-orders by month |
+| `/data/*.json` | 86400 | 604800 | the week slices the finder fetches |
+| `/api/series/[slug]` | 604800 | 2592000 | a departure city's 52-week series |
+| `/api/trending` | 300 | 600 | the Neon read behind it is cached for five minutes |
+| `/api/og` | 86400 | 604800 | addressed by city, week, lang and `OG_V` |
+| `/api/geo` · `/api/track` | — | — | per reader: `private, no-store` / `no-store` |
+
+`/api/og` sets its own header, in lower case, because `ImageResponse` already ships a `cache-control` — a second one
+from `next.config.mjs` would travel beside it as a conflicting value. `/api/track` logs a failed write
+(`console.error`) instead of failing the reader: a counter that breaks silently is how a view count stops without
+anyone noticing.
+
+`python3 scripts/verify_share.py [base_url]` reads the header of every row above, drives the share buttons at
+390 px, and checks that a two-city visit leaves one POST — run it against `next start` before pushing and against
+`https://wheresunny.app` after.
 
 ## Data pipeline
 
@@ -143,7 +174,7 @@ NOAA NCEI.
 | `/` · `/ko` | Destination-first home: departure city and search on top, then the next month's popular board (인기 · 아시아 · 유럽 · 미주 · 오세아니아) whose rows open the clearest week of that month |
 | `/city/[slug]` · `/ko/city/[slug]` | Origin → destination temperature jump and packing shift, week card (7-day dots, humidity, rain verdict, alternative-week nudge), 52-week heatmap, best 3 two-week windows, packing chips, compare CTA |
 | `/city/[slug]?mode=best` | Best-time mode: the clearest two-week window, peak / shoulder / wet guide cards, marked 52-week heatmap |
-| `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: sky grade, rainy-day dots, high/low, humidity, season, copy-link |
+| `/compare/[pair]/[week]` · `/ko/compare/[pair]/[week]` | Same-week head-to-head: sky grade, rainy-day dots, high/low, humidity, season, one-tap share (share sheet on a phone, the result and link on the clipboard elsewhere) |
 | `/destinations` · `/ko/destinations` | The 239-city explorer: city/country search, region filter, travel-month ranking |
 | `/api/geo` | Vercel IP country/city → departure city slug + °F/°C default (never stored) |
 | `/about` · `/ko/about` | Method, data source and privacy |
@@ -170,6 +201,8 @@ python3 scripts/capture.py  http://127.0.0.1:3100     # screenshots → download
 python3 scripts/interact.py http://127.0.0.1:3100     # 14 behaviour checks (week switch, filters, °F, compare flow)
 python3 scripts/verify_ui.py http://127.0.0.1:3100 downloads/wheresunny-v5-live
                               # overflow / <12 px text / 4.5:1 contrast / grid geometry at 390 and 360
+python3 scripts/verify_share.py http://127.0.0.1:3100
+                              # cache headers, share sheet + clipboard fallback, one POST per visit
 ```
 
 ## Deploy

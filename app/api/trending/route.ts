@@ -38,7 +38,8 @@ export async function GET() {
 
   return NextResponse.json(body, {
     headers: {
-      "Cache-Control": `public, s-maxage=${TRENDING_REVALIDATE}, stale-while-revalidate=${TRENDING_REVALIDATE * 2}`,
+      // same value as next.config.mjs; the CDN, not the browser, is what holds it
+      "Cache-Control": `public, max-age=60, s-maxage=${TRENDING_REVALIDATE}, stale-while-revalidate=${TRENDING_REVALIDATE * 2}`,
     },
   });
 }

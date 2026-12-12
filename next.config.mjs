@@ -10,6 +10,57 @@ const nextConfig = {
       "/api/og": ["./public/og-photos/**/*", "./assets/fonts/**/*"],
     },
   },
+  /*
+   * What the CDN is allowed to keep, and for how long.
+   *
+   * Every page this site draws is the same HTML for every reader: the departure
+   * city, °C/°F and the holiday file arrive client-side (from /api/geo and
+   * localStorage) after the HTML is already on screen, so nothing in a page is
+   * built from a cookie, an IP header or who is asking. That makes the whole page
+   * safe to hold at the edge, and a traffic spike then costs one origin render per
+   * URL per window instead of one per reader — no ISR write per view, and Neon is
+   * only asked for the ticker (one query per five minutes).
+   *
+   * `?w=` and `?from=` are part of the cache key, so a shared week link keeps its
+   * own entry. Regional weather for 52 weeks does not change between deploys; a
+   * deploy purges the edge anyway, which is what `stale-while-revalidate` leans on:
+   * one reader waits, everybody else gets the page immediately.
+   */
+  async headers() {
+    const cache = (maxAge, sMaxAge, swr) => [
+      { key: "Cache-Control", value: `public, max-age=${maxAge}, s-maxage=${sMaxAge}, stale-while-revalidate=${swr}` },
+    ];
+    const private_ = (value) => [{ key: "Cache-Control", value }];
+    return [
+      // the home board is this month's; the ticker behind it is at most five minutes old
+      { source: "/", headers: cache(60, 300, 3600) },
+      { source: "/ko", headers: cache(60, 300, 3600) },
+      // city screens: 52 weeks of normals, rebuilt only when the dataset is rebuilt
+      { source: "/city/:slug", headers: cache(300, 86400, 604800) },
+      { source: "/ko/city/:slug", headers: cache(300, 86400, 604800) },
+      // a head-to-head of two cities in one week never changes
+      { source: "/compare/:pair/:week", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/compare/:pair/:week", headers: cache(3600, 604800, 2592000) },
+      // the explorer re-orders by month (and by "this month" on the home board)
+      { source: "/destinations", headers: cache(60, 3600, 86400) },
+      { source: "/ko/destinations", headers: cache(60, 3600, 86400) },
+      { source: "/about", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/about", headers: cache(3600, 604800, 2592000) },
+      { source: "/privacy", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/privacy", headers: cache(3600, 604800, 2592000) },
+      // the week slices the finder fetches: one file per week, ~25 KB, never per reader
+      { source: "/data/:path*", headers: cache(300, 86400, 604800) },
+      // a departure city's 52-week series, read when the reader changes their origin
+      { source: "/api/series/:slug", headers: cache(300, 604800, 2592000) },
+      // the ticker's JSON: the Neon read behind it is cached for five minutes
+      { source: "/api/trending", headers: cache(60, 300, 600) },
+      // (/api/og sets its own — ImageResponse already ships a cache-control, and a
+      //  second one from here would travel beside it as a conflicting value)
+      // …and these two belong to the reader in front of us, so never held anywhere
+      { source: "/api/geo", headers: private_("private, no-store, max-age=0") },
+      { source: "/api/track", headers: private_("no-store") },
+    ];
+  },
   async redirects() {
     return [
       // "/en" is not a language of this site (English lives at the root), but people

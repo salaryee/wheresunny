@@ -309,7 +309,11 @@ export async function GET(req: Request) {
         { name: "NotoKR", data: reg900, weight: 900, style: "normal" },
       ],
       headers: {
-        "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+        // lower-case, so it replaces the `public, immutable, max-age=31536000` that
+        // ImageResponse carries by default instead of being sent beside it: the card is
+        // addressed by city, week, lang and a version (lib/metadata.ts OG_V), so a day
+        // at the edge costs nothing and no reader ever waits for a render
+        "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
       },
     }
   );
