@@ -58,16 +58,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* A country flag is an emoji, not text: take it from the platform's emoji face. Inter and
-   Pretendard have no flag glyphs, and a font that only has the two Regional Indicator
-   letters draws them as boxed letters instead of a flag. */
-.flag {
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", "EmojiOne Color",
-    "Android Emoji", sans-serif;
-  font-variant-emoji: emoji;
-  line-height: 1;
-}
-
 /* ambient page wash: a soft sky and a soft sun above the list */
 .page-bg {
   background:
@@ -84,6 +74,22 @@ body {
 }
 
 @layer components {
+  /* A country flag is a 3:2 SVG file, not an emoji: Windows and Linux have no flag glyph
+     and print the two-letter code instead (see components/CountryFlag.tsx). Sized from the
+     surrounding font so one class serves a 12 px ticker row and a 16.5 px card title; the
+     hairline ring keeps a flag whose field is white (JP, ID, KR) from dissolving into a
+     white card, and the grey is only what shows in the frame before the file arrives. */
+  .cf {
+    display: inline-block;
+    width: 1.23em;
+    height: 0.82em;
+    border-radius: 2px;
+    object-fit: cover;
+    vertical-align: -0.08em;
+    background-color: #e8ecf1;
+    box-shadow: 0 0 0 0.5px rgba(15, 23, 40, 0.14);
+  }
+
   .card {
     @apply rounded-card border border-line bg-card shadow-card;
   }
