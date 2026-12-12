@@ -1,9 +1,9 @@
 import type { City, Lang } from "./types";
 import { weekLabel, weekYear } from "./format";
 import { gradeOf } from "./comfort";
-import { dryWindowRain, rainMmShort, rainSentence, rainShort } from "./rain";
+import { dryWindowRain, rainDaysPerWeek, rainMmShort, rainSentence } from "./rain";
 import { timingOf } from "./timing";
-import { runLabel } from "./timing-words";
+import { runLabel, weekName } from "./timing-words";
 
 /**
  * The strings Google shows, built in one place so they can be tested in one place.
@@ -54,21 +54,31 @@ export function cityWeekSeo(city: City, week: number, lang: Lang): { title: stri
   const hi = Math.round(k.tmax);
   const lo = Math.round(k.tmin);
   const band = gradeOf(k.rain, k.mm, k.tmax);
+  const n = Math.round(k.rain);
+  // a rainy week still has to answer the reader who wants to move the trip: name the
+  // city's own driest run (`timingOf(city).dry`), the same one the page prints
+  const dry = timingOf(city).dry;
+  const drySpan = runLabel(dry.a, dry.b, lang);
   if (lang === "ko") {
     return {
-      title: `${city.ko} ${label} 날씨 — ${rainShort(k.rain, "ko")} 비`,
+      title: `${city.ko} ${weekName(week, lang)} 날씨 — ${rainDaysPerWeek(k.rain, "ko")}`,
       description: `${city.ko}(${city.countryKo}) ${label} 날씨: ${rainSentence(
         k.rain,
         "ko"
-      )}, ${hi}° / ${lo}°C, ${band.ko}. 건기·우기와 비 오는 날·기온을 WMO 평년값과 NASA 10년 주간 평균으로 정리했어요.`,
+      )}, ${hi}° / ${lo}°C, ${band.ko}. 건기·우기와 비 오는 날·기온을 WMO 평년값과 NASA 10년 주간 평균으로 정리했어요.${
+        band.tone === "wet" ? ` 비를 피하려면 가장 맑은 ${dry.len}주(${drySpan})로 날짜를 옮겨 보세요.` : ""
+      }`,
     };
   }
+  const rainyTitle = k.rain < 0.5 ? "<1 Rainy Day/Wk" : `${n} Rainy ${n === 1 ? "Day" : "Days"}/Wk`;
   return {
-    title: `${city.en} in ${label} — ${rainShort(k.rain, "en")} rain`,
+    title: `${city.en} ${weekName(week, "en")} Weather — ${rainyTitle}`,
     description: `${city.en} (${city.countryEn}) in ${label}: ${rainSentence(
       k.rain,
       "en"
-    )}, highs ${hi}°C and lows ${lo}°C — ${band.en}. Rainy season, dry season and the week-by-week outlook from WMO normals and 10 years of NASA data.`,
+    )}, highs ${hi}°C and lows ${lo}°C — ${band.en}. Rainy season, dry season and the week-by-week outlook from WMO normals and 10 years of NASA data.${
+      band.tone === "wet" ? ` To dodge the rain, the driest ${dry.len} weeks are ${drySpan}.` : ""
+    }`,
   };
 }
 

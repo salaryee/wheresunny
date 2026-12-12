@@ -15,8 +15,10 @@ export const DESC_KO = `월 평균이 아니라 주 단위 날씨. ${CITY_COUNT}
    for days, so a card that changed on the server still shows the picture those
    scrapers first saw. The query is the only cache key they honour: bump OG_V
    whenever the card itself changes. v=3 is the card that dropped the 100-point
-   weather-fit score for rainy days, millimetres and the grade. */
-export const OG_V = "3";
+   weather-fit score for rainy days, millimetres and the grade. v=4 is the one that
+   says `10월 3주 · 주당 비 3일 · 31°/24°C`, shrinks a long city name to one line and
+   gives a dry-but-cold week the winter pill. */
+export const OG_V = "4";
 export const ogImage = (query: string) => `/api/og?${query}&v=${OG_V}`;
 
 export const baseMetadata: Metadata = {

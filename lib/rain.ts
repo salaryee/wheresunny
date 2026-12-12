@@ -58,6 +58,18 @@ export function dryWindowRain(rain: number, lang: Lang): string {
   return `about ${n} rainy ${n === 1 ? "day" : "days"} a week`;
 }
 
+/**
+ * The per-week figure as the og card and the week title print it:
+ * "주당 비 3일" · "주당 비 1일 미만" · "3 rainy days/wk" · "<1 rainy day/wk".
+ * `rainDaysText` says the same thing with a verb ("주당 비 3일" is only the value), so
+ * the two stay separate: one is a label, one is a sentence.
+ */
+export function rainDaysPerWeek(rain: number, lang: Lang): string {
+  const n = Math.round(rain);
+  if (lang === "ko") return rain < 0.5 ? "주당 비 1일 미만" : `주당 비 ${n}일`;
+  return rain < 0.5 ? "<1 rainy day/wk" : `${n} rainy ${n === 1 ? "day" : "days"}/wk`;
+}
+
 /** the week, as a sentence: "7일 중 하루 정도 비가 와요" */
 export function rainSentence(rain: number, lang: Lang): string {
   const b = bucket(rain);

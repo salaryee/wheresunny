@@ -4,6 +4,8 @@ import path from "node:path";
 import { getCity, resolvePair, resolveWeek } from "@/lib/data";
 import { weekLabel, weekYear } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
+import { rainDaysPerWeek } from "@/lib/rain";
+import { weekName } from "@/lib/timing-words";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,6 +27,21 @@ const WHITE = "#FFFFFF";
 const SHADOW_TITLE = "0 2px 7px rgba(0,0,0,0.62), 0 6px 30px rgba(0,0,0,0.55)";
 const SHADOW_SUB = "0 2px 6px rgba(0,0,0,0.62), 0 4px 20px rgba(0,0,0,0.50)";
 const SHADOW_MARK = "0 2px 7px rgba(0,0,0,0.60), 0 3px 16px rgba(0,0,0,0.45)";
+
+/**
+ * The title is one line, so its size follows the name: a Hangul syllable is about one
+ * em wide and a Latin letter about 0.6, which puts "Patagonia · El Calafate" at 75 px
+ * inside the same 1010 px bed where "Bali" sits at 92 px.
+ */
+const CJK = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/;
+function emWidth(text: string): number {
+  let em = 0;
+  for (const ch of text) em += CJK.test(ch) ? 1 : ch === " " ? 0.3 : 0.62;
+  return em;
+}
+function titleFit(text: string): number {
+  return Math.max(54, Math.min(92, Math.floor(1010 / Math.max(1, emWidth(text)))));
+}
 
 async function font(file: string) {
   return readFile(path.join(process.cwd(), "assets", "fonts", file));
@@ -148,19 +165,18 @@ export async function GET(req: Request) {
     if (city) {
       const k = city.weeks[w - 1];
       const band = gradeOf(k.rain, k.mm, k.tmax);
-      const n = Math.round(k.rain);
       kind = "city";
       title = lang === "ko" ? city.ko : city.en;
-      badge = `${band.emoji} ${lang === "ko" ? band.ko : band.en}`;
-      const rain =
-        lang === "ko"
-          ? n === 0
-            ? "비 거의 없음"
-            : `비 오는 날 ${n}일`
-          : n === 0
-            ? "almost no rain"
-            : `~${n} ${n === 1 ? "day" : "days"} rain`;
-      line = `${weekLabel(w, lang, year)} · ${rain} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`;
+      // clear but cold is not the card's promise: a dry week at 6° wears the winter
+      // pill instead of the yellow sun (a wet cold week keeps its rain grade)
+      const chilly = k.tmax < 10 && (band.tone === "ideal" || band.tone === "clear");
+      badge = chilly
+        ? lang === "ko"
+          ? "❄️ 맑지만 추움"
+          : "❄️ Dry & Chilly"
+        : `${band.emoji} ${lang === "ko" ? band.ko : band.en}`;
+      // the same figure the week title carries: a week name, rainy days a week, the pair
+      line = `${weekName(w, lang)} · ${rainDaysPerWeek(k.rain, lang)} · ${Math.round(k.tmax)}°/${Math.round(k.tmin)}°C`;
       slug = city.slug;
     }
   }
@@ -168,7 +184,7 @@ export async function GET(req: Request) {
   const buf = await photo(slug, url.origin);
   const img = buf ? `data:image/jpeg;base64,${buf.toString("base64")}` : null;
 
-  const titleSize = kind === "home" ? (lang === "ko" ? 82 : 76) : 92;
+  const titleSize = kind === "home" ? (lang === "ko" ? 82 : 76) : titleFit(title);
   const pillText = kind === "home" ? "" : badge;
 
   return new ImageResponse(
@@ -265,6 +281,7 @@ export async function GET(req: Request) {
               lineHeight: 1.06,
               color: WHITE,
               textShadow: SHADOW_TITLE,
+              whiteSpace: kind === "home" ? "normal" : "nowrap",
             }}
           >
             {title}

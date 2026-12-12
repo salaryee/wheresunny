@@ -54,7 +54,9 @@ export async function copyToClipboard(value: string): Promise<boolean> {
 export async function shareLink(input: ShareInput): Promise<ShareOutcome> {
   if (canNativeShare()) {
     try {
-      await navigator.share({ title: input.title, text: input.text, url: input.url });
+      // text only: Android apps prepend `title` to `text`, so passing both shows the
+      // city and the answer twice in KakaoTalk and Messages
+      await navigator.share({ text: input.text, url: input.url });
       return "shared";
     } catch (err) {
       if ((err as DOMException | undefined)?.name === "AbortError") return "dismissed";
