@@ -47,6 +47,24 @@ async function font(file: string) {
   return readFile(path.join(process.cwd(), "assets", "fonts", file));
 }
 
+/* The three weights used to be read on every request. They do not change inside a
+   deployment, so a warm instance keeps them once: the reads are ~7 MB of TTF. */
+let fontCache: Promise<{ reg700: Buffer; reg900: Buffer }> | null = null;
+function fonts() {
+  if (!fontCache) {
+    // 400 is not used by this card (every line is 700 or 900), so it is not read:
+    // satori parses each font it is given, and the sheet was paying for a weight
+    // nobody renders (2026-12-14).
+    fontCache = Promise.all([font("NotoSansKR-700.ttf"), font("NotoSansKR-900.ttf")])
+      .then(([reg700, reg900]) => ({ reg700, reg900 }))
+      .catch((err) => {
+        fontCache = null;
+        throw err;
+      });
+  }
+  return fontCache;
+}
+
 /* public/ is copied into the deployment but not into the function bundle unless
    next.config.mjs asks for it (outputFileTracingIncludes). Read it from disk
    when it is there, and fall back to the site's own static URL otherwise — that
@@ -124,12 +142,7 @@ export async function GET(req: Request) {
   const pairParam = url.searchParams.get("pair");
   const cityParam = url.searchParams.get("city");
 
-  const [reg400, reg700, reg900] = await Promise.all([
-    font("NotoSansKR-400.ttf"),
-    font("NotoSansKR-700.ttf"),
-    font("NotoSansKR-900.ttf"),
-  ]);
-
+  const { reg700, reg900 } = await fonts();
   // one card, three shapes: home promise · one city's week · two cities head to head
   let kind: "home" | "city" | "compare" = "home";
   let title = lang === "ko" ? "비 때문에 여행 망치기 싫다면" : "Don't let rain ruin your trip";
@@ -321,19 +334,17 @@ export async function GET(req: Request) {
       width: 1200,
       height: 630,
       fonts: [
-        { name: "NotoKR", data: reg400, weight: 400, style: "normal" },
         { name: "NotoKR", data: reg700, weight: 700, style: "normal" },
         { name: "NotoKR", data: reg900, weight: 900, style: "normal" },
       ],
       headers: {
-        // lower-case, so it replaces the `public, immutable, max-age=31536000` that
-        // ImageResponse carries by default instead of being sent beside it: the card is
-        // addressed by city, week, lang and a version (lib/metadata.ts OG_V), so a day
-        // at the edge costs nothing and no reader ever waits for a render
-        // `max-age` is the one Vercel keeps on a function response (it drops s-maxage), and
-        // the edge reads it as the CDN lifetime; the URL carries a version (OG_V), so a day
-        // is safe and a reader never waits on a render
-        "cache-control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+        // What a card costs: one photograph composited under four scrim layers and
+        // encoded to a ~1.2 MB PNG. Locally that is ~350 ms of the ~400 ms render and
+        // the fonts are ~40 ms, so the only real lever is how often it is drawn at
+        // all — hence a week at the CDN instead of a day (2026-12-14). The URL
+        // carries a version (OG_V in lib/metadata.ts), so a card that changes ships
+        // under a new address and nobody is served the old picture.
+        "cache-control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400",
       },
     }
   );
