@@ -16,11 +16,11 @@ export const TIMING_YEAR = 2027;
 
 /**
  * `주당 비 N일` — the one way rain frequency is stated on the home screen. Below half
- * a day it says `1일 미만`: "거의 없다" is the useful claim, and a rounded `0일` would
- * promise a specific week nobody can promise.
+ * a day it says `거의 없음`: that is the claim a reader wants, where `0일` would promise
+ * a specific week nobody can promise and `1일 미만` is arithmetic read aloud.
  */
 export function rainDaysText(rain: number, lang: Lang): string {
-  if (rain < 0.5) return lang === "ko" ? "주당 비 1일 미만" : "under 1 rainy day/wk";
+  if (rain < 0.5) return lang === "ko" ? "주당 비 거의 없음" : "under 1 rainy day/wk";
   const n = Math.round(rain);
   return lang === "ko" ? `주당 비 ${n}일` : `~${n} rainy ${n === 1 ? "day" : "days"}/wk`;
 }

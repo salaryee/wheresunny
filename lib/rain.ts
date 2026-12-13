@@ -45,28 +45,41 @@ export function rainShort(rain: number, lang: Lang): string {
 
 /**
  * The rain inside a multi-week dry window, as one clause that sits after a comma:
- * "주당 비는 하루 정도" · "about 1 rainy day a week" · "barely any rain".
+ * "주당 비는 하루 정도이고" · "about 1 rainy day a week" · "barely any rain".
  * `rainShort` alone cannot be dropped into a sentence — "Rarely of rain a week" —
  * so every page and metadata line describing the dry run uses this instead.
+ *
+ * Korean joins on 고, not on a bare noun: the description and the FAQ read
+ * "이 기간 주당 비는 거의 없고, 낮 최고 22°" — the old "…거의 없음, 낮 최고" ended a
+ * clause on 없음, which a reader stumbles over before the temperature.
  */
 export function dryWindowRain(rain: number, lang: Lang): string {
   const b = bucket(rain);
-  if (lang === "ko") return b === 0 ? "주당 비는 거의 없음" : `주당 비는 ${rainShort(rain, "ko")}`;
+  const n = Math.round(rain);
+  if (lang === "ko") {
+    if (b === 0) return "주당 비는 거의 없고";
+    if (b === 4) return "주당 비는 절반 넘게 오고";
+    if (b === "many") return n >= 7 ? "주당 비는 매일 오고" : "주당 비는 거의 매일 오고";
+    return `주당 비는 ${b === 1 ? "하루" : `${b}일`} 정도이고`;
+  }
   if (b === 0) return "barely any rain";
   if (b === 4 || b === "many") return "rain most days";
-  const n = Math.round(rain);
   return `about ${n} rainy ${n === 1 ? "day" : "days"} a week`;
 }
 
 /**
  * The per-week figure as the og card and the week title print it:
- * "주당 비 3일" · "주당 비 1일 미만" · "3 rainy days/wk" · "<1 rainy day/wk".
+ * "주당 비 3일" · "주당 비 거의 없음" · "3 rainy days/wk" · "<1 rainy day/wk".
  * `rainDaysText` says the same thing with a verb ("주당 비 3일" is only the value), so
  * the two stay separate: one is a label, one is a sentence.
+ *
+ * Under half a day Korean says 거의 없음, not the arithmetic "1일 미만": this line is a
+ * page title ("리마 10월 2주 날씨 — 주당 비 거의 없음"), and the reader's own words are
+ * what belongs in a title.
  */
 export function rainDaysPerWeek(rain: number, lang: Lang): string {
   const n = Math.round(rain);
-  if (lang === "ko") return rain < 0.5 ? "주당 비 1일 미만" : `주당 비 ${n}일`;
+  if (lang === "ko") return rain < 0.5 ? "주당 비 거의 없음" : `주당 비 ${n}일`;
   return rain < 0.5 ? "<1 rainy day/wk" : `${n} rainy ${n === 1 ? "day" : "days"}/wk`;
 }
 
@@ -143,9 +156,17 @@ export function drierBy(diff: number, lang: Lang): string {
   return lang === "ko" ? `건조한 날이 ${n}일 더 많아요` : `${n} more dry ${n === 1 ? "day" : "days"}`;
 }
 
-/** compare banner/rows: "2일(23mm)" · "2 days (23 mm)" */
+/**
+ * compare banner/rows: "2일(23mm)" · "2 days (23 mm)".
+ * A week with no rainy day reads 거의 없음 in Korean: "주당 비 0일(0mm)" is a count where
+ * the reader needs the claim, and the compare description and share text both print it.
+ */
 export function rainMmShort(rain: number, mm: number, lang: Lang): string {
   const n = Math.round(rain);
-  if (lang === "ko") return `${n}일(${Math.round(mm)}mm)`;
-  return `${n} ${n === 1 ? "day" : "days"} (${Math.round(mm)} mm)`;
+  const m = Math.round(mm);
+  if (lang === "ko") {
+    if (n > 0) return `${n}일(${m}mm)`;
+    return m > 0 ? `거의 없음(${m}mm)` : "거의 없음";
+  }
+  return `${n} ${n === 1 ? "day" : "days"} (${m} mm)`;
 }
