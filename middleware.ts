@@ -13,8 +13,11 @@ import { NextRequest, NextResponse } from "next/server";
  * still indexes `/` and `/ko` as two canonical pages.
  */
 
+/* yeti is Naver's crawler and does not carry "bot" in its UA ("Yeti/1.1 (NHN
+   Corp.; ...)"); a 307 to /ko would hide the root's verification meta from the
+   Search Advisor ownership check, so it counts as a crawler here. */
 const BOTS =
-  /bot|crawler|spider|facebookexternalhit|slackbot|telegrambot|kakaotalk|whatsapp|discordbot|embedly|preview|headless/i;
+  /bot|crawler|spider|yeti|facebookexternalhit|slackbot|telegrambot|kakaotalk|whatsapp|discordbot|embedly|preview|headless/i;
 
 const YEAR = 60 * 60 * 24 * 365;
 
