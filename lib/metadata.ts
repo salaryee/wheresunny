@@ -29,6 +29,13 @@ export const baseMetadata: Metadata = {
     template: "%s · WhereSunny",
   },
   description: DESC_EN,
+  // Naver Search Advisor ownership: renders as
+  // <meta name="naver-site-verification" content="..."> in both locale layouts.
+  verification: {
+    other: {
+      "naver-site-verification": "e5c0714a122f608a656349f695e088e9e38dd06b",
+    },
+  },
   openGraph: {
     type: "website",
     siteName: "WhereSunny",
