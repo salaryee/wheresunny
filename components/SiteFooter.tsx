@@ -3,13 +3,18 @@ import type { Lang } from "@/lib/types";
 
 /**
  * One footer on every screen (home, city, explorer, compare): what the product can
- * and cannot promise, then 소개 · 데이터 · 개인정보.
+ * and cannot promise, then 소개 · 데이터 · 이용약관 · 개인정보 · 문의.
  *
  * The line above the links used to be a promise ("비 없는 여행 일정을 찾아드려요")
  * that the data does not keep — a 10-year normal cannot rule out a shower in a clear
  * week. It now says what the reader is actually getting: rainy *seasons* are
  * avoidable, individual days are not, and that alone is what decides whether a trip
  * fails. Links stay where they were, directly under it.
+ *
+ * Five links now, so the row wraps instead of shrinking: on a 390 px and a 360 px
+ * phone the labels sit on one line with room to spare, and `flex-wrap` (with `gap-y`)
+ * keeps that true if a translation of a label grows — a wrapped link drops to a second
+ * row rather than pushing the row past the screen and scrolling sideways.
  *
  * `wide` matches the home's `max-w-6xl` column; `note={false}` is for the home, which
  * carries the data note as its own card above and would otherwise say it twice.
@@ -27,6 +32,13 @@ export function SiteFooter({
 }) {
   const s = v3(lang);
   const base = lang === "ko" ? "/ko" : "";
+  const links = [
+    { href: `${base}/about`, label: s.about },
+    { href: `${base}/data`, label: s.data },
+    { href: `${base}/terms`, label: s.terms },
+    { href: `${base}/privacy`, label: s.privacy },
+    { href: `${base}/contact`, label: s.contact },
+  ];
   return (
     <footer className={`mt-6 text-center ${className}`}>
       {note ? (
@@ -38,17 +50,18 @@ export function SiteFooter({
           {s.foot}
         </p>
       ) : null}
-      <div className={`flex justify-center gap-3 text-[12px] font-semibold leading-[1.6] ${note ? "mt-2" : ""}`}>
-        <a href={base ? `${base}/about` : "/about"} className="text-[#475569] no-underline underline-offset-2">
-          {s.about}
-        </a>
-        <a href={base ? `${base}/data` : "/data"} className="text-[#475569] no-underline underline-offset-2">
-          {s.data}
-        </a>
-        <a href={base ? `${base}/privacy` : "/privacy"} className="text-[#475569] no-underline underline-offset-2">
-          {s.privacy}
-        </a>
-      </div>
+      <nav
+        aria-label={lang === "ko" ? "안내 페이지" : "Site pages"}
+        className={`flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] font-semibold leading-[1.6] ${
+          note ? "mt-2" : ""
+        }`}
+      >
+        {links.map((l) => (
+          <a key={l.href} href={l.href} className="text-[#475569] no-underline underline-offset-2">
+            {l.label}
+          </a>
+        ))}
+      </nav>
     </footer>
   );
 }

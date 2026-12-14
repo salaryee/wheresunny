@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useUnit } from "./UnitProvider";
+import { monthFromNumber, monthFromSlug, monthPath } from "@/lib/month-links";
 import type { Lang } from "@/lib/types";
 
 export function UnitToggle() {
@@ -33,12 +34,37 @@ export function UnitToggle() {
  * `segmented` draws both languages as a two-part switch, which is what the wide home
  * header has room for; the plain link is unchanged everywhere else.
  */
+/**
+ * The other language's address for the page the reader is on.
+ *
+ * Most routes are the same path with the `/ko` prefix, which a swap handles. The
+ * twelve monthly landings are not: English lives at `/best-time/february` and Korean
+ * at `/ko/month/2`, so the same swap sent a reader to `/ko/best-time/february` (404)
+ * or `/month/2` (404) — the language switch was the one broken link on an otherwise
+ * finished page. Those two shapes are mapped through the same `monthPath()` the
+ * month chips, the sitemap and the page's own canonical use.
+ */
+function twinPath(pathname: string, toKo: boolean): string {
+  if (toKo) {
+    // already Korean: the switch's link keeps the page where it is
+    if (pathname === "/ko" || pathname.startsWith("/ko/")) return pathname;
+    const m = /^\/best-time\/([a-z]+)$/.exec(pathname);
+    const month = m ? monthFromSlug(m[1]) : null;
+    if (month !== null) return monthPath("ko", month);
+    return `/ko${pathname === "/" ? "" : pathname}`;
+  }
+  const m = /^\/ko\/month\/(\d{1,2})$/.exec(pathname);
+  const month = m ? monthFromNumber(m[1]) : null;
+  if (month !== null) return monthPath("en", month);
+  return pathname.replace(/^\/ko/, "") || "/";
+}
+
 export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?: boolean }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const isKo = pathname.startsWith("/ko");
-  const enPath = isKo ? pathname.replace(/^\/ko/, "") || "/" : pathname;
-  const koPath = isKo ? pathname : `/ko${pathname === "/" ? "" : pathname}`;
+  const enPath = twinPath(pathname, false);
+  const koPath = twinPath(pathname, true);
 
   const go = (e: React.MouseEvent, target: string, chosen: Lang) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

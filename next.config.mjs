@@ -54,6 +54,11 @@ const nextConfig = {
       { source: "/ko/about", headers: cache(3600, 604800, 2592000) },
       { source: "/privacy", headers: cache(3600, 604800, 2592000) },
       { source: "/ko/privacy", headers: cache(3600, 604800, 2592000) },
+      // the policy pages (terms · contact) are static text that changes once a year at most
+      { source: "/terms", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/terms", headers: cache(3600, 604800, 2592000) },
+      { source: "/contact", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/contact", headers: cache(3600, 604800, 2592000) },
       // the week slices the finder fetches: one file per week, ~25 KB, never per reader
       { source: "/data/:path*", headers: cache(300, 86400, 604800) },
       // a departure city's 52-week series, read when the reader changes their origin

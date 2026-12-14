@@ -64,6 +64,10 @@ const STATIC_CANONICAL = {
   "ko/data": "/ko/data",
   "about": "/about",
   "ko/about": "/ko/about",
+  "terms": "/terms",
+  "ko/terms": "/ko/terms",
+  "contact": "/contact",
+  "ko/contact": "/ko/contact",
   "destinations": "/destinations",
   "ko/destinations": "/ko/destinations",
 };
@@ -108,6 +112,7 @@ if (process.argv.includes("--live")) {
     "/best-time/december", "/ko/month/12",
     "/destinations", "/ko/destinations",
     "/about", "/ko/about", "/data", "/ko/data", "/privacy", "/ko/privacy",
+    "/terms", "/ko/terms", "/contact", "/ko/contact",
   ];
   const canonicalOf = async (p) => {
     const res = await fetch(BASE + p, { headers: { "user-agent": UA } });
