@@ -98,7 +98,8 @@ if (process.argv.includes("--live")) {
     const html = await res.text();
     const found = /<link rel="canonical" href="([^"]+)"/.exec(html);
     const alts = {};
-    for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) alts[m[1]] = m[2];
+    // Next prints the attribute as hrefLang; HTML attribute names are case-insensitive
+    for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)) alts[m[1]] = m[2];
     return { status: res.status, canonical: found ? found[1] : null, alts };
   };
   for (const p of paths) {
