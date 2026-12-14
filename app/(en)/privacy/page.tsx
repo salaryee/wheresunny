@@ -5,7 +5,7 @@ export const metadata = {
   title: "Privacy Policy",
   description:
     "What WhereSunny stores: an IP-based departure estimate that is never saved, the temperature unit in local storage, a session list of cities already counted, Vercel Analytics and Google Analytics 4 (G-HT3F8VQVTD), and Google AdSense (ca-pub-1943227176261432) personalised-advertising cookies.",
-  alternates: { canonical: "/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
+  alternates: { canonical: "/privacy", languages: { en: "/privacy", ko: "/ko/privacy", "x-default": "/privacy" } },
 };
 
 export default function Privacy() {

@@ -73,6 +73,7 @@ const { v3, withJosa, withDirection, spanPhrase, spanVerdict, yearSummary, wetWi
 const { t } = await import(path.join(OUT, "i18n.js"));
 const { cityOverviewSeo, cityWeekSeo, compareSeo } = await import(path.join(OUT, "seo.js"));
 const { cityFaq, monthLines, monthLineText } = await import(path.join(OUT, "city-faq.js"));
+const { monthCopy, monthSeo, regionNotes } = await import(path.join(OUT, "month-landing.js"));
 const weekly = JSON.parse(readFileSync(path.join(ROOT, "data/weekly.json"), "utf8"));
 const cities = weekly.cities;
 
@@ -195,6 +196,22 @@ for (let a = 1; a <= 12; a++) {
     push(ko.wetNote(run));
     push(strings.compare.winsRain(`${a}월 ${b}주차`, "서울"));
   }
+}
+
+// the twelve monthly landing pages (/best-time/… · /ko/month/…), all of their words
+for (let m = 0; m < 12; m++) {
+  const copy = monthCopy(m, "ko");
+  push(copy.h1);
+  push(copy.intro);
+  push(copy.facts);
+  push(copy.listTitle);
+  push(copy.listNote);
+  push(copy.regionTitle);
+  push(copy.monthsTitle);
+  push(copy.allDestinations);
+  push(monthSeo(m, "ko").title);
+  push(monthSeo(m, "ko").description);
+  for (const note of regionNotes(m, "ko")) push(note.text);
 }
 
 // ------------------------------------------------------------ scan

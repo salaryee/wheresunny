@@ -3,13 +3,15 @@ import { CITY_COUNT } from "./data";
 
 export const SITE_URL = "https://wheresunny.app";
 
-/* The value line is the title everywhere: people share this site to say "stop
-   losing trips to rain", not to hear about weekly normals. */
-export const VALUE_EN = "WhereSunny — Don't Let Rain Ruin Your Trip | Weekly Travel Weather";
-export const VALUE_KO = `WhereSunny — 비 때문에 여행 망치기 싫다면 | ${CITY_COUNT}개 여행지 주간 날씨`;
+/* The title is the query a traveller types, not the slogan the brand likes: Google
+   shows a result as "Best Time to Visit 239 Cities…", so that is what the line says,
+   and the same string goes out on the share card. The emotional line ("Don't let rain
+   ruin your trip") stays where it belongs — on the page itself, in the hero. */
+export const VALUE_EN = `WhereSunny — Best Time to Visit ${CITY_COUNT} Cities (52-Week Weather)`;
+export const VALUE_KO = `WhereSunny 웨어서니 — 해외여행 날씨 · 비 안 오는 주간 찾기`;
 
-export const DESC_EN = `Weekly weather for ${CITY_COUNT} destinations. Pick the week the rain stops — before the peak-season crowds and prices arrive.`;
-export const DESC_KO = `월 평균이 아니라 주 단위 날씨. ${CITY_COUNT}개 여행지에서 비가 그치고 성수기 인파가 오기 전, 딱 그 주간을 찾아보세요.`;
+export const DESC_EN = `10 years of NASA weather and 30 years of WMO normals for ${CITY_COUNT} destinations — compare 52 weeks of rain and temperature and find the driest week to travel.`;
+export const DESC_KO = `NASA 10년·WMO 30년 기상 데이터로 ${CITY_COUNT}개 도시의 52주 날씨를 한눈에. 도시별 건기·우기와 비가 가장 적은 여행 주간을 주 단위로 비교해 보세요.`;
 
 /* KakaoTalk, X and Telegram keep a share card under the URL it was scraped from,
    for days, so a card that changed on the server still shows the picture those

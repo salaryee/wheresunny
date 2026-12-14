@@ -5,7 +5,7 @@ export const metadata = {
   title: "개인정보 처리방침",
   description:
     "WhereSunny가 읽고 저장하는 정보: 저장하지 않는 IP 기반 출발지 추정, 브라우저 저장소(온도 단위, 언어 선택, 세션 중복 조회 방지), Vercel Analytics·Google Analytics 4(G-HT3F8VQVTD), Google AdSense(ca-pub-1943227176261432) 맞춤형 광고 쿠키 안내.",
-  alternates: { canonical: "/ko/privacy", languages: { en: "/privacy", ko: "/ko/privacy" } },
+  alternates: { canonical: "/ko/privacy", languages: { en: "/privacy", ko: "/ko/privacy", "x-default": "/privacy" } },
 };
 
 export default function PrivacyKo() {

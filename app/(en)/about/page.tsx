@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "About WhereSunny",
   description:
     `Why WhereSunny splits the year into 52 weeks instead of monthly averages, what the ${CITY_COUNT}-destination guide can and cannot tell you, where the photographs come from, and how to reach us.`,
-  alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about" } },
+  alternates: { canonical: "/about", languages: { en: "/about", ko: "/ko/about", "x-default": "/about" } },
 };
 
 export default function About() {

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // absolute: the layout template would otherwise append "· WhereSunny" twice
   title: { absolute: VALUE_EN },
   description: DESC_EN,
-  alternates: { canonical: "/", languages: { en: "/", ko: "/ko" } },
+  alternates: { canonical: "/", languages: { en: "/", ko: "/ko", "x-default": "/" } },
   openGraph: {
     type: "website",
     siteName: "WhereSunny",

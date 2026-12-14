@@ -26,7 +26,7 @@ export function generateMetadata({
     description,
     alternates: {
       canonical: `/compare/${params.pair}/w${w}`,
-      languages: { en: `/compare/${params.pair}/w${w}`, ko: `/ko/compare/${params.pair}/w${w}` },
+      languages: { en: `/compare/${params.pair}/w${w}`, ko: `/ko/compare/${params.pair}/w${w}`, "x-default": `/compare/${params.pair}/w${w}` },
     },
     openGraph: {
       title,

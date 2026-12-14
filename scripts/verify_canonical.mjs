@@ -88,6 +88,8 @@ if (process.argv.includes("--live")) {
     "/city/da-nang", "/ko/city/da-nang",
     "/city/bangkok/w/20", "/ko/city/bangkok/w/20",
     "/compare/da-nang-vs-seoul/w10", "/ko/compare/da-nang-vs-seoul/w10",
+    "/best-time/february", "/ko/month/2",
+    "/best-time/december", "/ko/month/12",
     "/destinations", "/ko/destinations",
     "/about", "/ko/about", "/data", "/ko/data", "/privacy", "/ko/privacy",
   ];
@@ -95,7 +97,9 @@ if (process.argv.includes("--live")) {
     const res = await fetch(ORIGIN + p, { headers: { "user-agent": UA } });
     const html = await res.text();
     const found = /<link rel="canonical" href="([^"]+)"/.exec(html);
-    return { status: res.status, canonical: found ? found[1] : null };
+    const alts = {};
+    for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) alts[m[1]] = m[2];
+    return { status: res.status, canonical: found ? found[1] : null, alts };
   };
   for (const p of paths) {
     const bare = await canonicalOf(p);
@@ -104,6 +108,10 @@ if (process.argv.includes("--live")) {
     for (const [label, r] of [["bare", bare], ["from", from]]) {
       if (r.status !== 200) problems.push(`live ${label} ${p}: HTTP ${r.status}`);
       if (r.canonical !== want) problems.push(`live ${label} ${p}: canonical ${r.canonical} (want ${want})`);
+      // every page names its other language and the language a reader with neither gets
+      for (const h of ["en", "ko", "x-default"]) {
+        if (!r.alts[h]) problems.push(`live ${label} ${p}: no hreflang ${h}`);
+      }
     }
   }
   // a week rewritten from ?w= must canonicalise to the week's path

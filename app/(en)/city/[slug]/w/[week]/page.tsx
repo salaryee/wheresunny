@@ -47,7 +47,7 @@ export function generateMetadata({ params }: { params: { slug: string; week: str
     // a reader shares, so it points at the week's own address
     alternates: {
       canonical: `/city/${city.slug}/w/${w}`,
-      languages: { en: `/city/${city.slug}/w/${w}`, ko: `/ko/city/${city.slug}/w/${w}` },
+      languages: { en: `/city/${city.slug}/w/${w}`, ko: `/ko/city/${city.slug}/w/${w}`, "x-default": `/city/${city.slug}/w/${w}` },
     },
     openGraph: {
       title,

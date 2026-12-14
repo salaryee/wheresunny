@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Data & sources — NASA POWER, WMO normals, GeoNames",
   description:
     `Where the ${CITY_COUNT} destinations' 52 weeks come from: NASA POWER daily data (2016–2025), WMO 1991–2020 climate normals, the 1.0 mm rainy-day rule, the days × millimetres grade, the trip comfort score, and the yearly update cycle.`,
-  alternates: { canonical: "/data", languages: { en: "/data", ko: "/ko/data" } },
+  alternates: { canonical: "/data", languages: { en: "/data", ko: "/ko/data", "x-default": "/data" } },
 };
 
 export default function DataPage() {

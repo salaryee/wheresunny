@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "데이터와 출처 — NASA POWER·WMO 평년값·GeoNames",
   description:
     `${CITY_COUNT}개 여행지 52주의 근거: NASA POWER 일별 자료(2016–2025), WMO 1991–2020 기후평년값, 1.0mm 강수일 기준, 일수×강수량(mm) 복합 판정, 여행 쾌적도 점수, 연 1회 갱신 주기를 정리했습니다.`,
-  alternates: { canonical: "/ko/data", languages: { en: "/data", ko: "/ko/data" } },
+  alternates: { canonical: "/ko/data", languages: { en: "/data", ko: "/ko/data", "x-default": "/data" } },
 };
 
 export default function DataKo() {

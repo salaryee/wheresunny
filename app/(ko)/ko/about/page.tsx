@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "WhereSunny 소개",
   description:
     `월평균이 아니라 52주로 여행 시기를 고르는 이유, ${CITY_COUNT}개 여행지 가이드가 알려줄 수 있는 것과 없는 것, 사진 출처와 문의처를 정리했습니다.`,
-  alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about" } },
+  alternates: { canonical: "/ko/about", languages: { en: "/about", ko: "/ko/about", "x-default": "/about" } },
 };
 
 export default function AboutKo() {

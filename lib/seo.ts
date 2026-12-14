@@ -1,26 +1,22 @@
 import type { City, Lang } from "./types";
-import { weekLabel, weekYear } from "./format";
+import { monthIndex, weekLabel, weekYear } from "./format";
 import { gradeOf } from "./comfort";
 import { dryWindowRain, rainDaysPerWeek, rainMmShort, rainSentence } from "./rain";
 import { timingOf } from "./timing";
-import { runLabel, weekName } from "./timing-words";
+import { monthName, runLabel, weekName, TIMING_YEAR } from "./timing-words";
 
 /**
  * The strings Google shows, built in one place so they can be tested in one place.
  *
- * The city page's title now leads with what people actually type — "오사카 우기",
- * "오사카 여행 최적기", "osaka rainy season", "best time to visit osaka" — and the
- * description replaced the old comfort score ("쾌적도 67점", "weather fit 67/100")
- * with the two things the page is about: rainy days and temperature. The score still
- * ranks weeks inside the app; it just is not the pitch any more.
+ * A title now opens with the words a traveller types — "{도시} 날씨", "건기 우기",
+ * "여행 최적기", "best time to visit {city}", "dry season", "which is drier" — because
+ * the old evening line ("비 때문에 여행 망치기 싫다면") read well on the page and told a
+ * search engine nothing. The city title carries the month the page itself calls the
+ * driest (`timingOf(city).dry`), so the promise in the title and the run printed in
+ * the body are the same stretch of the year.
  *
  * `scripts/verify_josa.mjs` renders every one of these for every city and week, so a
  * particle in a title is checked like a particle on the page.
- *
- * The overview's "driest weeks" are `timingOf(city).dry` — the run the city page
- * itself prints under the name. It used to be the precomputed two-week `city.best`,
- * which named a different stretch than the body for 105 of the 239 cities (Hong Kong
- * said November here and December–January on the page).
  */
 
 export function cityOverviewSeo(city: City, lang: Lang): { title: string; description: string } {
@@ -30,20 +26,22 @@ export function cityOverviewSeo(city: City, lang: Lang): { title: string; descri
   const hi = Math.round(dry.hi);
   const lo = Math.round(dry.lo);
   if (lang === "ko") {
+    // the month the driest run starts in — "12월 여행 최적기"
+    const best = monthName(monthIndex(dry.a, TIMING_YEAR), "ko");
     return {
-      title: `${city.ko} 건기·우기 및 여행 최적기 — 비 없는 주간 찾기`,
-      description: `${city.ko}(${city.countryKo}) 건기·우기와 여행 최적기: 비가 가장 적은 ${weeks}주는 ${span}. 이 기간 ${dryWindowRain(
+      title: `${city.ko} 날씨 · 건기 우기 및 ${best} 여행 최적기`,
+      description: `${city.ko}(${city.countryKo})의 주간 강수일수와 낮·밤 평균 기온(°C). NASA 10년 관측과 WMO 30년 평년값으로 보면 비가 가장 적은 ${weeks}주는 ${span}이고, 이 기간 ${dryWindowRain(
         dry.rain,
         "ko"
-      )}, 낮 최고 ${hi}° · 밤 최저 ${lo}°C. 비 오는 날과 기온을 1월부터 52주로 나눈 표에서 한눈에 보고, 피해야 할 우기까지 확인하세요.`,
+      )} 낮 최고 ${hi}°C, 밤 최저 ${lo}°C예요. 우기와 건기를 52주 표에서 한눈에 비교하세요.`,
     };
   }
   return {
-    title: `Best Time to Visit ${city.en} — Driest Weeks & Rainy Season`,
-    description: `${city.en} (${city.countryEn}) dry season, rainy season and best time to go: the driest ${weeks} weeks are ${span}, ${dryWindowRain(
+    title: `Best Time to Visit ${city.en}: Weekly Weather & Dry Season`,
+    description: `${city.en} (${city.countryEn}) dry season and monsoon, week by week: the driest ${weeks} weeks are ${span}, ${dryWindowRain(
       dry.rain,
       "en"
-    )}, daytime highs of ${hi}°C and nights of ${lo}°C. Week-by-week rainy days and temperatures from 1 January, not monthly averages.`,
+    )}, daytime highs of ${hi}°C and nights of ${lo}°C. All 52 weeks from 10 years of NASA data and WMO normals.`,
   };
 }
 
@@ -91,20 +89,20 @@ export function compareSeo(a: City, b: City, week: number, lang: Lang): { title:
   const gb = gradeOf(kb.rain, kb.mm, kb.tmax);
   if (lang === "ko") {
     return {
-      title: `${a.ko} vs ${b.ko} — ${label} 비·강수량 비교`,
-      description: `같은 주간, 두 도시의 비 비교: ${a.ko} 주당 비 ${rainMmShort(ka.rain, ka.mm, "ko")} · ${ga.ko} vs ${b.ko} 주당 비 ${rainMmShort(
+      title: `${a.ko} vs ${b.ko} 날씨 비교 · 언제가 더 맑을까?`,
+      description: `같은 주간 두 도시의 비 비교: ${a.ko} 주당 비 ${rainMmShort(ka.rain, ka.mm, "ko")} · ${ga.ko} vs ${b.ko} 주당 비 ${rainMmShort(
         kb.rain,
         kb.mm,
         "ko"
-      )} · ${gb.ko}. 비 오는 날과 강수량, 기온을 한 화면에서.`,
+      )} · ${gb.ko} (${label}). 건기·우기 차이와 도시별 여행 최적기까지 한 화면에서 비교하세요.`,
     };
   }
   return {
-    title: `${a.en} vs ${b.en} — ${label} rain & weather`,
+    title: `${a.en} vs ${b.en} Weather: Which Is Drier by Week?`,
     description: `Same week, two cities on rain: ${a.en} — ${rainMmShort(ka.rain, ka.mm, "en")} a week, ${ga.en} vs ${b.en} — ${rainMmShort(
       kb.rain,
       kb.mm,
       "en"
-    )} a week, ${gb.en}. Rainy days, rainfall and temperature side by side.`,
+    )} a week, ${gb.en} (${label}). Rainy days, rainfall and daytime highs side by side, plus the driest weeks of each city.`,
   };
 }

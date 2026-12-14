@@ -6,6 +6,7 @@ import { MONTHS_EN, MONTHS_KO, monthIndex } from "@/lib/format";
 import { CITY_COUNT } from "@/lib/data";
 import { tempValue } from "@/lib/origin";
 import { rainDaysText, monthSpan } from "@/lib/timing-words";
+import { monthNav, monthPath } from "@/lib/month-links";
 import { v3 } from "@/lib/v3";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { SiteHeader } from "./SiteHeader";
@@ -274,6 +275,22 @@ export function DestinationList({
             {filtered.map(card)}
           </div>
         )}
+
+        <section className="mt-8">
+          <h2 className="m-0 text-[15px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728]">{s.explore.monthsTitle}</h2>
+          <p className="mb-0 mt-1 text-[12.5px] font-semibold leading-[1.5] text-[#475569]">{s.explore.monthsSub}</p>
+          <div className="mt-2 flex flex-wrap gap-[6px]">
+            {monthNav(lang).map((m) => (
+              <Link
+                key={m.month}
+                href={monthPath(lang, m.month)}
+                className="inline-flex h-[36px] items-center rounded-full border border-line bg-white px-[13px] text-[12.5px] font-bold leading-none tracking-[-0.02em] text-[#334155] no-underline transition-colors hover:border-[#CBD5E1]"
+              >
+                {m.label}
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <SiteFooter lang={lang} wide className="mt-8" />
       </div>

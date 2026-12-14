@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: `Find sunny weeks across ${CITY_COUNT} destinations`,
   description:
     `Pick a travel month and see the driest, clearest of ${CITY_COUNT} destinations first — search by city or country, filter by region, and open each city's clearest week.`,
-  alternates: { canonical: "/destinations", languages: { en: "/destinations", ko: "/ko/destinations" } },
+  alternates: { canonical: "/destinations", languages: { en: "/destinations", ko: "/ko/destinations", "x-default": "/destinations" } },
 };
 
 export default function Page() {

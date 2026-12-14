@@ -32,7 +32,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description,
     alternates: {
       canonical: `/city/${city.slug}`,
-      languages: { en: `/city/${city.slug}`, ko: `/ko/city/${city.slug}` },
+      languages: { en: `/city/${city.slug}`, ko: `/ko/city/${city.slug}`, "x-default": `/city/${city.slug}` },
     },
     openGraph: {
       title,

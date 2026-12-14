@@ -47,6 +47,9 @@ const nextConfig = {
       // the explorer re-orders by month (and by "this month" on the home board)
       { source: "/destinations", headers: cache(60, 3600, 86400) },
       { source: "/ko/destinations", headers: cache(60, 3600, 86400) },
+      // the monthly landing pages: one month's ranking, fixed until the data is rebuilt
+      { source: "/best-time/:month", headers: cache(300, 86400, 604800) },
+      { source: "/ko/month/:month", headers: cache(300, 86400, 604800) },
       { source: "/about", headers: cache(3600, 604800, 2592000) },
       { source: "/ko/about", headers: cache(3600, 604800, 2592000) },
       { source: "/privacy", headers: cache(3600, 604800, 2592000) },

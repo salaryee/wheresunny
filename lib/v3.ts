@@ -383,6 +383,8 @@ export const V = {
       empty: "조건에 맞는 도시가 없어요. 달이나 지역을 바꿔볼까요?",
       reset: "조건 초기화",
       openMonth: (city: string, month: string) => `${city} ${month} 가장 맑은 주간 보기`,
+      monthsTitle: "월별 추천 여행지",
+      monthsSub: "달마다 비가 가장 적은 20곳을 따로 모았어요",
     },
 
     /* the city screen, 52 weeks first */
@@ -499,6 +501,8 @@ export const V = {
       empty: "No destination matches that. Try another month or region?",
       reset: "Reset filters",
       openMonth: (city: string, month: string) => `${city} — clearest week in ${month}`,
+      monthsTitle: "Monthly picks",
+      monthsSub: "Each month's 20 driest places, on its own page",
     },
 
     /* the city screen, 52 weeks first */

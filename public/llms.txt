@@ -16,6 +16,8 @@
 - [City 52-Week Weather Guide (KO)](https://wheresunny.app/ko/city/{city-slug}/w/{1-52}): 도시별 주차 상세 기상 통계
 - [Side-by-Side City Comparison (EN)](https://wheresunny.app/compare/{city-a}-vs-{city-b}/w{1-52}): Direct weekly weather comparison between two cities
 - [Side-by-Side City Comparison (KO)](https://wheresunny.app/ko/compare/{city-a}-vs-{city-b}/w{1-52}): 두 도시 주간 날씨 나란히 비교
+- [Best Places by Month (EN)](https://wheresunny.app/best-time/{january–december}): The 20 driest destinations of one month, ranked by rainy days a week
+- [월별 추천 여행지 (KO)](https://wheresunny.app/ko/month/{1–12}): 그 달에 비가 가장 적은 해외여행지 20곳과 권역별 건기 특징
 - [Methodology & Data Details](https://wheresunny.app/data): Data sources, squall adjustments, and calculation standards
 - [About & Contact](https://wheresunny.app/about): Service overview (Contact: wheresunnyapp@gmail.com)
 
