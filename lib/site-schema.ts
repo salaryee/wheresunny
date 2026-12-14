@@ -11,17 +11,18 @@ import { DESC_EN, DESC_KO, SITE_URL } from "./metadata";
  * accounts that answer on their own URL belong here: a profile that 404s or is
  * private is worse than no line at all, because the claim then points nowhere.
  *
- * 2026-12-14, all three re-checked at HTTP 200 before this went in:
+ * 2026-12-14, all four re-checked at HTTP 200 before this went in:
  *   https://www.pinterest.com/wheresunnyapp/   profile, English pins
  *   https://www.youtube.com/@wheresunnyapp     channel, English shorts
  *   https://blog.naver.com/todayoung2025       Korean blog that feeds the site
- * Instagram is not listed: no account exists yet.
+ *   https://www.instagram.com/wheresunny.app/  profile, opened 2026-12-14 with 3 posts
  */
 
 export const SAME_AS = [
   "https://www.pinterest.com/wheresunnyapp/",
   "https://www.youtube.com/@wheresunnyapp",
   "https://blog.naver.com/todayoung2025",
+  "https://www.instagram.com/wheresunny.app/",
 ];
 
 const ORG_ID = `${SITE_URL}/#organization`;
