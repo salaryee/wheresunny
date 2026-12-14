@@ -33,9 +33,13 @@ export const baseMetadata: Metadata = {
   description: DESC_EN,
   // Naver Search Advisor ownership: renders as
   // <meta name="naver-site-verification" content="..."> in both locale layouts.
+  // Pinterest claims the same way, with its own name — the tag it handed over on
+  // 2026-12-14 at pinterest.com/settings/claim (its value is public by design: it
+  // is meant to sit in this HTML for Pinterest's crawler to read).
   verification: {
     other: {
       "naver-site-verification": "e5c0714a122f608a656349f695e088e9e38dd06b",
+      "p:domain_verify": "64b7d8b42fe0cdfbb1a049ebefd7ddea",
     },
   },
   openGraph: {

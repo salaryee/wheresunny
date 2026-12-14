@@ -4,6 +4,7 @@ import { cityIndex, homeData } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
+import { siteSchema } from "@/lib/site-schema";
 
 /**
  * 검색 인덱스·타이밍 카드·월별 역탐색은 모두 빌드 시점에 한 번 계산되고, 순위 티커만
@@ -46,14 +47,22 @@ export default async function Page() {
   const trending = await trendingCities();
 
   return (
-    <HomeClient
-      lang="ko"
-      month={home.month}
-      tabs={home.tabs}
-      reverse={home.reverse}
-      cityIndex={cityIndex()}
-      trending={trending}
-      initialFrom={from}
-    />
+    <>
+      <HomeClient
+        lang="ko"
+        month={home.month}
+        tabs={home.tabs}
+        reverse={home.reverse}
+        cityIndex={cityIndex()}
+        trending={trending}
+        initialFrom={from}
+      />
+      {/* 영문 홈과 같은 Organization + WebSite @graph를 /ko에도 낸다 — 한국어 페이지가
+          검색 결과에서 브랜드 이름으로 묶이는 근거가 여기에 있다. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema("ko")) }}
+      />
+    </>
   );
 }

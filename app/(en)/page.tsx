@@ -4,6 +4,7 @@ import { cityIndex, homeData } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_EN, VALUE_EN, ogImage } from "@/lib/metadata";
+import { siteSchema } from "@/lib/site-schema";
 
 /**
  * The index, the timing cards and the reverse board are all built once per
@@ -56,17 +57,11 @@ export default async function Page() {
         trending={trending}
         initialFrom={from}
       />
+      {/* Organization + WebSite in one @graph: the brand name, the mark and the
+          three accounts that answer at their own URL (lib/site-schema.ts). */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "WhereSunny",
-            url: "https://wheresunny.app",
-            description: DESC_EN,
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema("en")) }}
       />
     </>
   );
