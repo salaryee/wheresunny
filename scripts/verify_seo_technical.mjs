@@ -11,11 +11,16 @@
  *   3. `?from=` never reaches the canonical, and every page names its two languages
  *      and x-default;
  *   4. a whitelisted comparison is `index, follow` and an unlisted one is
- *      `noindex, follow` (`data/seo-compare-whitelist.json`);
+ *      `noindex, follow` (`data/seo-compare-whitelist.json`), and a listed pair names
+ *      its one address — the sitemap line — in `canonical` and `hreflang` however many
+ *      weeks into it or however backwards the reader arrived;
  *   5. a city page's foot links to four sunny neighbours and three comparisons with
  *      plain paths (no `?from=`), and its FAQPage JSON-LD parses;
  *   6. sitemap.xml holds the cities, the monthly landings and the whitelist pairs,
- *      and the URLs it lists answer 200.
+ *      and the URLs it lists answer 200;
+ *   7. a comparison addressed without a week (`/compare/bali-seminyak-vs-phuket`)
+ *      answers a real 301 to its listed week in both languages, and a pair naming a
+ *      city the site does not serve answers 404 instead of a redirect.
  *
  * Usage: node scripts/verify_seo_technical.mjs            # https://wheresunny.app
  *        node scripts/verify_seo_technical.mjs --base http://localhost:3000
@@ -26,12 +31,37 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+/* what every page prints as its own address (lib/metadata.ts SITE_URL) — the canonical,
+   hreflang and sitemap checks compare against this, not against the host they were
+   fetched from, so a local `next start` makes no difference to the expectations */
+const SITE = "https://wheresunny.app";
+
 const argBase = process.argv.indexOf("--base");
-const ORIGIN = (argBase > 0 ? process.argv[argBase + 1] : "https://wheresunny.app").replace(/\/$/, "");
+/** where the pages are fetched from: production, or a local server while iterating */
+const BASE = (argBase > 0 ? process.argv[argBase + 1] : SITE).replace(/\/$/, "");
 const UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 
 const WHITELIST = JSON.parse(readFileSync(path.join(ROOT, "data/seo-compare-whitelist.json"), "utf8")).pairs;
 const INDEXABLE = new Set(WHITELIST);
+
+/*
+ * The one address of each comparison, as the site itself states it: the `<loc>` of a
+ * `…/compare/<pair>/w<week>` line in sitemap.xml. The compare page's canonical and
+ * hreflang, and the weekless redirect, are checked against these lines — reading them
+ * from the sitemap rather than recomputing a dry week here is what makes the check able
+ * to catch the two disagreeing.
+ */
+const SITEMAP = new Map(); // pair -> { en, ko }
+const sitemapRes = await fetch(`${BASE}/sitemap.xml`, { headers: { "user-agent": UA } });
+const SITEMAP_XML = await sitemapRes.text();
+for (const m of SITEMAP_XML.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const line = /^https:\/\/[^/]+(\/ko)?\/compare\/([^/]+)\/w(\d+)$/.exec(m[1]);
+  if (!line) continue;
+  const entry = SITEMAP.get(line[2]) ?? {};
+  entry[line[1] ? "ko" : "en"] = m[1];
+  SITEMAP.set(line[2], entry);
+}
 
 const rows = [];
 function check(name, ok, detail) {
@@ -39,7 +69,7 @@ function check(name, ok, detail) {
 }
 
 async function page(p) {
-  const res = await fetch(ORIGIN + p, { headers: { "user-agent": UA } });
+  const res = await fetch(BASE + p, { headers: { "user-agent": UA } });
   const html = await res.text();
   return { status: res.status, html };
 }
@@ -97,12 +127,12 @@ function hreflangs(html) {
 {
   const bare = await page("/city/cancun");
   const from = await page("/city/cancun?from=destinations");
-  const want = `${ORIGIN}/city/cancun`;
+  const want = `${SITE}/city/cancun`;
   const cBare = meta(bare.html, CANONICAL);
   const cFrom = meta(from.html, CANONICAL);
   const alts = hreflangs(from.html);
   const altsBare = hreflangs(bare.html);
-  const wantAlts = { en: `${ORIGIN}/city/cancun`, ko: `${ORIGIN}/ko/city/cancun`, "x-default": `${ORIGIN}/city/cancun` };
+  const wantAlts = { en: `${SITE}/city/cancun`, ko: `${SITE}/ko/city/cancun`, "x-default": `${SITE}/city/cancun` };
   const altOk = (a) => Object.entries(wantAlts).every(([k, v]) => a[k] === v);
   check(
     "/city/cancun?from=destinations canonical",
@@ -135,20 +165,42 @@ function hreflangs(html) {
     b.status === 200 && rB === "noindex, follow" && !INDEXABLE.has(unlisted),
     `HTTP ${b.status} · robots "${rB}"`
   );
-  // the address of a comparison does not depend on the order it was typed in
-  const rev = await page(`/compare/phuket-vs-bali-seminyak/w34`);
-  const cRev = meta(rev.html, CANONICAL);
+  // a listed pair has one week to be canonicalised to — a crawler keeps one page, not 52
+  const enLine = SITEMAP.get(listed)?.en;
+  const koLine = SITEMAP.get(listed)?.ko;
   check(
-    "비교 주소 정규화 (phuket-vs-bali-seminyak → bali-seminyak-vs-phuket)",
-    cRev === `${ORIGIN}/compare/bali-seminyak-vs-phuket/w34`,
-    `canonical ${cRev}`
+    `화이트리스트 비교 canonical 통일 (/compare/${listed}/w34)`,
+    a.status === 200 && Boolean(enLine) && meta(a.html, CANONICAL) === enLine,
+    `HTTP ${a.status} · canonical ${meta(a.html, CANONICAL)} · sitemap ${enLine}`
   );
-  // both languages of a whitelisted pair are indexable
+  // the address of a comparison does not depend on the order it was typed in
+  const rev = await page("/compare/phuket-vs-bali-seminyak/w34");
+  const cRev = meta(rev.html, CANONICAL);
+  const altRev = hreflangs(rev.html);
+  check(
+    "비교 주소 정규화 (phuket-vs-bali-seminyak/w34 → 대표 주 1개)",
+    rev.status === 200 && cRev === enLine && altRev.en === enLine && altRev.ko === koLine && altRev["x-default"] === enLine,
+    `HTTP ${rev.status} · canonical ${cRev} · hreflang ${JSON.stringify(altRev)} · 기대 en ${enLine} / ko ${koLine}`
+  );
+  // both languages of a whitelisted pair are indexable, and the Korean page names the Korean line
   const ko = await page(`/ko/compare/${listed}/w34`);
   check(
     `한국어 비교 /ko/compare/${listed}/w34`,
-    ko.status === 200 && meta(ko.html, ROBOTS) === "index, follow",
-    `HTTP ${ko.status} · robots "${meta(ko.html, ROBOTS)}"`
+    ko.status === 200 && meta(ko.html, ROBOTS) === "index, follow" && meta(ko.html, CANONICAL) === koLine,
+    `HTTP ${ko.status} · robots "${meta(ko.html, ROBOTS)}" · canonical ${meta(ko.html, CANONICAL)} · 기대 ${koLine}`
+  );
+  // an unlisted pair keeps the week it was asked for — it is noindex anyway
+  const wantUnlisted = `${SITE}/compare/da-nang-vs-helsinki/w10`;
+  check(
+    `비화이트리스트 비교 canonical 유지 (/compare/${unlisted}/w10)`,
+    meta(b.html, CANONICAL) === wantUnlisted,
+    `canonical ${meta(b.html, CANONICAL)} · 기대 ${wantUnlisted}`
+  );
+  // the reader still sees week 34 — the canonical moved, the page did not
+  check(
+    "주차 콘텐츠 유지 (/compare/bali-seminyak-vs-phuket/w34 = 34주차)",
+    a.html.includes(">W34<") && ko.html.includes("34주차"),
+    `EN W34 ${a.html.includes(">W34<") ? "있음" : "없음"} · KO 34주차 ${ko.html.includes("34주차") ? "있음" : "없음"}`
   );
 }
 
@@ -196,8 +248,8 @@ function hreflangs(html) {
 /* ---------------------------------------------------------------- 6 · sitemap */
 
 {
-  const res = await fetch(`${ORIGIN}/sitemap.xml`, { headers: { "user-agent": UA } });
-  const xml = await res.text();
+  const res = sitemapRes;
+  const xml = SITEMAP_XML;
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const cities = locs.filter((u) => /\/city\/[^/]+$/.test(u));
   const months = locs.filter((u) => /\/best-time\/|\/month\//.test(u));
@@ -233,8 +285,10 @@ function hreflangs(html) {
   ].filter(Boolean);
   const codes = [];
   for (const url of samples) {
-    const r = await fetch(url, { headers: { "user-agent": UA }, redirect: "manual" });
-    codes.push(`${r.status} ${url.replace(ORIGIN, "")}`);
+    // a local run asks the local server the same question the sitemap answers in production
+    const target = BASE === SITE ? url : url.replace(SITE, BASE);
+    const r = await fetch(target, { headers: { "user-agent": UA }, redirect: "manual" });
+    codes.push(`${r.status} ${url.replace(SITE, "")}`);
     await new Promise((r2) => setTimeout(r2, 150));
   }
   check(
@@ -244,6 +298,51 @@ function hreflangs(html) {
   );
 }
 
+/* -------------------------------------------------- 7 · the weekless comparison */
+
+{
+  const hit = async (p) => {
+    const r = await fetch(BASE + p, { headers: { "user-agent": UA }, redirect: "manual" });
+    return { status: r.status, location: r.headers.get("location") };
+  };
+  const listed = "bali-seminyak-vs-phuket";
+  const enLine = SITEMAP.get(listed)?.en;
+  const koLine = SITEMAP.get(listed)?.ko;
+  const en = await hit(`/compare/${listed}`);
+  const ko = await hit(`/ko/compare/${listed}`);
+  check(
+    `주차 없는 비교 301 → 대표 주 (/compare/${listed})`,
+    en.status === 301 && en.location === enLine,
+    `HTTP ${en.status} · location ${en.location} · 기대 301 + ${enLine}`
+  );
+  check(
+    `주차 없는 비교 301 → 대표 주 (/ko/compare/${listed})`,
+    ko.status === 301 && ko.location === koLine,
+    `HTTP ${ko.status} · location ${ko.location} · 기대 301 + ${koLine}`
+  );
+  // the pair typed backwards lands on the same one address
+  const rev = await hit("/compare/phuket-vs-bali-seminyak");
+  check(
+    "역순 주차 없는 비교 301 (phuket-vs-bali-seminyak)",
+    rev.status === 301 && rev.location === enLine,
+    `HTTP ${rev.status} · location ${rev.location} · 기대 301 + ${enLine}`
+  );
+  // a pair naming a city the site does not serve is a 404, not a redirect to a 404
+  for (const bad of ["/compare/nowhere-vs-bali-seminyak", "/ko/compare/bali-seminyak-vs-bali-seminyak"]) {
+    const r = await hit(bad);
+    check(`유효하지 않은 쌍 404 (${bad})`, r.status === 404, `HTTP ${r.status}${r.location ? ` · location ${r.location}` : ""}`);
+  }
+  // and what a 301 leads to answers 200 naming that same line as its canonical
+  if (enLine) {
+    const target = await page(enLine.replace(SITE, ""));
+    check(
+      "301 목적지 200",
+      target.status === 200 && meta(target.html, CANONICAL) === enLine,
+      `HTTP ${target.status} · canonical ${meta(target.html, CANONICAL)} · 기대 ${enLine}`
+    );
+  }
+}
+
 /* ------------------------------------------------------------------- report */
 
 let failed = 0;
@@ -251,5 +350,5 @@ for (const r of rows) {
   if (!r.ok) failed++;
   console.log(`${r.ok ? "PASS" : "FAIL"}  ${r.name}\n      ${r.detail}`);
 }
-console.log(`\n${rows.length - failed}/${rows.length} PASS on ${ORIGIN}`);
+console.log(`\n${rows.length - failed}/${rows.length} PASS on ${BASE}`);
 process.exit(failed ? 1 : 0);

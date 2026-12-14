@@ -82,3 +82,21 @@ export function pairWeek(a: City, b: City): number {
 export function pairsOfCity(slug: string): readonly string[] {
   return PAIRS_OF.get(slug) ?? [];
 }
+
+/**
+ * The one address a comparison is filed under: the alphabetical pair, at the week the
+ * comparison is worth reading — the drier city's first dry week.
+ *
+ * A pair is reachable at 52 weeks and in either order (`phuket-vs-bali-seminyak`,
+ * `…/w34`), but a search engine should keep one page per comparison. Everything that
+ * has to agree on which one — the sitemap line, the compare page's canonical and
+ * hreflang, the weekless `/compare/[pair]` redirect — asks this one function, so they
+ * cannot drift apart. Null when the pair names a city the site does not serve.
+ */
+export function canonicalCompare(pair: string): { address: string; week: number } | null {
+  const address = pairAddress(pair);
+  if (!address) return null;
+  const resolved = resolvePair(address);
+  if (!resolved) return null;
+  return { address, week: pairWeek(resolved[0], resolved[1]) };
+}

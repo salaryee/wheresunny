@@ -4,7 +4,7 @@ import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
 import { compareSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
-import { isIndexablePair, pairAddress } from "@/lib/compare-pairs";
+import { isIndexablePair, canonicalCompare, pairAddress } from "@/lib/compare-pairs";
 
 export const revalidate = 604800;
 
@@ -24,6 +24,14 @@ export function generateStaticParams() {
  * The address is also fixed here: `paris-vs-london` and `london-vs-paris` are the
  * same comparison, so both canonicalise to the alphabetical one. That is what lets
  * the sitemap and a city page's "popular comparisons" link agree on one URL.
+ *
+ * A listed pair also has one *week* to be canonicalised to (`canonicalCompare`: the
+ * drier city's first dry week, the week the sitemap lists and the city pages link at).
+ * The other 51 weeks of that pair still render — a reader who lands on `…/w34` sees
+ * week 34 — but they all name the listed week in `canonical` and `hreflang`, so one
+ * comparison is one page to a search engine rather than 52 competing ones. An
+ * unlisted pair keeps the week it was asked for: it is `noindex` anyway, and its
+ * canonical only has to fold the two orders together.
  */
 export function generateMetadata({
   params,
@@ -35,19 +43,21 @@ export function generateMetadata({
   const [a, b] = pair;
   const w = resolveWeek(params.week);
   const { title, description } = compareSeo(a, b, w, "en");
-  const address = pairAddress(params.pair) ?? `${a.slug}-vs-${b.slug}`;
+  const listed = isIndexablePair(params.pair) ? canonicalCompare(params.pair) : null;
+  const address = listed?.address ?? pairAddress(params.pair) ?? `${a.slug}-vs-${b.slug}`;
+  const cw = listed?.week ?? w;
   return {
     title,
     description,
     robots: { index: isIndexablePair(params.pair), follow: true },
     alternates: {
-      canonical: `/compare/${address}/w${w}`,
-      languages: { en: `/compare/${address}/w${w}`, ko: `/ko/compare/${address}/w${w}`, "x-default": `/compare/${address}/w${w}` },
+      canonical: `/compare/${address}/w${cw}`,
+      languages: { en: `/compare/${address}/w${cw}`, ko: `/ko/compare/${address}/w${cw}`, "x-default": `/compare/${address}/w${cw}` },
     },
     openGraph: {
       title,
       description,
-      url: `/compare/${address}/w${w}`,
+      url: `/compare/${address}/w${cw}`,
       images: [{ url: ogImage(`pair=${address}&w=w${w}&lang=en`), width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image" },

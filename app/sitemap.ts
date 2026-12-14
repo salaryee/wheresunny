@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { CITIES, resolvePair } from "@/lib/data";
+import { CITIES } from "@/lib/data";
 import { SITE_URL } from "@/lib/metadata";
 import { MONTH_SLUGS, monthPath } from "@/lib/month-links";
-import { COMPARE_WHITELIST, pairWeek } from "@/lib/compare-pairs";
+import { COMPARE_WHITELIST, canonicalCompare } from "@/lib/compare-pairs";
 
 // Datasets and pages change only when the weekly data is rebuilt, so lastModified is
 // pinned to a fixed baseline date instead of the request time. A sitemap whose lastmod
@@ -18,22 +18,25 @@ const LAST_MODIFIED = new Date("2026-12-14T00:00:00Z");
  * Listing a pair here and answering `index` on it are one decision. A pair outside
  * the list renders for a reader but says `noindex, follow`, so the sitemap never has
  * to carry the 28,000 permutations nobody searches for.
+ *
+ * The line printed here is the pair's canonical address (`canonicalCompare`), the same
+ * one the compare page names in its `canonical`/`hreflang` and the same one a
+ * weekless `/compare/[pair]` redirects to, so a crawler sees one URL per comparison.
  */
 function comparePages(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
   for (const pair of COMPARE_WHITELIST) {
-    const resolved = resolvePair(pair);
-    if (!resolved) continue;
-    const week = pairWeek(resolved[0], resolved[1]);
+    const canon = canonicalCompare(pair);
+    if (!canon) continue;
     out.push(
       {
-        url: `${SITE_URL}/compare/${pair}/w${week}`,
+        url: `${SITE_URL}/compare/${canon.address}/w${canon.week}`,
         lastModified: LAST_MODIFIED,
         changeFrequency: "monthly",
         priority: 0.5,
       },
       {
-        url: `${SITE_URL}/ko/compare/${pair}/w${week}`,
+        url: `${SITE_URL}/ko/compare/${canon.address}/w${canon.week}`,
         lastModified: LAST_MODIFIED,
         changeFrequency: "monthly",
         priority: 0.4,
