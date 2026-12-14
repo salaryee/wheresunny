@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/metadata";
 import { MONTHS_EN_LONG } from "@/lib/format";
 import { monthNav, monthPath } from "@/lib/month-links";
 import {
+  cityLabel,
   monthCopy,
   monthMm,
   monthRainLabel,
@@ -47,7 +48,7 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
       "@type": "ListItem",
       position: i + 1,
       url: `${SITE_URL}${base}/city/${r.city.slug}`,
-      name: ko ? r.city.ko : r.city.en,
+      name: cityLabel(r.city, lang),
     })),
   };
 
@@ -83,7 +84,7 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
 
           <ol className="m-0 mt-3 grid list-none grid-cols-1 gap-2 p-0 lg:grid-cols-2 lg:gap-3">
             {rows.map((r, i) => {
-              const name = ko ? r.city.ko : r.city.en;
+              const name = cityLabel(r.city, lang);
               const country = ko ? r.city.countryKo : r.city.countryEn;
               return (
                 <li key={r.city.slug} className="min-w-0">

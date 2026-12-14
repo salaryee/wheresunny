@@ -4,7 +4,7 @@ import { monthOutlook } from "./signal";
 import { clearestWeekInMonth, fameOf } from "./region-board";
 import { MONTHS_EN_LONG } from "./format";
 import { weekName } from "./timing-words";
-import { withDirection, withJosa } from "./v3";
+import { withDirection, withJosa, shortCityName } from "./v3";
 
 /**
  * The monthly landing pages — `/best-time/february` and `/ko/month/2`.
@@ -101,6 +101,11 @@ function ordinal(n: number): string {
 
 function monthName(month: number, lang: Lang): string {
   return lang === "ko" ? `${month + 1}월` : MONTHS_EN_LONG[month];
+}
+
+/** "Malta · Valletta" next to the country "Malta" would read twice — the site's own rule */
+export function cityLabel(city: City, lang: Lang): string {
+  return shortCityName(lang === "ko" ? city.ko : city.en, lang === "ko" ? city.countryKo : city.countryEn, lang);
 }
 
 /* ------------------------------------------------------------------ the ranking */
@@ -205,7 +210,7 @@ export function regionNotes(month: number, lang: Lang): RegionNote[] {
     const dry = pool.filter((r) => r.rain <= DRY_RAIN).length;
     const lead = pool.slice(0, 3);
 
-    const names = lead.map((r) => (ko ? r.city.ko : r.city.en));
+    const names = lead.map((r) => cityLabel(r.city, lang));
     const nameList = ko
       ? names.length > 1
         ? `${names.slice(0, -1).join("·")}·${names[names.length - 1]}`
@@ -230,9 +235,9 @@ export function regionNotes(month: number, lang: Lang): RegionNote[] {
       const hot = lead.find((r) => r.hi >= 33);
       const cold = lead.find((r) => r.hi < 12);
       if (hot) {
-        pieces.push(`${withJosa(hot.city.ko, "은", "는")} 낮 ${monthTemp(hot.hi, lang)}까지 올라 더위 대비가 필요해요.`);
+        pieces.push(`${withJosa(cityLabel(hot.city, lang), "은", "는")} 낮 ${monthTemp(hot.hi, lang)}까지 올라 더위 대비가 필요해요.`);
       } else if (cold) {
-        pieces.push(`${withJosa(cold.city.ko, "은", "는")} 맑지만 낮 ${monthTemp(cold.hi, lang)}로 쌀쌀해요.`);
+        pieces.push(`${withJosa(cityLabel(cold.city, lang), "은", "는")} 맑지만 낮 ${monthTemp(cold.hi, lang)}로 쌀쌀해요.`);
       }
     } else {
       const a = avg.toFixed(1);
@@ -250,9 +255,9 @@ export function regionNotes(month: number, lang: Lang): RegionNote[] {
       const hot = lead.find((r) => r.hi >= 33);
       const cold = lead.find((r) => r.hi < 12);
       if (hot) {
-        pieces.push(`${hot.city.en} reaches ${monthTemp(hot.hi, lang)} by day, so pack for heat.`);
+        pieces.push(`${cityLabel(hot.city, lang)} reaches ${monthTemp(hot.hi, lang)} by day, so pack for heat.`);
       } else if (cold) {
-        pieces.push(`${cold.city.en} is dry but only ${monthTemp(cold.hi, lang)} by day.`);
+        pieces.push(`${cityLabel(cold.city, lang)} is dry but only ${monthTemp(cold.hi, lang)} by day.`);
       }
     }
 
@@ -333,14 +338,20 @@ export function monthCopy(month: number, lang: Lang): MonthCopy {
   const wettest = rows[rows.length - 1];
 
   const facts = ko
-    ? `${CITY_COUNT}곳 중 ${dryCount}곳이 ${m}에 주당 비 ${DRY_RAIN}일 이하로 맑아요. 가장 건조한 곳은 ${driest.city.ko}, 주당 비 ${monthRain(
-        driest.rain,
+    ? `${CITY_COUNT}곳 중 ${dryCount}곳이 ${m}에 주당 비 ${DRY_RAIN}일 이하로 맑아요. 가장 건조한 곳은 ${cityLabel(
+        driest.city,
         lang
-      )}이에요. 반대로 ${withJosa(wettest.city.ko, "은", "는")} 주당 비 ${monthRain(wettest.rain, lang)}로 이 달이 우기예요.`
-    : `${dryCount} of ${CITY_COUNT} destinations stay at ${DRY_RAIN} rainy days a week or fewer in ${m}; ${driest.city.en} is the driest (${monthRain(
-        driest.rain,
+      )}, 주당 비 ${monthRain(driest.rain, lang)}이에요. 반대로 ${withJosa(wettest.city.ko, "은", "는")} 주당 비 ${monthRain(
+        wettest.rain,
         lang
-      )}). At the other end, ${wettest.city.en} gets ${monthRain(wettest.rain, lang)} — ${m} is its wet season.`;
+      )}로 이 달이 우기예요.`
+    : `${dryCount} of ${CITY_COUNT} destinations stay at ${DRY_RAIN} rainy days a week or fewer in ${m}; ${cityLabel(
+        driest.city,
+        lang
+      )} is the driest (${monthRain(driest.rain, lang)}). At the other end, ${cityLabel(
+        wettest.city,
+        lang
+      )} gets ${monthRain(wettest.rain, lang)} — ${m} is its wet season.`;
 
   return {
     h1: ko
