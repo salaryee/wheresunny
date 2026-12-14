@@ -341,10 +341,14 @@ export async function GET(req: Request) {
         // What a card costs: one photograph composited under four scrim layers and
         // encoded to a ~1.2 MB PNG. Locally that is ~350 ms of the ~400 ms render and
         // the fonts are ~40 ms, so the only real lever is how often it is drawn at
-        // all — hence a week at the CDN instead of a day (2026-12-14). The URL
-        // carries a version (OG_V in lib/metadata.ts), so a card that changes ships
-        // under a new address and nobody is served the old picture.
-        "cache-control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400",
+        // all — hence a week instead of a day (2026-12-14).
+        //
+        // Vercel keeps only `max-age` on a function response (a live /api/og answers
+        // `public, max-age=86400` with no s-maxage), and the edge reads that as the CDN
+        // lifetime — so the week has to be carried by max-age here, not by s-maxage.
+        // The URL holds a version (OG_V in lib/metadata.ts), so a card that changes
+        // ships under a new address and nobody is served the old picture.
+        "cache-control": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400",
       },
     }
   );
