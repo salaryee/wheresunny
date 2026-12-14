@@ -1,5 +1,6 @@
 import { CityClient } from "./CityClient";
 import { getCity } from "@/lib/data";
+import { cityCrossLinks } from "@/lib/cross-links";
 import { defaultOrigin, seriesOf } from "@/lib/origin";
 import { timingOf } from "@/lib/timing";
 import type { City, Lang } from "@/lib/types";
@@ -35,6 +36,7 @@ export function CityScreen({ city, lang, week }: { city: City; lang: Lang; week?
         cKo: origin.countryKo,
       }}
       originSeries={seriesOf(origin)}
+      crossLinks={cityCrossLinks(city)}
     />
   );
 }

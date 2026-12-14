@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { CITIES, getCity } from "@/lib/data";
+import { CITIES, resolvePair } from "@/lib/data";
 import { SITE_URL } from "@/lib/metadata";
 import { MONTH_SLUGS, monthPath } from "@/lib/month-links";
-import { timingOf } from "@/lib/timing";
+import { COMPARE_WHITELIST, pairWeek } from "@/lib/compare-pairs";
 
 // Datasets and pages change only when the weekly data is rebuilt, so lastModified is
 // pinned to a fixed baseline date instead of the request time. A sitemap whose lastmod
@@ -10,41 +10,30 @@ import { timingOf } from "@/lib/timing";
 const LAST_MODIFIED = new Date("2026-12-14T00:00:00Z");
 
 /**
- * The head-to-head pages worth handing to a search engine: pairs travellers actually
- * compare (Bangkok or Da Nang, Osaka or Tokyo, Paris or London). A compare page needs a
- * week in its address, so each pair is listed at the first week of the drier city's
- * driest run — the week the page itself recommends, not an arbitrary default.
+ * The head-to-head pages worth handing to a search engine — the same 195 pairs the
+ * compare route lets an engine keep (`data/seo-compare-whitelist.json`). A compare
+ * page needs a week in its address, so each pair is listed at the week the pair is
+ * linked at everywhere else: the first week of the drier city's dry run.
+ *
+ * Listing a pair here and answering `index` on it are one decision. A pair outside
+ * the list renders for a reader but says `noindex, follow`, so the sitemap never has
+ * to carry the 28,000 permutations nobody searches for.
  */
-const COMPARE_PAIRS: [string, string][] = [
-  ["bangkok", "da-nang"],
-  ["bali-seminyak", "phuket"],
-  ["osaka", "tokyo"],
-  ["paris", "london"],
-  ["rome", "barcelona"],
-  ["cancun", "bali-seminyak"],
-  ["singapore", "bangkok"],
-  ["honolulu", "bali-seminyak"],
-  ["sydney", "melbourne"],
-  ["dubai", "istanbul"],
-  ["new-york", "las-vegas"],
-  ["taipei", "seoul"],
-];
-
-function comparePages() {
+function comparePages(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
-  for (const [a, b] of COMPARE_PAIRS) {
-    const city = getCity(a);
-    if (!city) continue;
-    const week = timingOf(city).dry.a;
+  for (const pair of COMPARE_WHITELIST) {
+    const resolved = resolvePair(pair);
+    if (!resolved) continue;
+    const week = pairWeek(resolved[0], resolved[1]);
     out.push(
       {
-        url: `${SITE_URL}/compare/${a}-vs-${b}/w${week}`,
+        url: `${SITE_URL}/compare/${pair}/w${week}`,
         lastModified: LAST_MODIFIED,
         changeFrequency: "monthly",
         priority: 0.5,
       },
       {
-        url: `${SITE_URL}/ko/compare/${a}-vs-${b}/w${week}`,
+        url: `${SITE_URL}/ko/compare/${pair}/w${week}`,
         lastModified: LAST_MODIFIED,
         changeFrequency: "monthly",
         priority: 0.4,

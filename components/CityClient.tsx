@@ -25,6 +25,8 @@ import { trackCityView } from "@/lib/view-track";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CitySummary } from "./CitySummary";
+import { CityCrossLinks } from "./CityCrossLinks";
+import type { CityCrossLinks as CrossLinks } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
 import { UnitToggle } from "./Toggles";
 import { useUnit } from "./UnitProvider";
@@ -55,12 +57,15 @@ export function CityClient({
   initialWeek,
   origin,
   originSeries,
+  crossLinks,
 }: {
   city: City;
   lang: Lang;
   initialWeek: number;
   origin: CityMetaLite;
   originSeries: Series;
+  /** the four sunny neighbours and three comparisons below the FAQ (server-built) */
+  crossLinks?: CrossLinks;
 }) {
   const s = cityCopy(lang);
   const { unit } = useUnit();
@@ -515,6 +520,7 @@ export function CityClient({
         </div>
 
         <CitySummary city={city} lang={lang} months={false} />
+        {crossLinks ? <CityCrossLinks links={crossLinks} city={{ en: city.en, ko: city.ko }} lang={lang} /> : null}
         <SiteFooter lang={lang} wide className="mt-6" />
       </div>
 
