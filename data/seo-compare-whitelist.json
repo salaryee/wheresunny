@@ -4,7 +4,8 @@
     "form": "one pair per entry, `a-vs-b`, alphabetical by slug (the address the site links to)",
     "slugs": "every slug is checked against public/data/cities.json (239 destinations)",
     "count": 195,
-    "updated": "2026-12-14"
+    "updated": "2026-12-14",
+    "order": "curated, region by region, the most-searched pairs first. A city page's 'popular comparisons' block matches this city's pairs in this order, then fills from the top of the list."
   },
   "pairs": [
     "bangkok-vs-chiang-mai",
