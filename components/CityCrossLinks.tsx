@@ -34,7 +34,7 @@ export function CityCrossLinks({
           <h2 className="m-0 text-[13px] font-bold leading-[1.4] tracking-[-0.015em] text-[#334155]">
             {ko ? `${region.ko}의 다른 추천 여행지` : `More sunny destinations in ${region.en}`}
           </h2>
-          <p className="mb-1 mt-[3px] text-[11.5px] font-semibold leading-[1.4] text-[#5A6678]">
+          <p className="mb-1 mt-[3px] text-[12px] font-semibold leading-[1.4] text-[#5A6678]">
             {ko ? "건기에 비가 가장 적은 곳부터" : "Driest dry season first"}
           </p>
           <ul className="m-0 list-none border-t border-line-soft p-0">
@@ -47,7 +47,7 @@ export function CityCrossLinks({
                   <span className="min-w-0 truncate text-[12.5px] font-bold tracking-[-0.015em] text-[#334155]">
                     {ko ? c.ko : c.en}
                   </span>
-                  <span className="shrink-0 whitespace-nowrap text-[11.5px] font-semibold text-[#5A6678] tnum">
+                  <span className="shrink-0 whitespace-nowrap text-[12px] font-semibold text-[#5A6678] tnum">
                     {rainDaysText(c.rain, lang)}
                     <span className="ml-1.5 text-[#475569]">
                       {c.hi}°
@@ -65,7 +65,7 @@ export function CityCrossLinks({
           <h2 className="m-0 text-[13px] font-bold leading-[1.4] tracking-[-0.015em] text-[#334155]">
             {ko ? `${name} 인기 날씨 비교` : `Popular weather comparisons`}
           </h2>
-          <p className="mb-1 mt-[3px] text-[11.5px] font-semibold leading-[1.4] text-[#5A6678]">
+          <p className="mb-1 mt-[3px] text-[12px] font-semibold leading-[1.4] text-[#5A6678]">
             {ko ? "같은 주에 어느 쪽이 더 맑은지" : "Same week, which one is drier"}
           </p>
           <ul className="m-0 list-none border-t border-line-soft p-0">
@@ -82,7 +82,7 @@ export function CityCrossLinks({
                     <span className="min-w-0 truncate text-[12.5px] font-bold tracking-[-0.015em] text-[#334155]">
                       {a} <span className="font-semibold text-[#5A6678]">vs</span> {b}
                     </span>
-                    <span className="shrink-0 whitespace-nowrap text-[11.5px] font-semibold text-[#5A6678]">
+                    <span className="shrink-0 whitespace-nowrap text-[12px] font-semibold text-[#5A6678]">
                       {dry ? (ko ? `${dry} 더 맑음` : `${dry} drier`) : ko ? "비슷" : "similar"}
                     </span>
                   </Link>
