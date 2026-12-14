@@ -11,7 +11,7 @@ import { rainDaysText } from "@/lib/timing-words";
 import { withJosa } from "@/lib/v3";
 import { placeOf } from "@/lib/labels";
 import { outfitTransition, tempDelta } from "@/lib/origin";
-import { climateLine, inRun, packTips, rainValue, shareLine, weekDates, weekShort, weekTitle } from "@/lib/city-week";
+import { inRun, packTips, rainValue, shareLine, weekDates, weekShort, weekTitle } from "@/lib/city-week";
 import { cityCopy } from "@/lib/city-copy";
 import { runLabel } from "@/lib/timing-words";
 import { WeekChart } from "./WeekChart";
@@ -25,6 +25,7 @@ import { trackCityView } from "@/lib/view-track";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CitySummary } from "./CitySummary";
+import { CityConclusionCard } from "./CityConclusionCard";
 import { CityCrossLinks } from "./CityCrossLinks";
 import type { CityCrossLinks as CrossLinks } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
@@ -332,9 +333,6 @@ export function CityClient({
                         </span>
                       ) : null}
                     </h1>
-                    <p className="mb-0 mt-[6px] text-[13px] font-semibold leading-[1.45] tracking-[-0.015em] text-[#475569] [word-break:keep-all] tnum">
-                      {climateLine(timing.dry, lang, year)}
-                    </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
                     <button
@@ -353,6 +351,9 @@ export function CityClient({
                 </div>
               </div>
             </div>
+
+            {/* the three-second answer, directly under the name */}
+            <CityConclusionCard city={city} lang={lang} />
           </div>
 
           {/* ------------------------------------------------------- 2. the three timings */}

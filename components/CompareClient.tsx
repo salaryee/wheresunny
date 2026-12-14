@@ -7,7 +7,8 @@ import { t } from "@/lib/i18n";
 import { currentWeek, monthIndex, weekLabel, weekYear } from "@/lib/format";
 import { weekName } from "@/lib/v3";
 import { gradeOf } from "@/lib/comfort";
-import { rainLevel, rainMmShort } from "@/lib/rain";
+import { rainMmShort } from "@/lib/rain";
+import { compareVerdict } from "@/lib/compare-verdict";
 import { timingOf } from "@/lib/timing";
 import { rainDaysText, runLabel } from "@/lib/timing-words";
 import { tempValue } from "@/lib/origin";
@@ -252,14 +253,11 @@ export function CompareClient({
   const wetA = timingOf(a).wet;
   const wetB = timingOf(b).wet;
 
-  // fewer rainy days decides; only a tie on days lets the weekly total break it
-  const dayA = rainLevel(ka.rain);
-  const dayB = rainLevel(kb.rain);
-  const mmGap = kb.mm - ka.mm;
-  const dayWinner = dayA === dayB ? null : dayA < dayB ? a : b;
-  const mmWinner = Math.abs(mmGap) >= 10 ? (mmGap > 0 ? a : b) : null;
-  const winner = dayWinner ?? mmWinner;
-  const split = dayWinner && mmWinner && dayWinner !== mmWinner ? { days: dayWinner, mm: mmWinner } : null;
+  /** the sentence that decides the week — computed in this render, so the SSR HTML carries it */
+  const verdict = compareVerdict(a, b, week, lang, year);
+
+  // the city the card and the table both mark — one source, the verdict
+  const picked: City | null = verdict.winner === "a" ? a : verdict.winner === "b" ? b : null;
 
   useEffect(() => {
     setSharing(canNativeShare());
@@ -278,11 +276,8 @@ export function CompareClient({
   const shareText = () => {
     const gradeA = gradeOf(ka.rain, ka.mm, ka.tmax);
     const gradeB = gradeOf(kb.rain, kb.mm, kb.tmax);
-    const head = split
-      ? c.splitRain(label, split.days === a ? nameA : nameB, split.mm === a ? nameA : nameB)
-      : winner
-        ? c.winsRain(label, winner === a ? nameA : nameB)
-        : c.closeRain(label);
+    // the same sentence the card shows, so what is sent and what is read agree
+    const head = verdict.title;
     if (lang === "ko") {
       return [
         head,
@@ -404,20 +399,23 @@ export function CompareClient({
           <UnitToggle />
         </div>
 
-        <section className="mt-[14px] flex items-center gap-3 rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 py-3.5">
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-white/80">
-            <Trophy size={19} />
-          </span>
-          <div className="min-w-0">
-            <div className="text-[15px] font-extrabold leading-[1.3] tracking-[-0.025em] text-[#6B4008] [word-break:keep-all] [text-wrap:balance]">
-              {split
-                ? c.splitRain(label, split.days === a ? nameA : nameB, split.mm === a ? nameA : nameB)
-                : winner
-                  ? c.winsRain(label, winner === a ? nameA : nameB)
-                  : c.closeRain(label)}
-            </div>
-            <div className="mt-[2px] text-[12px] font-semibold text-[#8A6413] tnum">
-              {c.rainPair(rainMmShort(ka.rain, ka.mm, lang), rainMmShort(kb.rain, kb.mm, lang))}
+        <section className="mt-[14px] rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 py-3.5">
+          <div className="flex items-start gap-3">
+            <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-white/80">
+              <Trophy size={19} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="text-[15px] font-extrabold leading-[1.32] tracking-[-0.025em] text-[#6B4008] [word-break:keep-all] [text-wrap:balance]">
+                {verdict.title}
+              </div>
+              <div className="mt-[3px] text-[12px] font-semibold leading-[1.45] tracking-[-0.01em] text-[#8A6413] tnum [word-break:keep-all]">
+                {verdict.evidence}
+              </div>
+              {verdict.alt ? (
+                <div className="mt-[7px] border-t border-[#F0DDB4] pt-[7px] text-[11.5px] font-bold leading-[1.45] tracking-[-0.01em] text-[#7A5A12] [word-break:keep-all]">
+                  {verdict.alt}
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -460,8 +458,8 @@ export function CompareClient({
           <div className="flex items-end gap-2 border-b border-line px-3 pb-2.5 pt-3.5 sm:px-4">
             <div className="w-[92px] shrink-0 sm:w-[132px]" />
             <div className={cell}>
-              <div className={`text-[14.5px] font-extrabold tracking-[-0.03em] ${winner === a ? "text-amber-deep" : "text-[#0F1728]"}`}>
-                {winner === a ? <span className="mr-[3px] inline-block align-middle"><Trophy size={12} /></span> : null}
+              <div className={`text-[14.5px] font-extrabold tracking-[-0.03em] ${picked === a ? "text-amber-deep" : "text-[#0F1728]"}`}>
+                {picked === a ? <span className="mr-[3px] inline-block align-middle"><Trophy size={12} /></span> : null}
                 {nameA}
               </div>
               <div className="mt-[1px] text-[11.5px] font-semibold text-[#64748B]">
@@ -470,8 +468,8 @@ export function CompareClient({
               </div>
             </div>
             <div className={cellB}>
-              <div className={`text-[14.5px] font-extrabold tracking-[-0.03em] ${winner === b ? "text-amber-deep" : "text-[#0F1728]"}`}>
-                {winner === b ? <span className="mr-[3px] inline-block align-middle"><Trophy size={12} /></span> : null}
+              <div className={`text-[14.5px] font-extrabold tracking-[-0.03em] ${picked === b ? "text-amber-deep" : "text-[#0F1728]"}`}>
+                {picked === b ? <span className="mr-[3px] inline-block align-middle"><Trophy size={12} /></span> : null}
                 {nameB}
               </div>
               <div className="mt-[1px] text-[11.5px] font-semibold text-[#64748B]">

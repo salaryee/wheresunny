@@ -17,6 +17,9 @@
  *          a week/period label (wetNote, betterMove*, bestPeakNote, compare banners)
  *        · the year summary / wet-window sentences for every city, computed from
  *          the real 52 weeks in data/weekly.json
+ *        · the three-second conclusion under every city name (`lib/conclusion`) and
+ *          the compare verdict for every city in both positions (`lib/compare-verdict`),
+ *          including the period labels those sentences print
  *   3. Each rendered string is scanned for `token + particle` and the particle is
  *      validated against the token's last syllable: 이/가, 은/는, 을/를, 와/과,
  *      으로/로 (ㄹ final takes 로).
@@ -74,6 +77,9 @@ const { t } = await import(path.join(OUT, "i18n.js"));
 const { cityOverviewSeo, cityWeekSeo, compareSeo } = await import(path.join(OUT, "seo.js"));
 const { cityFaq, monthLines, monthLineText } = await import(path.join(OUT, "city-faq.js"));
 const { monthCopy, monthSeo, regionNotes } = await import(path.join(OUT, "month-landing.js"));
+const { cityConclusion, conclusionBadges } = await import(path.join(OUT, "conclusion.js"));
+const { compareVerdict } = await import(path.join(OUT, "compare-verdict.js"));
+const { timingOf, runLabel } = await import(path.join(OUT, "timing.js"));
 const weekly = JSON.parse(readFileSync(path.join(ROOT, "data/weekly.json"), "utf8"));
 const cities = weekly.cities;
 
@@ -212,6 +218,35 @@ for (let m = 0; m < 12; m++) {
   push(monthSeo(m, "ko").title);
   push(monthSeo(m, "ko").description);
   for (const note of regionNotes(m, "ko")) push(note.text);
+}
+
+// the three-second conclusion: two sentences and two badges for every city, with the
+// period labels they print (the dry run, the pleasant run, the heat run)
+for (const c of cities) {
+  const v = cityConclusion(c, "ko");
+  for (const l of v.labels) tokens.add(l);
+  push(v.headline);
+  push(v.turning);
+  push(conclusionBadges(v, "c", "ko").rain);
+  push(conclusionBadges(v, "c", "ko").temp);
+  // the compare card quotes the loser's own dry run, for every city that can lose
+  const dry = timingOf(c).dry;
+  tokens.add(runLabel(dry.a, dry.b, "ko"));
+}
+
+// the compare verdict, every city in both slots across the year
+for (const c of cities) {
+  for (const [x, y] of [
+    [c, cities[0]],
+    [cities[0], c],
+  ]) {
+    for (const w of [3, 19, 34, 47]) {
+      const v = compareVerdict(x, y, w, "ko", 2026);
+      push(v.title);
+      push(v.evidence);
+      if (v.alt) push(v.alt);
+    }
+  }
 }
 
 // ------------------------------------------------------------ scan
