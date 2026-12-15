@@ -5,8 +5,41 @@ import { useUnit } from "./UnitProvider";
 import { monthFromNumber, monthFromSlug, monthPath } from "@/lib/month-links";
 import type { Lang } from "@/lib/types";
 
-export function UnitToggle() {
+/**
+ * °C / °F.
+ *
+ * `inline` is the city screen's version: the row that holds the compare button has
+ * no room for a second pill, and the unit is a preference, not an action — so there
+ * it is two plain words with a slash between them, and the chosen one alone is dark.
+ * Every other screen keeps the filled pill this component always drew.
+ */
+export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
   const { unit, setUnit } = useUnit();
+  if (inline) {
+    return (
+      <div className="flex items-center text-[12px] leading-none" role="group" aria-label="Temperature unit">
+        {(["c", "f"] as const).map((u, i) => (
+          <span key={u} className="flex items-center">
+            {i > 0 ? (
+              <span aria-hidden="true" className="px-[2px] text-[11px] text-[#C7D0DC]">
+                /
+              </span>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setUnit(u)}
+              aria-pressed={unit === u}
+              className={`min-h-[32px] px-[2px] tracking-[-0.01em] transition-colors ${
+                unit === u ? "font-[700] text-ink" : "font-[600] text-[#95A1B2]"
+              }`}
+            >
+              °{u.toUpperCase()}
+            </button>
+          </span>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="flex items-center rounded-full bg-[#EDF1F7] p-[2px]" role="group" aria-label="Temperature unit">
       {(["c", "f"] as const).map((u) => (

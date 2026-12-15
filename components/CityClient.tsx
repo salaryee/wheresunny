@@ -334,26 +334,32 @@ export function CityClient({
                       ) : null}
                     </h1>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+                  <div className="flex shrink-0 items-center gap-[10px] self-end sm:self-auto">
                     <button
                       type="button"
                       onClick={() => setPicker(true)}
                       aria-label={s.compareAria}
-                      className="inline-flex h-[36px] items-center gap-[5px] rounded-full border border-line bg-white px-[11px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)]"
+                      className="inline-flex h-[36px] items-center gap-[5px] rounded-full bg-[#EFF6FF] px-[11px] text-[12.5px] font-semibold tracking-[-0.02em] text-[#1D4ED8]"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 8h11M4 8l3.2-3.2M4 8l3.2 3.2M20 16H9M20 16l-3.2-3.2M20 16l-3.2 3.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       <span className="whitespace-nowrap">{s.compare}</span>
                     </button>
-                    <UnitToggle />
+                    <UnitToggle inline />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* the three-second answer, directly under the name */}
-            <CityConclusionCard city={city} lang={lang} />
+            <CityConclusionCard
+              city={city}
+              lang={lang}
+              onCompare={() => setPicker(true)}
+              compares={crossLinks?.compares}
+              base={base}
+            />
           </div>
 
           {/* ------------------------------------------------------- 2. the three timings */}

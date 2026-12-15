@@ -1,9 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { City, Lang } from "@/lib/types";
 import { cityConclusion, conclusionBadges } from "@/lib/conclusion";
 import { cityCopy } from "@/lib/city-copy";
+import type { CompareLink } from "@/lib/cross-links";
+import { withJosa } from "@/lib/v3";
 import { useUnit } from "./UnitProvider";
 
 /**
@@ -18,8 +21,31 @@ import { useUnit } from "./UnitProvider";
  * window, and how warm the afternoons are. The server prints the language's own unit
  * (°F on the English page, °C on the Korean one) and the reader's toggle takes over
  * once the page has mounted, so the first paint never disagrees with the HTML.
+ *
+ * Under the badges sits the page's second question. A reader who has just read "go in
+ * November" usually has one more: "than where?" — so the comparison is one tap away
+ * here, at the moment the answer lands, instead of only in the header. The chips are
+ * the comparisons this city already has a page for (`lib/cross-links`): a real
+ * `/compare/{pair}/w{week}` every time, never a pair the site would 404 on, and only
+ * the ones that actually name this city — a chip that says "vs Phuket" has to open
+ * this city against Phuket, not two other places.
  */
-export function CityConclusionCard({ city, lang }: { city: City; lang: Lang }) {
+export function CityConclusionCard({
+  city,
+  lang,
+  onCompare,
+  compares,
+  base = "",
+}: {
+  city: City;
+  lang: Lang;
+  /** opens the city picker — the same modal the header's compare button opens */
+  onCompare?: () => void;
+  /** the popular comparisons the server built for this city */
+  compares?: CompareLink[];
+  /** `/ko` on the Korean screen: every chip is a plain path, like the rest of the site */
+  base?: string;
+}) {
   const s = cityCopy(lang);
   const { unit } = useUnit();
   const [mounted, setMounted] = useState(false);
@@ -30,6 +56,19 @@ export function CityConclusionCard({ city, lang }: { city: City; lang: Lang }) {
 
   const conclusion = useMemo(() => cityConclusion(city, lang), [city, lang]);
   const badges = conclusionBadges(conclusion, mounted ? unit : lang === "en" ? "f" : "c", lang);
+
+  /** the other side of each comparison that names this city, at most three */
+  const chips = useMemo(() => {
+    if (!compares) return [];
+    const list: { link: CompareLink; other: string }[] = [];
+    for (const link of compares) {
+      const [a, b] = link.pair.split("-vs-");
+      if (a === city.slug) list.push({ link, other: lang === "ko" ? link.koB : link.enB });
+      else if (b === city.slug) list.push({ link, other: lang === "ko" ? link.koA : link.enA });
+      if (list.length >= 3) break;
+    }
+    return list;
+  }, [compares, city.slug, lang]);
 
   return (
     <section
@@ -53,6 +92,31 @@ export function CityConclusionCard({ city, lang }: { city: City; lang: Lang }) {
           {badges.temp}
         </span>
       </div>
+
+      {onCompare ? (
+        <div className="mt-[11px] border-t border-[#F1F5F9] pt-[9px]">
+          <button
+            type="button"
+            onClick={onCompare}
+            className="inline-flex min-h-[24px] items-center text-[12.5px] font-[700] tracking-[-0.02em] text-[#1D4ED8]"
+          >
+            {s.compareCta}
+          </button>
+          {chips.length ? (
+            <div className="mt-[6px] -mb-[1px] flex flex-wrap items-center gap-[5px]">
+              {chips.map(({ link, other }) => (
+                <Link
+                  key={link.pair}
+                  href={`${base}/compare/${link.pair}/w${link.week}`}
+                  className="inline-flex items-center whitespace-nowrap rounded-full border border-[#E1E9F3] bg-white px-[9px] py-[4px] text-[11.5px] font-[650] tracking-[-0.01em] text-[#334155] no-underline"
+                >
+                  {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }

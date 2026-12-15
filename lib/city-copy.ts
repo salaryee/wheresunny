@@ -10,8 +10,10 @@ import type { Lang } from "./types";
  */
 const COPY = {
   ko: {
-    compare: "도시 비교",
+    compare: "+ 다른 도시 비교",
     compareAria: "다른 도시와 비교",
+    compareCta: "다른 도시와 날씨 비교하기 →",
+    compareChip: (name: string) => `${name} 비교`,
     timingTitle: "언제 가면 좋을까요?",
     timingSub: "맑은 때, 한산한 때, 피할 때 — 세 가지만 골랐어요",
     cardSunny: "가장 맑은 주간",
@@ -67,8 +69,10 @@ const COPY = {
     openWeek: "이 주간 자세히",
   },
   en: {
-    compare: "Compare",
+    compare: "+ Compare Cities",
     compareAria: "Compare with another city",
+    compareCta: "Compare weather with another city →",
+    compareChip: (name: string) => `vs ${name}`,
     timingTitle: "When should you go?",
     timingSub: "The clearest stretch, the quiet one, and the one to skip",
     cardSunny: "Clearest weeks",
