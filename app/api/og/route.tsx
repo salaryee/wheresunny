@@ -32,6 +32,15 @@ const SHADOW_MARK = "0 2px 7px rgba(0,0,0,0.60), 0 3px 16px rgba(0,0,0,0.45)";
  * The title is one line, so its size follows the name: a Hangul syllable is about one
  * em wide and a Latin letter about 0.6, which puts "Patagonia · El Calafate" at 75 px
  * inside the same 1010 px bed where "Bali" sits at 92 px.
+ *
+ * Both lines are held to one row (`nowrap`), so the floor is what a name that fills the
+ * bed wears instead of running off the card. Two long island names
+ * ("Seychelles · Victoria vs Zanzibar · Stone Town", ~27 em) put the title at 44 px —
+ * it used to floor at 54, and 27 em of Noto Sans KR 900 at 54 px is ~1160 px in a
+ * 1010 px bed, so the name ran off the card. The widest head-to-head subtitle
+ * ("Seychelles · Victoria 0 rainy days vs Mauritius · Port Louis 4 days", ~37 em) puts
+ * the subtitle at 32 px, where the widest pair in the data lands at 969 px of the bed:
+ * full, and not cut.
  */
 const CJK = /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/;
 function emWidth(text: string): number {
@@ -40,7 +49,10 @@ function emWidth(text: string): number {
   return em;
 }
 function titleFit(text: string): number {
-  return Math.max(54, Math.min(92, Math.floor(1010 / Math.max(1, emWidth(text)))));
+  return Math.max(44, Math.min(92, Math.floor(1010 / Math.max(1, emWidth(text)))));
+}
+function subFit(text: string): number {
+  return Math.max(32, Math.min(42, Math.floor(1010 / Math.max(1, emWidth(text)))));
 }
 
 async function font(file: string) {
@@ -203,6 +215,7 @@ export async function GET(req: Request) {
   const img = buf ? `data:image/jpeg;base64,${buf.toString("base64")}` : null;
 
   const titleSize = kind === "home" ? (lang === "ko" ? 82 : 76) : titleFit(title);
+  const subSize = kind === "home" ? 45 : subFit(line);
   const pillText = kind === "home" ? "" : badge;
 
   return new ImageResponse(
@@ -309,12 +322,13 @@ export async function GET(req: Request) {
             style={{
               display: "flex",
               marginTop: kind === "home" ? "22px" : "18px",
-              fontSize: kind === "home" ? "45px" : "42px",
+              fontSize: `${subSize}px`,
               fontWeight: 700,
               letterSpacing: "-1px",
               lineHeight: 1.2,
               color: "rgba(255,255,255,0.97)",
               textShadow: SHADOW_SUB,
+              whiteSpace: "nowrap",
             }}
           >
             {kind === "home" ? sub : line}
