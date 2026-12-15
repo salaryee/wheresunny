@@ -31,8 +31,10 @@ export type HomeCopy = {
   dry: string;
   wet: string;
   even: (band: string) => string;
-  /** `2~4월 가장 맑음` */
+  /** `2~4월 가장 맑음` — the green badge, for a year with at least one green month */
   dryBadge: (span: string) => string;
+  /** `2~4월 비 가장 적음` — the slate badge, for a year with no green month (London, Paris) */
+  leastRainBadge: (span: string) => string;
   seeDetail: string;
   reverseTitle: string;
   reverseSub: string;
@@ -74,6 +76,7 @@ const KO: HomeCopy = {
   wet: "우기 주의",
   even: (band) => `연중 강수 고른 편 (${band})`,
   dryBadge: (span) => `${span} 가장 맑음`,
+  leastRainBadge: (span) => `${span} 비 가장 적음`,
   seeDetail: "52주 상세 보기",
   reverseTitle: "🗓️ 휴가 날짜는 정해졌는데 어디 갈지 고민이라면?",
   reverseSub: "달을 고르면 그달이 가장 맑고 쾌적한 도시를 보여드려요.",
@@ -114,7 +117,8 @@ const EN: HomeCopy = {
   dry: "Driest",
   wet: "Rainy season",
   even: (band) => `Rain stays even all year (${band})`,
-  dryBadge: (span) => `Driest ${span}`,
+  dryBadge: (span) => `Sunniest ${span}`,
+  leastRainBadge: (span) => `Driest ${span}`,
   seeDetail: "See all 52 weeks",
   reverseTitle: "🗓️ Already have dates? Find where it's driest",
   reverseSub: "Pick your month and see where it is sunniest and most comfortable then.",

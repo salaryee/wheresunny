@@ -49,6 +49,9 @@ export function TimingCard({
   const span = monthSpan(card.dry.a, card.dry.b, lang);
   // a dry run that sits in winter says so before the reader books it
   const cold = card.dry.hi < 12;
+  // a year with no green month (London, Paris) has no "sunniest" to point at: the badge
+  // then names the one thing the bars do say — that it rains least there.
+  const hasSunnyMonth = card.months.some((m) => m.tone === 0);
   const href = `${base}/city/${card.slug}?w=${card.week}&from=${from}`;
   const wetBand = rainBandText(card.wet.minRain, card.wet.maxRain, lang);
 
@@ -71,9 +74,13 @@ export function TimingCard({
             </p>
           ) : null}
         </div>
-        <span className="inline-flex shrink-0 items-center gap-[3px] rounded-full bg-[#ECFDF5] px-[8px] py-[4px] text-[11.5px] font-bold leading-none tracking-[-0.01em] text-[#047857]">
-          <WeatherGlyph tone="ideal" size={12} />
-          <span className="whitespace-nowrap">{copy.dryBadge(span)}</span>
+        <span
+          className={`inline-flex shrink-0 items-center gap-[3px] rounded-full px-[8px] py-[4px] text-[11.5px] font-bold leading-none tracking-[-0.01em] ${
+            hasSunnyMonth ? "bg-[#ECFDF5] text-[#047857]" : "bg-[#F1F5F9] text-[#475569]"
+          }`}
+        >
+          {hasSunnyMonth ? <WeatherGlyph tone="ideal" size={12} /> : null}
+          <span className="whitespace-nowrap">{hasSunnyMonth ? copy.dryBadge(span) : copy.leastRainBadge(span)}</span>
         </span>
       </div>
 
