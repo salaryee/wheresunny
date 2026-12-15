@@ -21,7 +21,7 @@ export const DESC_KO = `NASA 10년·WMO 30년 기상 데이터로 ${CITY_COUNT}�
    says `10월 3주 · 주당 비 3일 · 31°/24°C`, shrinks a long city name to one line and
    gives a dry-but-cold week the winter pill. v=5 says `비 없는 주간으로` on the Korean
    home card. v=6 prints `주당 비 거의 없음` on a dry week instead of `주당 비 1일 미만`. */
-export const OG_V = "6";
+export const OG_V = "7";
 export const ogImage = (query: string) => `/api/og?${query}&v=${OG_V}`;
 
 export const baseMetadata: Metadata = {
