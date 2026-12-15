@@ -197,6 +197,39 @@ body {
 }
 
 /*
+ * A fresher list arrives after the server's row is already on screen (the home screen
+ * asks /api/trending once): the old line fades under the new one in 180 ms. Opacity
+ * only — both rows sit absolutely in the ticker's fixed-height box, so no reflow and no
+ * shift of anything below.
+ */
+@keyframes ticker-swap-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ticker-swap-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.ticker-swap-in {
+  animation: ticker-swap-in 180ms ease-out both;
+}
+
+.ticker-swap-out {
+  animation: ticker-swap-out 180ms ease-in both;
+  pointer-events: none;
+}
+
+/*
  * The header sun. The disc stays put and only the rays move: a slow, even turn so
  * the light reads as living without ever drawing the eye, and a breath of opacity
  * on the same group. view-box origin keeps the pivot at the viewBox centre, so
@@ -229,6 +262,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ticker-in,
   .ticker-out,
+  .ticker-swap-in,
+  .ticker-swap-out,
   .sun-rays {
     animation: none;
   }

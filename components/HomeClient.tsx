@@ -17,7 +17,7 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { BAR, TimingCard } from "./TimingCard";
 import { UnitToggle } from "./Toggles";
-import { TrendingTicker, type TickerItem } from "./TrendingTicker";
+import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
 import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
 
@@ -133,22 +133,26 @@ export function HomeClient({
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
   const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
 
-  // The server row is drawn at once, then the fresher one replaces it: a prerendered
-  // home can be minutes or hours old, and a rank with a count beside it is only worth
-  // reading if both are the ones the counter has now.
+  // The server row is drawn at once, then a fresher one replaces it: a prerendered
+  // home can be minutes old, and a rank with a count beside it is only worth reading
+  // if both are the ones the counter has now. When the answer words the row exactly as
+  // the render already did, it is dropped here — no state change, no re-render, and the
+  // row the server drew stays put instead of fading into a copy of itself.
   useEffect(() => {
     let live = true;
     fetch("/api/trending")
       .then((r) => (r.ok ? (r.json() as Promise<TrendingApi>) : null))
       .then((d) => {
         if (!live || !d?.items?.length) return;
-        setLateTicker(toTickerItems(d.items, bySlug));
+        const next = toTickerItems(d.items, bySlug);
+        if (tickerSignature(next) === tickerSignature(renderedTicker)) return;
+        setLateTicker(next);
       })
       .catch(() => undefined);
     return () => {
       live = false;
     };
-  }, [bySlug]);
+  }, [bySlug, renderedTicker]);
 
   // empty only while the request is in flight, or when it failed and the server row is
   // all there is

@@ -32,9 +32,12 @@ const nextConfig = {
     ];
     const private_ = (value) => [{ key: "Cache-Control", value }];
     return [
-      // the home board is this month's; the ticker behind it is at most five minutes old
-      { source: "/", headers: cache(60, 300, 3600) },
-      { source: "/ko", headers: cache(60, 300, 3600) },
+      // the home board is this month's; the ticker behind it is at most five minutes old,
+      // and the HTML itself is only allowed to stand in for five more (it carries the
+      // ticker row that was true when it was built, so an hour-old copy would show an
+      // hour-old count until the client refreshed it)
+      { source: "/", headers: cache(60, 300, 300) },
+      { source: "/ko", headers: cache(60, 300, 300) },
       // city screens: 52 weeks of normals, rebuilt only when the dataset is rebuilt
       { source: "/city/:slug", headers: cache(300, 86400, 604800) },
       { source: "/ko/city/:slug", headers: cache(300, 86400, 604800) },

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CountryFlag } from "./CountryFlag";
 import { trackGaEvent } from "@/lib/ga";
 import type { Lang } from "@/lib/types";
@@ -36,11 +36,43 @@ export type TickerItem = {
 
 const STEP_MS = 3000;
 const SLIDE_MS = 460;
+/** how long the server row takes to hand over to a fresher one — a fade, not a jump */
+const SWAP_MS = 180;
+
+/**
+ * What the row actually says. Two lists with the same signature word the same line,
+ * so the second one is not worth a re-render, a fade or a restarted animation.
+ */
+export function tickerSignature(items: TickerItem[]): string {
+  return items.map((i) => `${i.slug}:${i.rank}:${i.views}:${i.showCount ? 1 : 0}`).join("|");
+}
 
 export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items: TickerItem[]; base: string; from: string }) {
   const [slide, setSlide] = useState<{ cur: number; prev: number | null }>({ cur: 0, prev: null });
   const [paused, setPaused] = useState(false);
   const count = items.length;
+
+  /*
+   * The row on screen came from the server render; the home screen asks /api/trending
+   * once and may come back with a fresher count. When it does, the old row fades out
+   * under the new one for 180 ms instead of the number changing under the reader's eye.
+   * Only opacity moves, both rows are absolutely placed in a fixed-height box, so
+   * nothing is laid out again and the board below never shifts (CLS 0).
+   */
+  const sig = tickerSignature(items);
+  const sigRef = useRef(sig);
+  const listRef = useRef(items);
+  const [swap, setSwap] = useState<{ from: TickerItem[] } | null>(null);
+
+  useEffect(() => {
+    if (sig === sigRef.current) return;
+    const from = listRef.current;
+    listRef.current = items;
+    sigRef.current = sig;
+    setSwap({ from });
+    const t = setTimeout(() => setSwap(null), SWAP_MS);
+    return () => clearTimeout(t);
+  }, [sig, items]);
 
   useEffect(() => {
     if (count < 2 || paused) return;
@@ -65,7 +97,7 @@ export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items:
 
   return (
     <div
-      className="relative mt-[10px] h-[32px] w-full overflow-hidden"
+      className="relative mt-[10px] h-[32px] min-h-[32px] w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -73,10 +105,21 @@ export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items:
       aria-label={label}
       role="group"
     >
+      {swap && swap.from[cur % swap.from.length] ? (
+        <Row
+          key={`swap-out-${sig}`}
+          item={swap.from[cur % swap.from.length]}
+          lang={lang}
+          base={base}
+          from={from}
+          className="ticker-swap-out"
+          outgoing
+        />
+      ) : null}
       {slide.prev !== null && slide.prev !== cur ? (
         <Row key={`out-${slide.prev}`} item={items[slide.prev]} lang={lang} base={base} from={from} className="ticker-out" outgoing />
       ) : null}
-      <Row key={`in-${cur}`} item={current} lang={lang} base={base} from={from} className="ticker-in" />
+      <Row key={`in-${cur}`} item={current} lang={lang} base={base} from={from} className={swap ? "ticker-swap-in" : "ticker-in"} />
     </div>
   );
 }
