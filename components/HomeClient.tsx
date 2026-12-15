@@ -42,11 +42,11 @@ type TrendingSeed = { slug: string; rank: number; views: number; showCount: bool
 type TrendingApi = { ok: boolean; items?: TrendingSeed[] };
 
 /**
- * The ticker's rows arrive from the server render. When that render had nothing to say
- * (a prerendered page can be built while the views table is unreachable), the same list
- * is asked for once from /api/trending — the endpoint the CDN holds for five minutes.
- * Names come from the city index the page already carries, so the late row is worded
- * exactly like the rendered one.
+ * The ticker's rows arrive from the server render, and the same list is asked for once
+ * more from /api/trending — the endpoint the CDN holds for five minutes — so the row
+ * ends up saying what the counter says now rather than what it said when the page was
+ * last built. Names come from the city index the page already carries, so the late row
+ * is worded exactly like the rendered one.
  */
 function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>): TickerItem[] {
   return rows.flatMap((t) => {
@@ -133,8 +133,10 @@ export function HomeClient({
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
   const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
 
+  // The server row is drawn at once, then the fresher one replaces it: a prerendered
+  // home can be minutes or hours old, and a rank with a count beside it is only worth
+  // reading if both are the ones the counter has now.
   useEffect(() => {
-    if (trending.length > 0) return;
     let live = true;
     fetch("/api/trending")
       .then((r) => (r.ok ? (r.json() as Promise<TrendingApi>) : null))
@@ -146,9 +148,11 @@ export function HomeClient({
     return () => {
       live = false;
     };
-  }, [trending.length, bySlug]);
+  }, [bySlug]);
 
-  const tickerItems = renderedTicker.length > 0 ? renderedTicker : lateTicker;
+  // empty only while the request is in flight, or when it failed and the server row is
+  // all there is
+  const tickerItems = lateTicker.length > 0 ? lateTicker : renderedTicker;
 
   // The departure is never remembered. A new window or a reload asks the network where
   // the reader is and starts from that city (Vercel's IP city, else their country's
