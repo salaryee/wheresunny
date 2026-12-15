@@ -110,6 +110,8 @@ for (const city of CITIES) {
     /[.!?]$/.test(description) &&
     description.startsWith(`${city.en}'s driest travel window is ${span} (`) &&
     description.includes(`°C). `) &&
+    // a low and a high that round to the same degree print once, never `26–26°C`
+    !/(\d+)–\1°C/.test(description) &&
     !description.includes("..") &&
     !/\s$/.test(description);
   add(city.slug, descOk, `desc(${description.length}) ${description}`);

@@ -58,7 +58,7 @@ export function cityOverviewSeo(city: City, lang: Lang): { title: string; descri
   const head = `${city.en}'s driest travel window is ${span} (${rainDaysPerWeek(
     dry.rain,
     "en"
-  )}, ${lo}–${hi}°C).`;
+  )}, ${lo === hi ? `${hi}` : `${lo}–${hi}`}°C).`;
   const tails = [
     "Compare all 52 weeks of rain & sunshine odds before you book.",
     "Compare all 52 weeks of rain & sunshine before you book.",
