@@ -3,7 +3,7 @@ import { monthIndex, weekLabel, weekYear } from "./format";
 import { gradeOf } from "./comfort";
 import { dryWindowRain, rainDaysPerWeek, rainMmShort, rainSentence } from "./rain";
 import { timingOf } from "./timing";
-import { monthName, runLabel, weekName, TIMING_YEAR } from "./timing-words";
+import { monthName, monthSpan, runLabel, weekName, TIMING_YEAR } from "./timing-words";
 
 /**
  * The strings Google shows, built in one place so they can be tested in one place.
@@ -36,13 +36,37 @@ export function cityOverviewSeo(city: City, lang: Lang): { title: string; descri
       )} 낮 최고 ${hi}°C, 밤 최저 ${lo}°C예요. 우기와 건기를 52주 표에서 한눈에 비교하세요.`,
     };
   }
-  return {
-    title: `Best Time to Visit ${city.en}: Weekly Weather & Dry Season`,
-    description: `${city.en} (${city.countryEn}) dry season and monsoon, week by week: the driest ${weeks} weeks are ${span}, ${dryWindowRain(
-      dry.rain,
-      "en"
-    )}, daytime highs of ${hi}°C and nights of ${lo}°C. All 52 weeks from 10 years of NASA data and WMO normals.`,
-  };
+  // ---- English -------------------------------------------------------------
+  // The line a traveller reads in a search result answers the two things they type:
+  // *when* (the dry run named by month) and *will it rain* (the odds of the weeks in
+  // it). ` · WhereSunny` is appended by the layout's title template, so it is not part
+  // of the 65-character budget — only what this function returns is.
+  const bestMonths = monthSpan(dry.a, dry.b, "en");
+  const titleWithMonths = `Best Time to Visit ${city.en} (${bestMonths}): Driest Weeks & Rain Odds`;
+  // Past 65 characters a result is truncated, so the parenthetical month goes first:
+  // the city and the promise are what the line cannot lose. The body still names the
+  // dry run in its first screen, and the description below keeps the exact weeks.
+  const title =
+    titleWithMonths.length > 65
+      ? `Best Time to Visit ${city.en}: Driest Weeks & Rain Odds`
+      : titleWithMonths;
+
+  // 155 characters is where a description is cut mid-sentence, so a city whose name
+  // and window overflow it spends the cut on the closing call instead (the page's own
+  // promise, repeated), never on the wet-season question the reader came with: the
+  // weeks and the temperatures stay whole.
+  const head = `${city.en}'s driest travel window is ${span} (${rainDaysPerWeek(
+    dry.rain,
+    "en"
+  )}, ${lo}–${hi}°C).`;
+  const tails = [
+    "Compare all 52 weeks of rain & sunshine odds before you book.",
+    "Compare all 52 weeks of rain & sunshine before you book.",
+    "See all 52 weeks of rain & sunshine before you book.",
+    "See all 52 weeks of rain & sunshine.",
+  ];
+  const tail = tails.find((t) => head.length + 1 + t.length <= 155) ?? tails[tails.length - 1];
+  return { title, description: `${head} ${tail}` };
 }
 
 export function cityWeekSeo(city: City, week: number, lang: Lang): { title: string; description: string } {
