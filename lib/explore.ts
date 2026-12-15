@@ -40,6 +40,12 @@ export type ExploreItem = {
   bestStart: number;
   bestEnd: number;
   bestTone: Tone | "cold";
+  /**
+   * whether any of the year's twelve bars is green (`tone === 0` on the home card's
+   * scale). A year with none (London, Paris) has no "sunniest" month to point at, so
+   * the row's badge names the one thing the bars do say — that it rains least then.
+   */
+  hasSunnyMonth: boolean;
   /** the best run in numbers: rainy days a week, and its mean high / low */
   rain: number;
   hi: number;
@@ -65,8 +71,10 @@ export function exploreItems(): ExploreItem[] {
       };
     });
 
-    // the badge and the card's rain/temperature figures name the same run
-    const dry = timingOf(city).dry;
+    // the badge and the card's rain/temperature figures name the same run, and the
+    // badge's green/slate branch is the home card's own test on the same cells
+    const timing = timingOf(city);
+    const dry = timing.dry;
     return {
       slug: city.slug,
       en: shortCityName(city.en, city.countryEn, "en"),
@@ -78,6 +86,7 @@ export function exploreItems(): ExploreItem[] {
       bestStart: dry.a,
       bestEnd: dry.b,
       bestTone: dry.hi <= 5 ? "cold" : gradeOf(dry.rain, dry.mm, dry.hi).tone,
+      hasSunnyMonth: timing.months.some((m) => m.tone === 0),
       rain: Math.round(dry.rain * 10) / 10,
       hi: Math.round(dry.hi),
       lo: Math.round(dry.lo),

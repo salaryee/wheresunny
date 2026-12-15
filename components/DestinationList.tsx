@@ -7,6 +7,7 @@ import { CITY_COUNT } from "@/lib/data";
 import { tempValue } from "@/lib/origin";
 import { rainDaysText, monthSpan } from "@/lib/timing-words";
 import { monthNav, monthPath } from "@/lib/month-links";
+import { homeCopy } from "@/lib/home-copy";
 import { v3 } from "@/lib/v3";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { SiteHeader } from "./SiteHeader";
@@ -69,6 +70,7 @@ export function DestinationList({
   month: number;
 }) {
   const s = v3(lang);
+  const copy = homeCopy(lang);
   const { unit } = useUnit();
   const base = lang === "ko" ? "/ko" : "";
 
@@ -127,6 +129,10 @@ export function DestinationList({
     const cityName = lang === "ko" ? it.ko : it.en;
     const country = lang === "ko" ? it.cKo : it.cEn;
     const span = monthSpan(it.bestStart, it.bestEnd, lang);
+    // the same branch the home timing card takes: a year with a green month says
+    // "가장 맑음 / Sunniest", a year without one (London, Paris) says the only thing
+    // its bars prove — "비 가장 적음 / Driest" — and drops the sun with the claim
+    const sunny = it.hasSunnyMonth;
     const cold = it.hi <= 10;
     return (
       <Link
@@ -147,9 +153,13 @@ export function DestinationList({
               ) : null}
             </span>
           </span>
-          <span className="inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap rounded-full bg-[#FFF6E3] px-[6px] py-[2px] text-[10.5px] font-bold leading-[1.2] text-[#A86000]">
-            <WeatherGlyph tone={it.bestTone} size={11} />
-            {span} {lang === "ko" ? "가장 맑음" : "driest"}
+          <span
+            className={`inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap rounded-full px-[6px] py-[2px] text-[10.5px] font-bold leading-[1.2] ${
+              sunny ? "bg-[#ECFDF5] text-[#047857]" : "bg-[#F1F5F9] text-[#475569]"
+            }`}
+          >
+            {sunny ? <WeatherGlyph tone="ideal" size={11} /> : null}
+            {sunny ? copy.dryBadge(span) : copy.leastRainBadge(span)}
           </span>
         </span>
         <span className="flex min-w-0 items-center justify-between gap-[8px] text-[11.5px] font-semibold leading-none tracking-[-0.01em] tnum">
