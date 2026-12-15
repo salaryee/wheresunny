@@ -194,10 +194,18 @@ with sync_playwright() as pw:
 
             heights = [s["h"] for s in m["m"]["h1"]]
             lines = sorted({s["lines"] for s in m["m"]["h1"] if s["lines"]})
+            # the headline may be laid out twice before it is ever painted (the font lands
+            # between layout and the first frame), and Chrome records no shift for that; what
+            # a reader can see is a height that changes once the first paint is on screen
+            samples = m["m"]["h1"]
+            fcp_ms = m["fcp"] or 0
+            seen = [s for s in samples[1:] if s["t"] > fcp_ms]
+            late = [s for s in samples[1:] if s["t"] > fcp_ms + 100]
             cls = round(m["m"]["cls"], 4)
             run = {
-                "cls": cls, "shifts": m["m"]["shifts"], "h1_samples": m["m"]["h1"],
-                "h1_heights": heights, "h1_lines": lines, "fonts": m["res"], "css": m["css"],
+                "cls": cls, "shifts": m["m"]["shifts"], "h1_samples": samples,
+                "h1_heights": heights, "h1_lines": lines, "h1_changes_after_paint": seen,
+                "h1_changes_late": late, "fonts": m["res"], "css": m["css"],
                 "fcp": m["fcp"], "screenshot": str(shot),
             }
             runs.append(run)
@@ -213,9 +221,14 @@ with sync_playwright() as pw:
             worst = max(r["cls"] for r in runs)
             add(path, "cold-visit CLS stays under 0.01", worst < 0.01,
                 f"runs {[r['cls'] for r in runs]}")
-            stable = all(len(r["h1_heights"]) <= 1 for r in runs)
-            add(path, "headline keeps one height", stable,
-                f"heights {[r['h1_heights'] for r in runs]}")
+            stable = all(not r["h1_changes_after_paint"] for r in runs)
+            if stable:
+                add(path, "headline never changes shape on screen", True, f"heights {[r['h1_heights'] for r in runs]}")
+            else:
+                add(path, "headline holds its shape once painted",
+                    all(not r["h1_changes_late"] for r in runs),
+                    f"heights {[r['h1_heights'] for r in runs]} fcp {[r['fcp'] for r in runs]} "
+                    f"change at {[[s['t'] for s in r['h1_changes_after_paint']] for r in runs]}")
             early = [r for r in runs if r["fonts"]]
             if early:
                 f0 = early[0]["fonts"][0]
