@@ -159,19 +159,24 @@ export async function GET(req: Request) {
       const kb = b.weeks[w - 1];
       const na = Math.round(ka.rain);
       const nb = Math.round(kb.rain);
+      // the drier city leads the subtitle, and its own figure sits right after its name
+      const win = nb < na ? b : a;
+      const lose = nb < na ? a : b;
+      const winDays = nb < na ? nb : na;
+      const loseDays = nb < na ? na : nb;
       kind = "compare";
       title = `${lang === "ko" ? a.ko : a.en} vs ${lang === "ko" ? b.ko : b.en}`;
       badge = lang === "ko" ? `⚖️ ${weekLabel(w, lang, year)} 비교` : `⚖️ ${weekLabel(w, lang, year)} comparison`;
       line =
         lang === "ko"
-          ? na === 0 && nb === 0
+          ? winDays === 0 && loseDays === 0
             ? "비 오는 날 거의 없음"
-            : `비 오는 날 ${na}일 vs ${nb}일`
-          : na === 0 && nb === 0
+            : `${win.ko} 비 ${winDays}일 vs ${lose.ko} ${loseDays}일`
+          : winDays === 0 && loseDays === 0
             ? "almost no rain in either"
-            : `${na === 0 ? "no rain" : `${na} rainy ${na === 1 ? "day" : "days"}`} vs ${nb === 0 ? "none" : `${nb} ${nb === 1 ? "day" : "days"}`}`;
+            : `${win.en} ${winDays === 0 ? "0 rainy days" : `${winDays} rainy ${winDays === 1 ? "day" : "days"}`} vs ${lose.en} ${loseDays} ${loseDays === 1 ? "day" : "days"}`;
       // the drier city gets the photograph
-      slug = (nb < na ? b : a).slug;
+      slug = win.slug;
     }
   } else if (cityParam) {
     const city = getCity(cityParam);
