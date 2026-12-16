@@ -70,6 +70,7 @@ export const baseMetadata: Metadata = {
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
       { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-144.png", type: "image/png", sizes: "144x144" },
       { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
       { url: "/favicon.svg", type: "image/svg+xml" },
     ],
