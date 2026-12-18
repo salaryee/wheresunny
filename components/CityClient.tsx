@@ -666,7 +666,11 @@ function WeekPanel({
                 </span>
               ) : null
             }
-            sub={<span className={deltaTone}>{deltaSentence}</span>}
+            sub={
+              <span className={`block whitespace-nowrap text-[10.5px] tracking-[-0.03em] sm:text-[11px] ${deltaTone}`}>
+                {deltaSentence}
+              </span>
+            }
           />
         </div>
         <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
