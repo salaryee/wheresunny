@@ -616,6 +616,9 @@ function WeekPanel({
         ? s.colder(originName, -delta)
         : s.similar(lang === "ko" ? withJosa(originName, "과", "와") : originName);
   const deltaTone = delta >= 3 ? "text-[#B45309]" : delta <= -3 ? "text-[#2C5F94]" : "text-[#5A6678]";
+  // 3칸 카드 한 칸(390px에서 94.7px)에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가
+  // 두 자릿수면 억지로 한 줄에 밀어넣으면 옆 칸을 집고 넘어가므로 그때만 줄바꿈을 허용한다
+  const deltaInline = originName.length <= 3 && Math.abs(delta) <= 9;
 
   return (
     <section
@@ -667,7 +670,11 @@ function WeekPanel({
               ) : null
             }
             sub={
-              <span className={`block whitespace-nowrap text-[10.5px] tracking-[-0.03em] sm:text-[11px] ${deltaTone}`}>
+              <span
+                className={`block text-[10px] tracking-[-0.03em] [word-break:keep-all] min-[390px]:text-[10.5px] sm:text-[11px] ${
+                  deltaInline ? "min-[340px]:whitespace-nowrap" : ""
+                } ${deltaTone}`}
+              >
                 {deltaSentence}
               </span>
             }
