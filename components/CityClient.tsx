@@ -8,7 +8,6 @@ import { bestPlan } from "@/lib/best";
 import { timingOf } from "@/lib/timing";
 import { gradeOf } from "@/lib/comfort";
 import { rainDaysText } from "@/lib/timing-words";
-import { withJosa } from "@/lib/v3";
 import { placeOf } from "@/lib/labels";
 import { outfitTransition, tempDelta } from "@/lib/origin";
 import { inRun, packTips, rainValue, shareLine, weekDates, weekShort, weekTitle } from "@/lib/city-week";
@@ -614,7 +613,7 @@ function WeekPanel({
       ? s.warmer(originName, delta)
       : delta <= -3
         ? s.colder(originName, -delta)
-        : s.similar(lang === "ko" ? withJosa(originName, "과", "와") : originName);
+        : s.similar(originName);
   const deltaTone = delta >= 3 ? "text-[#B45309]" : delta <= -3 ? "text-[#2C5F94]" : "text-[#5A6678]";
   // 3칸 카드 한 칸(390px에서 94.7px)에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가
   // 두 자릿수면 억지로 한 줄에 밀어넣으면 옆 칸을 집고 넘어가므로 그때만 줄바꿈을 허용한다

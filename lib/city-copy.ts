@@ -1,4 +1,5 @@
 import type { Lang } from "./types";
+import { withJosa } from "./v3";
 
 /**
  * The city screen's words, in one place.
@@ -56,7 +57,7 @@ const COPY = {
     chilly: "쌀쌀·추움",
     warmer: (origin: string, d: number) => `${origin}보다 ${d}° 따뜻해요`,
     colder: (origin: string, d: number) => `${origin}보다 ${d}° 추워요`,
-    similar: (origin: string) => `${origin}와 비슷해요`,
+    similar: (origin: string) => `${withJosa(origin, "과", "와")} 비슷해요`,
     outfit: "옷차림",
     pack: "준비물",
     panelNote: "10년 평균값이에요 · 비 오는 날은 하루 1mm 이상 온 날",
