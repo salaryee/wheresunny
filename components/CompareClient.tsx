@@ -332,14 +332,18 @@ export function CompareClient({
         type="button"
         onClick={() => setPicker(side)}
         aria-label={`${side === "a" ? c.cityA : c.cityB}: ${name}`}
-        className="flex h-[54px] w-full min-w-0 items-center gap-[8px] rounded-[14px] border border-line bg-white px-[11px] text-left shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1]"
+        className="flex min-h-[54px] w-full min-w-0 items-center gap-[6px] rounded-[14px] border border-line bg-white px-[8px] py-[6px] text-left shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1] sm:gap-[8px] sm:px-[11px] sm:py-0"
       >
-        <CountryFlag cc={city.cc} className="shrink-0 text-[17px] leading-none" />
+        <CountryFlag cc={city.cc} className="shrink-0 text-[16px] leading-none sm:text-[17px]" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[14.5px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
+          {/* no truncate: a long name (Belize · San Pedro, 벨리즈 산페드로) wraps inside the
+              picker at 360 px instead of clipping — ellipsis hides which city is selected */}
+          <span className="block text-[13px] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#0F1728] sm:text-[14.5px]">
             {name}
           </span>
-          <span className="block truncate text-[11.5px] font-semibold leading-[1.3] text-[#64748B]">{country}</span>
+          <span className="block text-[10.5px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#64748B] sm:text-[11.5px]">
+            {country}
+          </span>
         </span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
           <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#8A97A8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -511,11 +515,13 @@ export function CompareClient({
           <div className="flex items-center border-b border-[#EFF3F8] px-3 py-[11px] sm:px-4">
             <div className={rowLabel}>{c.rowWeekRain}</div>
             <div className="min-w-0 flex-1 px-1 text-center">
-              <div className="whitespace-nowrap text-[13px] font-extrabold text-[#0F1728] tnum">{rainDaysText(ka.rain, lang)}</div>
+              {/* EN "under 1 rainy day/wk" is wider than the 105 px cell on a 360 px phone:
+                  let it wrap on mobile, nowrap from `sm:` up */}
+              <div className="text-[13px] font-extrabold leading-[1.3] text-[#0F1728] tnum sm:whitespace-nowrap">{rainDaysText(ka.rain, lang)}</div>
               <div className="mt-[1px] whitespace-nowrap text-[11.5px] font-semibold text-[#64748B] tnum">{Math.round(ka.mm)}mm</div>
             </div>
             <div className={`${cellB} px-1`}>
-              <div className="whitespace-nowrap text-[13px] font-extrabold text-[#0F1728] tnum">{rainDaysText(kb.rain, lang)}</div>
+              <div className="text-[13px] font-extrabold leading-[1.3] text-[#0F1728] tnum sm:whitespace-nowrap">{rainDaysText(kb.rain, lang)}</div>
               <div className="mt-[1px] whitespace-nowrap text-[11.5px] font-semibold text-[#64748B] tnum">{Math.round(kb.mm)}mm</div>
             </div>
           </div>

@@ -46,12 +46,17 @@ export type CityDeepFile = {
   cities: Record<string, { en: DeepBlock; ko: DeepBlock }>;
 };
 
-export type CompareDeepBlock = DeepBlock & {
-  verdict: { title: string; line: string; evidence: string; detail: string };
-  reversalTitle: string;
-  reversal: string[];
+/**
+ * Slimmed compare body (2026-12-21): the two-line verdict, the 10-row key-numbers
+ * table, the "who should pick which" bullets and the folded data block. The
+ * 1,500-character reversal essay and the two FAQs were removed.
+ */
+export type CompareDeepBlock = {
+  verdict: { title: string; line: string; evidence: string };
+  table: DeepTable;
   whoTitle: string;
   who: string[];
+  dates: { title: string; lines: string[] };
 };
 
 export type CompareDeepFile = {

@@ -1,12 +1,20 @@
 import { compareDeep } from "@/lib/phase2";
 import type { Lang } from "@/lib/types";
-import { BodyParagraphs, DatesBlock, FaqList, Inline, SectionHeading, TableBlock } from "./DeepParts";
+import { DatesDetails, Inline, SectionHeading, TableBlock } from "./DeepParts";
 
 /**
  * Phase 2 deep body for the 16 protected comparisons at their canonical week
- * (`canonicalCompare` — the indexed URL in the sitemap). Two-line verdict, the
- * key-numbers table, the week-by-week reversal notes, who-should-pick-which bullets,
- * the data/date block and two pair-specific FAQs, all from data/phase2-compares.json.
+ * (`canonicalCompare` — the indexed URL in the sitemap): the two-line verdict, the
+ * key-numbers table, the who-should-pick-which bullets, and the data/date block
+ * folded into a single summary line at the very bottom, all from
+ * data/phase2-compares.json.
+ *
+ * Slimmed on 2026-12-21 (same rule as the city pages): the three-paragraph
+ * "where the winner flips" essay (~1,500 characters) and the two pair FAQs were
+ * removed. The verdict repeats the selected week's call from the screen's verdict
+ * card (lib/compare-verdict.ts) so the top summary and this footer cannot disagree,
+ * and the 10-row table switches to one two-line card per row below `sm:` so a 360 px
+ * phone has no horizontal scroller.
  */
 export function CompareDeep({ pair, week, lang }: { pair: string; week: number; lang: Lang }) {
   const d = compareDeep(pair, week, lang);
@@ -23,23 +31,13 @@ export function CompareDeep({ pair, week, lang }: { pair: string; week: number; 
         <p className="m-0 mt-1 text-[15.5px] font-semibold leading-[1.6] tracking-[-0.012em] text-[#334155] tnum [word-break:keep-all] sm:text-[16px]">
           {d.verdict.evidence}
         </p>
-        <p className="m-0 mt-3 text-[15.5px] font-medium leading-[1.75] tracking-[-0.012em] text-[#334155] tnum [word-break:keep-all] sm:text-[16.5px]">
-          {d.verdict.detail}
-        </p>
       </section>
 
       <section aria-labelledby="cmp-table" className="mt-8">
         <SectionHeading>
           <span id="cmp-table">{d.table.title}</span>
         </SectionHeading>
-        <TableBlock table={{ ...d.table, title: "" }} lang={lang} />
-      </section>
-
-      <section aria-labelledby="cmp-reversal" className="mt-8">
-        <SectionHeading>
-          <span id="cmp-reversal">{d.reversalTitle}</span>
-        </SectionHeading>
-        <BodyParagraphs paragraphs={d.reversal} lang={lang} />
+        <TableBlock table={{ ...d.table, title: "" }} lang={lang} compareCards />
       </section>
 
       <section aria-labelledby="cmp-who" className="mt-8">
@@ -61,9 +59,7 @@ export function CompareDeep({ pair, week, lang }: { pair: string; week: number; 
         </ul>
       </section>
 
-      <DatesBlock dates={d.dates} lang={lang} />
-
-      <FaqList title={d.faq.title} faq={d.faq.faq} lang={lang} />
+      <DatesDetails dates={d.dates} lang={lang} />
     </div>
   );
 }

@@ -116,23 +116,79 @@ function KeyNumberCards({ rows, lang }: { rows: string[][]; lang: Lang }) {
   );
 }
 
+const CMP_A = "#C2721A";
+const CMP_B = "#1D6FD0";
+
+/**
+ * The compare key-numbers table (3 columns: measure, city A, city B) as one card per
+ * row on phones (<sm): the measure as the first line, then the two cities' values with
+ * the same amber/blue dots the 52-week chart uses. Short rows sit on the second line;
+ * a long value (a stretch, a wet season) wraps inside the card instead of pushing the
+ * page sideways, so a 360 px screen has no horizontal scroller at all.
+ */
+function CompareNumberCards({ head, rows, lang }: { head: string[]; rows: string[][]; lang: Lang }) {
+  const [, nameA, nameB] = head;
+  const ko = lang === "ko";
+  return (
+    <ul className="m-0 grid list-none grid-cols-1 gap-[6px] p-0 sm:hidden">
+      {rows.map((r, i) => {
+        const [label, va, vb] = r;
+        return (
+          <li key={i} className="rounded-[12px] bg-[#F8FAFC] px-[10px] py-[7px]">
+            <p
+              className={`m-0 font-extrabold leading-[1.35] tracking-[-0.02em] text-[#0F1728] [word-break:keep-all] ${
+                ko ? "text-[12.5px]" : "text-[12px]"
+              }`}
+            >
+              {label}
+            </p>
+            <p
+              className={`m-0 mt-[2px] flex flex-wrap items-baseline gap-x-[10px] gap-y-[1px] font-semibold leading-[1.4] tracking-[-0.02em] text-[#334155] tnum [word-break:keep-all] ${
+                ko ? "text-[12px]" : "text-[11.5px]"
+              }`}
+            >
+              <span className="inline-flex min-w-0 items-start gap-[4px]">
+                <i aria-hidden="true" className="mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full" style={{ background: CMP_A }} />
+                <span className="min-w-0">
+                  <b className="font-extrabold text-[#0F1728]">{nameA}</b> {va}
+                </span>
+              </span>
+              <span className="inline-flex min-w-0 items-start gap-[4px]">
+                <i aria-hidden="true" className="mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full" style={{ background: CMP_B }} />
+                <span className="min-w-0">
+                  <b className="font-extrabold text-[#0F1728]">{nameB}</b> {vb}
+                </span>
+              </span>
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function TableBlock({
   table,
   lang,
   mobileCards = false,
+  compareCards = false,
 }: {
   table: DeepTable;
   lang: Lang;
   /** render the 8-column key-numbers table as 2-line cards below `sm:` (city pages) */
   mobileCards?: boolean;
+  /** render the 3-column compare table as cards below `sm:` (compare pages) */
+  compareCards?: boolean;
 }) {
   const firstLeft = true;
   const cards = mobileCards && table.head.length === 8;
+  const cmpCards = compareCards && table.head.length === 3;
+  const anyCards = cards || cmpCards;
   return (
     <div className="mt-4 max-w-[65ch] sm:max-w-none">
       <div
         className={`rounded-[18px] border border-line bg-white pb-3 pt-3 shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:px-4 sm:pb-4 sm:pt-4 ${
-          cards ? "px-2.5" : "px-3"
+          anyCards ? "px-2.5" : "px-3"
         }`}
       >
         <p className="m-0 mb-2 max-w-[65ch] text-[12.5px] font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
@@ -140,8 +196,9 @@ export function TableBlock({
           {table.caption}
         </p>
         {cards ? <KeyNumberCards rows={table.rows} lang={lang} /> : null}
-        <div className={`overflow-x-auto ${cards ? "hidden sm:block" : ""}`}>
-          <table className={`w-full border-collapse text-left ${cards ? "min-w-[520px]" : "min-w-[560px]"}`}>
+        {cmpCards ? <CompareNumberCards head={table.head} rows={table.rows} lang={lang} /> : null}
+        <div className={`overflow-x-auto ${anyCards ? "hidden sm:block" : ""}`}>
+          <table className={`w-full border-collapse text-left ${anyCards ? "min-w-[520px]" : "min-w-[560px]"}`}>
             <thead>
               <tr>
                 {table.head.map((h, i) => (
@@ -149,7 +206,7 @@ export function TableBlock({
                     key={i}
                     scope="col"
                     className={`border-b border-line py-2 pr-2 text-left text-[12px] font-extrabold tracking-[-0.01em] text-[#475569] ${
-                      cards ? "whitespace-nowrap" : "uppercase"
+                      anyCards ? "whitespace-nowrap" : "uppercase"
                     }`}
                   >
                     {h}
@@ -184,6 +241,43 @@ export function TableBlock({
         ) : null}
       </div>
     </div>
+  );
+}
+
+/**
+ * "데이터와 시점" folded into one summary line at the foot of a deep body (city and
+ * compare alike): a tap opens the three method lines. Same markup on both pages.
+ */
+export function DatesDetails({ dates, lang }: { dates: { title: string; lines: string[] }; lang: Lang }) {
+  const ko = lang === "ko";
+  return (
+    <details className="group mt-6 max-w-[65ch] rounded-[14px] border border-line-soft bg-[#F8FAFC] px-3.5">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-[10px] text-[12.5px] font-bold leading-[1.45] tracking-[-0.01em] text-[#475569] [word-break:keep-all] [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          {ko ? `${dates.title} · 2026-01 집계` : `${dates.title} · 2026-01 data`}
+        </span>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="shrink-0 text-[#5A6678] transition-transform group-open:rotate-180"
+        >
+          <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <div className="border-t border-line-soft pb-3 pt-2">
+        {dates.lines.map((l, i) => (
+          <p
+            key={i}
+            className={`m-0 mt-1.5 text-[12.5px] font-medium leading-[1.6] text-[#475569] tnum ${ko ? "[word-break:keep-all]" : ""}`}
+          >
+            {l}
+          </p>
+        ))}
+      </div>
+    </details>
   );
 }
 

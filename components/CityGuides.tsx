@@ -15,7 +15,7 @@ export function CityGuides({ slug, lang }: { slug: string; lang: Lang }) {
   return (
     <nav aria-label={ko ? "관련 가이드" : "Related guides"} className="mt-7 max-w-[65ch]">
       <h2 className="m-0 text-[16px] font-extrabold leading-[1.3] tracking-[-0.035em] text-[#0F1728] sm:text-[17px]">
-        {ko ? "이 도시가 나오는 가이드" : "Guides that mention this city"}
+        {ko ? "함께 읽으면 좋은 글" : "Helpful guides"}
       </h2>
       <ul className="m-0 mt-2.5 grid list-none grid-cols-1 gap-2 p-0">
         {guides.map((g) => (

@@ -31,9 +31,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Seattle wins Jul Week 2 on the weekly numbers.",
-     "evidence": "46% less likely to rain than Vancouver — 1 fewer rainy day a week.",
-     "detail": "On Jul W2 (w28, Jul 9–15) Seattle leads across the board: 0.7 vs 1.3 rainy days a week, 3.4 vs 10.3 mm, a 10% vs 19% chance of rain, a 22.8°C vs 20.0°C afternoon and comfort 78 vs 70."
+     "line": "Seattle is the clear winner for Jul Week 2",
+     "evidence": "46% less likely to rain than Vancouver — 1 fewer rainy day a week."
     },
     "table": {
      "title": "Key numbers — Seattle vs Vancouver at Jul W2",
@@ -97,18 +96,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Seattle has fewer rainy days than Vancouver in 48, Vancouver has fewer in 2, and 2 are exact ties. By rainfall volume the answer is just as one-sided: Seattle's weekly total is lower in 52 of 52 weeks (Vancouver lower in 0). Vancouver leads on rainy days in only 2 weeks: Jan W1: 3.9 vs 4.0 days, 70.3 vs 33.0 mm; Jan W2: 3.7 vs 4.0 days, 70.8 vs 33.1 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Jan W3 (w3), Apr W2 (w15) are exact ties on days: 3.5 each with 33.1 vs 70.8 mm, 3.0 each with 18.9 vs 33.5 mm.",
-     "The ☀️ Ideal weeks overlap for 8 weeks (Jul W2 – Aug W4). Seattle's Ideal run reaches 13 weeks (Jun W3 – Sep W2) against Vancouver's 8 (Jul W2 – Aug W4); their clearest stretches are Jul W2–W5 and Jul W3 – Aug W1. Shift one week either way and the same-week winner does not change: at w27 Seattle averages 0.7 days and 4.5 mm against Vancouver's 1.6 and 12.3; at w29, 0.5 and 3.4 against 1.2 and 10.3. The chosen week separates them by 0.6 of a rainy day (0.7 vs 1.3), with 3.4 vs 10.3 mm. The narrowest gap of the year is 0.1 of a day at Jan W1 (w1), Feb W2 (w7) — 4.0 vs 3.9, 3.1 vs 3.2 — a difference no trip can feel.",
-     "The wet side of the year mirrors this. Seattle's wet season is Dec W3 – Jan W2 (4.0 rainy days, 32.9 mm a week) against Vancouver's Oct W5 – Nov W3 (4.2 days, 73.4 mm). The wettest single week is the same one for both: Nov W2 (w46) for Seattle (3.9 days, 37.4 mm), and the same for Vancouver (4.4 days, 76.5 mm). Over the year Seattle collects 125.0 rainy days and 999 mm, Vancouver 148.5 days and 2,121 mm; Seattle has 13 of 52 weeks graded 🌧️ Rainy, Vancouver 29."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Jul Week 2 dates (w28): pick Seattle.** It wins the week on the headline numbers — 0.7 vs 1.3 rainy days, 3.4 vs 10.3 mm, 10% vs 19% daily rain chance, 78 vs 70 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Jul W2 – Aug W4 (8 weeks), so the window matters more than the city.** Inside that run Seattle's wettest week is Aug W3 (0.8 days, 5.9 mm) and Vancouver's driest is Jul W3 (1.2 days, 10.3 mm).",
-     "**You want the milder afternoon: Vancouver.** In the chosen week the afternoon is 22.8°C in Seattle vs 20.0°C in Vancouver; over the year the average daytime high is 10.2°C in Vancouver against 14.8°C in Seattle.",
-     "**Your dates land in the wet half (Nov W2 for Seattle, Nov W2 for Vancouver): expect rain whichever you choose.** Seattle 3.9 days · 37.4 mm, Vancouver 4.4 days · 76.5 mm."
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Jul W2 – Aug W4 (8 weeks) — inside that run Seattle's wettest week is Aug W3 (0.8 days, 5.9 mm) and Vancouver's driest is Jul W3 (1.2 days, 10.3 mm).",
+     "**You want the cooler afternoon: Vancouver.** In the chosen week the afternoon is 22.8°C in Seattle vs 20.0°C in Vancouver; over the year the average daytime high is 10.2°C in Vancouver against 14.8°C in Seattle.",
+     "**Your dates land in the wet half (Seattle Nov W2, Vancouver Nov W2): expect rain whichever you choose.** Seattle 3.9 days · 37.4 mm, Vancouver 4.4 days · 76.5 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -117,27 +110,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w28 = Jul 9–15). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Seattle vs Vancouver questions",
-     "faq": [
-      {
-       "q": "Why does Vancouver get more rain than Seattle in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Jul W2 (w28) Vancouver averages 1.3 rainy days and 10.3 mm against Seattle's 0.7 and 3.4; its wettest week is Nov W2 at 76.5 mm and over the year it logs 148.5 rainy days and 2,121 mm against 999 mm."
-      },
-      {
-       "q": "Is there any week when Vancouver is the drier city?",
-       "a": "Only on rainy-day count, and only in 2 weeks: Jan W1 (w1): 3.9 vs 4.0 days, 70.3 vs 33.0 mm; Jan W2 (w2): 3.7 vs 4.0 days, 70.8 vs 33.1 mm. On rainfall volume the year is still Seattle-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "7월 2주차는 시애틀이 앞서요",
-     "evidence": "밴쿠버보다 비 올 확률이 46% 낮고, 비 오는 날도 주 1일 적어요",
-     "detail": "7월 2주(28주차, 7월 9~15일)의 지표를 나란히 보면 시애틀 주당 비 0.7일 vs 1.3일, 3.4mm vs 10.3mm, 일일 강수확률 10% vs 19%, 낮 22.8°C vs 20.0°C, 여행 쾌적도 78점 vs 70점이에요."
+     "line": "7월 2주차엔 시애틀이 훨씬 쾌적해요",
+     "evidence": "밴쿠버보다 비 올 확률이 46% 낮고, 비 오는 날도 주 1일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 시애틀 vs 밴쿠버 7월 2주",
@@ -201,17 +180,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 시애틀이 밴쿠버보다 주당 비일수가 적은 주가 48주, 밴쿠버가 적은 주가 2주, 정확히 같은 주가 2주예요. 주당 강수량 기준으로는 시애틀 쪽이 적은 주가 52주 중 52주(밴쿠버 0주)예요. 밴쿠버가 비일수에서 이기는 주는 2주로, 1월 1주 3.9일 vs 4.0일, 1월 2주 3.7일 vs 4.0일예요. 그 주에도 강수량은 반대 방향이고 차이는 여행에서 느낄 정도가 아니에요. 1월 3주(3주차), 4월 2주(15주차)는 비일수 동률이에요 — 둘 다 3.5일, 33.1mm vs 70.8mm, 둘 다 3.0일, 18.9mm vs 33.5mm.",
-     "격차가 벌어지는 곳은 가장 맑은 시기예요. 두 도시 모두 7월 2주 ~ 8월 4주(8주) 8주 동안 ☀️ 아주 맑음 등급이지만, 시애틀은 6월 3주 ~ 9월 2주 13주로 더 길고, 밴쿠버는 7월 2주 ~ 8월 4주 8주예요. 가장 맑은 구간도 7월 2~5주 vs 7월 3주 ~ 8월 1주로 갈려요. 한 주 앞(27주차)에는 시애틀 0.7일·4.5mm, 밴쿠버 1.6일·12.3mm이고, 한 주 뒤(29주차)에는 0.5일·3.4mm vs 1.2일·10.3mm예요. 선택한 7월 2주는 비일수 격차가 0.6일(1.3일 vs 0.7일)이에요 — 이 페이지가 '분명한 승'으로 부르는 최소 폭이에요. 가장 좁을 때는 차이가 0.1일에 불과해요(1월 1주 4.0일 vs 3.9일, 2월 2주 3.1일 vs 3.2일). 두 도시가 사실상 같은 상태예요.",
-     "비가 많은 쪽은 반대 그림이에요. 시애틀의 비 잦은 우기는 12월 3주 ~ 1월 2주(주당 4.0일·32.9mm)이고, 밴쿠버는 10월 5주 ~ 11월 3주(주당 4.2일·73.4mm)예요. 최다 강수 주는 같은 11월 2주 — 시애틀 37.4mm, 밴쿠버 76.5mm예요. 1년 합계로는 시애틀이 비일수 125.0일·999mm, 밴쿠버가 148.5일·2,121mm이고, 🌧️ 비 잦음 등급 주는 시애틀 13주, 밴쿠버 29주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**7월 2주차(28주차) 날짜가 고정이라면 시애틀.** 비일수 0.7일 vs 1.3일, 강수량 3.4mm vs 10.3mm, 일일 강수확률 10% vs 19%, 쾌적도 78점 vs 70점으로 앞서요.",
      "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 7월 2주 ~ 8월 4주(8주) ☀️ 아주 맑음이에요. 그 구간에서 시애틀의 가장 비 잦은 주는 8월 3주(0.8일·5.9mm), 밴쿠버의 가장 건조한 주는 7월 3주(1.2일·10.3mm)예요.",
-     "**낮이 온화한 쪽을 원한다면 밴쿠버.** 선택한 주의 낮 최고는 시애틀 22.8°C, 밴쿠버 20.0°C이고, 연평균 낮 최고는 밴쿠버 10.2°C vs 시애틀 14.8°C예요.",
+     "**낮이 선선한 쪽을 원한다면 밴쿠버.** 선택한 주의 낮 최고는 시애틀 22.8°C, 밴쿠버 20.0°C이고, 연평균 낮 최고는 밴쿠버 10.2°C vs 시애틀 14.8°C예요.",
      "**날짜가 우기에 걸렸다면(시애틀 11월 2주, 밴쿠버 11월 2주) 어느 쪽도 건조하지 않아요.** 시애틀 3.9일·37.4mm, 밴쿠버 4.4일·76.5mm예요."
     ],
     "dates": {
@@ -220,19 +193,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(시애틀: SEATTLE_TACOMA_INTL_AP 18.1km · 밴쿠버: Squamish_Airport 55.7km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(28주차 = 7월 9~15일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "시애틀 vs 밴쿠버 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 밴쿠버는 왜 시애틀보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 7월 2주(28주차)에 밴쿠버는 주당 비 1.3일·10.3mm로 시애틀(0.7일·3.4mm)와 차이가 나고, 가장 비 많은 주는 11월 2주 76.5mm예요. 연간으로는 148.5일·2,121mm vs 999mm예요."
-      },
-      {
-       "q": "밴쿠버가 시애틀보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 2주뿐이에요. 1월 1주(1주차) 3.9일 vs 4.0일, 70.3mm vs 33.0mm; 1월 2주(2주차) 3.7일 vs 4.0일, 70.8mm vs 33.1mm예요. 강수량 기준으로는 1년 내내 시애틀 쪽이 적어요."
-      }
      ]
     }
    }
@@ -244,9 +204,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Hong Kong is the clear winner for Dec Week 4.",
-     "evidence": "76% less likely to rain than Taipei — 2 fewer rainy days a week.",
-     "detail": "On Dec W4 (w52, Dec 24–30) Hong Kong leads across the board: 0.7 vs 2.9 rainy days a week, 6.8 vs 21.7 mm, a 10% vs 41% chance of rain, a 20.8°C vs 19.8°C afternoon and comfort 80 vs 60."
+     "line": "Hong Kong is the clear winner for Dec Week 4",
+     "evidence": "76% less likely to rain than Taipei — 2 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Hong Kong vs Taipei at Dec W4",
@@ -269,7 +228,7 @@
       ],
       [
        "Dec W4 daily chance of rain",
-       "10%",
+       "11%",
        "41%"
       ],
       [
@@ -310,18 +269,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Hong Kong has fewer rainy days than Taipei in 38, Taipei has fewer in 13, and 1 is an exact tie. By rainfall volume the answer is just as one-sided: Taipei's weekly total is lower in 27 of 52 weeks (Hong Kong lower in 25). The only weeks Taipei edges ahead on days are Jun W3, Jun W4, Jul W1 (w25–w37): 3.4 vs 3.5; 3.0 vs 3.2; 2.7 vs 3.4 rainy days a week — still with 61.7 vs 113.7 mm and a 29.7°C vs 30.1°C afternoon. Jun W2 (w24) is an exact tie on days: 4.3 each with 114.7 vs 62.1 mm.",
-     "There is not a single week both cities grade ☀️ Ideal: Hong Kong's best run is Oct W4 – Mar W4 (23 weeks) and Taipei's is none — its driest run is Oct W3 – Nov W1. One week before (w51) the figures are Hong Kong 0.9 days · 6.5 mm vs Taipei 2.6 · 21.0; one week after (w1), 0.6 · 7.2 vs 2.9 · 23.1. In the chosen week the gap is 2.2 of a day at 2.9 vs 0.7. At its narrowest, the gap is 0.1 of a day (Jun W3 (w25), Sep W3 (w38): 3.5 vs 3.4, 2.5 vs 2.6) where the two cities are effectively level.",
-     "In the wet half, Hong Kong peaks at May W4 – Jun W3 (3.9 days, 106.1 mm a week) and Taipei at May W3 – Jun W2 (4.6 days, 59.2 mm). The wettest single week is the same one for both: Jun W2 (w24) for Hong Kong (4.3 days, 114.7 mm), and the same for Taipei (4.3 days, 62.1 mm). Over the year Hong Kong collects 103.5 rainy days and 2,431 mm, Taipei 105.5 days and 1,917 mm; Hong Kong has 21 of 52 weeks graded 🌧️ Rainy, Taipei 29."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Dec Week 4 dates (w52): pick Hong Kong.** It wins the week on the headline numbers — 0.7 vs 2.9 rainy days, 6.8 vs 21.7 mm, 10% vs 41% daily rain chance, 80 vs 60 comfort.",
-     "**Flexible dates: Hong Kong is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Dec W4 – Jan W3 against Oct W3 – Nov W1.",
-     "**You want the milder afternoon: Taipei.** In the chosen week the afternoon is 20.8°C in Hong Kong vs 19.8°C in Taipei; over the year the average daytime high is 25.1°C in Taipei against 26.5°C in Hong Kong.",
-     "**Your dates land in the wet half (Jun W2 for Hong Kong, Jun W2 for Taipei): expect rain whichever you choose.** Hong Kong 4.3 days · 114.7 mm, Taipei 4.3 days · 62.1 mm."
+     "**Fixed Dec Week 4 dates (w52): pick Hong Kong.** It wins the week on the headline numbers — 0.7 vs 2.9 rainy days, 6.8 vs 21.7 mm, 11% vs 41% daily rain chance, 80 vs 60 comfort.",
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** Hong Kong's clearest stretch is Dec W4 – Jan W3 (0.7 days/wk, 7.3 mm) against Taipei's Oct W3 – Nov W1 (2.3 days/wk, 30.5 mm).",
+     "**You want the cooler afternoon: Taipei.** In the chosen week the afternoon is 20.8°C in Hong Kong vs 19.8°C in Taipei; over the year the average daytime high is 25.1°C in Taipei against 26.5°C in Hong Kong.",
+     "**Your dates land in the wet half (Hong Kong Jun W2, Taipei Jun W2): expect rain whichever you choose.** Hong Kong 4.3 days · 114.7 mm, Taipei 4.3 days · 62.1 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -330,27 +283,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w52 = Dec 24–30). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Hong Kong vs Taipei questions",
-     "faq": [
-      {
-       "q": "Why does Hong Kong get more rain than Taipei in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Dec W4 (w52) Hong Kong averages 0.7 rainy days and 6.8 mm against Taipei's 2.9 and 21.7; its wettest week is Jun W2 at 114.7 mm and over the year it logs 103.5 rainy days and 2,431 mm against 1,917 mm."
-      },
-      {
-       "q": "Is there any week when Taipei is the drier city?",
-       "a": "Only on rainy-day count, and only in 13 weeks: Jun W3 (w25): 3.4 vs 3.5 days, 61.7 vs 113.7 mm; Jun W4 (w26): 3.0 vs 3.2 days, 58.7 vs 105.8 mm; Jul W1 (w27): 2.7 vs 3.4 days, 53.9 vs 93.0 mm. On rainfall volume the year is still Taipei-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
      "line": "12월 4주차엔 홍콩이 훨씬 쾌적해요",
-     "evidence": "타이베이보다 비 올 확률이 76% 낮고, 비 오는 날도 주 2일 적어요",
-     "detail": "12월 4주(52주차, 12월 24~30일)는 비일수만이 아니라 모든 지표에서 홍콩이 앞서요. 주당 비 0.7일 vs 2.9일, 6.8mm vs 21.7mm, 일일 강수확률 10% vs 41%, 낮 20.8°C vs 19.8°C에 여행 쾌적도 80점 vs 60점이에요."
+     "evidence": "타이베이보다 비 올 확률이 76% 낮고, 비 오는 날도 주 2일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 홍콩 vs 타이베이 12월 4주",
@@ -373,7 +312,7 @@
       ],
       [
        "12월 4주 일일 강수확률",
-       "10%",
+       "11%",
        "41%"
       ],
       [
@@ -414,17 +353,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "한 해 52주 중 주당 비일수는 홍콩 쪽이 적은 주가 38주, 타이베이 쪽이 적은 주가 13주이고 1주는 같아요. 주당 강수량 기준으로는 타이베이 쪽이 적은 주가 52주 중 27주(홍콩 25주)예요. 타이베이가 비일수에서 이기는 주는 13주로, 6월 3주 3.4일 vs 3.5일, 6월 4주 3.0일 vs 3.2일, 7월 1주 2.7일 vs 3.4일예요. 그 주에도 강수량은 반대 방향이고 차이는 여행에서 느낄 정도가 아니에요. 6월 2주(24주차)는 비일수 동률이에요 — 둘 다 4.3일, 114.7mm vs 62.1mm.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 홍콩의 가장 좋은 구간은 10월 4주 ~ 3월 4주 (23주), 타이베이의 가장 좋은 구간은 없음 — 가장 건조한 구간은 10월 3주 ~ 11월 1주예요. 한 주 앞(51주차)에는 홍콩 0.9일·6.5mm, 타이베이 2.6일·21.0mm이고, 한 주 뒤(1주차)에는 0.6일·7.2mm vs 2.9일·23.1mm예요. 선택한 12월 4주는 비일수 격차가 2.2일(2.9일 vs 0.7일)이에요. 가장 좁을 때는 차이가 0.1일에 불과해요(6월 3주 3.5일 vs 3.4일, 9월 3주 2.5일 vs 2.6일). 두 도시가 사실상 같은 상태예요.",
-     "우기 쪽에서는 홍콩의 절정이 5월 4주 ~ 6월 3주(주당 3.9일·106.1mm), 타이베이의 절정이 5월 3주 ~ 6월 2주(주당 4.6일·59.2mm)예요. 가장 비 많은 한 주는 두 도시 모두 6월 2주(24주차)로 같아요 — 홍콩 4.3일·114.7mm, 타이베이 4.3일·62.1mm. 1년 합계로는 홍콩이 비일수 103.5일·2,431mm, 타이베이가 105.5일·1,917mm이고, 🌧️ 비 잦음 등급 주는 홍콩 21주, 타이베이 29주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**12월 4주차(52주차) 날짜가 고정이라면 홍콩.** 비일수 0.7일 vs 2.9일, 강수량 6.8mm vs 21.7mm, 일일 강수확률 10% vs 41%, 쾌적도 80점 vs 60점으로 앞서요.",
-     "**날짜가 유동적이라면 홍콩이 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 12월 4주 ~ 1월 3주 vs 10월 3주 ~ 11월 1주예요.",
-     "**낮이 온화한 쪽을 원한다면 타이베이.** 선택한 주의 낮 최고는 홍콩 20.8°C, 타이베이 19.8°C이고, 연평균 낮 최고는 타이베이 25.1°C vs 홍콩 26.5°C예요.",
+     "**12월 4주차(52주차) 날짜가 고정이라면 홍콩.** 비일수 0.7일 vs 2.9일, 강수량 6.8mm vs 21.7mm, 일일 강수확률 11% vs 41%, 쾌적도 80점 vs 60점으로 앞서요.",
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 홍콩 12월 4주 ~ 1월 3주 · 주당 0.7일 · 7.3mm, 타이베이 10월 3주 ~ 11월 1주 · 주당 2.3일 · 30.5mm예요.",
+     "**낮이 선선한 쪽을 원한다면 타이베이.** 선택한 주의 낮 최고는 홍콩 20.8°C, 타이베이 19.8°C이고, 연평균 낮 최고는 타이베이 25.1°C vs 홍콩 26.5°C예요.",
      "**날짜가 우기에 걸렸다면(홍콩 6월 2주, 타이베이 6월 2주) 어느 쪽도 건조하지 않아요.** 홍콩 4.3일·114.7mm, 타이베이 4.3일·62.1mm예요."
     ],
     "dates": {
@@ -433,19 +366,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(홍콩: Hong Kong Observatory 2.0km · 타이베이: 지역 보정 평년값, FUZHOU 257.1km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(52주차 = 12월 24~30일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "홍콩 vs 타이베이 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 홍콩은 왜 타이베이보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 12월 4주(52주차)에 홍콩은 주당 비 0.7일·6.8mm로 타이베이(2.9일·21.7mm)와 차이가 나고, 가장 비 많은 주는 6월 2주 114.7mm예요. 연간으로는 103.5일·2,431mm vs 1,917mm예요."
-      },
-      {
-       "q": "타이베이가 홍콩보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 13주뿐이에요. 6월 3주(25주차) 3.4일 vs 3.5일, 61.7mm vs 113.7mm; 6월 4주(26주차) 3.0일 vs 3.2일, 58.7mm vs 105.8mm; 7월 1주(27주차) 2.7일 vs 3.4일, 53.9mm vs 93.0mm예요. 강수량 기준으로는 1년 내내 타이베이 쪽이 적어요."
-      }
      ]
     }
    }
@@ -457,9 +377,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Kathmandu is the clear winner for Nov Week 2.",
-     "evidence": "Rain is a wash — the daytime high strongly favours Kathmandu.",
-     "detail": "In Nov W2 (w46, Nov 12–18): rainy days 0.1 vs 0.4, rainfall 1.5 vs 0.3 mm, daily rain chance 2% vs 5%, daytime high 20.6°C vs 20.5°C and comfort 84 vs 82."
+     "line": "Weather is nearly a tie in Nov Week 2",
+     "evidence": "Rain chances and temperatures are very close — pick based on your trip vibe."
     },
     "table": {
      "title": "Key numbers — Kathmandu vs Pokhara at Nov W2",
@@ -523,18 +442,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Over the 52-week year Kathmandu edges the rainy-day count in 50 weeks to 0, with 2 ties. By rainfall volume the answer is just as one-sided: Kathmandu's weekly total is lower in 39 of 52 weeks (Pokhara lower in 11, 2 tied). Not once in the 52 weeks does Pokhara come out ahead on rainy days. Dec W3 (w51), Dec W4 (w52) are exact ties on days: 0.1 each with 1.8 vs 1.9 mm, 0.3 each with 2.2 vs 2.2 mm.",
-     "The ☀️ Ideal weeks overlap for 22 weeks (Oct W4 – Mar W3). Kathmandu's Ideal run reaches 27 weeks (Oct W2 – Apr W2) against Pokhara's 22 (Oct W4 – Mar W3); their clearest stretches are Nov W2 – Dec W3 and Nov W3 – Dec W3. One week before (w45) the figures are Kathmandu 0.3 days · 2.4 mm vs Pokhara 0.4 · 3.2; one week after (w47), 0.1 · 1.5 vs 0.2 · 0.4. In the chosen week the gap is 0.3 of a day at 0.4 vs 0.1. At its narrowest, the gap is 0.1 of a day (Jan W1 (w1), Jan W2 (w2): 0.4 vs 0.5, 0.3 vs 0.4) where the two cities are effectively level.",
-     "In the wet half, Kathmandu peaks at Jul W3 – Aug W1 (5.4 days, 82.7 mm a week) and Pokhara at Jun W4 – Jul W3 (5.9 days, 113.6 mm). Heaviest week: Kathmandu Jul W3 (w29, 86.7 mm) and Pokhara Jul W2 (w28, 124.0 mm). Over the year Kathmandu collects 109.4 rainy days and 1,503 mm, Pokhara 143.2 days and 2,057 mm; Kathmandu has 19 of 52 weeks graded 🌧️ Rainy, Pokhara 23."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Nov Week 2 dates (w46): pick Kathmandu.** It wins the week on the headline numbers — 0.1 vs 0.4 rainy days, 1.5 vs 0.3 mm, 2% vs 5% daily rain chance, 84 vs 82 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Oct W4 – Mar W3 (22 weeks), so the window matters more than the city.** Inside that run Kathmandu's wettest week is Mar W3 (1.1 days, 8.8 mm) and Pokhara's driest is Dec W3 (0.1 days, 1.9 mm).",
-     "**You want the cooler afternoon: Kathmandu.** In the chosen week the afternoon is 20.6°C in Kathmandu vs 20.5°C in Pokhara; over the year the average daytime high is 24.0°C in Kathmandu against 24.0°C in Pokhara.",
-     "**Your dates land in the wet half (Jul W3 for Kathmandu, Jul W2 for Pokhara): expect rain whichever you choose.** Kathmandu 5.4 days · 86.7 mm, Pokhara 5.8 days · 124.0 mm."
+     "**Fixed Nov Week 2 dates (w46): the two cities are nearly a tie.** 0.1 vs 0.4 rainy days, 1.5 vs 0.3 mm, 2% vs 5% daily rain chance, 84 vs 82 comfort — rain and temperature are close enough that the calendar does not pick for you.",
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Oct W4 – Mar W3 (22 weeks).",
+     "**The two cities average about the same afternoon high over the year (24.0°C).** In the chosen week the afternoon is 20.6°C in Kathmandu vs 20.5°C in Pokhara.",
+     "**Your dates land in the wet half (Kathmandu Jul W3, Pokhara Jul W2): expect rain whichever you choose.** Kathmandu 5.4 days · 86.7 mm, Pokhara 5.8 days · 124.0 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -543,27 +456,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w46 = Nov 12–18). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Kathmandu vs Pokhara questions",
-     "faq": [
-      {
-       "q": "Why does Pokhara get more rain than Kathmandu in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Nov W2 (w46) Pokhara averages 0.4 rainy days and 0.3 mm against Kathmandu's 0.1 and 1.5; its wettest week is Jul W2 at 124.0 mm and over the year it logs 143.2 rainy days and 2,057 mm against 1,503 mm."
-      },
-      {
-       "q": "Is there any week when Pokhara is the drier city?",
-       "a": "No — Pokhara does not come out ahead on rainy days in any of the 52 weeks. Across the year Kathmandu has fewer rainy days in 50 weeks, Pokhara in 0, with 2 ties; on volume, Kathmandu is lower in 39 weeks and Pokhara in 11."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "11월 2주차엔 카트만두가 훨씬 쾌적해요",
-     "evidence": "비는 비슷해도 낮 기온이 카트만두 쪽이 여행하기 좋아요",
-     "detail": "11월 2주(46주차, 11월 12~18일) 기준으로 주당 비는 0.1일 vs 0.4일, 강수량은 1.5mm vs 0.3mm예요. 일일 강수확률은 2% vs 5%, 낮 최고는 20.6°C vs 20.5°C, 쾌적도는 84점 vs 82점이에요."
+     "line": "11월 2주차엔 두 도시 날씨가 거의 비슷해요",
+     "evidence": "비 올 확률과 기온 차이가 크지 않아 일정에 맞춰 고르셔도 좋아요"
     },
     "table": {
      "title": "핵심 지표 비교 — 카트만두 vs 포카라 11월 2주",
@@ -627,17 +526,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 카트만두가 포카라보다 주당 비일수가 적은 주가 50주, 포카라가 적은 주가 0주, 정확히 같은 주가 2주예요. 주당 강수량 기준으로는 카트만두 쪽이 적은 주가 52주 중 39주(포카라 11주, 2주는 같음)예요. 포카라 쪽이 주당 비일수에서 앞서는 주는 52주 중 한 주도 없어요. 12월 3주(51주차), 12월 4주(52주차)는 비일수 동률이에요 — 둘 다 0.1일, 1.8mm vs 1.9mm, 둘 다 0.3일, 2.2mm vs 2.2mm.",
-     "격차가 벌어지는 곳은 가장 맑은 시기예요. 두 도시 모두 10월 4주 ~ 3월 3주(22주) 22주 동안 ☀️ 아주 맑음 등급이지만, 카트만두는 10월 2주 ~ 4월 2주 27주로 더 길고, 포카라는 10월 4주 ~ 3월 3주 22주예요. 가장 맑은 구간도 11월 2주 ~ 12월 3주 vs 11월 3주 ~ 12월 3주로 갈려요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 45주차엔 카트만두 0.3일·2.4mm vs 포카라 0.4일·3.2mm, 47주차엔 0.1일·1.5mm vs 0.2일·0.4mm예요. 선택한 11월 2주는 비일수 격차가 0.3일(0.4일 vs 0.1일)이에요. 가장 좁을 때는 차이가 0.1일에 불과해요(1월 1주 0.4일 vs 0.5일, 1월 2주 0.3일 vs 0.4일). 두 도시가 사실상 같은 상태예요.",
-     "우기 쪽에서는 카트만두의 절정이 7월 3주 ~ 8월 1주(주당 5.4일·82.7mm), 포카라의 절정이 6월 4주 ~ 7월 3주(주당 5.9일·113.6mm)예요. 최다 강수 주는 카트만두 7월 3주 86.7mm, 포카라 7월 2주 124.0mm예요. 1년 합계로는 카트만두가 비일수 109.4일·1,503mm, 포카라가 143.2일·2,057mm이고, 🌧️ 비 잦음 등급 주는 카트만두 19주, 포카라 23주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**11월 2주차(46주차) 날짜가 고정이라면 카트만두.** 비일수 0.1일 vs 0.4일, 강수량 1.5mm vs 0.3mm, 일일 강수확률 2% vs 5%, 쾌적도 84점 vs 82점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 10월 4주 ~ 3월 3주(22주) ☀️ 아주 맑음이에요. 그 구간에서 카트만두의 가장 비 잦은 주는 3월 3주(1.1일·8.8mm), 포카라의 가장 건조한 주는 12월 3주(0.1일·1.9mm)예요.",
-     "**낮이 선선한 쪽을 원한다면 카트만두.** 선택한 주의 낮 최고는 카트만두 20.6°C, 포카라 20.5°C이고, 연평균 낮 최고는 카트만두 24.0°C vs 포카라 24.0°C예요.",
+     "**11월 2주차(46주차) 날짜가 고정이라면 두 도시가 거의 비슷해요.** 비일수 0.1일 vs 0.4일, 강수량 1.5mm vs 0.3mm, 일일 강수확률 2% vs 5%, 쾌적도 84점 vs 82점이에요. 비와 기온이 비슷하니 일정에 맞춰 고르셔도 좋아요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 10월 4주 ~ 3월 3주(22주) ☀️ 아주 맑음이에요.",
+     "**연평균 낮 최고는 두 도시 모두 24.0°C로 비슷해요.** 선택한 주의 낮 최고는 카트만두 20.6°C, 포카라 20.5°C예요.",
      "**날짜가 우기에 걸렸다면(카트만두 7월 3주, 포카라 7월 2주) 어느 쪽도 건조하지 않아요.** 카트만두 5.4일·86.7mm, 포카라 5.8일·124.0mm예요."
     ],
     "dates": {
@@ -646,19 +539,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(카트만두: Kathmandu 3.5km · 포카라: Pokhara 1.3km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(46주차 = 11월 12~18일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "카트만두 vs 포카라 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 포카라는 왜 카트만두보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 11월 2주(46주차)에 포카라는 주당 비 0.4일·0.3mm로 카트만두(0.1일·1.5mm)와 차이가 나고, 가장 비 많은 주는 7월 2주 124.0mm예요. 연간으로는 143.2일·2,057mm vs 1,503mm예요."
-      },
-      {
-       "q": "포카라가 카트만두보다 건조한 주가 있긴 한가요?",
-       "a": "아니요, 52주 어느 주에도 비일수 기준으로 포카라가 카트만두를 앞서지 못해요. 52주 중 카트만두가 50주, 포카라가 0주에서 비일수가 적고 2주는 같아요. 강수량은 카트만두가 39주, 포카라가 11주에서 적어요."
-      }
      ]
     }
    }
@@ -670,9 +550,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Delhi is the clear winner for Oct Week 4.",
-     "evidence": "Rain is a wash — the daytime high strongly favours Delhi.",
-     "detail": "In Oct W4 (w43, Oct 22–28): rainy days 0.1 vs 0.1, rainfall 3.7 vs 6.3 mm, daily rain chance 2% vs 2%, daytime high 31.8°C vs 31.3°C and comfort 98 vs 98."
+     "line": "Weather is nearly a tie in Oct Week 4",
+     "evidence": "Rain chances and temperatures are very close — pick based on your trip vibe."
     },
     "table": {
      "title": "Key numbers — Delhi vs Jaipur at Oct W4",
@@ -736,18 +615,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Over the 52-week year Jaipur edges the rainy-day count in 23 weeks to 15, with 14 ties. By rainfall volume the answer is just as one-sided: Jaipur's weekly total is lower in 38 of 52 weeks (Delhi lower in 13, 1 tied). Delhi leads on rainy days in only 15 weeks: Apr W3: 0.1 vs 0.1 days, 4.5 vs 4.5 mm; Jun W2: 1.0 vs 1.0 days, 22.6 vs 22.6 mm; Jun W3: 1.8 vs 1.8 days, 24.1 vs 24.1 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Apr W4 (w17), May W1 (w19), May W2 (w20) are exact ties on days: 0.4 each with 5.5 vs 3.7 mm, 0.7 each with 9.1 vs 8.2 mm.",
-     "The ☀️ Ideal weeks overlap for 25 weeks (Oct W1 – Mar W3). Delhi's best Ideal run is Oct W1 – Mar W3 (25 weeks), Delhi's is Oct W1 – Mar W3 (25 weeks); their clearest stretches are Oct W4 – Nov W4 and Oct W4 – Nov W4. One week before (w42) the figures are Delhi 0.3 days · 7.3 mm vs Jaipur 0.2 · 4.2; one week after (w44), 0.0 · 3.7 vs 0.2 · 2.3. The chosen week separates them by 0.0 of a rainy day (0.1 vs 0.1), with 3.7 vs 6.3 mm. At its narrowest, the gap is 0.1 of a day (Jan W1 (w1), Jan W2 (w2): 0.4 vs 0.3, 0.4 vs 0.3) where the two cities are effectively level.",
-     "In the wet half, Delhi peaks at Jul W3 – Aug W1 (3.7 days, 53.9 mm a week) and Delhi at Jul W3 – Aug W1 (3.7 days, 53.9 mm). The wettest single week is the same one for both: Jul W3 (w29) for Delhi (3.7 days, 64.1 mm), and the same for Jaipur (3.5 days, 69.1 mm). Over the year Delhi collects 79.0 rainy days and 866 mm, Jaipur 79.0 days and 815 mm; Delhi has 11 of 52 weeks graded 🌧️ Rainy, Jaipur 10."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Oct Week 4 dates (w43): pick Delhi.** It wins the week on the headline numbers — 0.1 vs 0.1 rainy days, 3.7 vs 6.3 mm, 2% vs 2% daily rain chance, 98 vs 98 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Oct W1 – Mar W3 (25 weeks), so the window matters more than the city.** Inside that run Delhi's wettest week is Oct W1 (0.6 days, 14.3 mm) and Delhi's driest is Feb W2 (0.0 days, 0.5 mm).",
-     "**You want the milder afternoon: Jaipur.** In the chosen week the afternoon is 31.3°C in Delhi vs 31.8°C in Jaipur; over the year the average daytime high is 32.4°C in Jaipur against 32.6°C in Delhi.",
-     "**Your dates land in the wet half (Jul W3 for Delhi, Jul W3 for Jaipur): expect rain whichever you choose.** Delhi 3.7 days · 64.1 mm, Jaipur 3.5 days · 69.1 mm."
+     "**Fixed Oct Week 4 dates (w43): the two cities are nearly a tie.** 0.1 vs 0.1 rainy days, 6.3 vs 3.7 mm, 2% vs 2% daily rain chance, 98 vs 98 comfort — rain and temperature are close enough that the calendar does not pick for you.",
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Oct W1 – Mar W3 (25 weeks).",
+     "**You want the cooler afternoon: Jaipur.** In the chosen week the afternoon is 31.3°C in Delhi vs 31.8°C in Jaipur; over the year the average daytime high is 32.4°C in Jaipur against 32.6°C in Delhi.",
+     "**Your dates land in the wet half (Delhi Jul W3, Jaipur Jul W3): expect rain whichever you choose.** Delhi 3.7 days · 64.1 mm, Jaipur 3.5 days · 69.1 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -756,27 +629,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w43 = Oct 22–28). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Delhi vs Jaipur questions",
-     "faq": [
-      {
-       "q": "Why does Delhi get more rain than Jaipur in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Oct W4 (w43) Delhi averages 0.1 rainy days and 6.3 mm against Jaipur's 0.1 and 3.7; its wettest week is Jul W3 at 64.1 mm and over the year it logs 79.0 rainy days and 866 mm against 815 mm."
-      },
-      {
-       "q": "Is there any week when Delhi is the drier city?",
-       "a": "Only on rainy-day count, and only in 15 weeks: Apr W3 (w16): 0.1 vs 0.1 days, 4.5 vs 4.5 mm; Jun W2 (w24): 1.0 vs 1.0 days, 22.6 vs 22.6 mm; Jun W3 (w25): 1.8 vs 1.8 days, 24.1 vs 24.1 mm. On rainfall volume the year is still Jaipur-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "10월 4주차엔 델리가 훨씬 쾌적해요",
-     "evidence": "비는 비슷해도 낮 기온이 델리 쪽이 여행하기 좋아요",
-     "detail": "10월 4주(43주차, 10월 22~28일) 기준으로 주당 비는 0.1일 vs 0.1일, 강수량은 3.7mm vs 6.3mm예요. 일일 강수확률은 2% vs 2%, 낮 최고는 31.8°C vs 31.3°C, 쾌적도는 98점 vs 98점이에요."
+     "line": "10월 4주차엔 두 도시 날씨가 거의 비슷해요",
+     "evidence": "비 올 확률과 기온 차이가 크지 않아 일정에 맞춰 고르셔도 좋아요"
     },
     "table": {
      "title": "핵심 지표 비교 — 델리 vs 자이푸르 10월 4주",
@@ -840,17 +699,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 자이푸르 쪽이 주당 비일수가 적은 주가 23주, 델리 쪽이 적은 주가 15주, 정확히 같은 주가 14주예요. 주당 강수량 기준으로는 자이푸르 쪽이 적은 주가 52주 중 38주(델리 13주, 1주는 같음)예요. 델리가 비일수에서 이기는 주는 15주로, 4월 3주 0.1일 vs 0.1일, 6월 2주 1.0일 vs 1.0일, 6월 3주 1.8일 vs 1.8일예요. 그 주에도 강수량은 반대 방향이고 차이는 여행에서 느낄 정도가 아니에요. 4월 4주(17주차), 5월 1주(19주차), 5월 2주(20주차)는 비일수 동률이에요 — 둘 다 0.4일, 5.5mm vs 3.7mm, 둘 다 0.7일, 9.1mm vs 8.2mm.",
-     "☀️ 아주 맑음 주는 10월 1주 ~ 3월 3주에 25주 겹쳐요. 델리의 맑은 구간은 10월 1주 ~ 3월 3주 (25주), 델리의 맑은 구간은 10월 1주 ~ 3월 3주 (25주)이고, 가장 건조한 구간은 각각 10월 4주 ~ 11월 4주와 10월 4주 ~ 11월 4주예요. 한 주 앞(42주차)에는 델리 0.3일·7.3mm, 자이푸르 0.2일·4.2mm이고, 한 주 뒤(44주차)에는 0.0일·3.7mm vs 0.2일·2.3mm예요. 선택한 주의 차이는 주당 0.0일(0.1일 vs 0.1일), 강수량으로는 3.7mm vs 6.3mm예요. 1년 중 가장 좁은 격차는 0.1일로 1월 1주(1주차) 0.4일 vs 0.3일, 1월 2주(2주차) 0.4일 vs 0.3일예요. 여행에서 느낄 차이는 아니에요.",
-     "우기 쪽에서는 델리의 절정이 7월 3주 ~ 8월 1주(주당 3.7일·53.9mm), 델리의 절정이 7월 3주 ~ 8월 1주(주당 3.7일·53.9mm)예요. 가장 비 많은 한 주는 두 도시 모두 7월 3주(29주차)로 같아요 — 델리 3.7일·64.1mm, 자이푸르 3.5일·69.1mm. 1년 합계로는 델리가 비일수 79.0일·866mm, 자이푸르가 79.0일·815mm이고, 🌧️ 비 잦음 등급 주는 델리 11주, 자이푸르 10주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**10월 4주차(43주차) 날짜가 고정이라면 델리.** 비일수 0.1일 vs 0.1일, 강수량 3.7mm vs 6.3mm, 일일 강수확률 2% vs 2%, 쾌적도 98점 vs 98점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 10월 1주 ~ 3월 3주(25주) ☀️ 아주 맑음이에요. 그 구간에서 델리의 가장 비 잦은 주는 10월 1주(0.6일·14.3mm), 델리의 가장 건조한 주는 2월 2주(0.0일·0.5mm)예요.",
-     "**낮이 온화한 쪽을 원한다면 자이푸르.** 선택한 주의 낮 최고는 델리 31.3°C, 자이푸르 31.8°C이고, 연평균 낮 최고는 자이푸르 32.4°C vs 델리 32.6°C예요.",
+     "**10월 4주차(43주차) 날짜가 고정이라면 두 도시가 거의 비슷해요.** 비일수 0.1일 vs 0.1일, 강수량 6.3mm vs 3.7mm, 일일 강수확률 2% vs 2%, 쾌적도 98점 vs 98점이에요. 비와 기온이 비슷하니 일정에 맞춰 고르셔도 좋아요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 10월 1주 ~ 3월 3주(25주) ☀️ 아주 맑음이에요.",
+     "**낮이 선선한 쪽을 원한다면 자이푸르.** 선택한 주의 낮 최고는 델리 31.3°C, 자이푸르 31.8°C이고, 연평균 낮 최고는 자이푸르 32.4°C vs 델리 32.6°C예요.",
      "**날짜가 우기에 걸렸다면(델리 7월 3주, 자이푸르 7월 3주) 어느 쪽도 건조하지 않아요.** 델리 3.7일·64.1mm, 자이푸르 3.5일·69.1mm예요."
     ],
     "dates": {
@@ -859,19 +712,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(델리: 지역 보정 평년값, Dhangadhi 327.5km · 자이푸르: 지역 보정 평년값, Dhangadhi 514.5km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(43주차 = 10월 22~28일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "델리 vs 자이푸르 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 델리는 왜 자이푸르보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 10월 4주(43주차)에 델리는 주당 비 0.1일·6.3mm로 자이푸르(0.1일·3.7mm)와 차이가 나고, 가장 비 많은 주는 7월 3주 64.1mm예요. 연간으로는 79.0일·866mm vs 815mm예요."
-      },
-      {
-       "q": "델리가 델리보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 15주뿐이에요. 4월 3주(16주차) 0.1일 vs 0.1일, 4.5mm vs 4.5mm; 6월 2주(24주차) 1.0일 vs 1.0일, 22.6mm vs 22.6mm; 6월 3주(25주차) 1.8일 vs 1.8일, 24.1mm vs 24.1mm예요. 강수량 기준으로는 1년 내내 자이푸르 쪽이 적어요."
-      }
      ]
     }
    }
@@ -883,9 +723,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Osaka is the clear winner for Dec Week 4.",
-     "evidence": "Rain is a wash — the daytime high strongly favours Osaka.",
-     "detail": "Dec W4 (w52, Dec 24–30) splits the columns: Osaka 1.4 vs 1.5 rainy days a week and 12.1 vs 12.1 mm, a 19% vs 21% daily chance of rain, a 8.4°C vs 7.8°C afternoon and a trip comfort of 53 vs 51."
+     "line": "Weather is nearly a tie in Dec Week 4",
+     "evidence": "Rain chances and temperatures are very close — pick based on your trip vibe."
     },
     "table": {
      "title": "Key numbers — Kyoto vs Osaka at Dec W4",
@@ -949,18 +788,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across the 52 weeks the rainy-day count is level: each city leads in 18 weeks, with 16 ties. By rainfall volume the year is level: each has the lower weekly total in 0 weeks, 52 tied. Kyoto leads on rainy days in only 18 weeks: Jan W4: 1.6 vs 1.7 days, 11.3 vs 11.3 mm; Feb W3: 1.6 vs 1.7 days, 16.3 vs 16.3 mm; Feb W4: 1.7 vs 1.9 days, 19.5 vs 19.5 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Jan W5 (w5), Mar W1 (w10), May W1 (w19) are exact ties on days: 1.6 each with 13.0 vs 13.0 mm, 2.0 each with 22.4 vs 22.4 mm.",
-     "The ☀️ Ideal weeks overlap for 9 weeks (Dec W4 – Jan W3). Osaka's Ideal run reaches 5 weeks (Nov W2 – Dec W2) against Kyoto's 4 (Dec W4 – Jan W3); their clearest stretches are Dec W4 – Jan W3 and Dec W1 – Jan W2. One week before (w51) the figures are Kyoto 1.6 days · 12.5 mm vs Osaka 1.7 · 12.5; one week after (w1), 1.0 · 11.1 vs 0.8 · 11.1. The chosen week separates them by 0.1 of a rainy day (1.4 vs 1.5), with 12.1 vs 12.1 mm. At its narrowest, the gap is 0.1 of a day (Jan W2 (w2), Jan W3 (w3): 1.0 vs 0.9, 1.4 vs 1.3) where the two cities are effectively level.",
-     "The wet side of the year mirrors this. Osaka's wet season is Jun W3 – Jul W2 (3.0 rainy days, 41.2 mm a week) against Kyoto's Jun W3 – Jul W2 (3.0 days, 41.2 mm). The wettest single week is the same one for both: Jun W2 (w24) for Kyoto (2.5 days, 43.2 mm), and the same for Osaka (2.5 days, 43.2 mm). Over the year Kyoto collects 98.2 rainy days and 1,338 mm, Osaka 98.2 days and 1,338 mm; Kyoto has 4 of 52 weeks graded 🌧️ Rainy, Osaka 4."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Dec Week 4 dates (w52): pick Osaka.** It wins the week on the headline numbers — 1.4 vs 1.5 rainy days, 12.1 vs 12.1 mm, 19% vs 21% daily rain chance, 53 vs 51 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Dec W4 – Jan W3 (4 weeks), so the window matters more than the city.** Inside that run Osaka's wettest week is Nov W2 (1.5 days, 16.9 mm) and Kyoto's driest is Jan W1 (0.8 days, 11.1 mm).",
+     "**Fixed Dec Week 4 dates (w52): the two cities are nearly a tie.** 1.5 vs 1.4 rainy days, 12.1 vs 12.1 mm, 21% vs 19% daily rain chance, 51 vs 53 comfort — rain and temperature are close enough that the calendar does not pick for you.",
+     "**Flexible dates: the window matters more than the city.** The two cities share 9 ☀️ Ideal weeks; the longest run is Dec W4 – Jan W3 (4 weeks).",
      "**You want the cooler afternoon: Kyoto.** In the chosen week the afternoon is 7.8°C in Kyoto vs 8.4°C in Osaka; over the year the average daytime high is 18.7°C in Kyoto against 19.3°C in Osaka.",
-     "**Your dates land in the wet half (Jun W2 for Kyoto, Jun W2 for Osaka): expect rain whichever you choose.** Kyoto 2.5 days · 43.2 mm, Osaka 2.5 days · 43.2 mm."
+     "**Even the wettest week of the year stays light in one city (Kyoto Jun W2, Osaka Jun W2).** Kyoto 2.5 days · 43.2 mm, Osaka 2.5 days · 43.2 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -969,27 +802,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w52 = Dec 24–30). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Kyoto vs Osaka questions",
-     "faq": [
-      {
-       "q": "Why does Kyoto get more rain than Osaka in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Dec W4 (w52) Kyoto averages 1.5 rainy days and 12.1 mm against Osaka's 1.4 and 12.1; its wettest week is Jun W2 at 43.2 mm and over the year it logs 98.2 rainy days and 1,338 mm against 1,338 mm."
-      },
-      {
-       "q": "Is there any week when Kyoto is the drier city?",
-       "a": "Only on rainy-day count, and only in 18 weeks: Jan W4 (w4): 1.6 vs 1.7 days, 11.3 vs 11.3 mm; Feb W3 (w8): 1.6 vs 1.7 days, 16.3 vs 16.3 mm; Feb W4 (w9): 1.7 vs 1.9 days, 19.5 vs 19.5 mm. On rainfall volume the year is level, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "12월 4주차엔 오사카가 훨씬 쾌적해요",
-     "evidence": "비는 비슷해도 낮 기온이 오사카 쪽이 여행하기 좋아요",
-     "detail": "12월 4주(52주차, 12월 24~30일)의 지표를 나란히 보면 오사카 주당 비 1.4일 vs 1.5일, 12.1mm vs 12.1mm, 일일 강수확률 19% vs 21%, 낮 8.4°C vs 7.8°C에 여행 쾌적도 53점 vs 51점이에요."
+     "line": "12월 4주차엔 두 도시 날씨가 거의 비슷해요",
+     "evidence": "비 올 확률과 기온 차이가 크지 않아 일정에 맞춰 고르셔도 좋아요"
     },
     "table": {
      "title": "핵심 지표 비교 — 교토 vs 오사카 12월 4주",
@@ -1053,18 +872,12 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 교토가 오사카보다 주당 비일수가 적은 주가 18주, 오사카가 적은 주가 18주, 정확히 같은 주가 16주예요. 주당 강수량은 52주 중 0주씩 엎치락뒤치락해요(같은 주 52주). 교토 쪽이 비일수에서 앞서는 주는 18주뿐이에요. 1월 4주(4주차) 1.6일 vs 1.7일; 2월 3주(8주차) 1.6일 vs 1.7일; 2월 4주(9주차) 1.7일 vs 1.9일이고, 그 주에도 강수량은 11.3mm vs 11.3mm, 낮 최고는 6.3°C vs 7.2°C예요. 1월 5주(5주차), 3월 1주(10주차), 5월 1주(19주차)는 비일수 동률이에요 — 둘 다 1.6일, 13.0mm vs 13.0mm, 둘 다 2.0일, 22.4mm vs 22.4mm.",
-     "격차가 벌어지는 곳은 가장 맑은 시기예요. 두 도시 모두 12월 4주 ~ 1월 3주(4주) 9주 동안 ☀️ 아주 맑음 등급이지만, 오사카는 11월 2주 ~ 12월 2주 5주로 더 길고, 교토는 12월 4주 ~ 1월 3주 4주예요. 가장 맑은 구간도 12월 4주 ~ 1월 3주 vs 12월 1주 ~ 1월 2주로 갈려요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 51주차엔 교토 1.6일·12.5mm vs 오사카 1.7일·12.5mm, 1주차엔 1.0일·11.1mm vs 0.8일·11.1mm예요. 선택한 12월 4주는 비일수 격차가 0.1일(1.5일 vs 1.4일)이에요. 가장 좁을 때는 차이가 0.1일에 불과해요(1월 2주 1.0일 vs 0.9일, 1월 3주 1.4일 vs 1.3일). 두 도시가 사실상 같은 상태예요.",
-     "비가 많은 쪽은 반대 그림이에요. 오사카의 비 잦은 우기는 6월 3주 ~ 7월 2주(주당 3.0일·41.2mm)이고, 교토는 6월 3주 ~ 7월 2주(주당 3.0일·41.2mm)예요. 가장 비 많은 한 주는 두 도시 모두 6월 2주(24주차)로 같아요 — 교토 2.5일·43.2mm, 오사카 2.5일·43.2mm. 1년 합계로는 교토가 비일수 98.2일·1,338mm, 오사카가 98.2일·1,338mm이고, 🌧️ 비 잦음 등급 주는 교토 4주, 오사카 4주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**12월 4주차(52주차) 날짜가 고정이라면 오사카.** 비일수 1.4일 vs 1.5일, 강수량 12.1mm vs 12.1mm, 일일 강수확률 19% vs 21%, 쾌적도 53점 vs 51점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 12월 4주 ~ 1월 3주(4주) ☀️ 아주 맑음이에요. 그 구간에서 오사카의 가장 비 잦은 주는 11월 2주(1.5일·16.9mm), 교토의 가장 건조한 주는 1월 1주(0.8일·11.1mm)예요.",
+     "**12월 4주차(52주차) 날짜가 고정이라면 두 도시가 거의 비슷해요.** 비일수 1.5일 vs 1.4일, 강수량 12.1mm vs 12.1mm, 일일 강수확률 21% vs 19%, 쾌적도 51점 vs 53점이에요. 비와 기온이 비슷하니 일정에 맞춰 고르셔도 좋아요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시가 함께 ☀️ 아주 맑음인 주는 9주이고, 가장 긴 구간은 12월 4주 ~ 1월 3주(4주)예요.",
      "**낮이 선선한 쪽을 원한다면 교토.** 선택한 주의 낮 최고는 교토 7.8°C, 오사카 8.4°C이고, 연평균 낮 최고는 교토 18.7°C vs 오사카 19.3°C예요.",
-     "**날짜가 우기에 걸렸다면(교토 6월 2주, 오사카 6월 2주) 어느 쪽도 건조하지 않아요.** 교토 2.5일·43.2mm, 오사카 2.5일·43.2mm예요."
+     "**1년 중 가장 비 많은 주(교토 6월 2주, 오사카 6월 2주)도 한쪽은 잦지 않아요.** 교토 2.5일·43.2mm, 오사카 2.5일·43.2mm예요."
     ],
     "dates": {
      "title": "데이터와 시점",
@@ -1072,19 +885,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(교토: Osaka 43.1km · 오사카: Osaka 2.0km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(52주차 = 12월 24~30일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "교토 vs 오사카 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 교토는 왜 오사카보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 12월 4주(52주차)에 교토는 주당 비 1.5일·12.1mm로 오사카(1.4일·12.1mm)와 차이가 나고, 가장 비 많은 주는 6월 2주 43.2mm예요. 연간으로는 98.2일·1,338mm vs 1,338mm예요."
-      },
-      {
-       "q": "교토가 오사카보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 18주뿐이에요. 1월 4주(4주차) 1.6일 vs 1.7일, 11.3mm vs 11.3mm; 2월 3주(8주차) 1.6일 vs 1.7일, 16.3mm vs 16.3mm; 2월 4주(9주차) 1.7일 vs 1.9일, 19.5mm vs 19.5mm예요. 강수량 기준으로는 1년 내내 엇비슷해요."
-      }
      ]
     }
    }
@@ -1096,9 +896,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Fukuoka is the clear winner for Dec Week 4.",
-     "evidence": "Rain is a wash — the daytime high strongly favours Fukuoka.",
-     "detail": "Dec W4 (w52, Dec 24–30) is the week Fukuoka takes on every column, not just the rain count: 1.4 vs 1.9 rainy days a week, 12.1 vs 15.6 mm, a 19% vs 28% daily chance of rain and a 8.4°C vs 9.7°C afternoon, at a trip comfort of 53 vs 50."
+     "line": "Weather is nearly a tie in Dec Week 4",
+     "evidence": "Rain chances and temperatures are very close — pick based on your trip vibe."
     },
     "table": {
      "title": "Key numbers — Fukuoka vs Osaka at Dec W4",
@@ -1162,18 +961,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Osaka has fewer rainy days than Fukuoka in 35, Fukuoka has fewer in 13, and 4 are exact ties. By rainfall volume the answer is just as one-sided: Osaka's weekly total is lower in 45 of 52 weeks (Fukuoka lower in 7). The only weeks Fukuoka edges ahead on days are Apr W2, May W1, May W2 (w15): 2.2 vs 2.2; 2.2 vs 2.2; 1.9 vs 1.9 rainy days a week — still with 27.6 vs 27.6 mm and a 19.1°C vs 19.1°C afternoon. Apr W1 (w14), Apr W3 (w16), Jul W5 (w31) are exact ties on days: 2.2 each with 26.7 vs 23.7 mm, 2.2 each with 27.6 vs 23.8 mm.",
-     "There is not a single week both cities grade ☀️ Ideal: Fukuoka's best run is Oct W2 (1 weeks) and Fukuoka's is Oct W2 (1 weeks). One week before (w51) the figures are Fukuoka 2.2 days · 15.2 mm vs Osaka 1.7 · 12.5; one week after (w1), 1.8 · 16.4 vs 0.8 · 11.1. The chosen week separates them by 0.5 of a rainy day (1.4 vs 1.9), with 12.1 vs 15.6 mm. At its narrowest, the gap is 0.1 of a day (Mar W4 (w13), Apr W2 (w15): 2.2 vs 2.1, 2.2 vs 2.3) where the two cities are effectively level.",
-     "The wet side of the year mirrors this. Fukuoka's wet season is Jun W3 – Jul W2 (3.3 rainy days, 63.2 mm a week) against Fukuoka's Jun W3 – Jul W2 (3.3 days, 63.2 mm). Heaviest week: Fukuoka Jul W2 (w28, 67.5 mm) and Osaka Jun W2 (w24, 43.2 mm). Over the year Fukuoka collects 112.6 rainy days and 1,687 mm, Osaka 98.2 days and 1,338 mm; Fukuoka has 9 of 52 weeks graded 🌧️ Rainy, Osaka 4."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Dec Week 4 dates (w52): pick Fukuoka.** It wins the week on the headline numbers — 1.4 vs 1.9 rainy days, 12.1 vs 15.6 mm, 19% vs 28% daily rain chance, 53 vs 50 comfort.",
-     "**Flexible dates: Fukuoka is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Oct W1 – Nov W1 against Oct W1 – Nov W1.",
-     "**You want the milder afternoon: Osaka.** In the chosen week the afternoon is 9.7°C in Fukuoka vs 8.4°C in Osaka; over the year the average daytime high is 19.3°C in Osaka against 20.5°C in Fukuoka.",
-     "**Your dates land in the wet half (Jul W2 for Fukuoka, Jun W2 for Osaka): expect rain whichever you choose.** Fukuoka 3.3 days · 67.5 mm, Osaka 2.5 days · 43.2 mm."
+     "**Fixed Dec Week 4 dates (w52): the two cities are nearly a tie.** 1.9 vs 1.4 rainy days, 15.6 vs 12.1 mm, 28% vs 19% daily rain chance, 50 vs 53 comfort — rain and temperature are close enough that the calendar does not pick for you.",
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** Fukuoka's clearest stretch is Oct W1 – Nov W1 (1.6 days/wk, 22.1 mm); Osaka's is Dec W4 – Jan W3 (1.1 days/wk, 11.1 mm).",
+     "**You want the cooler afternoon: Osaka.** In the chosen week the afternoon is 9.7°C in Fukuoka vs 8.4°C in Osaka; over the year the average daytime high is 19.3°C in Osaka against 20.5°C in Fukuoka.",
+     "**Even the wettest week of the year stays light in one city (Fukuoka Jul W2, Osaka Jun W2).** Fukuoka 3.3 days · 67.5 mm, Osaka 2.5 days · 43.2 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -1182,27 +975,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w52 = Dec 24–30). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Fukuoka vs Osaka questions",
-     "faq": [
-      {
-       "q": "Why does Fukuoka get more rain than Osaka in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Dec W4 (w52) Fukuoka averages 1.9 rainy days and 15.6 mm against Osaka's 1.4 and 12.1; its wettest week is Jul W2 at 67.5 mm and over the year it logs 112.6 rainy days and 1,687 mm against 1,338 mm."
-      },
-      {
-       "q": "Is there any week when Fukuoka is the drier city?",
-       "a": "Only on rainy-day count, and only in 13 weeks: Apr W2 (w15): 2.2 vs 2.2 days, 27.6 vs 27.6 mm; May W1 (w19): 2.2 vs 2.2 days, 30.1 vs 30.1 mm; May W2 (w20): 1.9 vs 1.9 days, 30.2 vs 30.2 mm. On rainfall volume the year is still Osaka-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "12월 4주차엔 후쿠오카가 훨씬 쾌적해요",
-     "evidence": "비는 비슷해도 낮 기온이 후쿠오카 쪽이 여행하기 좋아요",
-     "detail": "12월 4주(52주차, 12월 24~30일)는 비일수만이 아니라 모든 지표에서 후쿠오카가 앞서요. 주당 비 1.4일 vs 1.9일, 12.1mm vs 15.6mm, 일일 강수확률 19% vs 28%, 낮 8.4°C vs 9.7°C에 여행 쾌적도 53점 vs 50점이에요."
+     "line": "12월 4주차엔 두 도시 날씨가 거의 비슷해요",
+     "evidence": "비 올 확률과 기온 차이가 크지 않아 일정에 맞춰 고르셔도 좋아요"
     },
     "table": {
      "title": "핵심 지표 비교 — 후쿠오카 vs 오사카 12월 4주",
@@ -1266,18 +1045,12 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 오사카 쪽이 주당 비일수가 적은 주가 35주, 후쿠오카 쪽이 적은 주가 13주, 정확히 같은 주가 4주예요. 주당 강수량 기준으로는 오사카 쪽이 적은 주가 52주 중 45주(후쿠오카 7주)예요. 후쿠오카 쪽이 비일수에서 앞서는 주는 13주뿐이에요. 4월 2주(15주차) 2.2일 vs 2.2일; 5월 1주(19주차) 2.2일 vs 2.2일; 5월 2주(20주차) 1.9일 vs 1.9일이고, 그 주에도 강수량은 27.6mm vs 27.6mm, 낮 최고는 19.1°C vs 19.1°C예요. 4월 1주(14주차), 4월 3주(16주차), 7월 5주(31주차)는 비일수 동률이에요 — 둘 다 2.2일, 26.7mm vs 23.7mm, 둘 다 2.2일, 27.6mm vs 23.8mm.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 후쿠오카의 가장 좋은 구간은 10월 2주 (1주), 후쿠오카의 가장 좋은 구간은 10월 2주 (1주)예요. 한 주 앞(51주차)에는 후쿠오카 2.2일·15.2mm, 오사카 1.7일·12.5mm이고, 한 주 뒤(1주차)에는 1.8일·16.4mm vs 0.8일·11.1mm예요. 선택한 주의 차이는 주당 0.5일(1.4일 vs 1.9일), 강수량으로는 12.1mm vs 15.6mm예요. 가장 좁을 때는 차이가 0.1일에 불과해요(3월 4주 2.2일 vs 2.1일, 4월 2주 2.2일 vs 2.3일). 두 도시가 사실상 같은 상태예요.",
-     "비가 많은 쪽은 반대 그림이에요. 후쿠오카의 비 잦은 우기는 6월 3주 ~ 7월 2주(주당 3.3일·63.2mm)이고, 후쿠오카는 6월 3주 ~ 7월 2주(주당 3.3일·63.2mm)예요. 최다 강수 주는 후쿠오카 7월 2주 67.5mm, 오사카 6월 2주 43.2mm예요. 1년 합계로는 후쿠오카가 비일수 112.6일·1,687mm, 오사카가 98.2일·1,338mm이고, 🌧️ 비 잦음 등급 주는 후쿠오카 9주, 오사카 4주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**12월 4주차(52주차) 날짜가 고정이라면 후쿠오카.** 비일수 1.4일 vs 1.9일, 강수량 12.1mm vs 15.6mm, 일일 강수확률 19% vs 28%, 쾌적도 53점 vs 50점으로 앞서요.",
-     "**날짜가 유동적이라면 후쿠오카가 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 10월 1주 ~ 11월 1주 vs 10월 1주 ~ 11월 1주예요.",
-     "**낮이 온화한 쪽을 원한다면 오사카.** 선택한 주의 낮 최고는 후쿠오카 9.7°C, 오사카 8.4°C이고, 연평균 낮 최고는 오사카 19.3°C vs 후쿠오카 20.5°C예요.",
-     "**날짜가 우기에 걸렸다면(후쿠오카 7월 2주, 오사카 6월 2주) 어느 쪽도 건조하지 않아요.** 후쿠오카 3.3일·67.5mm, 오사카 2.5일·43.2mm예요."
+     "**12월 4주차(52주차) 날짜가 고정이라면 두 도시가 거의 비슷해요.** 비일수 1.9일 vs 1.4일, 강수량 15.6mm vs 12.1mm, 일일 강수확률 28% vs 19%, 쾌적도 50점 vs 53점이에요. 비와 기온이 비슷하니 일정에 맞춰 고르셔도 좋아요.",
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 후쿠오카 10월 1주 ~ 11월 1주 · 주당 1.6일 · 22.1mm, 오사카 12월 4주 ~ 1월 3주 · 주당 1.1일 · 11.1mm예요.",
+     "**낮이 선선한 쪽을 원한다면 오사카.** 선택한 주의 낮 최고는 후쿠오카 9.7°C, 오사카 8.4°C이고, 연평균 낮 최고는 오사카 19.3°C vs 후쿠오카 20.5°C예요.",
+     "**1년 중 가장 비 많은 주(후쿠오카 7월 2주, 오사카 6월 2주)도 한쪽은 잦지 않아요.** 후쿠오카 3.3일·67.5mm, 오사카 2.5일·43.2mm예요."
     ],
     "dates": {
      "title": "데이터와 시점",
@@ -1285,19 +1058,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(후쿠오카: Fukuoka 2.6km · 오사카: Osaka 2.0km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(52주차 = 12월 24~30일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "후쿠오카 vs 오사카 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 후쿠오카는 왜 오사카보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 12월 4주(52주차)에 후쿠오카는 주당 비 1.9일·15.6mm로 오사카(1.4일·12.1mm)와 차이가 나고, 가장 비 많은 주는 7월 2주 67.5mm예요. 연간으로는 112.6일·1,687mm vs 1,338mm예요."
-      },
-      {
-       "q": "후쿠오카가 후쿠오카보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 13주뿐이에요. 4월 2주(15주차) 2.2일 vs 2.2일, 27.6mm vs 27.6mm; 5월 1주(19주차) 2.2일 vs 2.2일, 30.1mm vs 30.1mm; 5월 2주(20주차) 1.9일 vs 1.9일, 30.2mm vs 30.2mm예요. 강수량 기준으로는 1년 내내 오사카 쪽이 적어요."
-      }
      ]
     }
    }
@@ -1309,9 +1069,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "El Nido wins Feb Week 3 on the weekly numbers.",
-     "evidence": "92% less likely to rain than Siargao — 4 fewer rainy days a week.",
-     "detail": "On Feb W3 (w8, Feb 19–25) El Nido leads across the board: 0.4 vs 4.8 rainy days a week, 8.7 vs 89.7 mm, a 5% vs 69% chance of rain, a 28.2°C vs 27.8°C afternoon and comfort 85 vs 46."
+     "line": "El Nido is the clear winner for Feb Week 3",
+     "evidence": "92% less likely to rain than Siargao — 4 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — El Nido vs Siargao at Feb W3",
@@ -1375,18 +1134,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, El Nido has fewer rainy days than Siargao in 30, Siargao has fewer in 21, and 1 is an exact tie. By rainfall volume the answer is just as one-sided: El Nido's weekly total is lower in 32 of 52 weeks (Siargao lower in 20). The only weeks Siargao edges ahead on days are May W3, May W4, Jun W1 (w21–w41): 2.3 vs 3.1; 2.3 vs 3.7; 2.5 vs 3.8 rainy days a week — still with 47.4 vs 32.1 mm and a 29.2°C vs 30.4°C afternoon. Oct W3 (w42) is an exact tie on days: 3.5 each with 61.9 vs 61.8 mm.",
-     "There is not a single week both cities grade ☀️ Ideal: El Nido's best run is Jan W1 – Apr W5 (18 weeks) and Siargao's is none — its driest run is Aug W2 – Sep W1. Shift one week either way and the same-week winner does not change: at w7 El Nido averages 0.6 days and 9.0 mm against Siargao's 4.8 and 94.3; at w9, 0.2 and 7.8 against 4.7 and 77.0. The chosen week separates them by 4.4 of a rainy day (0.4 vs 4.8), with 8.7 vs 89.7 mm. The narrowest gap of the year is 0.2 of a day at May W2 (w20), Oct W2 (w41) — 2.0 vs 2.2, 3.1 vs 2.9 — a difference no trip can feel.",
-     "The wet side of the year mirrors this. El Nido's wet season is Aug W4 – Sep W3 (5.0 rainy days, 70.4 mm a week) against Siargao's Jan W1–W4 (5.5 days, 110.9 mm). The wettest single week is different: Jul W3 (w29) for El Nido (5.1 days, 80.2 mm) and Dec W3 (w51) for Siargao (5.5 days, 120.1 mm). Over the year El Nido collects 125.6 rainy days and 2,060 mm, Siargao 191.8 days and 3,576 mm; El Nido has 24 of 52 weeks graded 🌧️ Rainy, Siargao 42."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Feb Week 3 dates (w8): pick El Nido.** It wins the week on the headline numbers — 0.4 vs 4.8 rainy days, 8.7 vs 89.7 mm, 5% vs 69% daily rain chance, 85 vs 46 comfort.",
-     "**Flexible dates: El Nido is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Feb W3 – Mar W2 against Aug W2 – Sep W1.",
-     "**You want the milder afternoon: Siargao.** In the chosen week the afternoon is 28.2°C in El Nido vs 27.8°C in Siargao; over the year the average daytime high is 28.7°C in Siargao against 29.1°C in El Nido.",
-     "**Your dates land in the wet half (Jul W3 for El Nido, Dec W3 for Siargao): expect rain whichever you choose.** El Nido 5.1 days · 80.2 mm, Siargao 5.5 days · 120.1 mm."
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** El Nido's clearest stretch is Feb W3 – Mar W2 (0.3 days/wk, 7.6 mm) against Siargao's Aug W2 – Sep W1 (2.2 days/wk, 43.1 mm).",
+     "**You want the cooler afternoon: Siargao.** In the chosen week the afternoon is 28.2°C in El Nido vs 27.8°C in Siargao; over the year the average daytime high is 28.7°C in Siargao against 29.1°C in El Nido.",
+     "**Your dates land in the wet half (El Nido Jul W3, Siargao Dec W3): expect rain whichever you choose.** El Nido 5.1 days · 80.2 mm, Siargao 5.5 days · 120.1 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -1395,27 +1148,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w8 = Feb 19–25). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "El Nido vs Siargao questions",
-     "faq": [
-      {
-       "q": "Why does Siargao get more rain than El Nido in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Feb W3 (w8) Siargao averages 4.8 rainy days and 89.7 mm against El Nido's 0.4 and 8.7; its wettest week is Dec W3 at 120.1 mm and over the year it logs 191.8 rainy days and 3,576 mm against 2,060 mm."
-      },
-      {
-       "q": "Is there any week when Siargao is the drier city?",
-       "a": "Only on rainy-day count, and only in 21 weeks: May W3 (w21): 2.3 vs 3.1 days, 47.4 vs 32.1 mm; May W4 (w22): 2.3 vs 3.7 days, 49.5 vs 43.6 mm; Jun W1 (w23): 2.5 vs 3.8 days, 51.9 vs 56.1 mm. On rainfall volume the year is still El Nido-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "2월 3주차엔 엘니도를 고르세요",
-     "evidence": "시아르가오보다 비 올 확률이 92% 낮고, 비 오는 날도 주 4일 적어요",
-     "detail": "2월 3주(8주차, 2월 19~25일)의 지표를 나란히 보면 엘니도 주당 비 0.4일 vs 4.8일, 8.7mm vs 89.7mm, 일일 강수확률 5% vs 69%, 낮 28.2°C vs 27.8°C, 여행 쾌적도 85점 vs 46점이에요."
+     "line": "2월 3주차엔 엘니도가 훨씬 쾌적해요",
+     "evidence": "시아르가오보다 비 올 확률이 92% 낮고, 비 오는 날도 주 4일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 엘니도 vs 시아르가오 2월 3주",
@@ -1479,17 +1218,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 엘니도가 시아르가오보다 주당 비일수가 적은 주가 30주, 시아르가오가 적은 주가 21주, 정확히 같은 주가 1주예요. 주당 강수량 기준으로는 엘니도 쪽이 적은 주가 52주 중 32주(시아르가오 20주)예요. 시아르가오 쪽이 비일수에서 앞서는 주는 21주뿐이에요. 5월 3주(21주차) 2.3일 vs 3.1일; 5월 4주(22주차) 2.3일 vs 3.7일; 6월 1주(23주차) 2.5일 vs 3.8일이고, 그 주에도 강수량은 47.4mm vs 32.1mm, 낮 최고는 29.2°C vs 30.4°C예요. 10월 3주(42주차)는 비일수 동률이에요 — 둘 다 3.5일, 61.9mm vs 61.8mm.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 엘니도의 가장 좋은 구간은 1월 1주 ~ 4월 5주 (18주), 시아르가오의 가장 좋은 구간은 없음 — 가장 건조한 구간은 8월 2주 ~ 9월 1주예요. 한 주 앞(7주차)에는 엘니도 0.6일·9.0mm, 시아르가오 4.8일·94.3mm이고, 한 주 뒤(9주차)에는 0.2일·7.8mm vs 4.7일·77.0mm예요. 선택한 주의 차이는 주당 4.4일(0.4일 vs 4.8일), 강수량으로는 8.7mm vs 89.7mm예요. 가장 좁을 때는 차이가 0.2일에 불과해요(5월 2주 2.0일 vs 2.2일, 10월 2주 3.1일 vs 2.9일). 두 도시가 사실상 같은 상태예요.",
-     "비가 많은 쪽은 반대 그림이에요. 엘니도의 비 잦은 우기는 8월 4주 ~ 9월 3주(주당 5.0일·70.4mm)이고, 시아르가오는 1월 1~4주(주당 5.5일·110.9mm)예요. 가장 비 많은 한 주는 엘니도 7월 3주(29주차) 80.2mm와 시아르가오 12월 3주(51주차) 120.1mm로 달라요. 1년 합계로는 엘니도가 비일수 125.6일·2,060mm, 시아르가오가 191.8일·3,576mm이고, 🌧️ 비 잦음 등급 주는 엘니도 24주, 시아르가오 42주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**2월 3주차(8주차) 날짜가 고정이라면 엘니도.** 비일수 0.4일 vs 4.8일, 강수량 8.7mm vs 89.7mm, 일일 강수확률 5% vs 69%, 쾌적도 85점 vs 46점으로 앞서요.",
-     "**날짜가 유동적이라면 엘니도가 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 2월 3주 ~ 3월 2주 vs 8월 2주 ~ 9월 1주예요.",
-     "**낮이 온화한 쪽을 원한다면 시아르가오.** 선택한 주의 낮 최고는 엘니도 28.2°C, 시아르가오 27.8°C이고, 연평균 낮 최고는 시아르가오 28.7°C vs 엘니도 29.1°C예요.",
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 엘니도 2월 3주 ~ 3월 2주 · 주당 0.3일 · 7.6mm, 시아르가오 8월 2주 ~ 9월 1주 · 주당 2.2일 · 43.1mm예요.",
+     "**낮이 선선한 쪽을 원한다면 시아르가오.** 선택한 주의 낮 최고는 엘니도 28.2°C, 시아르가오 27.8°C이고, 연평균 낮 최고는 시아르가오 28.7°C vs 엘니도 29.1°C예요.",
      "**날짜가 우기에 걸렸다면(엘니도 7월 3주, 시아르가오 12월 3주) 어느 쪽도 건조하지 않아요.** 엘니도 5.1일·80.2mm, 시아르가오 5.5일·120.1mm예요."
     ],
     "dates": {
@@ -1498,19 +1231,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(엘니도: Coron Palawan 125.2km · 시아르가오: Surigao City Surigao Del Norte 62.8km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(8주차 = 2월 19~25일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "엘니도 vs 시아르가오 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 시아르가오는 왜 엘니도보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 2월 3주(8주차)에 시아르가오는 주당 비 4.8일·89.7mm로 엘니도(0.4일·8.7mm)와 차이가 나고, 가장 비 많은 주는 12월 3주 120.1mm예요. 연간으로는 191.8일·3,576mm vs 2,060mm예요."
-      },
-      {
-       "q": "시아르가오가 엘니도보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 21주뿐이에요. 5월 3주(21주차) 2.3일 vs 3.1일, 47.4mm vs 32.1mm; 5월 4주(22주차) 2.3일 vs 3.7일, 49.5mm vs 43.6mm; 6월 1주(23주차) 2.5일 vs 3.8일, 51.9mm vs 56.1mm예요. 강수량 기준으로는 1년 내내 엘니도 쪽이 적어요."
-      }
      ]
     }
    }
@@ -1522,9 +1242,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Bangkok is the clear winner for Dec Week 1.",
-     "evidence": "93% less likely to rain than Taipei — 3 fewer rainy days a week.",
-     "detail": "On Dec W1 (w49, Dec 3–9) Bangkok leads across the board: 0.2 vs 3.0 rainy days a week, 4.0 vs 22.2 mm, a 4% vs 44% chance of rain, a 30.0°C vs 21.4°C afternoon and comfort 90 vs 63."
+     "line": "Bangkok is the clear winner for Dec Week 1",
+     "evidence": "93% less likely to rain than Taipei — 3 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Bangkok vs Taipei at Dec W1",
@@ -1588,18 +1307,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Over the 52-week year Bangkok edges the rainy-day count in 36 weeks to 16, with 0 ties. By rainfall volume the answer is just as one-sided: Bangkok's weekly total is lower in 39 of 52 weeks (Taipei lower in 13). Taipei leads on rainy days in only 16 weeks: Jun W4: 3.0 vs 3.6 days, 58.7 vs 45.2 mm; Jul W1: 2.7 vs 3.4 days, 53.9 vs 43.6 mm; Jul W2: 2.2 vs 3.1 days, 51.6 vs 42.8 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels.",
-     "There is not a single week both cities grade ☀️ Ideal: Bangkok's best run is Nov W1 – Feb W2 (15 weeks) and Taipei's is none — its driest run is Oct W3 – Nov W1. One week before (w48) the figures are Bangkok 0.5 days · 7.3 mm vs Taipei 3.3 · 25.0; one week after (w50), 0.1 · 2.6 vs 2.7 · 21.0. The chosen week separates them by 2.8 of a rainy day (0.2 vs 3.0), with 4.0 vs 22.2 mm. At its narrowest, the gap is 0.1 of a day (Oct W5 (w44): 2.0 vs 2.1) where the two cities are effectively level.",
-     "In the wet half, Bangkok peaks at Sep W1 – Oct W1 (4.3 days, 74.8 mm a week) and Taipei at May W3 – Jun W2 (4.6 days, 59.2 mm). Heaviest week: Bangkok Sep W2 (w37, 78.4 mm) and Taipei Jun W2 (w24, 62.1 mm). Over the year Bangkok collects 105.3 rainy days and 1,702 mm, Taipei 105.5 days and 1,917 mm; Bangkok has 25 of 52 weeks graded 🌧️ Rainy, Taipei 29."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Dec Week 1 dates (w49): pick Bangkok.** It wins the week on the headline numbers — 0.2 vs 3.0 rainy days, 4.0 vs 22.2 mm, 4% vs 44% daily rain chance, 90 vs 63 comfort.",
-     "**Flexible dates: Bangkok is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Dec W1–W4 against Oct W3 – Nov W1.",
-     "**You want the milder afternoon: Taipei.** In the chosen week the afternoon is 30.0°C in Bangkok vs 21.4°C in Taipei; over the year the average daytime high is 25.1°C in Taipei against 33.0°C in Bangkok.",
-     "**Your dates land in the wet half (Sep W2 for Bangkok, Jun W2 for Taipei): expect rain whichever you choose.** Bangkok 4.3 days · 78.4 mm, Taipei 4.3 days · 62.1 mm."
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** Bangkok's clearest stretch is Dec W1–W4 (0.2 days/wk, 3.1 mm) against Taipei's Oct W3 – Nov W1 (2.3 days/wk, 30.5 mm).",
+     "**You want the cooler afternoon: Taipei.** In the chosen week the afternoon is 30.0°C in Bangkok vs 21.4°C in Taipei; over the year the average daytime high is 25.1°C in Taipei against 33.0°C in Bangkok.",
+     "**Your dates land in the wet half (Bangkok Sep W2, Taipei Jun W2): expect rain whichever you choose.** Bangkok 4.3 days · 78.4 mm, Taipei 4.3 days · 62.1 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -1608,27 +1321,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w49 = Dec 3–9). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Bangkok vs Taipei questions",
-     "faq": [
-      {
-       "q": "Why does Taipei get more rain than Bangkok in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Dec W1 (w49) Taipei averages 3.0 rainy days and 22.2 mm against Bangkok's 0.2 and 4.0; its wettest week is Jun W2 at 62.1 mm and over the year it logs 105.5 rainy days and 1,917 mm against 1,702 mm."
-      },
-      {
-       "q": "Is there any week when Taipei is the drier city?",
-       "a": "Only on rainy-day count, and only in 16 weeks: Jun W4 (w26): 3.0 vs 3.6 days, 58.7 vs 45.2 mm; Jul W1 (w27): 2.7 vs 3.4 days, 53.9 vs 43.6 mm; Jul W2 (w28): 2.2 vs 3.1 days, 51.6 vs 42.8 mm. On rainfall volume the year is still Bangkok-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "12월 1주차는 방콕이 앞서요",
-     "evidence": "타이베이보다 비 올 확률이 93% 낮고, 비 오는 날도 주 3일 적어요",
-     "detail": "12월 1주(49주차, 12월 3~9일)의 지표를 나란히 보면 방콕 주당 비 0.2일 vs 3.0일, 4.0mm vs 22.2mm, 일일 강수확률 4% vs 44%, 낮 30.0°C vs 21.4°C, 여행 쾌적도 90점 vs 63점이에요."
+     "line": "12월 1주차엔 방콕이 훨씬 쾌적해요",
+     "evidence": "타이베이보다 비 올 확률이 93% 낮고, 비 오는 날도 주 3일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 방콕 vs 타이베이 12월 1주",
@@ -1692,17 +1391,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 방콕이 타이베이보다 주당 비일수가 적은 주가 36주, 타이베이가 적은 주가 16주, 정확히 같은 주가 0주예요. 주당 강수량 기준으로는 방콕 쪽이 적은 주가 52주 중 39주(타이베이 13주)예요. 타이베이가 비일수에서 이기는 주는 16주로, 6월 4주 3.0일 vs 3.6일, 7월 1주 2.7일 vs 3.4일, 7월 2주 2.2일 vs 3.1일예요. 그 주에도 강수량은 반대 방향이고 차이는 여행에서 느낄 정도가 아니에요.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 방콕의 가장 좋은 구간은 11월 1주 ~ 2월 2주 (15주), 타이베이의 가장 좋은 구간은 없음 — 가장 건조한 구간은 10월 3주 ~ 11월 1주예요. 한 주 앞(48주차)에는 방콕 0.5일·7.3mm, 타이베이 3.3일·25.0mm이고, 한 주 뒤(50주차)에는 0.1일·2.6mm vs 2.7일·21.0mm예요. 선택한 주의 차이는 주당 2.8일(0.2일 vs 3.0일), 강수량으로는 4.0mm vs 22.2mm예요. 1년 중 가장 좁은 격차는 0.1일로 10월 5주(44주차) 2.0일 vs 2.1일예요. 여행에서 느낄 차이는 아니에요.",
-     "우기 쪽에서는 방콕의 절정이 9월 1주 ~ 10월 1주(주당 4.3일·74.8mm), 타이베이의 절정이 5월 3주 ~ 6월 2주(주당 4.6일·59.2mm)예요. 최다 강수 주는 방콕 9월 2주 78.4mm, 타이베이 6월 2주 62.1mm예요. 1년 합계로는 방콕이 비일수 105.3일·1,702mm, 타이베이가 105.5일·1,917mm이고, 🌧️ 비 잦음 등급 주는 방콕 25주, 타이베이 29주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**12월 1주차(49주차) 날짜가 고정이라면 방콕.** 비일수 0.2일 vs 3.0일, 강수량 4.0mm vs 22.2mm, 일일 강수확률 4% vs 44%, 쾌적도 90점 vs 63점으로 앞서요.",
-     "**날짜가 유동적이라면 방콕이 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 12월 1~4주 vs 10월 3주 ~ 11월 1주예요.",
-     "**낮이 온화한 쪽을 원한다면 타이베이.** 선택한 주의 낮 최고는 방콕 30.0°C, 타이베이 21.4°C이고, 연평균 낮 최고는 타이베이 25.1°C vs 방콕 33.0°C예요.",
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 방콕 12월 1~4주 · 주당 0.2일 · 3.1mm, 타이베이 10월 3주 ~ 11월 1주 · 주당 2.3일 · 30.5mm예요.",
+     "**낮이 선선한 쪽을 원한다면 타이베이.** 선택한 주의 낮 최고는 방콕 30.0°C, 타이베이 21.4°C이고, 연평균 낮 최고는 타이베이 25.1°C vs 방콕 33.0°C예요.",
      "**날짜가 우기에 걸렸다면(방콕 9월 2주, 타이베이 6월 2주) 어느 쪽도 건조하지 않아요.** 방콕 4.3일·78.4mm, 타이베이 4.3일·62.1mm예요."
     ],
     "dates": {
@@ -1711,19 +1404,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(방콕: Bangkok Metropolis 7.1km · 타이베이: 지역 보정 평년값, FUZHOU 257.1km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(49주차 = 12월 3~9일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "방콕 vs 타이베이 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 타이베이는 왜 방콕보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 12월 1주(49주차)에 타이베이는 주당 비 3.0일·22.2mm로 방콕(0.2일·4.0mm)와 차이가 나고, 가장 비 많은 주는 6월 2주 62.1mm예요. 연간으로는 105.5일·1,917mm vs 1,702mm예요."
-      },
-      {
-       "q": "타이베이가 방콕보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 16주뿐이에요. 6월 4주(26주차) 3.0일 vs 3.6일, 58.7mm vs 45.2mm; 7월 1주(27주차) 2.7일 vs 3.4일, 53.9mm vs 43.6mm; 7월 2주(28주차) 2.2일 vs 3.1일, 51.6mm vs 42.8mm예요. 강수량 기준으로는 1년 내내 방콕 쪽이 적어요."
-      }
      ]
     }
    }
@@ -1735,9 +1415,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Honolulu wins Jul Week 4 on the weekly numbers.",
-     "evidence": "89% less likely to rain than Guam · Tumon — 5 fewer rainy days a week.",
-     "detail": "Jul W4 (w30, Jul 23–29) is the week Honolulu takes on every column, not just the rain count: 0.6 vs 5.6 rainy days a week, 3.3 vs 75.8 mm, a 8% vs 80% daily chance of rain and a 28.0°C vs 29.1°C afternoon, at a trip comfort of 87 vs 36."
+     "line": "Honolulu is the clear winner for Jul Week 4",
+     "evidence": "89% less likely to rain than Guam · Tumon — 5 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Guam · Tumon vs Honolulu at Jul W4",
@@ -1801,18 +1480,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Honolulu has fewer rainy days than Guam · Tumon in 52, Guam · Tumon has fewer in 0, and 0 are exact ties. By rainfall volume the answer is just as one-sided: Honolulu's weekly total is lower in 52 of 52 weeks (Guam · Tumon lower in 0). Not once in the 52 weeks does Guam · Tumon come out ahead on rainy days.",
-     "There is not a single week both cities grade ☀️ Ideal: Honolulu's best run is Jan W1 – Dec W4 (52 weeks) and Guam · Tumon's is none — its driest run is Feb W4 – Mar W3. One week before (w29) the figures are Guam · Tumon 4.8 days · 70.3 mm vs Honolulu 0.7 · 3.0; one week after (w31), 5.7 · 89.1 vs 0.4 · 4.1. In the chosen week the gap is 5.0 of a day at 5.6 vs 0.6. At its narrowest, the gap is 0.7 of a day (Mar W1 (w10): 2.2 vs 1.5).",
-     "In the wet half, Honolulu peaks at Feb W3 – Mar W2 (1.4 days, 13.1 mm a week) and Guam · Tumon at Jul W4 – Aug W2 (5.5 days, 91.3 mm). Heaviest week: Guam · Tumon Aug W2 (w33, 101.3 mm) and Honolulu Mar W2 (w11, 13.5 mm). Over the year Guam · Tumon collects 211.4 rainy days and 2,492 mm, Honolulu 46.1 days and 416 mm; Guam · Tumon has 36 of 52 weeks graded 🌧️ Rainy, Honolulu 0."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Jul Week 4 dates (w30): pick Honolulu.** It wins the week on the headline numbers — 0.6 vs 5.6 rainy days, 3.3 vs 75.8 mm, 8% vs 80% daily rain chance, 87 vs 36 comfort.",
-     "**Flexible dates: Honolulu is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Jul W4 – Aug W2 against Feb W4 – Mar W3.",
-     "**You want the milder afternoon: Honolulu.** In the chosen week the afternoon is 29.1°C in Guam · Tumon vs 28.0°C in Honolulu; over the year the average daytime high is 26.6°C in Honolulu against 28.7°C in Guam · Tumon.",
-     "**Your dates land in the wet half (Aug W2 for Guam · Tumon, Mar W2 for Honolulu): expect rain whichever you choose.** Guam · Tumon 5.2 days · 101.3 mm, Honolulu 1.4 days · 13.5 mm."
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** Honolulu's clearest stretch is Jul W4 – Aug W2 (0.4 days/wk, 4.2 mm) against Guam · Tumon's Feb W4 – Mar W3 (2.6 days/wk, 17.4 mm).",
+     "**You want the cooler afternoon: Honolulu.** In the chosen week the afternoon is 29.1°C in Guam · Tumon vs 28.0°C in Honolulu; over the year the average daytime high is 26.6°C in Honolulu against 28.7°C in Guam · Tumon.",
+     "**Even the wettest week of the year stays light in one city (Guam · Tumon Aug W2, Honolulu Mar W2).** Guam · Tumon 5.2 days · 101.3 mm, Honolulu 1.4 days · 13.5 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -1821,27 +1494,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w30 = Jul 23–29). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Guam · Tumon vs Honolulu questions",
-     "faq": [
-      {
-       "q": "Why does Guam · Tumon get more rain than Honolulu in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Jul W4 (w30) Guam · Tumon averages 5.6 rainy days and 75.8 mm against Honolulu's 0.6 and 3.3; its wettest week is Aug W2 at 101.3 mm and over the year it logs 211.4 rainy days and 2,492 mm against 416 mm."
-      },
-      {
-       "q": "Is there any week when Guam · Tumon is the drier city?",
-       "a": "No — Guam · Tumon does not come out ahead on rainy days in any of the 52 weeks. Across the year Guam · Tumon has fewer rainy days in 0 weeks, Honolulu in 52, with 0 ties; on volume, Guam · Tumon is lower in 0 weeks and Honolulu in 52."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
      "line": "7월 4주차엔 호놀룰루가 훨씬 쾌적해요",
-     "evidence": "괌보다 비 올 확률이 89% 낮고, 비 오는 날도 주 5일 적어요",
-     "detail": "7월 4주(30주차, 7월 23~29일)는 비일수만이 아니라 모든 지표에서 호놀룰루가 앞서요. 주당 비 0.6일 vs 5.6일, 3.3mm vs 75.8mm, 일일 강수확률 8% vs 80%, 낮 28.0°C vs 29.1°C에 여행 쾌적도 87점 vs 36점이에요."
+     "evidence": "괌보다 비 올 확률이 89% 낮고, 비 오는 날도 주 5일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 괌 vs 호놀룰루 7월 4주",
@@ -1905,18 +1564,12 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "한 해 52주 중 주당 비일수는 호놀룰루 쪽이 적은 주가 52주, 괌 쪽이 적은 주가 0주이고 0주는 같아요. 주당 강수량 기준으로는 호놀룰루 쪽이 적은 주가 52주 중 52주(괌 0주)예요. 괌 쪽이 주당 비일수에서 앞서는 주는 52주 중 한 주도 없어요.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 호놀룰루의 가장 좋은 구간은 1월 1주 ~ 12월 4주 (52주), 괌의 가장 좋은 구간은 없음 — 가장 건조한 구간은 2월 4주 ~ 3월 3주예요. 한 주 앞(29주차)에는 괌 4.8일·70.3mm, 호놀룰루 0.7일·3.0mm이고, 한 주 뒤(31주차)에는 5.7일·89.1mm vs 0.4일·4.1mm예요. 선택한 7월 4주는 비일수 격차가 5.0일(5.6일 vs 0.6일)이에요. 1년 중 가장 좁은 격차는 0.7일로 3월 1주(10주차) 2.2일 vs 1.5일예요.",
-     "우기 쪽에서는 호놀룰루의 절정이 2월 3주 ~ 3월 2주(주당 1.4일·13.1mm), 괌의 절정이 7월 4주 ~ 8월 2주(주당 5.5일·91.3mm)예요. 최다 강수 주는 괌 8월 2주 101.3mm, 호놀룰루 3월 2주 13.5mm예요. 1년 합계로는 괌이 비일수 211.4일·2,492mm, 호놀룰루가 46.1일·416mm이고, 🌧️ 비 잦음 등급 주는 괌 36주, 호놀룰루 0주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**7월 4주차(30주차) 날짜가 고정이라면 호놀룰루.** 비일수 0.6일 vs 5.6일, 강수량 3.3mm vs 75.8mm, 일일 강수확률 8% vs 80%, 쾌적도 87점 vs 36점으로 앞서요.",
-     "**날짜가 유동적이라면 호놀룰루가 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 7월 4주 ~ 8월 2주 vs 2월 4주 ~ 3월 3주예요.",
-     "**낮이 온화한 쪽을 원한다면 호놀룰루.** 선택한 주의 낮 최고는 괌 29.1°C, 호놀룰루 28.0°C이고, 연평균 낮 최고는 호놀룰루 26.6°C vs 괌 28.7°C예요.",
-     "**날짜가 우기에 걸렸다면(괌 8월 2주, 호놀룰루 3월 2주) 어느 쪽도 건조하지 않아요.** 괌 5.2일·101.3mm, 호놀룰루 1.4일·13.5mm예요."
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 호놀룰루 7월 4주 ~ 8월 2주 · 주당 0.4일 · 4.2mm, 괌 2월 4주 ~ 3월 3주 · 주당 2.6일 · 17.4mm예요.",
+     "**낮이 선선한 쪽을 원한다면 호놀룰루.** 선택한 주의 낮 최고는 괌 29.1°C, 호놀룰루 28.0°C이고, 연평균 낮 최고는 호놀룰루 26.6°C vs 괌 28.7°C예요.",
+     "**1년 중 가장 비 많은 주(괌 8월 2주, 호놀룰루 3월 2주)도 한쪽은 잦지 않아요.** 괌 5.2일·101.3mm, 호놀룰루 1.4일·13.5mm예요."
     ],
     "dates": {
      "title": "데이터와 시점",
@@ -1924,19 +1577,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(괌: GUAM_INTL_AP 2.3km · 호놀룰루: HONOLULU_INTL_AP 7.6km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(30주차 = 7월 23~29일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "괌 vs 호놀룰루 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 괌은 왜 호놀룰루보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 7월 4주(30주차)에 괌은 주당 비 5.6일·75.8mm로 호놀룰루(0.6일·3.3mm)와 차이가 나고, 가장 비 많은 주는 8월 2주 101.3mm예요. 연간으로는 211.4일·2,492mm vs 416mm예요."
-      },
-      {
-       "q": "괌이 호놀룰루보다 건조한 주가 있긴 한가요?",
-       "a": "아니요, 52주 어느 주에도 비일수 기준으로 괌이 호놀룰루를 앞서지 못해요. 52주 중 괌이 0주, 호놀룰루가 52주에서 비일수가 적고 0주는 같아요. 강수량은 괌이 0주, 호놀룰루가 52주에서 적어요."
-      }
      ]
     }
    }
@@ -1948,9 +1588,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Phuket wins Jan Week 5 on the weekly numbers.",
-     "evidence": "70% less likely to rain than Cebu — 2 fewer rainy days a week.",
-     "detail": "On Jan W5 (w5, Jan 29 – Feb 4) Phuket leads across the board: 0.7 vs 2.3 rainy days a week, 8.4 vs 26.1 mm, a 10% vs 34% chance of rain, a 28.7°C vs 28.2°C afternoon and comfort 82 vs 68."
+     "line": "Phuket is the clear winner for Jan Week 5",
+     "evidence": "70% less likely to rain than Cebu — 2 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Cebu vs Phuket at Jan W5",
@@ -2014,18 +1653,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Over the 52-week year Cebu edges the rainy-day count in 33 weeks to 18, with 1 tie. By rainfall volume the answer is just as one-sided: Cebu's weekly total is lower in 38 of 52 weeks (Phuket lower in 14). Cebu leads on rainy days in only 33 weeks: Mar W4: 1.8 vs 1.9 days, 13.5 vs 22.5 mm; Apr W1: 1.6 vs 1.7 days, 13.1 vs 28.7 mm; Apr W2: 1.2 vs 1.4 days, 13.0 vs 31.5 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Oct W5 (w44) is an exact tie on days: 3.5 each with 38.1 vs 57.5 mm.",
-     "Where the gap opens is the clearest season. Both cities grade ☀️ Ideal for the same 2 weeks (Mar W1–W2, 2 weeks in one run), but Phuket's Ideal run is longer — Dec W3 – Mar W3 (14 weeks) against Apr W2 – May W1 (5 weeks) — and its dry window is Jan W5 – Feb W3 against Apr W2–W5. Shift one week either way and the same-week winner does not change: at w4 Cebu averages 2.5 days and 29.3 mm against Phuket's 1.1 and 10.5; at w6, 2.3 and 23.1 against 0.5 and 6.6. In the chosen week the gap is 1.6 of a day at 2.3 vs 0.7. At its narrowest, the gap is 0.1 of a day (Mar W4 (w13), Apr W1 (w14): 1.8 vs 1.9, 1.6 vs 1.7) where the two cities are effectively level.",
-     "In the wet half, Phuket peaks at Sep W4 – Oct W3 (4.6 days, 77.4 mm a week) and Cebu at Jun W4 – Jul W3 (3.9 days, 46.4 mm). The wettest single week is different: Jul W2 (w28) for Cebu (4.1 days, 47.6 mm) and Sep W2 (w37) for Phuket (4.5 days, 81.8 mm). Over the year Cebu collects 137.9 rainy days and 1,686 mm, Phuket 145.9 days and 2,272 mm; Cebu has 27 of 52 weeks graded 🌧️ Rainy, Phuket 32."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Jan Week 5 dates (w5): pick Phuket.** It wins the week on the headline numbers — 0.7 vs 2.3 rainy days, 8.4 vs 26.1 mm, 10% vs 34% daily rain chance, 82 vs 68 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Mar W1–W2 (2 weeks), so the window matters more than the city.** Inside that run Phuket's wettest week is Mar W1 (1.5 days, 14.7 mm) and Cebu's driest is Mar W1 (0.8 days, 16.9 mm).",
-     "**You want the milder afternoon: Phuket.** In the chosen week the afternoon is 28.2°C in Cebu vs 28.7°C in Phuket; over the year the average daytime high is 28.9°C in Phuket against 29.4°C in Cebu.",
-     "**Your dates land in the wet half (Jul W2 for Cebu, Sep W2 for Phuket): expect rain whichever you choose.** Cebu 4.1 days · 47.6 mm, Phuket 4.5 days · 81.8 mm."
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Mar W1–W2 (2 weeks) — inside that run Phuket's wettest week is Mar W2 (1.0 days, 18.2 mm) and Cebu's driest is Mar W2 (1.4 days, 13.8 mm).",
+     "**You want the cooler afternoon: Phuket.** In the chosen week the afternoon is 28.2°C in Cebu vs 28.7°C in Phuket; over the year the average daytime high is 28.9°C in Phuket against 29.4°C in Cebu.",
+     "**Your dates land in the wet half (Cebu Jul W2, Phuket Sep W2): expect rain whichever you choose.** Cebu 4.1 days · 47.6 mm, Phuket 4.5 days · 81.8 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -2034,27 +1667,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w5 = Jan 29 – Feb 4). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Cebu vs Phuket questions",
-     "faq": [
-      {
-       "q": "Why does Phuket get more rain than Cebu in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Jan W5 (w5) Phuket averages 0.7 rainy days and 8.4 mm against Cebu's 2.3 and 26.1; its wettest week is Sep W2 at 81.8 mm and over the year it logs 145.9 rainy days and 2,272 mm against 1,686 mm."
-      },
-      {
-       "q": "Is there any week when Cebu is the drier city?",
-       "a": "Only on rainy-day count, and only in 33 weeks: Mar W4 (w13): 1.8 vs 1.9 days, 13.5 vs 22.5 mm; Apr W1 (w14): 1.6 vs 1.7 days, 13.1 vs 28.7 mm; Apr W2 (w15): 1.2 vs 1.4 days, 13.0 vs 31.5 mm. On rainfall volume the year is still Cebu-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
      "line": "1월 5주차엔 푸켓이 훨씬 쾌적해요",
-     "evidence": "세부보다 비 올 확률이 70% 낮고, 비 오는 날도 주 2일 적어요",
-     "detail": "1월 5주(5주차, 1월 29일 ~ 2월 4일)는 비일수만이 아니라 모든 지표에서 푸켓이 앞서요. 주당 비 0.7일 vs 2.3일, 8.4mm vs 26.1mm, 일일 강수확률 10% vs 34%, 낮 28.7°C vs 28.2°C에 여행 쾌적도 82점 vs 68점이에요."
+     "evidence": "세부보다 비 올 확률이 70% 낮고, 비 오는 날도 주 2일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 세부 vs 푸켓 1월 5주",
@@ -2118,17 +1737,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 세부가 푸켓보다 주당 비일수가 적은 주가 33주, 푸켓이 적은 주가 18주, 정확히 같은 주가 1주예요. 주당 강수량 기준으로는 세부 쪽이 적은 주가 52주 중 38주(푸켓 14주)예요. 세부 쪽이 비일수에서 앞서는 주는 33주뿐이에요. 3월 4주(13주차) 1.8일 vs 1.9일; 4월 1주(14주차) 1.6일 vs 1.7일; 4월 2주(15주차) 1.2일 vs 1.4일이고, 그 주에도 강수량은 13.5mm vs 22.5mm, 낮 최고는 30.1°C vs 30.2°C예요. 10월 5주(44주차)는 비일수 동률이에요 — 둘 다 3.5일, 38.1mm vs 57.5mm.",
-     "격차가 벌어지는 곳은 가장 맑은 시기예요. 두 도시 모두 3월 1~2주(2주) 2주 동안 ☀️ 아주 맑음 등급이지만, 푸켓은 12월 3주 ~ 3월 3주 14주로 더 길고, 세부는 4월 2주 ~ 5월 1주 5주예요. 가장 맑은 구간도 1월 5주 ~ 2월 3주 vs 4월 2~5주로 갈려요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 4주차엔 세부 2.5일·29.3mm vs 푸켓 1.1일·10.5mm, 6주차엔 2.3일·23.1mm vs 0.5일·6.6mm예요. 선택한 주의 차이는 주당 1.6일(0.7일 vs 2.3일), 강수량으로는 8.4mm vs 26.1mm예요. 1년 중 가장 좁은 격차는 0.1일로 3월 4주(13주차) 1.8일 vs 1.9일, 4월 1주(14주차) 1.6일 vs 1.7일예요. 여행에서 느낄 차이는 아니에요.",
-     "비가 많은 쪽은 반대 그림이에요. 푸켓의 비 잦은 우기는 9월 4주 ~ 10월 3주(주당 4.6일·77.4mm)이고, 세부는 6월 4주 ~ 7월 3주(주당 3.9일·46.4mm)예요. 가장 비 많은 한 주는 세부 7월 2주(28주차) 47.6mm와 푸켓 9월 2주(37주차) 81.8mm로 달라요. 1년 합계로는 세부가 비일수 137.9일·1,686mm, 푸켓이 145.9일·2,272mm이고, 🌧️ 비 잦음 등급 주는 세부 27주, 푸켓 32주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**1월 5주차(5주차) 날짜가 고정이라면 푸켓.** 비일수 0.7일 vs 2.3일, 강수량 8.4mm vs 26.1mm, 일일 강수확률 10% vs 34%, 쾌적도 82점 vs 68점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 3월 1~2주(2주) ☀️ 아주 맑음이에요. 그 구간에서 푸켓의 가장 비 잦은 주는 3월 1주(1.5일·14.7mm), 세부의 가장 건조한 주는 3월 1주(0.8일·16.9mm)예요.",
-     "**낮이 온화한 쪽을 원한다면 푸켓.** 선택한 주의 낮 최고는 세부 28.2°C, 푸켓 28.7°C이고, 연평균 낮 최고는 푸켓 28.9°C vs 세부 29.4°C예요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 3월 1~2주(2주) ☀️ 아주 맑음이에요. 그 구간에서 푸켓의 가장 비 잦은 주는 3월 2주(1.0일·18.2mm), 세부의 가장 건조한 주는 3월 2주(1.4일·13.8mm)예요.",
+     "**낮이 선선한 쪽을 원한다면 푸켓.** 선택한 주의 낮 최고는 세부 28.2°C, 푸켓 28.7°C이고, 연평균 낮 최고는 푸켓 28.9°C vs 세부 29.4°C예요.",
      "**날짜가 우기에 걸렸다면(세부 7월 2주, 푸켓 9월 2주) 어느 쪽도 건조하지 않아요.** 세부 4.1일·47.6mm, 푸켓 4.5일·81.8mm예요."
     ],
     "dates": {
@@ -2137,19 +1750,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(세부: Mactan International Airport Cebu 7.0km · 푸켓: Phuket 0.9km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(5주차 = 1월 29일 ~ 2월 4일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "세부 vs 푸켓 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 푸켓은 왜 세부보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 1월 5주(5주차)에 푸켓은 주당 비 0.7일·8.4mm로 세부(2.3일·26.1mm)와 차이가 나고, 가장 비 많은 주는 9월 2주 81.8mm예요. 연간으로는 145.9일·2,272mm vs 1,686mm예요."
-      },
-      {
-       "q": "세부가 푸켓보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 33주뿐이에요. 3월 4주(13주차) 1.8일 vs 1.9일, 13.5mm vs 22.5mm; 4월 1주(14주차) 1.6일 vs 1.7일, 13.1mm vs 28.7mm; 4월 2주(15주차) 1.2일 vs 1.4일, 13.0mm vs 31.5mm예요. 강수량 기준으로는 1년 내내 세부 쪽이 적어요."
-      }
      ]
     }
    }
@@ -2161,9 +1761,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Belize · San Pedro is the clear winner for Mar Week 3.",
-     "evidence": "Rain is a wash — the daytime high strongly favours Belize · San Pedro.",
-     "detail": "Mar W3 (w12, Mar 19–25) splits the columns: Belize · San Pedro 0.8 vs 0.9 rainy days a week and 9.6 vs 9.4 mm, a 12% vs 13% daily chance of rain, a 29.9°C vs 29.7°C afternoon and a trip comfort of 85 vs 83."
+     "line": "Weather is nearly a tie in Mar Week 3",
+     "evidence": "Rain chances and temperatures are very close — pick based on your trip vibe."
     },
     "table": {
      "title": "Key numbers — Belize · San Pedro vs Tulum at Mar W3",
@@ -2227,18 +1826,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Tulum has fewer rainy days than Belize · San Pedro in 39, Belize · San Pedro has fewer in 8, and 5 are exact ties. By rainfall volume the answer is just as one-sided: Tulum's weekly total is lower in 50 of 52 weeks (Belize · San Pedro lower in 2). Belize · San Pedro leads on rainy days in only 8 weeks: Mar W1: 1.1 vs 1.1 days, 10.0 vs 10.0 mm; Mar W2: 1.1 vs 1.1 days, 9.3 vs 9.3 mm; May W3: 1.7 vs 1.7 days, 32.5 vs 32.5 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Feb W4 (w9), Apr W1 (w14), Apr W4 (w17) are exact ties on days: 1.1 each with 12.5 vs 9.7 mm, 0.6 each with 12.6 vs 8.6 mm.",
-     "The ☀️ Ideal weeks overlap for 11 weeks (Feb W3 – Apr W5). Belize · San Pedro's best Ideal run is Feb W3 – Apr W5 (11 weeks), Belize · San Pedro's is Feb W3 – Apr W5 (11 weeks); their clearest stretches are Mar W3 – Apr W2 and Mar W3 – Apr W2. Shift one week either way and the same-week winner does not change: at w11 Belize · San Pedro averages 1.1 days and 9.3 mm against Tulum's 1.2 and 9.6; at w13, 0.7 and 10.6 against 0.5 and 9.2. The chosen week separates them by 0.1 of a rainy day (0.8 vs 0.9), with 9.6 vs 9.4 mm. At its narrowest, the gap is 0.1 of a day (Mar W1 (w10), Mar W2 (w11): 1.1 vs 1.2, 1.1 vs 1.2) where the two cities are effectively level.",
-     "The wet side of the year mirrors this. Belize · San Pedro's wet season is Sep W4 – Oct W3 (3.9 rainy days, 65.2 mm a week) against Belize · San Pedro's Sep W4 – Oct W3 (3.9 days, 65.2 mm). Heaviest week: Belize · San Pedro Oct W2 (w41, 69.0 mm) and Tulum Jun W2 (w24, 47.1 mm). Over the year Belize · San Pedro collects 129.1 rainy days and 1,970 mm, Tulum 101.0 days and 1,254 mm; Belize · San Pedro has 30 of 52 weeks graded 🌧️ Rainy, Tulum 14."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Mar Week 3 dates (w12): pick Belize · San Pedro.** It wins the week on the headline numbers — 0.8 vs 0.9 rainy days, 9.6 vs 9.4 mm, 12% vs 13% daily rain chance, 85 vs 83 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Feb W3 – Apr W5 (11 weeks), so the window matters more than the city.** Inside that run Belize · San Pedro's wettest week is Feb W3 (1.5 days, 15.2 mm) and Belize · San Pedro's driest is Mar W4 (0.5 days, 9.2 mm).",
+     "**Fixed Mar Week 3 dates (w12): the two cities are nearly a tie.** 0.9 vs 0.8 rainy days, 9.4 vs 9.6 mm, 13% vs 12% daily rain chance, 83 vs 85 comfort — rain and temperature are close enough that the calendar does not pick for you.",
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Feb W3 – Apr W5 (11 weeks).",
      "**You want the cooler afternoon: Belize · San Pedro.** In the chosen week the afternoon is 29.7°C in Belize · San Pedro vs 29.9°C in Tulum; over the year the average daytime high is 29.4°C in Belize · San Pedro against 29.6°C in Tulum.",
-     "**Your dates land in the wet half (Oct W2 for Belize · San Pedro, Jun W2 for Tulum): expect rain whichever you choose.** Belize · San Pedro 4.0 days · 69.0 mm, Tulum 2.8 days · 47.1 mm."
+     "**Even the wettest week of the year stays light in one city (Belize · San Pedro Oct W2, Tulum Jun W2).** Belize · San Pedro 4.0 days · 69.0 mm, Tulum 2.8 days · 47.1 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -2247,27 +1840,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w12 = Mar 19–25). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Belize · San Pedro vs Tulum questions",
-     "faq": [
-      {
-       "q": "Why does Belize · San Pedro get more rain than Tulum in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Mar W3 (w12) Belize · San Pedro averages 0.9 rainy days and 9.4 mm against Tulum's 0.8 and 9.6; its wettest week is Oct W2 at 69.0 mm and over the year it logs 129.1 rainy days and 1,970 mm against 1,254 mm."
-      },
-      {
-       "q": "Is there any week when Belize · San Pedro is the drier city?",
-       "a": "Only on rainy-day count, and only in 8 weeks: Mar W1 (w10): 1.1 vs 1.1 days, 10.0 vs 10.0 mm; Mar W2 (w11): 1.1 vs 1.1 days, 9.3 vs 9.3 mm; May W3 (w21): 1.7 vs 1.7 days, 32.5 vs 32.5 mm. On rainfall volume the year is still Tulum-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "3월 3주차엔 벨리즈 산페드로가 훨씬 쾌적해요",
-     "evidence": "비는 비슷해도 낮 기온이 벨리즈 산페드로 쪽이 여행하기 좋아요",
-     "detail": "3월 3주(12주차, 3월 19~25일)의 지표를 나란히 보면 벨리즈 산페드로 주당 비 0.8일 vs 0.9일, 9.6mm vs 9.4mm, 일일 강수확률 12% vs 13%, 낮 29.9°C vs 29.7°C에 여행 쾌적도 85점 vs 83점이에요."
+     "line": "3월 3주차엔 두 도시 날씨가 거의 비슷해요",
+     "evidence": "비 올 확률과 기온 차이가 크지 않아 일정에 맞춰 고르셔도 좋아요"
     },
     "table": {
      "title": "핵심 지표 비교 — 벨리즈 산페드로 vs 툴룸 3월 3주",
@@ -2331,18 +1910,12 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "한 해 52주 중 주당 비일수는 툴룸 쪽이 적은 주가 39주, 벨리즈 산페드로 쪽이 적은 주가 8주이고 5주는 같아요. 주당 강수량 기준으로는 툴룸 쪽이 적은 주가 52주 중 50주(벨리즈 산페드로 2주)예요. 벨리즈 산페드로가 비일수에서 이기는 주는 8주로, 3월 1주 1.1일 vs 1.1일, 3월 2주 1.1일 vs 1.1일, 5월 3주 1.7일 vs 1.7일예요. 그 주에도 강수량은 반대 방향이고 차이는 여행에서 느낄 정도가 아니에요. 2월 4주(9주차), 4월 1주(14주차), 4월 4주(17주차)는 비일수 동률이에요 — 둘 다 1.1일, 12.5mm vs 9.7mm, 둘 다 0.6일, 12.6mm vs 8.6mm.",
-     "☀️ 아주 맑음 주는 2월 3주 ~ 4월 5주에 11주 겹쳐요. 벨리즈 산페드로의 맑은 구간은 2월 3주 ~ 4월 5주 (11주), 벨리즈 산페드로의 맑은 구간은 2월 3주 ~ 4월 5주 (11주)이고, 가장 건조한 구간은 각각 3월 3주 ~ 4월 2주와 3월 3주 ~ 4월 2주예요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 11주차엔 벨리즈 산페드로 1.1일·9.3mm vs 툴룸 1.2일·9.6mm, 13주차엔 0.7일·10.6mm vs 0.5일·9.2mm예요. 선택한 3월 3주는 비일수 격차가 0.1일(0.9일 vs 0.8일)이에요. 1년 중 가장 좁은 격차는 0.1일로 3월 1주(10주차) 1.1일 vs 1.2일, 3월 2주(11주차) 1.1일 vs 1.2일예요. 여행에서 느낄 차이는 아니에요.",
-     "비가 많은 쪽은 반대 그림이에요. 벨리즈 산페드로의 비 잦은 우기는 9월 4주 ~ 10월 3주(주당 3.9일·65.2mm)이고, 벨리즈 산페드로는 9월 4주 ~ 10월 3주(주당 3.9일·65.2mm)예요. 가장 비 많은 한 주는 벨리즈 산페드로 10월 2주(41주차) 69.0mm와 툴룸 6월 2주(24주차) 47.1mm로 달라요. 1년 합계로는 벨리즈 산페드로가 비일수 129.1일·1,970mm, 툴룸이 101.0일·1,254mm이고, 🌧️ 비 잦음 등급 주는 벨리즈 산페드로 30주, 툴룸 14주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**3월 3주차(12주차) 날짜가 고정이라면 벨리즈 산페드로.** 비일수 0.8일 vs 0.9일, 강수량 9.6mm vs 9.4mm, 일일 강수확률 12% vs 13%, 쾌적도 85점 vs 83점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 2월 3주 ~ 4월 5주(11주) ☀️ 아주 맑음이에요. 그 구간에서 벨리즈 산페드로의 가장 비 잦은 주는 2월 3주(1.5일·15.2mm), 벨리즈 산페드로의 가장 건조한 주는 3월 4주(0.5일·9.2mm)예요.",
+     "**3월 3주차(12주차) 날짜가 고정이라면 두 도시가 거의 비슷해요.** 비일수 0.9일 vs 0.8일, 강수량 9.4mm vs 9.6mm, 일일 강수확률 13% vs 12%, 쾌적도 83점 vs 85점이에요. 비와 기온이 비슷하니 일정에 맞춰 고르셔도 좋아요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 2월 3주 ~ 4월 5주(11주) ☀️ 아주 맑음이에요.",
      "**낮이 선선한 쪽을 원한다면 벨리즈 산페드로.** 선택한 주의 낮 최고는 벨리즈 산페드로 29.7°C, 툴룸 29.9°C이고, 연평균 낮 최고는 벨리즈 산페드로 29.4°C vs 툴룸 29.6°C예요.",
-     "**날짜가 우기에 걸렸다면(벨리즈 산페드로 10월 2주, 툴룸 6월 2주) 어느 쪽도 건조하지 않아요.** 벨리즈 산페드로 4.0일·69.0mm, 툴룸 2.8일·47.1mm예요."
+     "**1년 중 가장 비 많은 주(벨리즈 산페드로 10월 2주, 툴룸 6월 2주)도 한쪽은 잦지 않아요.** 벨리즈 산페드로 4.0일·69.0mm, 툴룸 2.8일·47.1mm예요."
     ],
     "dates": {
      "title": "데이터와 시점",
@@ -2350,19 +1923,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(벨리즈 산페드로: Phillip Goldson Airport 56.1km · 툴룸: 지역 보정 평년값, Libertad 236.6km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(12주차 = 3월 19~25일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "벨리즈 산페드로 vs 툴룸 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 벨리즈 산페드로는 왜 툴룸보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 3월 3주(12주차)에 벨리즈 산페드로는 주당 비 0.9일·9.4mm로 툴룸(0.8일·9.6mm)와 차이가 나고, 가장 비 많은 주는 10월 2주 69.0mm예요. 연간으로는 129.1일·1,970mm vs 1,254mm예요."
-      },
-      {
-       "q": "벨리즈 산페드로가 벨리즈 산페드로보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 8주뿐이에요. 3월 1주(10주차) 1.1일 vs 1.1일, 10.0mm vs 10.0mm; 3월 2주(11주차) 1.1일 vs 1.1일, 9.3mm vs 9.3mm; 5월 3주(21주차) 1.7일 vs 1.7일, 32.5mm vs 32.5mm예요. 강수량 기준으로는 1년 내내 툴룸 쪽이 적어요."
-      }
      ]
     }
    }
@@ -2374,9 +1934,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Malé is the clear winner for Jan Week 5.",
-     "evidence": "76% less likely to rain than Bora Bora — 3 fewer rainy days a week.",
-     "detail": "Jan W5 (w5, Jan 29 – Feb 4) is the week Malé takes on every column, not just the rain count: 0.8 vs 3.4 rainy days a week, 14.2 vs 54.0 mm, a 11% vs 49% daily chance of rain and a 28.0°C vs 28.1°C afternoon, at a trip comfort of 81 vs 58."
+     "line": "Malé is the clear winner for Jan Week 5",
+     "evidence": "76% less likely to rain than Bora Bora — 3 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Bora Bora vs Malé at Jan W5",
@@ -2440,18 +1999,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Bora Bora has fewer rainy days than Malé in 30, Malé has fewer in 21, and 1 is an exact tie. By rainfall volume the answer is just as one-sided: Bora Bora's weekly total is lower in 32 of 52 weeks (Malé lower in 20). Bora Bora leads on rainy days in only 30 weeks: May W1: 3.3 vs 3.5 days, 25.6 vs 52.9 mm; May W2: 2.9 vs 3.7 days, 25.3 vs 53.8 mm; May W3: 2.0 vs 3.3 days, 24.7 vs 51.7 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Apr W5 (w18) is an exact tie on days: 3.0 each with 28.0 vs 46.0 mm.",
-     "There is not a single week both cities grade ☀️ Ideal: Malé's best run is Jan W2 – Mar W4 (12 weeks) and Bora Bora's is Jul W5 (1 weeks). One week before (w4) the figures are Bora Bora 3.4 days · 55.0 mm vs Malé 1.0 · 18.2; one week after (w6), 4.0 · 53.1 vs 0.5 · 10.6. The chosen week separates them by 2.6 of a rainy day (0.8 vs 3.4), with 14.2 vs 54.0 mm. At its narrowest, the gap is 0.1 of a day (Nov W3 (w47): 3.1 vs 3.2) where the two cities are effectively level.",
-     "The wet side of the year mirrors this. Malé's wet season is Sep W3 – Oct W2 (3.9 rainy days, 52.7 mm a week) against Bora Bora's Dec W4 – Jan W3 (4.2 days, 55.6 mm). Heaviest week: Bora Bora Dec W3 (w51, 56.6 mm) and Malé Oct W2 (w41, 55.4 mm). Over the year Bora Bora collects 147.1 rainy days and 1,654 mm, Malé 133.0 days and 1,983 mm; Bora Bora has 22 of 52 weeks graded 🌧️ Rainy, Malé 33."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Jan Week 5 dates (w5): pick Malé.** It wins the week on the headline numbers — 0.8 vs 3.4 rainy days, 14.2 vs 54.0 mm, 11% vs 49% daily rain chance, 81 vs 58 comfort.",
-     "**Flexible dates: Malé is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Jan W5 – Feb W3 against Jul W4 – Aug W2.",
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** Malé's clearest stretch is Jan W5 – Feb W3 (0.7 days/wk, 11.0 mm) against Bora Bora's Jul W4 – Aug W2 (1.7 days/wk, 14.3 mm).",
      "**You want the cooler afternoon: Bora Bora.** In the chosen week the afternoon is 28.1°C in Bora Bora vs 28.0°C in Malé; over the year the average daytime high is 27.5°C in Bora Bora against 28.5°C in Malé.",
-     "**Your dates land in the wet half (Dec W3 for Bora Bora, Oct W2 for Malé): expect rain whichever you choose.** Bora Bora 3.9 days · 56.6 mm, Malé 3.9 days · 55.4 mm."
+     "**Your dates land in the wet half (Bora Bora Dec W3, Malé Oct W2): expect rain whichever you choose.** Bora Bora 3.9 days · 56.6 mm, Malé 3.9 days · 55.4 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -2460,27 +2013,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w5 = Jan 29 – Feb 4). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Bora Bora vs Malé questions",
-     "faq": [
-      {
-       "q": "Why does Malé get more rain than Bora Bora in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Jan W5 (w5) Malé averages 0.8 rainy days and 14.2 mm against Bora Bora's 3.4 and 54.0; its wettest week is Oct W2 at 55.4 mm and over the year it logs 133.0 rainy days and 1,983 mm against 1,654 mm."
-      },
-      {
-       "q": "Is there any week when Bora Bora is the drier city?",
-       "a": "Only on rainy-day count, and only in 30 weeks: May W1 (w19): 3.3 vs 3.5 days, 25.6 vs 52.9 mm; May W2 (w20): 2.9 vs 3.7 days, 25.3 vs 53.8 mm; May W3 (w21): 2.0 vs 3.3 days, 24.7 vs 51.7 mm. On rainfall volume the year is still Bora Bora-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "1월 5주차엔 말레를 고르세요",
-     "evidence": "보라보라보다 비 올 확률이 76% 낮고, 비 오는 날도 주 3일 적어요",
-     "detail": "1월 5주(5주차, 1월 29일 ~ 2월 4일)는 비일수만이 아니라 모든 지표에서 말레가 앞서요. 주당 비 0.8일 vs 3.4일, 14.2mm vs 54.0mm, 일일 강수확률 11% vs 49%, 낮 28.0°C vs 28.1°C에 여행 쾌적도 81점 vs 58점이에요."
+     "line": "1월 5주차엔 말레가 훨씬 쾌적해요",
+     "evidence": "보라보라보다 비 올 확률이 76% 낮고, 비 오는 날도 주 3일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 보라보라 vs 말레 1월 5주",
@@ -2544,16 +2083,10 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "한 해 52주 중 주당 비일수는 보라보라 쪽이 적은 주가 30주, 말레 쪽이 적은 주가 21주이고 1주는 같아요. 주당 강수량 기준으로는 보라보라 쪽이 적은 주가 52주 중 32주(말레 20주)예요. 보라보라 쪽이 비일수에서 앞서는 주는 30주뿐이에요. 5월 1주(19주차) 3.3일 vs 3.5일; 5월 2주(20주차) 2.9일 vs 3.7일; 5월 3주(21주차) 2.0일 vs 3.3일이고, 그 주에도 강수량은 25.6mm vs 52.9mm, 낮 최고는 28.1°C vs 29.3°C예요. 4월 5주(18주차)는 비일수 동률이에요 — 둘 다 3.0일, 28.0mm vs 46.0mm.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 말레의 가장 좋은 구간은 1월 2주 ~ 3월 4주 (12주), 보라보라의 가장 좋은 구간은 7월 5주 (1주)예요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 4주차엔 보라보라 3.4일·55.0mm vs 말레 1.0일·18.2mm, 6주차엔 4.0일·53.1mm vs 0.5일·10.6mm예요. 선택한 주의 차이는 주당 2.6일(0.8일 vs 3.4일), 강수량으로는 14.2mm vs 54.0mm예요. 가장 좁을 때는 차이가 0.1일에 불과해요(11월 3주 3.1일 vs 3.2일). 두 도시가 사실상 같은 상태예요.",
-     "우기 쪽에서는 말레의 절정이 9월 3주 ~ 10월 2주(주당 3.9일·52.7mm), 보라보라의 절정이 12월 4주 ~ 1월 3주(주당 4.2일·55.6mm)예요. 최다 강수 주는 보라보라 12월 3주 56.6mm, 말레 10월 2주 55.4mm예요. 1년 합계로는 보라보라가 비일수 147.1일·1,654mm, 말레가 133.0일·1,983mm이고, 🌧️ 비 잦음 등급 주는 보라보라 22주, 말레 33주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**1월 5주차(5주차) 날짜가 고정이라면 말레.** 비일수 0.8일 vs 3.4일, 강수량 14.2mm vs 54.0mm, 일일 강수확률 11% vs 49%, 쾌적도 81점 vs 58점으로 앞서요.",
-     "**날짜가 유동적이라면 말레가 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 1월 5주 ~ 2월 3주 vs 7월 4주 ~ 8월 2주예요.",
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 말레 1월 5주 ~ 2월 3주 · 주당 0.7일 · 11.0mm, 보라보라 7월 4주 ~ 8월 2주 · 주당 1.7일 · 14.3mm예요.",
      "**낮이 선선한 쪽을 원한다면 보라보라.** 선택한 주의 낮 최고는 보라보라 28.1°C, 말레 28.0°C이고, 연평균 낮 최고는 보라보라 27.5°C vs 말레 28.5°C예요.",
      "**날짜가 우기에 걸렸다면(보라보라 12월 3주, 말레 10월 2주) 어느 쪽도 건조하지 않아요.** 보라보라 3.9일·56.6mm, 말레 3.9일·55.4mm예요."
     ],
@@ -2563,19 +2096,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(보라보라: BORA 6.2km · 말레: Hulhule 3.2km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(5주차 = 1월 29일 ~ 2월 4일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "보라보라 vs 말레 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 말레는 왜 보라보라보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 1월 5주(5주차)에 말레는 주당 비 0.8일·14.2mm로 보라보라(3.4일·54.0mm)와 차이가 나고, 가장 비 많은 주는 10월 2주 55.4mm예요. 연간으로는 133.0일·1,983mm vs 1,654mm예요."
-      },
-      {
-       "q": "보라보라가 말레보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 30주뿐이에요. 5월 1주(19주차) 3.3일 vs 3.5일, 25.6mm vs 52.9mm; 5월 2주(20주차) 2.9일 vs 3.7일, 25.3mm vs 53.8mm; 5월 3주(21주차) 2.0일 vs 3.3일, 24.7mm vs 51.7mm예요. 강수량 기준으로는 1년 내내 보라보라 쪽이 적어요."
-      }
      ]
     }
    }
@@ -2587,9 +2107,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Nha Trang wins Feb Week 1 on the weekly numbers.",
-     "evidence": "64% less likely to rain than Da Nang — 1 fewer rainy day a week.",
-     "detail": "Feb W1 (w6, Feb 5–11) is the week Nha Trang takes on every column, not just the rain count: 0.4 vs 1.1 rainy days a week, 5.1 vs 9.2 mm, a 6% vs 16% daily chance of rain and a 25.5°C vs 24.6°C afternoon, at a trip comfort of 87 vs 79."
+     "line": "Nha Trang is the clear winner for Feb Week 1",
+     "evidence": "64% less likely to rain than Da Nang — 1 fewer rainy day a week."
     },
     "table": {
      "title": "Key numbers — Da Nang vs Nha Trang at Feb W1",
@@ -2653,18 +2172,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Da Nang has fewer rainy days than Nha Trang in 24, Nha Trang has fewer in 22, and 6 are exact ties. By rainfall volume the answer is just as one-sided: Nha Trang's weekly total is lower in 34 of 52 weeks (Da Nang lower in 18). The only weeks Da Nang edges ahead on days are Apr W5, May W1, May W2 (w18): 1.2 vs 1.3; 1.4 vs 1.9; 1.9 vs 2.8 rainy days a week — still with 18.3 vs 28.9 mm and a 31.4°C vs 29.8°C afternoon. Apr W1 (w14), Apr W2 (w15), Oct W2 (w41) are exact ties on days: 1.0 each with 15.1 vs 10.5 mm, 0.7 each with 14.4 vs 10.4 mm.",
-     "The ☀️ Ideal weeks overlap for 13 weeks (Jan W5 – Apr W4). Nha Trang's Ideal run reaches 14 weeks (Jan W4 – Apr W4) against Da Nang's 15 (Jan W5 – May W1); their clearest stretches are Feb W1 – Mar W2 and Feb W3 – Mar W2. One week before (w5) the figures are Da Nang 1.4 days · 12.2 mm vs Nha Trang 0.6 · 6.9; one week after (w7), 1.2 · 8.3 vs 0.6 · 4.5. In the chosen week the gap is 0.7 of a day at 1.1 vs 0.4 — the smallest margin this page treats as a clear rain win. At its narrowest, the gap is 0.1 of a day (Feb W4 (w9), Mar W4 (w13): 0.7 vs 0.6, 1.2 vs 1.1) where the two cities are effectively level.",
-     "The wet side of the year mirrors this. Nha Trang's wet season is Aug W4 – Sep W3 (4.0 rainy days, 62.4 mm a week) against Da Nang's Oct W2–W5 (3.7 days, 191.7 mm). Heaviest week: Da Nang Oct W2 (w41, 209.9 mm) and Nha Trang Oct W3 (w42, 86.8 mm). Over the year Da Nang collects 130.0 rainy days and 2,943 mm, Nha Trang 129.0 days and 1,956 mm; Da Nang has 23 of 52 weeks graded 🌧️ Rainy, Nha Trang 31."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Feb Week 1 dates (w6): pick Nha Trang.** It wins the week on the headline numbers — 0.4 vs 1.1 rainy days, 5.1 vs 9.2 mm, 6% vs 16% daily rain chance, 87 vs 79 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Jan W5 – Apr W4 (13 weeks), so the window matters more than the city.** Inside that run Nha Trang's wettest week is Jan W5 (1.4 days, 12.2 mm) and Da Nang's driest is Feb W1 (0.4 days, 5.1 mm).",
-     "**You want the milder afternoon: Nha Trang.** In the chosen week the afternoon is 24.6°C in Da Nang vs 25.5°C in Nha Trang; over the year the average daytime high is 28.1°C in Nha Trang against 28.7°C in Da Nang.",
-     "**Your dates land in the wet half (Oct W2 for Da Nang, Oct W3 for Nha Trang): expect rain whichever you choose.** Da Nang 3.7 days · 209.9 mm, Nha Trang 3.9 days · 86.8 mm."
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Jan W5 – Apr W4 (13 weeks) — inside that run Nha Trang's wettest week is Mar W4 (1.1 days, 10.8 mm) and Da Nang's driest is Apr W3 (0.6 days, 14.4 mm).",
+     "**You want the cooler afternoon: Nha Trang.** In the chosen week the afternoon is 24.6°C in Da Nang vs 25.5°C in Nha Trang; over the year the average daytime high is 28.1°C in Nha Trang against 28.7°C in Da Nang.",
+     "**Your dates land in the wet half (Da Nang Oct W2, Nha Trang Oct W3): expect rain whichever you choose.** Da Nang 3.7 days · 209.9 mm, Nha Trang 3.9 days · 86.8 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -2673,27 +2186,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w6 = Feb 5–11). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Da Nang vs Nha Trang questions",
-     "faq": [
-      {
-       "q": "Why does Da Nang get more rain than Nha Trang in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Feb W1 (w6) Da Nang averages 1.1 rainy days and 9.2 mm against Nha Trang's 0.4 and 5.1; its wettest week is Oct W2 at 209.9 mm and over the year it logs 130.0 rainy days and 2,943 mm against 1,956 mm."
-      },
-      {
-       "q": "Is there any week when Da Nang is the drier city?",
-       "a": "Only on rainy-day count, and only in 24 weeks: Apr W5 (w18): 1.2 vs 1.3 days, 18.3 vs 28.9 mm; May W1 (w19): 1.4 vs 1.9 days, 20.0 vs 36.7 mm; May W2 (w20): 1.9 vs 2.8 days, 20.2 vs 37.6 mm. On rainfall volume the year is still Nha Trang-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "2월 1주차엔 나트랑을 고르세요",
-     "evidence": "다낭보다 비 올 확률이 64% 낮고, 비 오는 날도 주 1일 적어요",
-     "detail": "2월 1주(6주차, 2월 5~11일)는 비일수만이 아니라 모든 지표에서 나트랑이 앞서요. 주당 비 0.4일 vs 1.1일, 5.1mm vs 9.2mm, 일일 강수확률 6% vs 16%, 낮 25.5°C vs 24.6°C에 여행 쾌적도 87점 vs 79점이에요."
+     "line": "2월 1주차엔 나트랑이 훨씬 쾌적해요",
+     "evidence": "다낭보다 비 올 확률이 64% 낮고, 비 오는 날도 주 1일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 다낭 vs 나트랑 2월 1주",
@@ -2757,17 +2256,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "한 해 52주 중 주당 비일수는 다낭 쪽이 적은 주가 24주, 나트랑 쪽이 적은 주가 22주이고 6주는 같아요. 주당 강수량 기준으로는 나트랑 쪽이 적은 주가 52주 중 34주(다낭 18주)예요. 다낭이 비일수에서 이기는 주는 24주로, 4월 5주 1.2일 vs 1.3일, 5월 1주 1.4일 vs 1.9일, 5월 2주 1.9일 vs 2.8일예요. 그 주에도 강수량은 반대 방향이고 차이는 여행에서 느낄 정도가 아니에요. 4월 1주(14주차), 4월 2주(15주차), 10월 2주(41주차)는 비일수 동률이에요 — 둘 다 1.0일, 15.1mm vs 10.5mm, 둘 다 0.7일, 14.4mm vs 10.4mm.",
-     "☀️ 아주 맑음 주는 1월 5주 ~ 4월 4주에 13주 겹쳐요. 나트랑의 맑은 구간은 1월 4주 ~ 4월 4주 (14주), 다낭의 맑은 구간은 1월 5주 ~ 5월 1주 (15주)이고, 가장 건조한 구간은 각각 2월 1주 ~ 3월 2주와 2월 3주 ~ 3월 2주예요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 5주차엔 다낭 1.4일·12.2mm vs 나트랑 0.6일·6.9mm, 7주차엔 1.2일·8.3mm vs 0.6일·4.5mm예요. 선택한 주의 차이는 주당 0.7일(0.4일 vs 1.1일), 강수량으로는 5.1mm vs 9.2mm예요. 가장 좁을 때는 차이가 0.1일에 불과해요(2월 4주 0.7일 vs 0.6일, 3월 4주 1.2일 vs 1.1일). 두 도시가 사실상 같은 상태예요.",
-     "비가 많은 쪽은 반대 그림이에요. 나트랑의 비 잦은 우기는 8월 4주 ~ 9월 3주(주당 4.0일·62.4mm)이고, 다낭은 10월 2~5주(주당 3.7일·191.7mm)예요. 최다 강수 주는 다낭 10월 2주 209.9mm, 나트랑 10월 3주 86.8mm예요. 1년 합계로는 다낭이 비일수 130.0일·2,943mm, 나트랑이 129.0일·1,956mm이고, 🌧️ 비 잦음 등급 주는 다낭 23주, 나트랑 31주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**2월 1주차(6주차) 날짜가 고정이라면 나트랑.** 비일수 0.4일 vs 1.1일, 강수량 5.1mm vs 9.2mm, 일일 강수확률 6% vs 16%, 쾌적도 87점 vs 79점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 1월 5주 ~ 4월 4주(13주) ☀️ 아주 맑음이에요. 그 구간에서 나트랑의 가장 비 잦은 주는 1월 5주(1.4일·12.2mm), 다낭의 가장 건조한 주는 2월 1주(0.4일·5.1mm)예요.",
-     "**낮이 온화한 쪽을 원한다면 나트랑.** 선택한 주의 낮 최고는 다낭 24.6°C, 나트랑 25.5°C이고, 연평균 낮 최고는 나트랑 28.1°C vs 다낭 28.7°C예요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 1월 5주 ~ 4월 4주(13주) ☀️ 아주 맑음이에요. 그 구간에서 나트랑의 가장 비 잦은 주는 3월 4주(1.1일·10.8mm), 다낭의 가장 건조한 주는 4월 3주(0.6일·14.4mm)예요.",
+     "**낮이 선선한 쪽을 원한다면 나트랑.** 선택한 주의 낮 최고는 다낭 24.6°C, 나트랑 25.5°C이고, 연평균 낮 최고는 나트랑 28.1°C vs 다낭 28.7°C예요.",
      "**날짜가 우기에 걸렸다면(다낭 10월 2주, 나트랑 10월 3주) 어느 쪽도 건조하지 않아요.** 다낭 3.7일·209.9mm, 나트랑 3.9일·86.8mm예요."
     ],
     "dates": {
@@ -2776,19 +2269,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(다낭: 지역 보정 평년값, Salavane 196.8km · 나트랑: 지역 보정 평년값, Pakse 482.5km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(6주차 = 2월 5~11일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "다낭 vs 나트랑 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 다낭은 왜 나트랑보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 2월 1주(6주차)에 다낭은 주당 비 1.1일·9.2mm로 나트랑(0.4일·5.1mm)와 차이가 나고, 가장 비 많은 주는 10월 2주 209.9mm예요. 연간으로는 130.0일·2,943mm vs 1,956mm예요."
-      },
-      {
-       "q": "다낭이 나트랑보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 24주뿐이에요. 4월 5주(18주차) 1.2일 vs 1.3일, 18.3mm vs 28.9mm; 5월 1주(19주차) 1.4일 vs 1.9일, 20.0mm vs 36.7mm; 5월 2주(20주차) 1.9일 vs 2.8일, 20.2mm vs 37.6mm예요. 강수량 기준으로는 1년 내내 나트랑 쪽이 적어요."
-      }
      ]
     }
    }
@@ -2800,9 +2280,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Bangkok is the clear winner for Dec Week 1.",
-     "evidence": "94% less likely to rain than Da Nang — 3 fewer rainy days a week.",
-     "detail": "Dec W1 (w49, Dec 3–9) is the week Bangkok takes on every column, not just the rain count: 0.2 vs 3.1 rainy days a week, 4.0 vs 77.3 mm, a 4% vs 45% daily chance of rain and a 30.0°C vs 24.9°C afternoon, at a trip comfort of 90 vs 63."
+     "line": "Bangkok is the clear winner for Dec Week 1",
+     "evidence": "94% less likely to rain than Da Nang — 3 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Bangkok vs Da Nang at Dec W1",
@@ -2866,18 +2345,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Over the 52-week year Da Nang edges the rainy-day count in 26 weeks to 25, with 1 tie. By rainfall volume the answer is just as one-sided: Bangkok's weekly total is lower in 31 of 52 weeks (Da Nang lower in 21). The only weeks Da Nang edges ahead on days are Apr W3, Apr W4, Apr W5 (w16–w41): 0.6 vs 1.0; 1.0 vs 1.7; 1.2 vs 2.3 rainy days a week — still with 14.4 vs 21.8 mm and a 31.0°C vs 37.6°C afternoon. Apr W2 (w15) is an exact tie on days: 0.7 each with 21.8 vs 14.4 mm.",
-     "The ☀️ Ideal weeks overlap for 3 weeks (Jan W5 – Feb W2). Bangkok's Ideal run reaches 15 weeks (Nov W1 – Feb W2) against Da Nang's 15 (Jan W5 – May W1); their clearest stretches are Dec W1–W4 and Feb W3 – Mar W2. Shift one week either way and the same-week winner does not change: at w48 Bangkok averages 0.5 days and 7.3 mm against Da Nang's 3.1 and 90.5; at w50, 0.1 and 2.6 against 3.0 and 71.7. The chosen week separates them by 2.9 of a rainy day (0.2 vs 3.1), with 4.0 vs 77.3 mm. The narrowest gap of the year is 0.1 of a day at Mar W2 (w11), Mar W4 (w13) — 0.6 vs 0.7, 1.1 vs 1.2 — a difference no trip can feel.",
-     "The wet side of the year mirrors this. Bangkok's wet season is Sep W1 – Oct W1 (4.3 rainy days, 74.8 mm a week) against Da Nang's Oct W2–W5 (3.7 days, 191.7 mm). The wettest single week is different: Sep W2 (w37) for Bangkok (4.3 days, 78.4 mm) and Oct W2 (w41) for Da Nang (3.7 days, 209.9 mm). Over the year Bangkok collects 105.3 rainy days and 1,702 mm, Da Nang 130.0 days and 2,943 mm; Bangkok has 25 of 52 weeks graded 🌧️ Rainy, Da Nang 23."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Dec Week 1 dates (w49): pick Bangkok.** It wins the week on the headline numbers — 0.2 vs 3.1 rainy days, 4.0 vs 77.3 mm, 4% vs 45% daily rain chance, 90 vs 63 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Jan W5 – Feb W2 (3 weeks), so the window matters more than the city.** Inside that run Bangkok's wettest week is Feb W1 (0.6 days, 5.3 mm) and Da Nang's driest is Feb W1 (1.1 days, 9.2 mm).",
-     "**You want the milder afternoon: Da Nang.** In the chosen week the afternoon is 30.0°C in Bangkok vs 24.9°C in Da Nang; over the year the average daytime high is 28.7°C in Da Nang against 33.0°C in Bangkok.",
-     "**Your dates land in the wet half (Sep W2 for Bangkok, Oct W2 for Da Nang): expect rain whichever you choose.** Bangkok 4.3 days · 78.4 mm, Da Nang 3.7 days · 209.9 mm."
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Jan W5 – Feb W2 (3 weeks) — inside that run Bangkok's wettest week is Feb W1 (0.6 days, 5.3 mm) and Da Nang's driest is Feb W1 (1.1 days, 9.2 mm).",
+     "**You want the cooler afternoon: Da Nang.** In the chosen week the afternoon is 30.0°C in Bangkok vs 24.9°C in Da Nang; over the year the average daytime high is 28.7°C in Da Nang against 33.0°C in Bangkok.",
+     "**Your dates land in the wet half (Bangkok Sep W2, Da Nang Oct W2): expect rain whichever you choose.** Bangkok 4.3 days · 78.4 mm, Da Nang 3.7 days · 209.9 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -2886,27 +2359,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w49 = Dec 3–9). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Bangkok vs Da Nang questions",
-     "faq": [
-      {
-       "q": "Why does Da Nang get more rain than Bangkok in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Dec W1 (w49) Da Nang averages 3.1 rainy days and 77.3 mm against Bangkok's 0.2 and 4.0; its wettest week is Oct W2 at 209.9 mm and over the year it logs 130.0 rainy days and 2,943 mm against 1,702 mm."
-      },
-      {
-       "q": "Is there any week when Da Nang is the drier city?",
-       "a": "Only on rainy-day count, and only in 26 weeks: Apr W3 (w16): 0.6 vs 1.0 days, 14.4 vs 21.8 mm; Apr W4 (w17): 1.0 vs 1.7 days, 15.6 vs 27.6 mm; Apr W5 (w18): 1.2 vs 2.3 days, 18.3 vs 40.2 mm. On rainfall volume the year is still Bangkok-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
-     "line": "12월 1주차는 방콕이 앞서요",
-     "evidence": "다낭보다 비 올 확률이 94% 낮고, 비 오는 날도 주 3일 적어요",
-     "detail": "12월 1주(49주차, 12월 3~9일)의 지표를 나란히 보면 방콕 주당 비 0.2일 vs 3.1일, 4.0mm vs 77.3mm, 일일 강수확률 4% vs 45%, 낮 30.0°C vs 24.9°C, 여행 쾌적도 90점 vs 63점이에요."
+     "line": "12월 1주차엔 방콕이 훨씬 쾌적해요",
+     "evidence": "다낭보다 비 올 확률이 94% 낮고, 비 오는 날도 주 3일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 방콕 vs 다낭 12월 1주",
@@ -2970,17 +2429,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 다낭 쪽이 주당 비일수가 적은 주가 26주, 방콕 쪽이 적은 주가 25주, 정확히 같은 주가 1주예요. 주당 강수량 기준으로는 방콕 쪽이 적은 주가 52주 중 31주(다낭 21주)예요. 다낭 쪽이 비일수에서 앞서는 주는 26주뿐이에요. 4월 3주(16주차) 0.6일 vs 1.0일; 4월 4주(17주차) 1.0일 vs 1.7일; 4월 5주(18주차) 1.2일 vs 2.3일이고, 그 주에도 강수량은 14.4mm vs 21.8mm, 낮 최고는 31.0°C vs 37.6°C예요. 4월 2주(15주차)는 비일수 동률이에요 — 둘 다 0.7일, 21.8mm vs 14.4mm.",
-     "☀️ 아주 맑음 주는 1월 5주 ~ 2월 2주에 3주 겹쳐요. 방콕의 맑은 구간은 11월 1주 ~ 2월 2주 (15주), 다낭의 맑은 구간은 1월 5주 ~ 5월 1주 (15주)이고, 가장 건조한 구간은 각각 12월 1~4주와 2월 3주 ~ 3월 2주예요. 한 주 앞(48주차)에는 방콕 0.5일·7.3mm, 다낭 3.1일·90.5mm이고, 한 주 뒤(50주차)에는 0.1일·2.6mm vs 3.0일·71.7mm예요. 선택한 12월 1주는 비일수 격차가 2.9일(3.1일 vs 0.2일)이에요. 가장 좁을 때는 차이가 0.1일에 불과해요(3월 2주 0.6일 vs 0.7일, 3월 4주 1.1일 vs 1.2일). 두 도시가 사실상 같은 상태예요.",
-     "우기 쪽에서는 방콕의 절정이 9월 1주 ~ 10월 1주(주당 4.3일·74.8mm), 다낭의 절정이 10월 2~5주(주당 3.7일·191.7mm)예요. 가장 비 많은 한 주는 방콕 9월 2주(37주차) 78.4mm와 다낭 10월 2주(41주차) 209.9mm로 달라요. 1년 합계로는 방콕이 비일수 105.3일·1,702mm, 다낭이 130.0일·2,943mm이고, 🌧️ 비 잦음 등급 주는 방콕 25주, 다낭 23주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**12월 1주차(49주차) 날짜가 고정이라면 방콕.** 비일수 0.2일 vs 3.1일, 강수량 4.0mm vs 77.3mm, 일일 강수확률 4% vs 45%, 쾌적도 90점 vs 63점으로 앞서요.",
      "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 1월 5주 ~ 2월 2주(3주) ☀️ 아주 맑음이에요. 그 구간에서 방콕의 가장 비 잦은 주는 2월 1주(0.6일·5.3mm), 다낭의 가장 건조한 주는 2월 1주(1.1일·9.2mm)예요.",
-     "**낮이 온화한 쪽을 원한다면 다낭.** 선택한 주의 낮 최고는 방콕 30.0°C, 다낭 24.9°C이고, 연평균 낮 최고는 다낭 28.7°C vs 방콕 33.0°C예요.",
+     "**낮이 선선한 쪽을 원한다면 다낭.** 선택한 주의 낮 최고는 방콕 30.0°C, 다낭 24.9°C이고, 연평균 낮 최고는 다낭 28.7°C vs 방콕 33.0°C예요.",
      "**날짜가 우기에 걸렸다면(방콕 9월 2주, 다낭 10월 2주) 어느 쪽도 건조하지 않아요.** 방콕 4.3일·78.4mm, 다낭 3.7일·209.9mm예요."
     ],
     "dates": {
@@ -2989,19 +2442,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(방콕: Bangkok Metropolis 7.1km · 다낭: 지역 보정 평년값, Salavane 196.8km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(49주차 = 12월 3~9일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "방콕 vs 다낭 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 다낭은 왜 방콕보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 12월 1주(49주차)에 다낭은 주당 비 3.1일·77.3mm로 방콕(0.2일·4.0mm)와 차이가 나고, 가장 비 많은 주는 10월 2주 209.9mm예요. 연간으로는 130.0일·2,943mm vs 1,702mm예요."
-      },
-      {
-       "q": "다낭이 방콕보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 26주뿐이에요. 4월 3주(16주차) 0.6일 vs 1.0일, 14.4mm vs 21.8mm; 4월 4주(17주차) 1.0일 vs 1.7일, 15.6mm vs 27.6mm; 4월 5주(18주차) 1.2일 vs 2.3일, 18.3mm vs 40.2mm예요. 강수량 기준으로는 1년 내내 방콕 쪽이 적어요."
-      }
      ]
     }
    }
@@ -3013,9 +2453,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Phuket is the clear winner for Jan Week 5.",
-     "evidence": "85% less likely to rain than Bali · Seminyak — 4 fewer rainy days a week.",
-     "detail": "Jan W5 (w5, Jan 29 – Feb 4) is the week Phuket takes on every column, not just the rain count: 0.7 vs 4.8 rainy days a week, 8.4 vs 48.7 mm, a 10% vs 68% daily chance of rain and a 28.7°C vs 27.9°C afternoon, at a trip comfort of 82 vs 47."
+     "line": "Phuket is the clear winner for Jan Week 5",
+     "evidence": "85% less likely to rain than Bali · Seminyak — 4 fewer rainy days a week."
     },
     "table": {
      "title": "Key numbers — Bali · Seminyak vs Phuket at Jan W5",
@@ -3079,18 +2518,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Over the 52-week year Bali · Seminyak edges the rainy-day count in 31 weeks to 21, with 0 ties. By rainfall volume the answer is just as one-sided: Bali · Seminyak's weekly total is lower in 35 of 52 weeks (Phuket lower in 17). Bali · Seminyak leads on rainy days in only 31 weeks: Apr W4: 2.1 vs 2.9 days, 22.8 vs 36.2 mm; Apr W5: 2.2 vs 3.2 days, 20.4 vs 46.4 mm; May W1: 2.4 vs 3.1 days, 18.9 vs 52.7 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels.",
-     "There is not a single week both cities grade ☀️ Ideal: Phuket's best run is Dec W3 – Mar W3 (14 weeks) and Bali · Seminyak's is Aug W3 – Sep W3 (5 weeks). One week before (w4) the figures are Bali · Seminyak 4.5 days · 48.5 mm vs Phuket 1.1 · 10.5; one week after (w6), 4.8 · 48.8 vs 0.5 · 6.6. The chosen week separates them by 4.1 of a rainy day (0.7 vs 4.8), with 8.4 vs 48.7 mm. At its narrowest, the gap is 0.1 of a day (Nov W3 (w47): 3.1 vs 3.2) where the two cities are effectively level.",
-     "In the wet half, Phuket peaks at Sep W4 – Oct W3 (4.6 days, 77.4 mm a week) and Bali · Seminyak at Jan W4 – Feb W2 (4.6 days, 48.7 mm). Heaviest week: Bali · Seminyak Feb W2 (w7, 48.9 mm) and Phuket Sep W2 (w37, 81.8 mm). Over the year Bali · Seminyak collects 141.9 rainy days and 1,242 mm, Phuket 145.9 days and 2,272 mm; Bali · Seminyak has 19 of 52 weeks graded 🌧️ Rainy, Phuket 32."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
      "**Fixed Jan Week 5 dates (w5): pick Phuket.** It wins the week on the headline numbers — 0.7 vs 4.8 rainy days, 8.4 vs 48.7 mm, 10% vs 68% daily rain chance, 82 vs 47 comfort.",
-     "**Flexible dates: Phuket is the safer pick whenever the year has no shared Ideal stretch.** Its clearest run is Jan W5 – Feb W3 against Aug W3 – Sep W2.",
+     "**Flexible dates: the two cities share no ☀️ Ideal week.** Phuket's clearest stretch is Jan W5 – Feb W3 (0.6 days/wk, 7.2 mm) against Bali · Seminyak's Aug W3 – Sep W2 (1.1 days/wk, 8.4 mm).",
      "**You want the cooler afternoon: Bali · Seminyak.** In the chosen week the afternoon is 27.9°C in Bali · Seminyak vs 28.7°C in Phuket; over the year the average daytime high is 28.3°C in Bali · Seminyak against 28.9°C in Phuket.",
-     "**Your dates land in the wet half (Feb W2 for Bali · Seminyak, Sep W2 for Phuket): expect rain whichever you choose.** Bali · Seminyak 4.4 days · 48.9 mm, Phuket 4.5 days · 81.8 mm."
+     "**Your dates land in the wet half (Bali · Seminyak Feb W2, Phuket Sep W2): expect rain whichever you choose.** Bali · Seminyak 4.4 days · 48.9 mm, Phuket 4.5 days · 81.8 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -3099,27 +2532,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w5 = Jan 29 – Feb 4). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Bali · Seminyak vs Phuket questions",
-     "faq": [
-      {
-       "q": "Why does Phuket get more rain than Bali · Seminyak in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Jan W5 (w5) Phuket averages 0.7 rainy days and 8.4 mm against Bali · Seminyak's 4.8 and 48.7; its wettest week is Sep W2 at 81.8 mm and over the year it logs 145.9 rainy days and 2,272 mm against 1,242 mm."
-      },
-      {
-       "q": "Is there any week when Bali · Seminyak is the drier city?",
-       "a": "Only on rainy-day count, and only in 31 weeks: Apr W4 (w17): 2.1 vs 2.9 days, 22.8 vs 36.2 mm; Apr W5 (w18): 2.2 vs 3.2 days, 20.4 vs 46.4 mm; May W1 (w19): 2.4 vs 3.1 days, 18.9 vs 52.7 mm. On rainfall volume the year is still Bali · Seminyak-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
      "line": "1월 5주차엔 푸켓이 훨씬 쾌적해요",
-     "evidence": "발리 스미냑보다 비 올 확률이 85% 낮고, 비 오는 날도 주 4일 적어요",
-     "detail": "1월 5주(5주차, 1월 29일 ~ 2월 4일)는 비일수만이 아니라 모든 지표에서 푸켓이 앞서요. 주당 비 0.7일 vs 4.8일, 8.4mm vs 48.7mm, 일일 강수확률 10% vs 68%, 낮 28.7°C vs 27.9°C에 여행 쾌적도 82점 vs 47점이에요."
+     "evidence": "발리 스미냑보다 비 올 확률이 85% 낮고, 비 오는 날도 주 4일 적어요"
     },
     "table": {
      "title": "핵심 지표 비교 — 발리 스미냑 vs 푸켓 1월 5주",
@@ -3183,16 +2602,10 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "52주 전체를 놓고 보면 발리 스미냑이 푸켓보다 주당 비일수가 적은 주가 31주, 푸켓이 적은 주가 21주, 정확히 같은 주가 0주예요. 주당 강수량 기준으로는 발리 스미냑 쪽이 적은 주가 52주 중 35주(푸켓 17주)예요. 발리 스미냑 쪽이 비일수에서 앞서는 주는 31주뿐이에요. 4월 4주(17주차) 2.1일 vs 2.9일; 4월 5주(18주차) 2.2일 vs 3.2일; 5월 1주(19주차) 2.4일 vs 3.1일이고, 그 주에도 강수량은 22.8mm vs 36.2mm, 낮 최고는 28.6°C vs 30.1°C예요.",
-     "두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요. 푸켓의 가장 좋은 구간은 12월 3주 ~ 3월 3주 (14주), 발리 스미냑의 가장 좋은 구간은 8월 3주 ~ 9월 3주 (5주)예요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 4주차엔 발리 스미냑 4.5일·48.5mm vs 푸켓 1.1일·10.5mm, 6주차엔 4.8일·48.8mm vs 0.5일·6.6mm예요. 선택한 1월 5주는 비일수 격차가 4.1일(4.8일 vs 0.7일)이에요. 1년 중 가장 좁은 격차는 0.1일로 11월 3주(47주차) 3.1일 vs 3.2일예요. 여행에서 느낄 차이는 아니에요.",
-     "비가 많은 쪽은 반대 그림이에요. 푸켓의 비 잦은 우기는 9월 4주 ~ 10월 3주(주당 4.6일·77.4mm)이고, 발리 스미냑은 1월 4주 ~ 2월 2주(주당 4.6일·48.7mm)예요. 가장 비 많은 한 주는 발리 스미냑 2월 2주(7주차) 48.9mm와 푸켓 9월 2주(37주차) 81.8mm로 달라요. 1년 합계로는 발리 스미냑이 비일수 141.9일·1,242mm, 푸켓이 145.9일·2,272mm이고, 🌧️ 비 잦음 등급 주는 발리 스미냑 19주, 푸켓 32주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
      "**1월 5주차(5주차) 날짜가 고정이라면 푸켓.** 비일수 0.7일 vs 4.8일, 강수량 8.4mm vs 48.7mm, 일일 강수확률 10% vs 68%, 쾌적도 82점 vs 47점으로 앞서요.",
-     "**날짜가 유동적이라면 푸켓이 안전해요.** 함께 맑은 구간이 없는 해라, 맑은 구간은 1월 5주 ~ 2월 3주 vs 8월 3주 ~ 9월 2주예요.",
+     "**날짜가 유동적이라면 두 도시가 함께 ☀️ 아주 맑음인 주는 한 주도 없어요.** 가장 맑은 구간은 푸켓 1월 5주 ~ 2월 3주 · 주당 0.6일 · 7.2mm, 발리 스미냑 8월 3주 ~ 9월 2주 · 주당 1.1일 · 8.4mm예요.",
      "**낮이 선선한 쪽을 원한다면 발리 스미냑.** 선택한 주의 낮 최고는 발리 스미냑 27.9°C, 푸켓 28.7°C이고, 연평균 낮 최고는 발리 스미냑 28.3°C vs 푸켓 28.9°C예요.",
      "**날짜가 우기에 걸렸다면(발리 스미냑 2월 2주, 푸켓 9월 2주) 어느 쪽도 건조하지 않아요.** 발리 스미냑 4.4일·48.9mm, 푸켓 4.5일·81.8mm예요."
     ],
@@ -3202,19 +2615,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(발리 스미냑: Stasiun Meteorologi Banyuwangi 103.9km · 푸켓: Phuket 0.9km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(5주차 = 1월 29일 ~ 2월 4일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "발리 스미냑 vs 푸켓 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 푸켓은 왜 발리 스미냑보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 1월 5주(5주차)에 푸켓은 주당 비 0.7일·8.4mm로 발리 스미냑(4.8일·48.7mm)와 차이가 나고, 가장 비 많은 주는 9월 2주 81.8mm예요. 연간으로는 145.9일·2,272mm vs 1,242mm예요."
-      },
-      {
-       "q": "발리 스미냑이 푸켓보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 31주뿐이에요. 4월 4주(17주차) 2.1일 vs 2.9일, 22.8mm vs 36.2mm; 4월 5주(18주차) 2.2일 vs 3.2일, 20.4mm vs 46.4mm; 5월 1주(19주차) 2.4일 vs 3.1일, 18.9mm vs 52.7mm예요. 강수량 기준으로는 1년 내내 발리 스미냑 쪽이 적어요."
-      }
      ]
     }
    }
@@ -3226,9 +2626,8 @@
    "en": {
     "verdict": {
      "title": "The verdict — two lines",
-     "line": "Chiang Mai is the clear winner for Dec Week 1.",
-     "evidence": "Rain is a wash — the daytime high strongly favours Chiang Mai.",
-     "detail": "In Dec W1 (w49, Dec 3–9): rainy days 0.2 vs 0.2, rainfall 4.0 vs 4.3 mm, daily rain chance 4% vs 3%, daytime high 30.0°C vs 24.5°C and comfort 90 vs 86."
+     "line": "Chiang Mai is the clear winner for Dec Week 1",
+     "evidence": "Rain is a wash — the daytime high strongly favours Chiang Mai."
     },
     "table": {
      "title": "Key numbers — Bangkok vs Chiang Mai at Dec W1",
@@ -3292,18 +2691,12 @@
      ],
      "note": "\"Clearest stretch\" and \"wet season\" are the longest runs of 4–14 consecutive weeks with the lowest and highest mean rainy days; the other rows are the selected week itself or the full 52-week sum."
     },
-    "reversalTitle": "Where the winner flips — and where it does not",
-    "reversal": [
-     "Across all 52 weeks, Chiang Mai has fewer rainy days than Bangkok in 37, Bangkok has fewer in 10, and 5 are exact ties. By rainfall volume the answer is just as one-sided: Chiang Mai's weekly total is lower in 49 of 52 weeks (Bangkok lower in 3). Chiang Mai leads on rainy days in only 37 weeks: Jan W1: 0.2 vs 0.2 days, 2.7 vs 2.7 mm; Jan W2: 0.2 vs 0.2 days, 2.6 vs 2.6 mm; Jan W3: 0.3 vs 0.3 days, 2.6 vs 2.6 mm. In those weeks the volume still runs the other way, and the gap is not one a trip feels. Apr W1 (w14), May W3 (w21), Jul W2 (w28) are exact ties on days: 0.8 each with 19.6 vs 10.9 mm, 2.8 each with 48.7 vs 36.7 mm.",
-     "The ☀️ Ideal weeks overlap for 15 weeks (Nov W1 – Feb W2). Chiang Mai's best Ideal run is Nov W1 – Apr W4 (25 weeks), Chiang Mai's is Nov W1 – Apr W4 (25 weeks); their clearest stretches are Jan W4 – Feb W2 and Jan W4 – Feb W2. Shift one week either way and the same-week winner does not change: at w48 Bangkok averages 0.5 days and 7.3 mm against Chiang Mai's 0.2 and 7.0; at w50, 0.1 and 2.6 against 0.3 and 3.2. The chosen week separates them by 0.0 of a rainy day (0.2 vs 0.2), with 4.0 vs 4.3 mm. The narrowest gap of the year is 0.1 of a day at Jan W1 (w1), Feb W4 (w9) — 0.3 vs 0.2, 0.3 vs 0.2 — a difference no trip can feel.",
-     "The wet side of the year mirrors this. Chiang Mai's wet season is Aug W1–W4 (3.8 rainy days, 49.9 mm a week) against Chiang Mai's Aug W1–W4 (3.8 days, 49.9 mm). The wettest single week is different: Sep W2 (w37) for Bangkok (4.3 days, 78.4 mm) and Aug W2 (w33) for Chiang Mai (4.0 days, 50.4 mm). Over the year Bangkok collects 105.3 rainy days and 1,702 mm, Chiang Mai 91.6 days and 1,139 mm; Bangkok has 25 of 52 weeks graded 🌧️ Rainy, Chiang Mai 17."
-    ],
     "whoTitle": "Who should pick which",
     "who": [
-     "**Fixed Dec Week 1 dates (w49): pick Chiang Mai.** It wins the week on the headline numbers — 0.2 vs 0.2 rainy days, 4.0 vs 4.3 mm, 4% vs 3% daily rain chance, 90 vs 86 comfort.",
-     "**Flexible dates: both are ☀️ Ideal from Nov W1 – Feb W2 (15 weeks), so the window matters more than the city.** Inside that run Chiang Mai's wettest week is Nov W1 (1.5 days, 16.3 mm) and Chiang Mai's driest is Feb W1 (0.2 days, 2.4 mm).",
-     "**You want the milder afternoon: Chiang Mai.** In the chosen week the afternoon is 30.0°C in Bangkok vs 24.5°C in Chiang Mai; over the year the average daytime high is 28.7°C in Chiang Mai against 33.0°C in Bangkok.",
-     "**Your dates land in the wet half (Sep W2 for Bangkok, Aug W2 for Chiang Mai): expect rain whichever you choose.** Bangkok 4.3 days · 78.4 mm, Chiang Mai 4.0 days · 50.4 mm."
+     "**Fixed Dec Week 1 dates (w49): pick Chiang Mai.** Rain is a wash (0.2 vs 0.2 rainy days) — the daytime high decides: 24.5°C vs 30.0°C.",
+     "**Flexible dates: the window matters more than the city.** Both are ☀️ Ideal from Nov W1 – Feb W2 (15 weeks) — inside that run Chiang Mai's wettest week is Nov W1 (1.3 days, 11.5 mm) and Bangkok's driest is Dec W2 (0.1 days, 2.6 mm).",
+     "**You want the cooler afternoon: Chiang Mai.** In the chosen week the afternoon is 30.0°C in Bangkok vs 24.5°C in Chiang Mai; over the year the average daytime high is 28.7°C in Chiang Mai against 33.0°C in Bangkok.",
+     "**Your dates land in the wet half (Bangkok Sep W2, Chiang Mai Aug W2): expect rain whichever you choose.** Bangkok 4.3 days · 78.4 mm, Chiang Mai 4.0 days · 50.4 mm."
     ],
     "dates": {
      "title": "Data and dates",
@@ -3312,27 +2705,13 @@
       "A rainy day is 1 mm or more; weeks run from 1 January (w49 = Dec 3–9). Full method: /data.",
       "Page reviewed and updated: 2026-12 · The data is rebuilt once a year; the next rebuild is 2027-01."
      ]
-    },
-    "faq": {
-     "title": "Bangkok vs Chiang Mai questions",
-     "faq": [
-      {
-       "q": "Why does Bangkok get more rain than Chiang Mai in the same week?",
-       "a": "This page reports the 10-year weekly normals, not causes. What the numbers show is a consistent gap: in Dec W1 (w49) Bangkok averages 0.2 rainy days and 4.0 mm against Chiang Mai's 0.2 and 4.3; its wettest week is Sep W2 at 78.4 mm and over the year it logs 105.3 rainy days and 1,702 mm against 1,139 mm."
-      },
-      {
-       "q": "Is there any week when Chiang Mai is the drier city?",
-       "a": "Only on rainy-day count, and only in 37 weeks: Jan W1 (w1): 0.2 vs 0.2 days, 2.7 vs 2.7 mm; Jan W2 (w2): 0.2 vs 0.2 days, 2.6 vs 2.6 mm; Jan W3 (w3): 0.3 vs 0.3 days, 2.6 vs 2.6 mm. On rainfall volume the year is still Chiang Mai-favoured, and the chosen week is not close."
-      }
-     ]
     }
    },
    "ko": {
     "verdict": {
      "title": "결론 — 두 줄",
      "line": "12월 1주차엔 치앙마이가 훨씬 쾌적해요",
-     "evidence": "비는 비슷해도 낮 기온이 치앙마이 쪽이 여행하기 좋아요",
-     "detail": "12월 1주(49주차, 12월 3~9일) 기준으로 주당 비는 0.2일 vs 0.2일, 강수량은 4.0mm vs 4.3mm예요. 일일 강수확률은 4% vs 3%, 낮 최고는 30.0°C vs 24.5°C, 쾌적도는 90점 vs 86점이에요."
+     "evidence": "비는 비슷해도 낮 기온이 치앙마이 쪽이 여행하기 좋아요"
     },
     "table": {
      "title": "핵심 지표 비교 — 방콕 vs 치앙마이 12월 1주",
@@ -3396,17 +2775,11 @@
      ],
      "note": "'가장 맑은 주간'과 '비 잦은 우기'는 4~14주 연속 구간 가운데 평균 비일수가 가장 적고 많은 구간이고, 나머지 줄은 선택한 주간 자체나 52주 합계예요."
     },
-    "reversalTitle": "유리한 쪽이 바뀌는 주, 바뀌지 않는 주",
-    "reversal": [
-     "한 해 52주 중 주당 비일수는 치앙마이 쪽이 적은 주가 37주, 방콕 쪽이 적은 주가 10주이고 5주는 같아요. 주당 강수량 기준으로는 치앙마이 쪽이 적은 주가 52주 중 49주(방콕 3주)예요. 치앙마이 쪽이 비일수에서 앞서는 주는 37주뿐이에요. 1월 1주(1주차) 0.2일 vs 0.2일; 1월 2주(2주차) 0.2일 vs 0.2일; 1월 3주(3주차) 0.3일 vs 0.3일이고, 그 주에도 강수량은 2.7mm vs 2.7mm, 낮 최고는 24.8°C vs 24.8°C예요. 4월 1주(14주차), 5월 3주(21주차), 7월 2주(28주차)는 비일수 동률이에요 — 둘 다 0.8일, 19.6mm vs 10.9mm, 둘 다 2.8일, 48.7mm vs 36.7mm.",
-     "☀️ 아주 맑음 주는 11월 1주 ~ 2월 2주에 15주 겹쳐요. 치앙마이의 맑은 구간은 11월 1주 ~ 4월 4주 (25주), 치앙마이의 맑은 구간은 11월 1주 ~ 4월 4주 (25주)이고, 가장 건조한 구간은 각각 1월 4주 ~ 2월 2주와 1월 4주 ~ 2월 2주예요. 앞뒤 한 주를 봐도 같은 주 기준 결과는 그대로예요. 48주차엔 방콕 0.5일·7.3mm vs 치앙마이 0.2일·7.0mm, 50주차엔 0.1일·2.6mm vs 0.3일·3.2mm예요. 선택한 주의 차이는 주당 0.0일(0.2일 vs 0.2일), 강수량으로는 4.0mm vs 4.3mm예요. 가장 좁을 때는 차이가 0.1일에 불과해요(1월 1주 0.3일 vs 0.2일, 2월 4주 0.3일 vs 0.2일). 두 도시가 사실상 같은 상태예요.",
-     "우기 쪽에서는 치앙마이의 절정이 8월 1~4주(주당 3.8일·49.9mm), 치앙마이의 절정이 8월 1~4주(주당 3.8일·49.9mm)예요. 최다 강수 주는 방콕 9월 2주 78.4mm, 치앙마이 8월 2주 50.4mm예요. 1년 합계로는 방콕이 비일수 105.3일·1,702mm, 치앙마이가 91.6일·1,139mm이고, 🌧️ 비 잦음 등급 주는 방콕 25주, 치앙마이 17주예요."
-    ],
     "whoTitle": "이런 여행자에게",
     "who": [
-     "**12월 1주차(49주차) 날짜가 고정이라면 치앙마이.** 비일수 0.2일 vs 0.2일, 강수량 4.0mm vs 4.3mm, 일일 강수확률 4% vs 3%, 쾌적도 90점 vs 86점으로 앞서요.",
-     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 11월 1주 ~ 2월 2주(15주) ☀️ 아주 맑음이에요. 그 구간에서 치앙마이의 가장 비 잦은 주는 11월 1주(1.5일·16.3mm), 치앙마이의 가장 건조한 주는 2월 1주(0.2일·2.4mm)예요.",
-     "**낮이 온화한 쪽을 원한다면 치앙마이.** 선택한 주의 낮 최고는 방콕 30.0°C, 치앙마이 24.5°C이고, 연평균 낮 최고는 치앙마이 28.7°C vs 방콕 33.0°C예요.",
+     "**12월 1주차(49주차) 날짜가 고정이라면 치앙마이.** 비는 비슷해요(비일수 0.2일 vs 0.2일). 낮 기온이 24.5°C vs 30.0°C로 치앙마이 쪽이 여행하기 좋아요.",
+     "**날짜가 유동적이라면 도시보다 주간을 먼저 보세요.** 두 도시 모두 11월 1주 ~ 2월 2주(15주) ☀️ 아주 맑음이에요. 그 구간에서 치앙마이의 가장 비 잦은 주는 11월 1주(1.3일·11.5mm), 방콕의 가장 건조한 주는 12월 2주(0.1일·2.6mm)예요.",
+     "**낮이 선선한 쪽을 원한다면 치앙마이.** 선택한 주의 낮 최고는 방콕 30.0°C, 치앙마이 24.5°C이고, 연평균 낮 최고는 치앙마이 28.7°C vs 방콕 33.0°C예요.",
      "**날짜가 우기에 걸렸다면(방콕 9월 2주, 치앙마이 8월 2주) 어느 쪽도 건조하지 않아요.** 방콕 4.3일·78.4mm, 치앙마이 4.0일·50.4mm예요."
     ],
     "dates": {
@@ -3415,19 +2788,6 @@
       "데이터 집계: 2026-01 · NASA POWER 일자료 2016–2025(10년 주간 평균) · WMO 1991–2020 기후평년값(방콕: Bangkok Metropolis 7.1km · 치앙마이: Chiang Mai 2.3km).",
       "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요(49주차 = 12월 3~9일). 전체 방법은 /ko/data.",
       "페이지 검토·갱신: 2026-12 · 데이터는 연 1회 갱신하며 다음 갱신은 2027-01이에요."
-     ]
-    },
-    "faq": {
-     "title": "방콕 vs 치앙마이 질문",
-     "faq": [
-      {
-       "q": "같은 주인데 방콕은 왜 치앙마이보다 비가 많이 오나요?",
-       "a": "이 페이지는 원인 대신 10년 주간 평균값을 보여줘요. 숫자를 보면 격차가 일관돼요. 12월 1주(49주차)에 방콕은 주당 비 0.2일·4.0mm로 치앙마이(0.2일·4.3mm)와 차이가 나고, 가장 비 많은 주는 9월 2주 78.4mm예요. 연간으로는 105.3일·1,702mm vs 1,139mm예요."
-      },
-      {
-       "q": "치앙마이가 치앙마이보다 건조한 주가 있긴 한가요?",
-       "a": "비일수에서만, 그것도 37주뿐이에요. 1월 1주(1주차) 0.2일 vs 0.2일, 2.7mm vs 2.7mm; 1월 2주(2주차) 0.2일 vs 0.2일, 2.6mm vs 2.6mm; 1월 3주(3주차) 0.3일 vs 0.3일, 2.6mm vs 2.6mm예요. 강수량 기준으로는 1년 내내 치앙마이 쪽이 적어요."
-      }
      ]
     }
    }
