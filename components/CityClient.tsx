@@ -732,8 +732,8 @@ function WeekPanel({
 
       <div className="mt-[10px] rounded-[16px] border border-[#D8E5F5] bg-[#F4F8FE] px-[12px] py-[11px]">
         <div className="flex items-baseline justify-between gap-2">
-          <b className="text-[13.5px] font-extrabold tracking-[-0.025em] text-[#0F1728]">{s.shareTitle}</b>
-          <span className="text-[11.5px] font-semibold text-[#5A6678]">{s.shareSub}</span>
+          <b className="shrink-0 whitespace-nowrap text-[13.5px] font-extrabold tracking-[-0.025em] text-[#0F1728]">{s.shareTitle}</b>
+          <span className="text-[10.5px] font-semibold text-[#5A6678]">{s.shareSub}</span>
         </div>
         <p className="m-0 mt-[7px] rounded-[10px] bg-white/80 px-[9px] py-[7px] text-[11.5px] font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
           {shareText}
