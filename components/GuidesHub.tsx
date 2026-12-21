@@ -15,7 +15,7 @@ export function GuidesHub({ lang }: { lang: Lang }) {
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-4xl px-4 pb-10 sm:px-6">
-        <SiteHeader lang={lang} />
+        <SiteHeader lang={lang} wide />
 
         <header className="mt-5 max-w-[65ch]">
           <h1 className="m-0 text-[26px] font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] sm:text-[32px]">

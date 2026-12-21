@@ -63,12 +63,12 @@ export function TableBlock({ table, lang }: { table: DeepTable; lang: Lang }) {
   return (
     <div className="mt-4 max-w-[65ch] sm:max-w-none">
       <div className="rounded-[18px] border border-line bg-white px-3 pb-3 pt-3 shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:px-4 sm:pb-4 sm:pt-4">
+        <p className="m-0 mb-2 max-w-[65ch] text-[12.5px] font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
+          {table.title ? <span className="block text-[13.5px] font-extrabold text-[#0F1728]">{table.title}</span> : null}
+          {table.caption}
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-left">
-            <caption className="mb-2 max-w-[65ch] caption-top text-left text-[12.5px] font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
-              {table.title ? <span className="block text-[13.5px] font-extrabold text-[#0F1728]">{table.title}</span> : null}
-              {table.caption}
-            </caption>
             <thead>
               <tr>
                 {table.head.map((h, i) => (

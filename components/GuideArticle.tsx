@@ -22,7 +22,7 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-3xl px-4 pb-10 sm:px-6">
-        <SiteHeader lang={lang} />
+        <SiteHeader lang={lang} wide />
 
         <nav aria-label={ko ? "위치" : "Breadcrumb"} className="mt-4 flex items-center gap-1.5 text-[12.5px] font-bold text-[#475569]">
           <Link href={hub} className="no-underline">
