@@ -27,9 +27,10 @@ import { useHolidayFile } from "./useHolidays";
  * where do I go?"
  *
  * Three holiday chips over three rows: two short-haul places and one long-haul place,
- * picked from the same 52-week cells every other screen draws (lib/holiday-table.ts),
- * each row one line of facts (rainy days · daytime high) and one line against the
- * reader's departure (drier than Seoul, +28° warmer).
+ * picked from the same 52-week cells every other screen draws (lib/holiday-table.ts).
+ * One row is one conclusion line (the city) and one key-number line (rainy days · high ·
+ * feels-like against the reader's departure), the same shape in Korean and English.
+ * Pills and rows never print an internal week number: the chips say 설 연휴 / Early Feb.
  *
  * The calendar is the reader's own: the Korean home keeps its three fixed holidays
  * (설 · 5월 · 추석 from KR.json); the English home reads the departure country's
@@ -147,7 +148,9 @@ export function HolidayCard({
         {copy.holidayTitle}
       </h2>
 
-      <div role="group" aria-label={ko ? "연휴 선택" : "Choose a holiday"} className="mt-[8px] flex gap-[5px]">
+      {/* 42 px pills — a thumb-sized tap that still leaves the whole card inside 360×800.
+          The pill reads only the holiday's name: no internal week code (w6, W19) on screen. */}
+      <div role="group" aria-label={ko ? "연휴 선택" : "Choose a holiday"} className="mt-[8px] flex flex-wrap gap-[5px]">
         {chips.map((c) => {
           const on = c.key === chip.key;
           return (
@@ -160,22 +163,20 @@ export function HolidayCard({
                 setPickedKey(c.key);
                 trackGaEvent("holiday_chip_click", { holiday: c.key, week: c.week, lang });
               }}
-              className={`inline-flex h-[38px] min-w-0 shrink items-center justify-center gap-[4px] rounded-full border px-[9px] text-[11.5px] leading-none tracking-[-0.02em] transition-colors ${
+              className={`inline-flex h-[42px] max-w-full shrink-0 items-center justify-center rounded-full border px-[10px] text-[11.5px] leading-none tracking-[-0.02em] transition-colors tnum ${
                 on
                   ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
                   : "border-[#EDD9B5] bg-white text-[#334155] hover:border-[#D9B878]"
               }`}
             >
-              <span className="min-w-0 truncate font-extrabold">{c.label}</span>
-              {ko && c.tag ? (
-                <span className={`shrink-0 text-[10px] font-bold ${on ? "text-white/70" : "text-[#8A6413]"}`}>{c.tag}</span>
-              ) : null}
+              {/* no ellipsis: a long public-holiday name wraps the pill row, never clips the word */}
+              <span className="whitespace-nowrap font-extrabold">{c.label}</span>
             </button>
           );
         })}
       </div>
 
-      <p className="m-0 mt-[6px] truncate text-[11px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#8A6413]">
+      <p className="m-0 mt-[6px] text-[11px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#8A6413] tnum [word-break:keep-all]">
         {chip.name} · {chip.weekText}
       </p>
 
@@ -217,13 +218,11 @@ export function HolidayCard({
                 }
                 className="flex flex-col rounded-[12px] border border-[#F3E2C4] bg-white px-[10px] py-[6px] no-underline transition-colors hover:border-[#E0BF83]"
               >
+                {/* conclusion line: the city (the answer); the arrow sits here so the number
+                    line below gets the full card width in both languages */}
                 <span className="flex min-w-0 items-center gap-[5px]">
                   <CountryFlag cc={c.cc} className="shrink-0 text-[15px] leading-none" />
-                  <span
-                    className={`min-w-0 shrink-0 truncate text-[14px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728] ${
-                      ko ? "max-w-[62%]" : "max-w-[44%]"
-                    }`}
-                  >
+                  <span className="min-w-0 shrink truncate text-[14px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728]">
                     {name}
                   </span>
                   {ko && country ? (
@@ -231,37 +230,27 @@ export function HolidayCard({
                       {country}
                     </span>
                   ) : null}
-                  {ko ? null : (
-                    <span className="ml-auto flex shrink-0 items-center gap-[5px] whitespace-nowrap text-[11px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#334155] tnum">
-                      <span className="font-extrabold text-[#0F1728]">{copy.holidayRain(p.rain)}</span>
-                      <i aria-hidden="true" className="block h-[3px] w-[3px] shrink-0 rounded-full bg-[#94A3B8]" />
-                      <span className="font-extrabold text-[#0F1728]">
-                        {copy.holidayHigh(tempValue(p.tmax, unit))}
-                      </span>
-                    </span>
-                  )}
+                  <ArrowRight size={11} className="ml-auto shrink-0 self-center text-[#A3ADBB]" />
                 </span>
-                {ko ? (
-                  <span className="mt-[2px] flex flex-wrap items-center gap-x-[5px] text-[11.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[#334155] tnum">
-                    <span className="whitespace-nowrap font-extrabold text-[#0F1728]">{copy.holidayRain(p.rain)}</span>
-                    <i aria-hidden="true" className="block h-[3px] w-[3px] shrink-0 rounded-full bg-[#94A3B8]" />
-                    <span className="whitespace-nowrap font-extrabold text-[#0F1728]">
-                      {copy.holidayHigh(tempValue(p.tmax, unit))}
-                    </span>
-                    {delta ? (
-                      <>
-                        <i aria-hidden="true" className="block h-[3px] w-[3px] shrink-0 rounded-full bg-[#94A3B8]" />
-                        <span className="whitespace-nowrap text-[#475569]">{delta}</span>
-                      </>
-                    ) : null}
-                    <ArrowRight size={11} className="ml-auto shrink-0 self-center text-[#A3ADBB]" />
+                {/* key numbers line: rainy days · high · feels-like vs the departure — one
+                    line for both languages (EN steps down 0.5 px at 360 so Los Angeles fits) */}
+                <span
+                  className={`mt-[2px] flex flex-wrap items-center gap-x-[3px] font-semibold leading-[1.35] tracking-[-0.01em] text-[#334155] tnum ${
+                    ko ? "text-[11.5px]" : "text-[11px] min-[390px]:text-[11.5px]"
+                  }`}
+                >
+                  <span className="whitespace-nowrap font-extrabold text-[#0F1728]">{copy.holidayRain(p.rain)}</span>
+                  <i aria-hidden="true" className="block h-[3px] w-[3px] shrink-0 rounded-full bg-[#94A3B8]" />
+                  <span className="whitespace-nowrap font-extrabold text-[#0F1728]">
+                    {copy.holidayHigh(tempValue(p.tmax, unit))}
                   </span>
-                ) : (
-                  <span className="mt-[2px] flex items-center gap-[8px] text-[11.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[#475569]">
-                    {delta ? <span className="min-w-0 truncate">{delta}</span> : null}
-                    <ArrowRight size={11} className="ml-auto shrink-0 text-[#A3ADBB]" />
-                  </span>
-                )}
+                  {delta ? (
+                    <>
+                      <i aria-hidden="true" className="block h-[3px] w-[3px] shrink-0 rounded-full bg-[#94A3B8]" />
+                      <span className="whitespace-nowrap text-[#475569]">{delta}</span>
+                    </>
+                  ) : null}
+                </span>
               </Link>
             </li>
           );

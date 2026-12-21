@@ -124,12 +124,18 @@ const EN: HomeCopy = {
   originAria: "Choose departure city",
   holidayTitle: "Sunniest places for your next holiday",
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
-  holidayHigh: (deg) => `high ${deg}°`,
+  holidayHigh: (deg) => `${deg}°`,
+  // One line at 360 px: rain · temp · feels-like, each card the same shape as the Korean one.
+  // "drier, +24° warmer than Los Angeles" runs past the card edge, so the line keeps the
+  // feels-like difference and names the departure city once.
   holidayDelta: (originName, rainDelta, hiDelta) => {
-    const rain = rainDelta <= -0.3 ? `drier than ${originName}` : rainDelta >= 0.3 ? `wetter than ${originName}` : "";
-    const temp = hiDelta >= 1 ? `+${hiDelta}° warmer` : hiDelta <= -1 ? `${hiDelta}° cooler` : "about the same feel";
-    if (rain) return `${rain}, ${temp}`;
-    return temp === "about the same feel" ? temp : `feels ${temp}`;
+    const temp = hiDelta >= 1 ? `+${hiDelta}° warmer` : hiDelta <= -1 ? `${hiDelta}° cooler` : "";
+    if (temp) return `${temp} than ${originName}`;
+    return rainDelta <= -0.3
+      ? `drier than ${originName}`
+      : rainDelta >= 0.3
+        ? `wetter than ${originName}`
+        : "about the same feel";
   },
   timingTitle: "Annual Dry-Season Timing by Destination",
   legend: ["Dry", "Mixed", "Rainy"],

@@ -37,4 +37,4 @@ with sync_playwright() as p:
         pg.close()
     b.close()
 srv.terminate()
-json.dump(out, open("/workspace/downloads/wheresunny-home-v2/contrast.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open("/workspace/downloads/wheresunny-home-v2-tokens/contrast.json", "w"), ensure_ascii=False, indent=1)

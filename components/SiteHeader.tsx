@@ -61,7 +61,7 @@ export function SiteHeader({
             type="button"
             onClick={origin.onClick}
             aria-label={origin.ariaLabel}
-            className="inline-flex h-[38px] max-w-[146px] min-w-0 items-center gap-[3px] rounded-full border border-line bg-white pl-[8px] pr-[6px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:gap-[4px] sm:pl-[9px] sm:pr-[8px]"
+            className="inline-flex h-[40px] max-w-[146px] min-w-0 items-center gap-[3px] rounded-full border border-line bg-white pl-[8px] pr-[6px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:gap-[4px] sm:pl-[9px] sm:pr-[8px]"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
               <path

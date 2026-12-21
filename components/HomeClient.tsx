@@ -259,7 +259,9 @@ export function HomeClient({
         />
 
         {/* the whole year lives on the city screen; here is the shape of it */}
-        <section className="mt-[26px] lg:mt-[34px]">
+        {/* 20 px (was 26): the ticker and holiday pills took 12 px more for 40 px+ taps, and
+            the timing heading still opens inside the 360×800 first screen in both languages */}
+        <section className="mt-[20px] lg:mt-[34px]">
           {/* the subtitle and the legend said the same thing twice: one line now — */}
           {/* the three colours, what a bar is, and that a tap opens the clearest week */}
           <div className="flex items-center justify-between gap-3">

@@ -1,4 +1,4 @@
-import { MONTHS_EN, monthIndex, weekRangeShort } from "./format";
+import { MONTHS_EN, monthIndex, weekRangeShort, weekStart } from "./format";
 import type { HolidayDay, HolidayFile } from "./holidays";
 import type { CityIndexEntry } from "./home-types";
 import { TIMING_YEAR, weekName } from "./timing-words";
@@ -61,8 +61,6 @@ export type HolidayChip = {
   week: number;
   /** the week the holiday falls in: "2월 1주 (2월 5–11일)" · "Jan 1 – 7" */
   weekText: string;
-  /** the small week tag on the pill ("w6"); absent for the fallback chips whose label already names it */
-  tag?: string;
 };
 
 export type HolidayPick = {
@@ -210,7 +208,7 @@ function chipOf(hit: WeekHit, key: string, label: string, name: string, lang: La
     lang === "ko"
       ? `${weekName(hit.week, "ko")} (${weekRangeShort(hit.week, "ko", hit.year)})`
       : weekRangeShort(hit.week, "en", hit.year);
-  return { key, label, name, week: hit.week, weekText, tag: `w${hit.week}` };
+  return { key, label, name, week: hit.week, weekText };
 }
 
 /** the Korean home's three fixed chips: 설 연휴 · 5월 연휴 · 추석 연휴, read from KR.json */
@@ -254,10 +252,20 @@ function englishChips(file: HolidayFile, now: Date): HolidayChip[] {
     });
 }
 
-/** three representative season weeks for a country with no holiday file (Feb W6 · May W19 · Sep W37) */
+/**
+ * Which third of its month a week opens in: w6 starts Feb 5 (Early), w19 starts May 7
+ * (Mid), w37 starts Sep 10 (Mid). The pill says where in the season to go, not the
+ * internal week number the calendar file counts in.
+ */
+function seasonPart(w: number): string {
+  const startDay = weekStart(w, TIMING_YEAR).getUTCDate();
+  return startDay <= 5 ? "Early" : startDay <= 15 ? "Mid" : "Late";
+}
+
+/** three representative season weeks for a country with no holiday file (Early Feb · Mid May · Mid Sep) */
 export function fallbackHolidayChips(lang: Lang): HolidayChip[] {
   return [6, 19, 37].map((w) => {
-    const label = lang === "ko" ? weekName(w, "ko") : `${MONTHS_EN[monthIndex(w, TIMING_YEAR)]} W${w}`;
+    const label = lang === "ko" ? weekName(w, "ko") : `${seasonPart(w)} ${MONTHS_EN[monthIndex(w, TIMING_YEAR)]}`;
     return {
       key: `fallback-w${w}`,
       label,

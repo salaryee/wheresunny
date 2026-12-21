@@ -10,8 +10,8 @@ import type { Lang } from "@/lib/types";
  * The line under the search box: the ten destinations readers opened most in the
  * last seven days, one at a time, rising from below every three seconds.
  *
- * It is not a second search box: no card, no border — a bare 38 px row on the page
- * background, with a small rank chip at the left and a `›` at the right so it reads
+ * It is not a second search box: no card, no border — a bare 40 px row on the page
+ * background (a full-size tap target), with a small rank chip at the left and a `›` at the right so it reads
  * as something to tap. The three parts sit together in the middle rather than spread to
  * the edges: a row whose chip is at one end and its city at the other makes the eye
  * travel the whole width to read one line. At 360–390 px a long sentence fills the width
@@ -110,7 +110,7 @@ export function TrendingTicker({
 
   return (
     <div
-      className="relative mt-[10px] h-[32px] min-h-[32px] w-full overflow-hidden"
+      className="relative mt-[10px] h-[40px] min-h-[40px] w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

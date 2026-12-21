@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Local 360×800 verification for the home redesign (2026-12-21, v2).
+"""Local 360×800 verification for the home redesign (2026-12-21 v2; 2차 tokens 2026-12-22).
 
 Starts `next start` itself and checks, on /ko and / at 360×800:
-  1. first-screen and full-page screenshots -> downloads/wheresunny-home-v2/
+  1. first-screen and full-page screenshots -> downloads/wheresunny-home-v2-tokens/
   2. first-screen geometry: what is inside 360×800 (holiday card fully inside?)
   3. horizontal overflow: document/container scrollWidth > clientWidth (the region tab bar
      is an intentional horizontal scroller and is reported apart)
   4. the seven GA4 events fired into window.dataLayer by real clicks
   5. EN font bytes (Inter only, ~47 KB), /ko under a US IP stays °C, search input 16px,
      sitemap 200 URLs, canonical, robots.txt
+  6. 2차 design tokens: chip tap heights >= 40 px, tabular-nums on every holiday-card number,
+     no internal week code (w6 · W19 …) in the card, one number line per row
+  7. KR / US / GB origin samples: the reader's own holiday chips and 3 places per chip,
+     with the printed text and the link each row opens
 
 Usage: python3 scripts/verify_home_v2.py [--port 3100]
 """
@@ -29,7 +33,7 @@ os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "/workspace/.pw-browsers")
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = pathlib.Path("/workspace/downloads/wheresunny-home-v2")
+OUT = pathlib.Path("/workspace/downloads/wheresunny-home-v2-tokens")
 OUT.mkdir(parents=True, exist_ok=True)
 NODE_BIN = "/workspace/.node/node-v20.18.1-linux-x64/bin"
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 3100
@@ -138,6 +142,45 @@ MEASURE = r"""
     holidayDetailTrunc: holiday ? (() => { const p = holiday.querySelector('p'); return p ? { sw: p.scrollWidth, cw: p.clientWidth } : null; })() : null,
     holidayRowsText: holiday ? Array.from(holiday.querySelectorAll('ul a')).map((a) => a.innerText.trim().replace(/\s+/g, ' ')) : null,
     holidayRowsGeom: holiday ? Array.from(holiday.querySelectorAll('ul a')).map((a) => ({ h: +a.getBoundingClientRect().height.toFixed(1), sw: a.scrollWidth, cw: a.clientWidth })) : null,
+    // one conclusion line (city) + one number line per row: line2 height > 20 px means it wrapped
+    holidayRowsShape: holiday ? Array.from(holiday.querySelectorAll('ul a')).map((a) => {
+      const lines = Array.from(a.querySelectorAll(':scope > span'));
+      const nl = lines[1] || null;
+      return {
+        line1: lines[0] ? lines[0].innerText.trim().replace(/\s+/g, ' ').slice(0, 40) : null,
+        line2: nl ? nl.innerText.trim().replace(/\s+/g, ' ').slice(0, 90) : null,
+        line2h: nl ? +nl.getBoundingClientRect().height.toFixed(1) : null,
+        rowH: +a.getBoundingClientRect().height.toFixed(1),
+      };
+    }) : null,
+    tokens: (() => {
+      const heightOf = (e) => (e ? +e.getBoundingClientRect().height.toFixed(1) : null);
+      const afterH = (e) => { if (!e) return null; const cs = getComputedStyle(e, '::after'); const h = parseFloat(cs.height); return cs.content !== 'none' && !Number.isNaN(h) ? h : null; };
+      const tuples = (list) => Array.from(list).map((e) => ({ text: (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 32), h: heightOf(e), after: afterH(e) }));
+      const searchEl = q('input[role="combobox"]');
+      const quickRow = searchEl ? searchEl.closest('div').nextElementSibling.nextElementSibling : null;
+      const tSec = qa('section').find((s) => s.querySelector('h2') && /타이밍|Timing/i.test(s.querySelector('h2').innerText));
+      const rSec = qa('section').find((s) => s.querySelector('h2') && /휴가 날짜|Already have dates/.test(s.querySelector('h2').innerText));
+      const tkr = q('[aria-label="최근 가장 많이 찾은 여행지"], [aria-label="Most-viewed destinations recently"]');
+      const numeric = [];
+      if (holiday) holiday.querySelectorAll('*').forEach((e) => {
+        if (e.children.length === 0 && /\d/.test(e.textContent || '')) numeric.push({ text: e.textContent.trim().slice(0, 28), fv: getComputedStyle(e).fontVariantNumeric });
+      });
+      const codeHits = holiday ? ((holiday.innerText || '').match(/(?:^|[^A-Za-z0-9])[wW]\d{1,2}(?![0-9])/g) || []) : null;
+      return {
+        holidayChips: holiday ? tuples(holiday.querySelectorAll('button')) : [],
+        quickChips: quickRow ? tuples(quickRow.querySelectorAll('button')) : [],
+        regionTabs: tSec ? tuples(tSec.querySelectorAll('.sticky button')) : [],
+        monthChips: rSec ? tuples(rSec.querySelectorAll('.grid button')) : [],
+        unitToggle: tuples(qa('[aria-label="Temperature unit"] button')),
+        langToggle: tuples(qa('[aria-label="언어"] a, [aria-label="Language"] a')),
+        headerOrigin: tuples(qa('header button[aria-label]')),
+        tickerLink: tkr ? tuples(tkr.querySelectorAll('a')).slice(0, 1) : [],
+        numeric,
+        numericNotTabular: numeric.filter((n) => n.fv !== 'tabular-nums'),
+        weekCodeHits: codeHits,
+      };
+    })(), 
     legendNoteTrunc: (() => { const s = Array.from(document.querySelectorAll('span')).find((e) => e.className.includes('truncate') && /칸 하나가 한 달|1 bar = 1 month/.test(e.textContent || '')); return s ? { cw: s.clientWidth, sw: s.scrollWidth, text: s.textContent } : null; })(),
     tofu: (() => {
       // characters that often render as a box: arrows, dingbats, emoji-presentation symbols
@@ -434,7 +477,8 @@ def main() -> int:
             page.goto(BASE + "/", wait_until="networkidle")
             page.evaluate("async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 400)); }")
             try:
-                page.wait_for_function("/Feb W6/.test(document.querySelector('section[aria-labelledby=\"holiday-picks\"]')?.innerText || '')", timeout=6000)
+                # no holiday file for TH: the season chips say when in the season, never an internal week code
+                page.wait_for_function("/Early Feb/.test(document.querySelector('section[aria-labelledby=\"holiday-picks\"]')?.innerText || '')", timeout=6000)
                 page.wait_for_function("document.querySelectorAll('section[aria-labelledby=\"holiday-picks\"] ul a').length === 3", timeout=6000)
             except Exception:
                 pass
@@ -445,9 +489,58 @@ def main() -> int:
                 "chips": th["holidayChipsText"],
                 "detail": th["holidayDetailText"],
                 "rows": th["holidayRowsText"],
+                "href": th["holidayHref"],
+                "weekCodeHits": th["tokens"]["weekCodeHits"],
                 "requests": th_req,
             }
+            page.screenshot(path=str(OUT / "en-th-first-360.png"))
             ctx.close()
+
+            # ------------------------------------------------ origin samples: KR · US · GB
+            # The reader's holiday chips follow the departure country (IP country + ?from=):
+            # /ko?from=seoul under a KR IP, /?from=new-york under a US IP, /?from=london under a GB IP.
+            # For each country all three chips are tapped and every row's printed text and href recorded.
+            samples = {}
+            for key, path, ip_cc, ip_city, from_slug, loc, shot in (
+                ("kr", "/ko", "KR", "Seoul", "seoul", "ko-KR", "sample-kr-first-360.png"),
+                ("us", "/", "US", "New%20York", "new-york", "en-US", "sample-us-first-360.png"),
+                ("gb", "/", "GB", "London", "london", "en-GB", "sample-gb-first-360.png"),
+            ):
+                ctx = browser.new_context(
+                    viewport={"width": 360, "height": 800}, device_scale_factor=2, locale=loc,
+                    extra_http_headers={"x-vercel-ip-country": ip_cc, "x-vercel-ip-city": ip_city},
+                )
+                page = ctx.new_page()
+                sample_req = []
+                page.route("**/api/trending", lambda route: route.fulfill(status=200, content_type="application/json", body=TICKER_MOCK))
+                page.on("request", lambda r: sample_req.append(r.url.replace(BASE, "")) if any(x in r.url for x in ("/api/holiday-picks", "/api/series/", "/data/holidays/", "/api/geo")) else None)
+                page.goto(f"{BASE}{path}?from={from_slug}", wait_until="networkidle")
+                page.evaluate("async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 900)); }")
+                try:
+                    page.wait_for_function("document.querySelectorAll('section[aria-labelledby=\"holiday-picks\"] ul a').length === 3", timeout=6000)
+                except Exception:
+                    pass
+                geo = page.evaluate("fetch('/api/geo', {cache:'no-store'}).then(r => r.json())")
+                page.screenshot(path=str(OUT / shot))
+                chips = page.locator('section[aria-labelledby="holiday-picks"] button')
+                n = chips.count()
+                items = []
+                for i in range(n):
+                    chips.nth(i).click()
+                    try:
+                        page.wait_for_function("document.querySelector('section[aria-labelledby=\"holiday-picks\"] ul a').length === 3", timeout=6000)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(450)
+                    snap = page.evaluate("() => { const h = document.querySelector('section[aria-labelledby=\"holiday-picks\"]'); const on = h.querySelector('button[aria-pressed=\"true\"]'); return { chip: on ? on.innerText.replace(/\\s+/g, ' ').trim() : null, detail: (h.querySelector('p')?.innerText ?? '').trim(), rows: Array.from(h.querySelectorAll('ul a')).map(a => ({ text: a.innerText.replace(/\\s+/g, ' ').trim(), href: a.getAttribute('href') })), holidayBottom: +((h.getBoundingClientRect().bottom + scrollY).toFixed(1)), weekCodeHits: ((h.innerText || '').match(/(?:^|[^A-Za-z0-9])[wW]\\d{1,2}(?![0-9])/g) || []) }; }")
+                    items.append(snap)
+                header = page.evaluate("document.querySelector('header')?.innerText.replace(/\\s+/g, ' ').trim()")
+                samples[key] = {
+                    "path": path, "from": from_slug, "ip": f"{ip_cc}/{ip_city}",
+                    "geo": geo, "header": header, "requests": sample_req, "chips": items,
+                }
+                ctx.close()
+            report["origin_samples"] = samples
 
             # ------------------------------------------------ desktop sanity (1280×900)
             for lang, path, name in (("ko", "/ko", "ko"), ("en", "/", "en")):
@@ -508,6 +601,11 @@ def main() -> int:
         print("  href:", m["holidayHref"])
         print("  search:", m["search"], "| unit:", m["unitPressed"])
         print("  legendNote:", m["legendNoteTrunc"])
+        tk = m["tokens"]
+        print("  touch: holiday", [(c["text"], c["h"]) for c in tk["holidayChips"]], "| quick", sorted(set(c["h"] for c in tk["quickChips"])), "| tabs", sorted(set(c["h"] for c in tk["regionTabs"])), "| month", sorted(set(c["h"] for c in tk["monthChips"])))
+        print("  touch: unit", [(c["text"], c["h"]) for c in tk["unitToggle"]], "| lang", [(c["text"], c["h"], c["after"]) for c in tk["langToggle"]], "| origin", [(c["text"], c["h"]) for c in tk["headerOrigin"]], "| ticker", [(c["text"][:14], c["h"]) for c in tk["tickerLink"]])
+        print("  tnum: numeric", len(tk["numeric"]), "not-tabular", tk["numericNotTabular"], "| weekCodeHits", tk["weekCodeHits"])
+        print("  rowsShape:", json.dumps(m["holidayRowsShape"], ensure_ascii=False))
         print("  inFirstScreen:", m["inFirstScreen"])
         print("  tofu/hand glyphs left:", m["tofu"])
         print("  fonts:", m["fonts"])
@@ -523,6 +621,13 @@ def main() -> int:
     print("===== us_ip_ko", json.dumps(report["us_ip_ko"], ensure_ascii=False)[:700])
     print("===== en_gb", json.dumps(report.get("en_gb", {}), ensure_ascii=False)[:1200])
     print("===== en_th", json.dumps(report.get("en_th", {}), ensure_ascii=False)[:700])
+    print("===== origin_samples")
+    for k, v in report.get("origin_samples", {}).items():
+        print(" ", k, v["header"], "| geo", v["geo"].get("country"), v["geo"].get("slug"), "| req", v["requests"][:4])
+        for it in v["chips"]:
+            print("   [", it["chip"], "]", it["detail"], "| bottom", it["holidayBottom"], "| codes", it["weekCodeHits"])
+            for r in it["rows"]:
+                print("      -", r["text"], "=>", r["href"])
     print("===== en_fonts", report["en_fonts"])
     print("===== static", json.dumps(report["static"], ensure_ascii=False))
     print("saved", OUT)

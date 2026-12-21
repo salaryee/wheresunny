@@ -48,7 +48,7 @@ export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
           type="button"
           onClick={() => setUnit(u)}
           aria-pressed={unit === u}
-          className={`min-h-[36px] min-w-[34px] rounded-full px-[6px] text-[12px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
+          className={`min-h-[40px] min-w-[36px] rounded-full px-[6px] text-[12px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
             unit === u ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
           }`}
         >
