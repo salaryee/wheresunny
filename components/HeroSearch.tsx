@@ -157,7 +157,7 @@ export function HeroSearch({
               {name}
             </span>
             {country ? (
-              <span className="min-w-0 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-[#64748B]">
+              <span className="min-w-0 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-[#526071]">
                 · {country}
               </span>
             ) : null}
@@ -206,7 +206,7 @@ export function HeroSearch({
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent text-[15px] font-semibold tracking-[-0.015em] text-[#0F1728] outline-none placeholder:font-medium placeholder:text-[#7A8899]"
+          className="min-w-0 flex-1 bg-transparent text-[16px] font-semibold leading-[22px] tracking-[-0.015em] text-[#0F1728] outline-none placeholder:font-medium placeholder:text-[#64748B]"
         />
         {q ? (
           <button
@@ -223,7 +223,7 @@ export function HeroSearch({
             </svg>
           </button>
         ) : (
-          <kbd className="hidden shrink-0 rounded-[6px] border border-[#E5E8EB] px-[6px] py-[2px] text-[11px] font-bold leading-none text-[#94A3B8] md:block">
+          <kbd className="hidden shrink-0 rounded-[6px] border border-[#E5E8EB] px-[6px] py-[2px] text-[11px] font-bold leading-none text-[#64748B] md:block">
             /
           </kbd>
         )}
@@ -243,7 +243,7 @@ export function HeroSearch({
         </div>
       ) : null}
 
-      <p className="mt-[8px] text-center text-[11.5px] font-semibold tracking-[-0.01em] text-[#8A97A8]">{copy.searchHint}</p>
+      <p className="mt-[8px] text-center text-[11.5px] font-semibold tracking-[-0.01em] text-[#64748B]">{copy.searchHint}</p>
 
       <div className="mt-[12px] flex flex-wrap items-center justify-center gap-[7px]">
         {copy.chips.map((chip) => (

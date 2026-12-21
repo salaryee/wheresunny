@@ -68,10 +68,10 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
           <h1 className="m-0 mt-1 max-w-[46rem] text-[24px] font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] [text-wrap:balance] sm:text-[30px]">
             {c.h1}
           </h1>
-          <p className="mb-0 mt-3 max-w-[46rem] text-[13.5px] font-semibold leading-[1.6] tracking-[-0.015em] text-[#334155] [word-break:keep-all]">
+          <p className="mb-0 mt-3 max-w-[46rem] text-[13.5px] font-semibold leading-[1.6] tracking-[-0.015em] text-[#334155] [word-break:keep-all] md:text-[15px]">
             {c.intro}
           </p>
-          <p className="mb-0 mt-2 max-w-[46rem] text-[13px] font-semibold leading-[1.6] tracking-[-0.012em] text-[#475569] [word-break:keep-all]">
+          <p className="mb-0 mt-2 max-w-[46rem] text-[13px] font-semibold leading-[1.6] tracking-[-0.012em] text-[#475569] [word-break:keep-all] md:text-[14.5px]">
             {c.facts}
           </p>
         </div>
@@ -80,7 +80,7 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
           <h2 className="m-0 text-[17px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728] sm:text-[19px]">
             {c.listTitle}
           </h2>
-          <p className="mb-0 mt-1 max-w-[46rem] text-[12.5px] font-semibold leading-[1.55] tracking-[-0.01em] text-[#64748B] [word-break:keep-all]">
+          <p className="mb-0 mt-1 max-w-[46rem] text-[12.5px] font-semibold leading-[1.55] tracking-[-0.01em] text-[#64748B] [word-break:keep-all] md:text-[13.5px]">
             {c.listNote}
           </p>
 
@@ -95,13 +95,13 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
                     aria-label={`${name} — ${c.openCity}`}
                     className="flex min-w-0 items-center gap-[10px] rounded-[14px] border border-line bg-white px-[12px] py-[10px] no-underline shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1]"
                   >
-                    <span className="tnum w-[18px] shrink-0 text-center text-[13px] font-extrabold text-[#94A3B8]">{i + 1}</span>
+                    <span className="tnum w-[18px] shrink-0 text-center text-[13px] font-extrabold text-[#64748B]">{i + 1}</span>
                     <CountryFlag cc={r.city.cc} className="shrink-0 text-[17px] leading-none" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
                         {name}
                       </span>
-                      <span className="block truncate text-[12px] font-semibold leading-[1.35] text-[#64748B]">
+                      <span className="block truncate text-[12px] font-semibold leading-[1.35] text-[#64748B] tnum">
                         {country} · {rowWeek(r, lang)}
                         {ko ? " 가장 맑음" : ""}
                       </span>
@@ -130,9 +130,9 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
               <div key={n.id} className="rounded-[14px] border border-line bg-white px-[14px] py-[12px] shadow-[0_1px_2px_rgba(15,23,40,.04)]">
                 <h3 className="m-0 flex items-baseline justify-between gap-2 text-[14px] font-extrabold tracking-[-0.025em] text-[#0F1728]">
                   {n.label}
-                  <span className="text-[12px] font-bold text-[#94A3B8] tnum">{n.count}</span>
+                  <span className="text-[12px] font-bold text-[#64748B] tnum">{n.count}</span>
                 </h3>
-                <p className="mb-0 mt-[5px] text-[12.5px] font-semibold leading-[1.62] tracking-[-0.008em] text-[#475569] [word-break:keep-all]">
+                <p className="mb-0 mt-[5px] text-[12.5px] font-semibold leading-[1.62] tracking-[-0.008em] text-[#475569] [word-break:keep-all] md:text-[15px]">
                   {n.text}
                 </p>
               </div>
@@ -150,7 +150,7 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
                   key={m.month}
                   href={monthPath(lang, m.month)}
                   aria-current={on ? "page" : undefined}
-                  className={`inline-flex h-[36px] items-center rounded-full border px-[13px] text-[12.5px] font-bold leading-none tracking-[-0.02em] no-underline transition-colors ${
+                  className={`inline-flex h-[36px] items-center rounded-full border px-[13px] text-[12.5px] font-bold leading-none tracking-[-0.02em] no-underline transition-colors tnum ${
                     on ? "border-[#0F1728] bg-[#0F1728] text-white" : "border-line bg-white text-[#334155] hover:border-[#CBD5E1]"
                   }`}
                 >

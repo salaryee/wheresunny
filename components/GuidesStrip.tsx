@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "./ArrowRight";
 import { guideHref, guidesHubHref, guidesStrip } from "@/lib/phase2";
 import type { Lang } from "@/lib/types";
 
@@ -17,8 +18,9 @@ export function GuidesStrip({ lang }: { lang: Lang }) {
         <h2 id="guides-strip" className="m-0 text-[15px] font-extrabold tracking-[-0.03em] text-[#0F1728] [word-break:keep-all] sm:text-[16px]">
           {ko ? "가이드" : "Guides"}
         </h2>
-        <Link href={hub} className="shrink-0 text-[12.5px] font-bold text-[#1D4ED8] no-underline">
-          {ko ? "전체 12편 →" : "All 12 guides →"}
+        <Link href={hub} className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-bold text-[#1D4ED8] no-underline">
+          {ko ? "전체 12편" : "All 12 guides"}
+          <ArrowRight size={11} className="shrink-0" />
         </Link>
       </div>
       <ul className="m-0 mt-2 grid list-none grid-cols-1 gap-1.5 p-0 sm:grid-cols-3 sm:gap-2">

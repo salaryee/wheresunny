@@ -61,7 +61,7 @@ export function SiteHeader({
             type="button"
             onClick={origin.onClick}
             aria-label={origin.ariaLabel}
-            className="inline-flex h-[38px] max-w-[146px] min-w-0 items-center gap-[4px] rounded-full border border-line bg-white pl-[9px] pr-[8px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)]"
+            className="inline-flex h-[38px] max-w-[146px] min-w-0 items-center gap-[3px] rounded-full border border-line bg-white pl-[8px] pr-[6px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:gap-[4px] sm:pl-[9px] sm:pr-[8px]"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
               <path
@@ -72,8 +72,19 @@ export function SiteHeader({
               />
               <circle cx="12" cy="10.4" r="2.3" stroke="#5A6678" strokeWidth="1.9" />
             </svg>
+            {/* English drops "From: " below sm: at 360 px the header's right group has
+                110 px for this button and "From: New York" needs 93 px of text alone, so
+                the word (not the city) was the 30 px that got clipped. The pin and the
+                aria-label still say this is the departure; Korean "출발: 뉴욕" fits. */}
             <span className="min-w-0 truncate">
-              {origin.prefix}: {origin.name}
+              {lang === "en" ? (
+                <>
+                  <span className="hidden sm:inline">{origin.prefix}: </span>
+                  {origin.name}
+                </>
+              ) : (
+                `${origin.prefix}: ${origin.name}`
+              )}
             </span>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
               <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#5A6678" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />

@@ -39,7 +39,7 @@ export function DocPage({
             </p>
           ) : null}
           {meta ? (
-            <p className="m-0 mt-[6px] text-[12px] font-semibold leading-[1.5] text-[#8A97A8] tnum">{meta}</p>
+            <p className="m-0 mt-[6px] text-[12px] font-semibold leading-[1.5] text-[#64748B] tnum">{meta}</p>
           ) : null}
           <div className="mt-[18px] sm:mt-[22px]">{children}</div>
         </main>

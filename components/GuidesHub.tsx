@@ -3,6 +3,7 @@ import { allGuides, guideHref } from "@/lib/phase2";
 import type { Lang } from "@/lib/types";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { ArrowRight } from "./ArrowRight";
 
 /**
  * The guide hub — /guides and /ko/guides. Twelve original guides, each built from
@@ -44,8 +45,9 @@ export function GuidesHub({ lang }: { lang: Lang }) {
                 <span className="mt-1.5 text-[13.5px] font-medium leading-[1.6] tracking-[-0.01em] text-[#475569] [word-break:keep-all]">
                   {g.dek}
                 </span>
-                <span className="mt-3 text-[12px] font-bold text-[#1D4ED8]">
-                  {ko ? "가이드 읽기 →" : "Read the guide →"}
+                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-bold text-[#1D4ED8]">
+                  {ko ? "가이드 읽기" : "Read the guide"}
+                  <ArrowRight size={11} className="shrink-0" />
                 </span>
               </Link>
             </li>

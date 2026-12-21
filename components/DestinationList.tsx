@@ -157,7 +157,7 @@ export function DestinationList({
             </span>
           </span>
           <span
-            className={`inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap rounded-full px-[6px] py-[2px] text-[10.5px] font-bold leading-[1.2] ${
+            className={`inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap rounded-full px-[6px] py-[2px] text-[11.5px] font-bold leading-[1.2] ${
               sunny ? "bg-[#ECFDF5] text-[#047857]" : "bg-[#F1F5F9] text-[#475569]"
             }`}
           >
@@ -169,7 +169,7 @@ export function DestinationList({
           <span className="whitespace-nowrap text-[#334155]">{rainDaysText(it.rain, lang)}</span>
           <span className="whitespace-nowrap text-[#475569]">
             {lang === "ko" ? "낮" : "High"} {tempValue(it.hi, unit)}° / {lang === "ko" ? "밤" : "Low"} {tempValue(it.lo, unit)}°
-            {cold ? <span className="ml-[4px] text-[10.5px] font-bold text-[#2C5F94]">❄️ {s.explore.cold}</span> : null}
+            {cold ? <span className="ml-[4px] text-[11.5px] font-bold text-[#2C5F94]">❄️ {s.explore.cold}</span> : null}
           </span>
         </span>
       </Link>
@@ -257,7 +257,7 @@ export function DestinationList({
                 }`}
               >
                 {lang === "ko" ? r.ko : r.en}
-                <span className={`text-[11px] font-bold tnum ${on ? "text-white/70" : "text-[#94A3B8]"}`}>{counts[r.id] ?? 0}</span>
+                <span className={`text-[11px] font-bold tnum ${on ? "text-white/70" : "text-[#64748B]"}`}>{counts[r.id] ?? 0}</span>
               </button>
             );
           })}

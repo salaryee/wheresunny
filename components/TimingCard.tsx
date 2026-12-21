@@ -6,6 +6,7 @@ import { monthName, rainBandText, rainDaysText, runLabel, monthSpan } from "@/li
 import type { HomeCopy } from "@/lib/home-copy";
 import type { TimingCard as Card } from "@/lib/home-types";
 import type { Lang } from "@/lib/types";
+import { ArrowRight } from "./ArrowRight";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { useUnit } from "./UnitProvider";
@@ -105,7 +106,7 @@ export function TimingCard({
           </div>
         ))}
       </div>
-      <div className="-mt-[3px] flex justify-between text-[10px] font-semibold leading-none tracking-[-0.01em] text-[#94A3B8]">
+      <div className="-mt-[3px] flex justify-between text-[10px] font-semibold leading-none tracking-[-0.01em] text-[#64748B]">
         <span>{monthName(0, lang)}</span>
         <span>{monthName(11, lang)}</span>
       </div>
@@ -152,8 +153,9 @@ export function TimingCard({
           {cold ? <WeatherGlyph tone="cold" size={13} /> : null}
           {ko ? "낮" : "High"} {tempValue(card.dry.hi, unit)}° / {ko ? "밤" : "Low"} {tempValue(card.dry.lo, unit)}°
         </span>
-        <span className="shrink-0 whitespace-nowrap text-[11.5px] font-semibold leading-none tracking-[-0.01em] text-[#8A97A8] transition-colors group-hover:text-[#0F1728]">
-          {copy.seeDetail} →
+        <span className="inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap text-[11.5px] font-semibold leading-none tracking-[-0.01em] text-[#64748B] transition-colors tnum group-hover:text-[#0F1728]">
+          {copy.seeDetail}
+          <ArrowRight size={11} className="shrink-0" />
         </span>
       </div>
     </Link>

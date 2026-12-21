@@ -28,7 +28,7 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
           <Link href={hub} className="no-underline">
             {ko ? "가이드" : "Guides"}
           </Link>
-          <span aria-hidden="true" className="text-[#8A97A8]">
+          <span aria-hidden="true" className="text-[#64748B]">
             ›
           </span>
           <span className="min-w-0 truncate text-[#64748B]">{d.title}</span>

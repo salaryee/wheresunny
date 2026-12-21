@@ -82,7 +82,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
   const tempH = plotH - gap - rainH;
   const tempTop = padT + rainH + gap;
   const bandY = padT + rainH;
-  const axis = { fontSize: 10, fontWeight: 700, fill: "#8A97A8" } as const;
+  const axis = { fontSize: 10, fontWeight: 700, fill: "#64748B" } as const;
 
   // the temperature panel scales to the two cities, not to a fixed 0–40, so twenty
   // degrees between them is a visible gap rather than two flat lines at the floor
@@ -139,7 +139,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
           <i className="block h-[3px] w-[14px] rounded-full" style={{ background: COLOR_B }} />
           {nameB}
         </span>
-        <span className="text-[#8A97A8]">{c.chartSub}</span>
+        <span className="text-[#64748B]">{c.chartSub}</span>
       </div>
 
       <svg
@@ -169,18 +169,18 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
         <rect x={padL} y={bandY} width={W - padL - padR} height={gap} fill="#F7F9FC" />
         <line x1={padL} x2={W - padR} y1={bandY} y2={bandY} stroke="#DCE4EE" strokeWidth={1} />
         <line x1={padL} x2={W - padR} y1={tempTop} y2={tempTop} stroke="#DCE4EE" strokeWidth={1} />
-        <text x={padL + 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#94A3B8">
+        <text x={padL + 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#64748B">
           {lang === "ko" ? "주당 비 오는 날" : "Rainy days / wk"}
         </text>
-        <text x={W - padR - 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#94A3B8" textAnchor="end">
+        <text x={W - padR - 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#64748B" textAnchor="end">
           {lang === "ko" ? `낮 기온 °${unit.toUpperCase()}` : `Daytime high °${unit.toUpperCase()}`}
         </text>
 
         {/* left axis: rainy days */}
-        <text x={padL - 6} y={padT + 9} {...axis} fill="#94A3B8" textAnchor="end">
+        <text x={padL - 6} y={padT + 9} {...axis} fill="#64748B" textAnchor="end">
           7
         </text>
-        <text x={padL - 6} y={bandY + 3.5} {...axis} fill="#94A3B8" textAnchor="end">
+        <text x={padL - 6} y={bandY + 3.5} {...axis} fill="#64748B" textAnchor="end">
           0
         </text>
 
@@ -364,7 +364,7 @@ export function CompareClient({
             {nameA}
           </Link>
           <h1 className="m-0 mt-[2px] text-[22px] font-extrabold leading-[1.18] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] sm:text-[27px]">
-            {nameA} <span className="font-semibold text-[#8A97A8]">{c.vs}</span> {nameB}{" "}
+            {nameA} <span className="font-semibold text-[#526071]">{c.vs}</span> {nameB}{" "}
             <span className="text-[15px] font-bold text-[#475569] sm:text-[17px]">· {label}</span>
           </h1>
           <p className="m-0 mt-[5px] text-[12.5px] font-semibold leading-[1.5] tracking-[-0.012em] text-[#475569] [word-break:keep-all] sm:text-[13.5px]">
@@ -435,7 +435,7 @@ export function CompareClient({
           <section className="rounded-[18px] border border-[#D8E5F5] bg-[#F4F8FE] px-4 py-4">
             <h2 className="m-0 text-[16px] font-extrabold tracking-[-0.03em] text-[#0F1728]">{c.share}</h2>
             <p className="m-0 mt-[4px] text-[12.5px] font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">{c.shareSub}</p>
-            <p className="m-0 mt-[10px] rounded-[10px] bg-white/80 px-[10px] py-[8px] text-[11.5px] font-medium leading-[1.5] text-[#334155] [word-break:break-all]">
+            <p className="m-0 mt-[10px] rounded-[10px] bg-white/80 px-[10px] py-[8px] text-[11.5px] font-medium leading-[1.5] text-[#334155] [word-break:keep-all] [overflow-wrap:break-word]">
               {shareText()}
             </p>
             <button
@@ -455,7 +455,7 @@ export function CompareClient({
               )}
               {copied ? c.copied : sharing ? c.send : c.copy}
             </button>
-            <p className="m-0 mt-[7px] text-center text-[11.5px] font-semibold text-[#64748B]">{c.copyNote}</p>
+            <p className="m-0 mt-[7px] text-center text-[11.5px] font-semibold text-[#526071]">{c.copyNote}</p>
           </section>
         </div>
 
@@ -532,7 +532,7 @@ export function CompareClient({
                   {lang === "ko" ? "낮" : ""} {tempValue(k.tmax, unit)}° / {lang === "ko" ? "밤" : ""} {tempValue(k.tmin, unit)}°
                 </div>
                 {k.tmax < 10 ? (
-                  <span className="mt-[2px] inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[1px] text-[10px] font-bold text-[#2C5F94]">
+                  <span className="mt-[2px] inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[1px] text-[11.5px] font-bold text-[#2C5F94]">
                     <span aria-hidden="true">❄️</span>
                     {c.cold}
                   </span>

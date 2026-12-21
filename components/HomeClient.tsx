@@ -258,7 +258,7 @@ export function HomeClient({
                 {label}
               </span>
             ))}
-            <span className="text-[#94A3B8]">{copy.legendNote}</span>
+            <span className="text-[#64748B]">{copy.legendNote}</span>
             <div className="ml-auto">
               <UnitToggle />
             </div>
@@ -337,7 +337,7 @@ export function HomeClient({
               <h3 className="m-0 text-[15.5px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
                 {copy.reverseHead(monthName(rev.m, lang))}
               </h3>
-              <p className="m-0 mt-[4px] text-[11.5px] font-semibold leading-[1.45] tracking-[-0.01em] text-[#8A97A8] [word-break:keep-all]">
+              <p className="m-0 mt-[4px] text-[11.5px] font-semibold leading-[1.45] tracking-[-0.01em] text-[#64748B] [word-break:keep-all]">
                 {copy.reverseHint}
               </p>
 
@@ -358,7 +358,7 @@ export function HomeClient({
                   >
                     <span
                       className={`w-[16px] shrink-0 text-right text-[12.5px] font-extrabold leading-none tracking-[-0.02em] tnum ${
-                        i < 3 ? "text-[#A86000]" : "text-[#94A3B8]"
+                        i < 3 ? "text-[#A86000]" : "text-[#64748B]"
                       }`}
                     >
                       {i + 1}
@@ -404,7 +404,7 @@ export function HomeClient({
 
         {/* what the numbers are, and what they are not */}
         <section className="mt-[34px] lg:mt-[44px]">
-          <p className="m-0 rounded-2xl border border-[#E5E8EB] bg-white px-4 py-4 text-[11.5px] font-semibold leading-[1.65] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[12px]">
+          <p className="mx-auto m-0 max-w-[760px] rounded-2xl border border-[#E5E8EB] bg-white px-4 py-4 text-[11.5px] font-semibold leading-[1.65] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[12px]">
             {copy.trust}
           </p>
         </section>

@@ -43,7 +43,7 @@ export function BookingSlot({ lang }: { lang: Lang }) {
             key={line}
             className="flex items-start gap-2 text-[15px] font-medium leading-[1.55] tracking-[-0.01em] text-[#334155] [word-break:keep-all] sm:text-[16px]"
           >
-            <span aria-hidden="true" className="mt-[1px] shrink-0 text-[#8A97A8] tnum">
+            <span aria-hidden="true" className="mt-[1px] shrink-0 text-[#64748B] tnum">
               ☐
             </span>
             <span className="min-w-0 max-w-[65ch]">{line}</span>

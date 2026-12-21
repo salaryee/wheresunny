@@ -7,6 +7,7 @@ import { cityConclusion, conclusionBadges } from "@/lib/conclusion";
 import { cityCopy } from "@/lib/city-copy";
 import type { CompareLink } from "@/lib/cross-links";
 import { withJosa } from "@/lib/v3";
+import { ArrowRight } from "./ArrowRight";
 import { useUnit } from "./UnitProvider";
 
 /**
@@ -101,9 +102,10 @@ export function CityConclusionCard({
           <button
             type="button"
             onClick={onCompare}
-            className="inline-flex min-h-[24px] items-center text-[12.5px] font-[700] tracking-[-0.02em] text-[#1D4ED8]"
+            className="inline-flex min-h-[24px] items-center gap-[3px] text-[12.5px] font-[700] tracking-[-0.02em] text-[#1D4ED8]"
           >
             {s.compareCta}
+            <ArrowRight size={12} className="shrink-0" />
           </button>
           {chips.length ? (
             <div className="mt-[6px] -mb-[1px] flex flex-wrap items-center gap-[5px]">
@@ -111,7 +113,7 @@ export function CityConclusionCard({
                 <Link
                   key={link.pair}
                   href={`${base}/compare/${link.pair}/w${link.week}`}
-                  className="inline-flex items-center whitespace-nowrap rounded-full border border-[#E1E9F3] bg-white px-[9px] py-[4px] text-[11.5px] font-[650] tracking-[-0.01em] text-[#334155] no-underline"
+                  className="relative inline-flex items-center whitespace-nowrap rounded-full border border-[#E1E9F3] bg-white px-[9px] py-[4px] text-[11.5px] font-[650] tracking-[-0.01em] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
                 >
                   {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
                 </Link>

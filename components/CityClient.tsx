@@ -563,7 +563,7 @@ function PanelRow({
   return (
     <div>
       <span className="block text-[11.5px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#475569]">{label}</span>
-      <b className="mt-[5px] block whitespace-nowrap text-[16.5px] font-extrabold leading-[1.15] tracking-[-0.04em] text-[#0F1728] tnum">
+      <b className="mt-[5px] block text-[14px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0F1728] tnum [word-break:keep-all] min-[390px]:text-[14.5px] sm:text-[16.5px] sm:tracking-[-0.04em]">
         {value}
       </b>
       {badge ? <span className="mt-[3px] block">{badge}</span> : null}
@@ -629,7 +629,7 @@ function WeekPanel({
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-extrabold uppercase tracking-[0.05em] text-[#A85B00]">{s.panelTag}</span>
-        <span className="rounded-full bg-[#F4F6FA] px-[8px] py-[3px] text-[10.5px] font-bold tracking-[-0.01em] text-[#5A6678]">{s.decade}</span>
+        <span className="rounded-full bg-[#F4F6FA] px-[8px] py-[3px] text-[11.5px] font-bold tracking-[-0.01em] text-[#5A6678]">{s.decade}</span>
       </div>
 
       <h2 className="m-0 mt-[5px] text-[22px] font-extrabold leading-[1.2] tracking-[-0.045em] text-[#0F1728]">
@@ -659,13 +659,19 @@ function WeekPanel({
             label={s.tempRange}
             value={
               <>
-                {lang === "ko" ? "낮" : ""} {toUnit(k.tmax, unit)}° / {lang === "ko" ? "밤" : ""}{" "}
-                {toUnit(k.tmin, unit)}°
+                <span className="whitespace-nowrap">
+                  {lang === "ko" ? "낮 " : ""}
+                  {toUnit(k.tmax, unit)}° /
+                </span>{" "}
+                <span className="whitespace-nowrap">
+                  {lang === "ko" ? "밤 " : ""}
+                  {toUnit(k.tmin, unit)}°
+                </span>
               </>
             }
             badge={
               chilly ? (
-                <span className="inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[2px] text-[10.5px] font-bold text-[#2C5F94]">
+                <span className="inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[2px] text-[11.5px] font-bold text-[#2C5F94]">
                   <span aria-hidden="true">❄️</span>
                   {s.chilly}
                 </span>
@@ -688,7 +694,7 @@ function WeekPanel({
             value={
               <>
                 {s.scoreOf(k.score)}
-                <span className="ml-[2px] text-[11.5px] font-bold text-[#5A6678]">{s.scoreMax}</span>
+                <span className="ml-[2px] whitespace-nowrap text-[11.5px] font-bold text-[#5A6678]">{s.scoreMax}</span>
               </>
             }
           />
@@ -727,7 +733,7 @@ function WeekPanel({
       <div className="mt-[10px] rounded-[16px] border border-[#D8E5F5] bg-[#F4F8FE] px-[12px] py-[11px]">
         <div className="flex items-baseline justify-between gap-2">
           <b className="text-[13.5px] font-extrabold tracking-[-0.025em] text-[#0F1728]">{s.shareTitle}</b>
-          <span className="text-[10.5px] font-semibold text-[#5A6678]">{s.shareSub}</span>
+          <span className="text-[11.5px] font-semibold text-[#5A6678]">{s.shareSub}</span>
         </div>
         <p className="m-0 mt-[7px] rounded-[10px] bg-white/80 px-[9px] py-[7px] text-[11.5px] font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
           {shareText}
@@ -761,7 +767,7 @@ function WeekPanel({
         </div>
       </div>
 
-      <p className="mb-0 mt-[9px] text-[10.5px] font-medium leading-[1.4] text-[#5A6678] [word-break:keep-all]">{s.panelNote}</p>
+      <p className="mb-0 mt-[9px] text-[11.5px] font-medium leading-[1.4] text-[#5A6678] [word-break:keep-all]">{s.panelNote}</p>
     </section>
   );
 }

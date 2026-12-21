@@ -21,7 +21,7 @@ export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
         {(["c", "f"] as const).map((u, i) => (
           <span key={u} className="flex items-center">
             {i > 0 ? (
-              <span aria-hidden="true" className="px-[2px] text-[11px] text-[#C7D0DC]">
+              <span aria-hidden="true" className="px-[2px] text-[11px] text-[#94A3B8]">
                 /
               </span>
             ) : null}
@@ -29,8 +29,8 @@ export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
               type="button"
               onClick={() => setUnit(u)}
               aria-pressed={unit === u}
-              className={`min-h-[32px] px-[2px] tracking-[-0.01em] transition-colors ${
-                unit === u ? "font-[700] text-ink" : "font-[600] text-[#95A1B2]"
+              className={`relative min-h-[32px] px-[2px] tracking-[-0.01em] transition-colors after:absolute after:left-0 after:right-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
+                unit === u ? "font-[700] text-ink" : "font-[600] text-[#64748B]"
               }`}
             >
               °{u.toUpperCase()}
@@ -130,7 +130,7 @@ export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?
               hrefLang={l}
               aria-current={on ? "page" : undefined}
               onClick={(e) => go(e, target, l)}
-              className={`inline-flex h-[30px] min-w-[34px] items-center justify-center rounded-full px-[8px] text-[11.5px] font-[750] leading-none tracking-[-0.01em] no-underline transition-colors ${
+              className={`relative inline-flex h-[30px] min-w-[34px] items-center justify-center rounded-full px-[8px] text-[11.5px] font-[750] leading-none tracking-[-0.01em] no-underline transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
                 on ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
               }`}
             >

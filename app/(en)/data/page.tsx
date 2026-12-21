@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/lib/data";
 import { DocCard, DocPage, DocSection, InLink, OutLink, P, StatRow, UL } from "@/components/DocPage";
+import { ArrowRight } from "@/components/ArrowRight";
 
 export const metadata: Metadata = {
   title: "Data & sources — NASA POWER, WMO normals, TourismAPI",
@@ -195,7 +196,9 @@ export default function DataPage() {
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] font-semibold">
           <InLink href="/about">About</InLink>
           <InLink href="/privacy">Privacy policy</InLink>
-          <InLink href="/ko/data">한국어로 보기 →</InLink>
+          <InLink href="/ko/data">한국어로 보기
+            <ArrowRight size={11} className="ml-[2px] inline-block align-[-1px]" />
+          </InLink>
         </div>
       </DocSection>
     </DocPage>

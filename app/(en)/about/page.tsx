@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CITY_COUNT } from "@/lib/data";
 import { DocCard, DocPage, DocSection, InLink, OutLink, P, UL } from "@/components/DocPage";
+import { ArrowRight } from "@/components/ArrowRight";
 import credits from "@/data/og-credits.json";
 
 type Photo = { slug: string; en: string; ko: string; artist: string; license: string; licenseUrl: string; source: string };
@@ -133,7 +134,9 @@ export default function About() {
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] font-semibold">
           <InLink href="/data">Data &amp; sources</InLink>
           <InLink href="/privacy">Privacy policy</InLink>
-          <InLink href="/ko/about">한국어로 보기 →</InLink>
+          <InLink href="/ko/about">한국어로 보기
+            <ArrowRight size={11} className="ml-[2px] inline-block align-[-1px]" />
+          </InLink>
         </div>
       </DocSection>
     </DocPage>

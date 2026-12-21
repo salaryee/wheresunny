@@ -1,4 +1,5 @@
 import "../../globals.css";
+import "./ko-fonts.css";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { UnitProvider } from "@/components/UnitProvider";

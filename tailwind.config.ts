@@ -10,7 +10,7 @@ const config: Config = {
         ink: "#0B1220",
         ink2: "#2A3646",
         muted: "#64748B",
-        muted2: "#8A97A8",
+        muted2: "#64748B",
         line: "#E8EDF4",
         "line-soft": "#EFF3F8",
         sky: "#0A66D6",

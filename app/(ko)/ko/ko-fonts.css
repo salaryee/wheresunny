@@ -1,0 +1,15 @@
+/*
+ * Pretendard paints Korean. It is declared only here, on the Korean layout, because
+ * English pages list "PretendardVar" in the font stack as a name that is never
+ * defined there — so a stray non-Latin glyph can no longer pull the 2,057 KB file
+ * into an English page (measured 2,056.7 KB on `/` and `/city/*` before 2026-12-21,
+ * paid for one `→`; after the split English cold loads are Inter alone, ~47 KB).
+ * Korean pages load the same file through the preload in app/(ko)/ko/layout.tsx.
+ */
+@font-face {
+  font-family: "PretendardVar";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
