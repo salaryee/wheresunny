@@ -66,6 +66,8 @@ const nextConfig = {
       { source: "/data/:path*", headers: cache(300, 86400, 604800) },
       // a departure city's 52-week series, read when the reader changes their origin
       { source: "/api/series/:slug", headers: cache(3600, 604800, 2592000) },
+      // the home holiday card's weekly candidates, read only when a country needs other weeks
+      { source: "/api/holiday-picks", headers: cache(3600, 604800, 2592000) },
       // the ticker's JSON: the Neon read behind it is cached for five minutes
       { source: "/api/trending", headers: cache(300, 300, 600) },
       // (/api/og sets its own — ImageResponse already ships a cache-control, and a

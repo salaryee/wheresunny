@@ -24,8 +24,12 @@ export type HomeCopy = {
   bestTime: string;
   originPrefix: string;
   originAria: string;
+  /** the holiday card under the hero: 제목 · 행 문구 */
+  holidayTitle: string;
+  holidayRain: (rain: number) => string;
+  holidayHigh: (deg: number) => string;
+  holidayDelta: (originName: string, rainDelta: number, hiDelta: number) => string;
   timingTitle: string;
-  timingSub: string;
   legend: string[];
   legendNote: string;
   dry: string;
@@ -40,7 +44,7 @@ export type HomeCopy = {
   reverseSub: string;
   reverseHead: (month: string) => string;
   reverseHint: string;
-  /** `더보기 (6/24) ▾` — how many are shown now, of how many the month has */
+  /** `더보기 (6/24)` — how many are shown now, of how many the month has */
   reverseMore: (shown: number, total: number) => string;
   reverseLess: string;
   trust: string;
@@ -68,22 +72,30 @@ const KO: HomeCopy = {
   bestTime: "최적기",
   originPrefix: "출발",
   originAria: "출발지 선택",
+  holidayTitle: "다음 연휴에 가장 맑은 곳",
+  holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
+  holidayHigh: (deg) => `낮 ${deg}°`,
+  holidayDelta: (originName, rainDelta, hiDelta) => {
+    const rain = rainDelta <= -0.3 ? `${originName}보다 맑고` : rainDelta >= 0.3 ? `${originName}보다 비 잦고` : "";
+    const temp = hiDelta >= 1 ? `+${hiDelta}° 따뜻` : hiDelta <= -1 ? `${hiDelta}° 추움` : "체감 비슷";
+    if (rain) return `${rain} ${temp}`;
+    return temp === "체감 비슷" ? temp : `체감 ${temp}`;
+  },
   timingTitle: "주요 여행지 1년 날씨 타이밍",
-  timingSub: "1년 52주의 비 오는 날을 12칸으로 그렸어요. 누르면 그 도시의 가장 맑은 주간으로 가요.",
   legend: ["맑음", "보통", "비 잦음"],
-  legendNote: "칸 하나가 한 달이에요 · 색은 그달의 비 오는 날과 강수량으로 정해요",
+  legendNote: "칸 하나가 한 달 · 누르면 가장 맑은 주간",
   dry: "추천 주간",
   wet: "우기 주의",
   even: (band) => `연중 강수 고른 편 (${band})`,
   dryBadge: (span) => `${span} 가장 맑음`,
   leastRainBadge: (span) => `${span} 비 가장 적음`,
   seeDetail: "52주 상세 보기",
-  reverseTitle: "🗓️ 휴가 날짜는 정해졌는데 어디 갈지 고민이라면?",
+  reverseTitle: "휴가 날짜는 정해졌는데 어디 갈지 고민이라면?",
   reverseSub: "달을 고르면 그달이 가장 맑고 쾌적한 도시를 보여드려요.",
   reverseHead: (month) => `${month}에 가장 맑은 곳`,
   reverseHint: "쾌적도와 그달의 계절 변화를 함께 본 순위예요 · 누르면 그 달 가장 맑은 주간으로 가요",
-  reverseMore: (shown, total) => `더보기 (${shown}/${total}) ▾`,
-  reverseLess: "접기 ▴",
+  reverseMore: (shown, total) => `더보기 (${shown}/${total})`,
+  reverseLess: "접기",
   trust:
     "WhereSunny는 100% 기상 예보가 아닌, NASA POWER 최근 10년(2016–2025) 일별 강수 데이터와 WMO 30년 기후 평년값(1991–2020)을 기반으로 비 맞을 확률이 낮은 주간을 안내합니다.",
   places: (n) => `${n}개 도시 전체 보기`,
@@ -110,22 +122,30 @@ const EN: HomeCopy = {
   bestTime: "Best time",
   originPrefix: "From",
   originAria: "Choose departure city",
+  holidayTitle: "Sunniest places for your next holiday",
+  holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
+  holidayHigh: (deg) => `high ${deg}°`,
+  holidayDelta: (originName, rainDelta, hiDelta) => {
+    const rain = rainDelta <= -0.3 ? `drier than ${originName}` : rainDelta >= 0.3 ? `wetter than ${originName}` : "";
+    const temp = hiDelta >= 1 ? `+${hiDelta}° warmer` : hiDelta <= -1 ? `${hiDelta}° cooler` : "about the same feel";
+    if (rain) return `${rain}, ${temp}`;
+    return temp === "about the same feel" ? temp : `feels ${temp}`;
+  },
   timingTitle: "Annual Dry-Season Timing by Destination",
-  timingSub: "Fifty-two weeks of rainy days, drawn as twelve bars. Tap a city for its driest weeks.",
   legend: ["Dry", "Mixed", "Rainy"],
-  legendNote: "One bar per month · colour comes from rainy days and how much falls",
+  legendNote: "1 bar = 1 month · tap a city",
   dry: "Driest",
   wet: "Rainy season",
   even: (band) => `Rain stays even all year (${band})`,
   dryBadge: (span) => `Sunniest ${span}`,
   leastRainBadge: (span) => `Driest ${span}`,
   seeDetail: "See all 52 weeks",
-  reverseTitle: "🗓️ Already have dates? Find where it's driest",
+  reverseTitle: "Already have dates? Find where it's driest",
   reverseSub: "Pick your month and see where it is sunniest and most comfortable then.",
   reverseHead: (month) => `Driest places in ${month}`,
   reverseHint: "Ranked by comfort and how dry that month is for each place · tap for its clearest week",
-  reverseMore: (shown, total) => `Show more (${shown}/${total}) ▾`,
-  reverseLess: "Show less ▴",
+  reverseMore: (shown, total) => `Show more (${shown}/${total})`,
+  reverseLess: "Show less",
   trust:
     "WhereSunny is a historical probability guide—not a guaranteed forecast—powered by 10 years of daily NASA POWER data (2016–2025) and 30-year WMO climate normals (1991–2020).",
   places: (n) => `Browse all ${n} cities`,

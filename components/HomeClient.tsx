@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getGeo } from "@/lib/geo-client";
 import { trackGaEvent } from "@/lib/ga";
 import { homeCopy } from "@/lib/home-copy";
+import type { HolidaySeed } from "@/lib/holiday-seed";
 import type { CityIndexEntry, ReverseMonth, TimingTab } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
 import { tempValue } from "@/lib/origin";
@@ -12,6 +13,7 @@ import { monthName, rainDaysText } from "@/lib/timing-words";
 import type { Lang } from "@/lib/types";
 import { CountryFlag } from "./CountryFlag";
 import { HeroSearch } from "./HeroSearch";
+import { HolidayCard } from "./HolidayCard";
 import { OriginSheet } from "./OriginSheet";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -29,11 +31,12 @@ import { useMounted } from "./use-mounted";
  *   1. header: brand, the departure city, the language
  *   2. hero: the promise in one line, then a box that answers on the first keystroke
  *      (the whole city index rides with the page; no request, no spinner)
- *   3. the timing feed: five regional tabs of twelve-bar cards, each opening the city
+ *   3. the holiday card: the reader's next days off, and the clearest places for them
+ *   4. the timing feed: five regional tabs of twelve-bar cards, each opening the city
  *      screen on the very week it just recommended
- *   4. the reverse board: month in, driest places out, for the reader whose dates are
+ *   5. the reverse board: month in, driest places out, for the reader whose dates are
  *      fixed but destination is not
- *   5. the data note, then the footer
+ *   6. the guides strip, the data note, then the footer
  *
  * Every number on the page was computed on the server from the same 52 weekly cells the
  * city screen draws, so a card and the page it opens can never disagree.
@@ -94,6 +97,7 @@ export function HomeClient({
   trending,
   initialFrom,
   guidesStrip,
+  holiday,
 }: {
   lang: Lang;
   /** next month in Korea, 0–11 — where the reverse board starts */
@@ -104,8 +108,10 @@ export function HomeClient({
   /** the cities opened most recently, each with its real count */
   trending: TrendingSeed[];
   initialFrom: string;
-  /** Phase 2 GuidesStrip rendered on the server, dropped in under the hero */
+  /** Phase 2 GuidesStrip rendered on the server, dropped in above the data note */
   guidesStrip?: React.ReactNode;
+  /** the holiday card's first render: chips, weekly candidate table and the default departure */
+  holiday: HolidaySeed;
 }) {
   const copy = homeCopy(lang);
   const ko = lang === "ko";
@@ -134,6 +140,7 @@ export function HomeClient({
   const pickRevMonth = (m: number) => {
     setRevMonth(m);
     setRevShown(REVERSE_FIRST);
+    trackGaEvent("month_chip_click", { month: m + 1, lang });
   };
 
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
@@ -197,6 +204,7 @@ export function HomeClient({
 
   /** a pick lasts for this visit only: it rides in the links (?from=), never in storage */
   const chooseOrigin = (slug: string) => {
+    if (slug !== from) trackGaEvent("origin_change", { from, to: slug, lang, source: "home" });
     picked.current = true;
     setFrom(slug);
   };
@@ -235,37 +243,44 @@ export function HomeClient({
             {/* the ten cities readers opened most recently; a tap opens that city */}
             <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
           </div>
-          {guidesStrip}
         </section>
 
+        {/* the reader's next days off, answered in one card */}
+        <HolidayCard
+          lang={lang}
+          copy={copy}
+          base={base}
+          from={from}
+          mounted={mounted}
+          cityIndex={cityIndex}
+          initialChips={holiday.chips}
+          table={holiday.table}
+          initialOrigin={holiday.origin}
+        />
+
         {/* the whole year lives on the city screen; here is the shape of it */}
-        <section className="mt-[30px] lg:mt-[38px]">
-          <div className="flex items-end justify-between gap-3">
-            <div className="min-w-0">
-              <h2 className="m-0 text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]">
-                {copy.timingTitle}
-              </h2>
-              <p className="m-0 mt-[6px] text-[12.5px] font-semibold leading-[1.5] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[13px]">
-                {copy.timingSub}
-              </p>
-            </div>
+        <section className="mt-[26px] lg:mt-[34px]">
+          {/* the subtitle and the legend said the same thing twice: one line now — */}
+          {/* the three colours, what a bar is, and that a tap opens the clearest week */}
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="m-0 min-w-0 text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]">
+              {copy.timingTitle}
+            </h2>
+            <UnitToggle />
           </div>
 
-          <div className="mt-[12px] flex flex-wrap items-center gap-x-[12px] gap-y-[8px] text-[11px] font-semibold leading-none tracking-[-0.01em] text-[#475569]">
+          <div className="mt-[7px] flex items-center gap-x-[9px] whitespace-nowrap text-[11px] font-semibold leading-none tracking-[-0.015em] text-[#475569]">
             {copy.legend.map((label, i) => (
-              <span key={label} className="inline-flex items-center gap-[5px]">
-                <i className={`block h-[6px] w-[16px] rounded-full ${BAR[i as 0 | 1 | 2]}`} />
+              <span key={label} className="inline-flex shrink-0 items-center gap-[4px]">
+                <i className={`block h-[6px] w-[14px] rounded-full ${BAR[i as 0 | 1 | 2]}`} />
                 {label}
               </span>
             ))}
-            <span className="text-[#64748B]">{copy.legendNote}</span>
-            <div className="ml-auto">
-              <UnitToggle />
-            </div>
+            <span className="min-w-0 truncate text-[#64748B]">{copy.legendNote}</span>
           </div>
 
           {/* the tabs stay reachable while the cards scroll past them */}
-          <div className="sticky top-14 z-20 -mx-4 mt-[14px] bg-[#F9FAFB]/95 px-4 py-[8px] backdrop-blur-sm sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+          <div className="sticky top-14 z-20 -mx-4 mt-[12px] bg-[#F9FAFB]/95 px-4 py-[8px] backdrop-blur-sm sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
             <div className="no-scrollbar flex gap-[6px] overflow-x-auto lg:justify-center">
               {tabs.map((t) => {
                 const on = t.id === tab?.id;
@@ -273,7 +288,10 @@ export function HomeClient({
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => setTabId(t.id)}
+                    onClick={() => {
+                      setTabId(t.id);
+                      trackGaEvent("region_tab_click", { tab: t.id, lang });
+                    }}
                     aria-pressed={on}
                     className={`inline-flex h-[44px] shrink-0 items-center rounded-full border px-[14px] text-[13px] font-bold leading-none tracking-[-0.02em] transition-colors ${
                       on
@@ -290,7 +308,7 @@ export function HomeClient({
 
           <div className="mt-[14px] grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5">
             {tab?.cards.map((c) => (
-              <TimingCard key={c.slug} card={c} lang={lang} copy={copy} base={base} from={from} mounted={mounted} />
+              <TimingCard key={c.slug} card={c} lang={lang} copy={copy} base={base} from={from} mounted={mounted} tab={tab.id} />
             ))}
           </div>
 
@@ -304,8 +322,13 @@ export function HomeClient({
 
         {/* dates fixed, destination open */}
         <section className="mt-[34px] lg:mt-[44px]">
-          <h2 className="m-0 text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]">
-            {copy.reverseTitle}
+          <h2 className="m-0 flex items-start gap-[7px] text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]">
+            {/* a calendar drawn in ink instead of the 🗓 emoji, which some systems print as a box */}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mt-[4px] shrink-0 text-[#A85B00] sm:mt-[5px]">
+              <rect x="3.5" y="5.5" width="17" height="15" rx="2.6" stroke="currentColor" strokeWidth="2" />
+              <path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span className="min-w-0">{copy.reverseTitle}</span>
           </h2>
           <p className="m-0 mt-[6px] text-[12.5px] font-semibold leading-[1.5] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[13px]">
             {copy.reverseSub}
@@ -393,14 +416,28 @@ export function HomeClient({
                   type="button"
                   onClick={() => setRevShown(revMore ? Math.min(revTotal, revNext) : REVERSE_FIRST)}
                   aria-expanded={revShown > REVERSE_FIRST}
-                  className="mt-[10px] flex h-[44px] w-full items-center justify-center rounded-[14px] border border-[#E5E8EB] bg-white text-[13px] font-bold tracking-[-0.02em] text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+                  className="mt-[10px] flex h-[44px] w-full items-center justify-center gap-[5px] rounded-[14px] border border-[#E5E8EB] bg-white text-[13px] font-bold tracking-[-0.02em] text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
                 >
                   {revMore ? copy.reverseMore(revShown, revTotal) : copy.reverseLess}
+                  {/* a drawn chevron, not the ▾/▴ glyphs some fonts do not carry */}
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    className={`shrink-0 transition-transform ${revShown > REVERSE_FIRST ? "rotate-180" : ""}`}
+                  >
+                    <path d="M5.5 9l6.5 6.5L18.5 9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </button>
               ) : null}
             </div>
           ) : null}
         </section>
+
+        {/* guides: close to the end of the page, beside the data note they explain */}
+        {guidesStrip}
 
         {/* what the numbers are, and what they are not */}
         <section className="mt-[34px] lg:mt-[44px]">

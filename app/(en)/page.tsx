@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
 import { GuidesStrip } from "@/components/GuidesStrip";
 import { cityIndex, homeData } from "@/lib/home-data";
+import { holidaySeed } from "@/lib/holiday-seed";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_EN, VALUE_EN, ogImage } from "@/lib/metadata";
@@ -46,6 +47,7 @@ export default async function Page() {
   const from = defaultOrigin("en");
   const home = homeData("en");
   const trending = await trendingCities();
+  const holiday = holidaySeed("en");
 
   return (
     <>
@@ -58,6 +60,7 @@ export default async function Page() {
         trending={trending}
         initialFrom={from}
         guidesStrip={<GuidesStrip lang="en" />}
+        holiday={holiday}
       />
       {/* Organization + WebSite in one @graph: the brand name, the mark and the
           three accounts that answer at their own URL (lib/site-schema.ts). */}

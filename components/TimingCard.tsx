@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { trackGaEvent } from "@/lib/ga";
 import { tempValue } from "@/lib/origin";
 import { monthName, rainBandText, rainDaysText, runLabel, monthSpan } from "@/lib/timing-words";
 import type { HomeCopy } from "@/lib/home-copy";
@@ -39,6 +40,7 @@ export function TimingCard({
   base,
   from,
   mounted,
+  tab,
 }: {
   card: Card;
   lang: Lang;
@@ -47,6 +49,8 @@ export function TimingCard({
   from: string;
   /** false on SSR and the hydration render: the anchor is a clean URL until then */
   mounted: boolean;
+  /** which feed tab the card was drawn under — the GA click event names it */
+  tab?: string;
 }) {
   const { unit } = useUnit();
   const ko = lang === "ko";
@@ -64,6 +68,15 @@ export function TimingCard({
   return (
     <Link
       href={href}
+      onClick={() =>
+        trackGaEvent("timing_card_click", {
+          city_slug: card.slug,
+          week: card.week,
+          tab: tab ?? "",
+          lang,
+          source: "home_feed",
+        })
+      }
       className="group flex flex-col rounded-2xl border border-[#E5E8EB] bg-white p-4 no-underline shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-shadow hover:border-[#D7DEE8] hover:shadow-[0_10px_28px_-20px_rgba(15,23,40,.45)]"
     >
       <div className="flex items-start justify-between gap-2">

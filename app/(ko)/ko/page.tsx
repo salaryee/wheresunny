@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
 import { GuidesStrip } from "@/components/GuidesStrip";
 import { cityIndex, homeData } from "@/lib/home-data";
+import { holidaySeed } from "@/lib/holiday-seed";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
@@ -46,6 +47,7 @@ export default async function Page() {
   const from = defaultOrigin("ko");
   const home = homeData("ko");
   const trending = await trendingCities();
+  const holiday = holidaySeed("ko");
 
   return (
     <>
@@ -58,6 +60,7 @@ export default async function Page() {
         trending={trending}
         initialFrom={from}
         guidesStrip={<GuidesStrip lang="ko" />}
+        holiday={holiday}
       />
       {/* 영문 홈과 같은 Organization + WebSite @graph를 /ko에도 낸다 — 한국어 페이지가
           검색 결과에서 브랜드 이름으로 묶이는 근거가 여기에 있다. */}

@@ -95,6 +95,8 @@ export type CityIndexEntry = {
   cEn: string;
   cKo: string;
   cc: string;
+  /** one of REGIONS — the holiday card reads it to pick a departure's short-haul set */
+  region: string;
   lat: number;
   best: number;
   /** first and last week of the driest run, for the `최적기` badge */

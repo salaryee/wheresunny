@@ -161,9 +161,9 @@ function Row({
   // every seat has at least one view, so the sentence always carries the number
   const tail = lang === "ko" ? `최근 ${views}명이 확인했어요` : `${views} checked recently`;
   const hasCountry = Boolean(country) && country !== city;
-  // only the top seat gets the flame; the rest are plain numbers
-  const chip = lang === "ko" ? (item.rank === 1 ? "🔥 1위" : `${item.rank}위`) : `#${item.rank}`;
-
+  // only the top seat gets the flame (drawn, not the 🔥 emoji, which some systems print as a box)
+  const top = lang === "ko" && item.rank === 1;
+  const rankText = lang === "ko" ? `${item.rank}위` : `#${item.rank}`;
   return (
     <Link
       href={mounted && from ? `${base}/city/${item.slug}?from=${from}` : `${base}/city/${item.slug}`}
@@ -187,7 +187,12 @@ function Row({
           item.rank <= 3 ? "bg-[#FFF1D9] text-[#A85B00]" : "bg-[#F1F4F9] text-[#5A6678]"
         }`}
       >
-        {chip}
+        {top ? (
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="mr-[2px] shrink-0">
+            <path d="M12.6 2.2c.5 3-1.3 4.4-2.6 6-1 1.2-1.8 2.5-1.8 4.1a5.8 5.8 0 0 0 11.6 0c0-2.4-1.2-4.3-2.7-5.7-.3 1.2-.9 2-1.8 2.5.4-2.6-.4-5.2-2.7-6.9z" />
+          </svg>
+        ) : null}
+        {rankText}
       </span>
       <span className="min-w-0 truncate whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#334155]">
         <CountryFlag cc={item.cc} className="mr-[3px] text-[12px]" />

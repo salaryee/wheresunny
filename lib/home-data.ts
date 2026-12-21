@@ -161,6 +161,7 @@ export function cityIndex(): CityIndexEntry[] {
     cEn: c.countryEn,
     cKo: c.countryKo,
     cc: c.cc,
+    region: c.region,
     lat: c.lat,
     best: c.best[0][2],
     dryA: timingOf(c).dry.a,
