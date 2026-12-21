@@ -41,6 +41,10 @@ export function generateMetadata({ params }: { params: { slug: string; week: str
   return {
     title,
     description,
+    // 주간 페이지 24,856개 전부(GSC에 노출된 dubai/w/50·perth/w/50 포함)는
+    // `noindex, follow`예요. 개요 페이지의 얇은 중복이라 크롤 예산만 써요.
+    // canonical은 주간 페이지 자기 주소 그대로 두어요.
+    robots: { index: false, follow: true },
     alternates: {
       canonical: `/ko/city/${city.slug}/w/${w}`,
       languages: { en: `/city/${city.slug}/w/${w}`, ko: `/ko/city/${city.slug}/w/${w}`, "x-default": `/city/${city.slug}/w/${w}` },

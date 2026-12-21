@@ -2,30 +2,29 @@ import type { MetadataRoute } from "next";
 import { CITIES } from "@/lib/data";
 import { SITE_URL } from "@/lib/metadata";
 import { MONTH_SLUGS, monthPath } from "@/lib/month-links";
-import { COMPARE_WHITELIST, canonicalCompare } from "@/lib/compare-pairs";
+import { canonicalCompare } from "@/lib/compare-pairs";
+import { TIER1_CITY_SLUGS, PROTECTED_COMPARE_PAIRS } from "@/lib/seo-allowlist";
 
 // Datasets and pages change only when the weekly data is rebuilt, so lastModified is
 // pinned to a fixed baseline date instead of the request time. A sitemap whose lastmod
 // moves on every crawl tells search engines nothing about what actually changed.
-const LAST_MODIFIED = new Date("2026-12-14T00:00:00Z");
+// 2026-12-21: Phase 1 re-review allowlist (902 → 172 URLs, see lib/seo-allowlist.ts).
+const LAST_MODIFIED = new Date("2026-12-21T00:00:00Z");
 
 /**
- * The head-to-head pages worth handing to a search engine — the same 195 pairs the
- * compare route lets an engine keep (`data/seo-compare-whitelist.json`). A compare
- * page needs a week in its address, so each pair is listed at the week the pair is
- * linked at everywhere else: the first week of the drier city's dry run.
+ * The head-to-head pages worth handing to a search engine — the 16 protected pairs in
+ * `lib/seo-allowlist.ts`. Every other comparison still renders for a reader but says
+ * `noindex, follow` and stays out of here.
  *
- * Listing a pair here and answering `index` on it are one decision. A pair outside
- * the list renders for a reader but says `noindex, follow`, so the sitemap never has
- * to carry the 28,000 permutations nobody searches for.
- *
- * The line printed here is the pair's canonical address (`canonicalCompare`), the same
- * one the compare page names in its `canonical`/`hreflang` and the same one a
- * weekless `/compare/[pair]` redirects to, so a crawler sees one URL per comparison.
+ * A compare page needs a week in its address, so each pair is listed at the week the
+ * pair is linked at everywhere else: the first week of the drier city's dry run
+ * (`canonicalCompare`), the same one the compare page names in `canonical`/`hreflang`
+ * and the same one a weekless `/compare/[pair]` redirects to, so a crawler sees one
+ * URL per comparison.
  */
 function comparePages(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
-  for (const pair of COMPARE_WHITELIST) {
+  for (const pair of PROTECTED_COMPARE_PAIRS) {
     const canon = canonicalCompare(pair);
     if (!canon) continue;
     out.push(
@@ -64,8 +63,19 @@ function monthPages(): MetadataRoute.Sitemap {
   ]);
 }
 
+/** `/about`, `/data`, `/privacy`, `/terms`, `/contact` — both languages, 10 URLs */
+function policyPages(): MetadataRoute.Sitemap {
+  return ["about", "data", "privacy", "terms", "contact"].flatMap((path) => [
+    { url: `${SITE_URL}/${path}`, lastModified: LAST_MODIFIED, changeFrequency: "yearly" as const, priority: 0.4 },
+    { url: `${SITE_URL}/ko/${path}`, lastModified: LAST_MODIFIED, changeFrequency: "yearly" as const, priority: 0.3 },
+  ]);
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const cities = CITIES.flatMap((c) => [
+  // Tier 1 city overviews only — 51 cities × 2 languages = 102 URLs. The other 188
+  // city pages stay reachable but answer `noindex, follow` (lib/seo-allowlist.ts).
+  const tier1 = new Set<string>(TIER1_CITY_SLUGS);
+  const cities = CITIES.filter((c) => tier1.has(c.slug)).flatMap((c) => [
     {
       url: `${SITE_URL}/city/${c.slug}`,
       lastModified: LAST_MODIFIED,
@@ -86,13 +96,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/destinations`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/ko/destinations`, lastModified: LAST_MODIFIED, changeFrequency: "weekly", priority: 0.6 },
     ...monthPages(),
-    ...comparePages(),
-    { url: `${SITE_URL}/about`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE_URL}/ko/about`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/data`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.4 },
-    { url: `${SITE_URL}/ko/data`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/ko/privacy`, lastModified: LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
+    ...policyPages(),
     ...cities,
+    ...comparePages(),
   ];
 }

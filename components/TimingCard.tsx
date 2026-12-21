@@ -37,12 +37,15 @@ export function TimingCard({
   copy,
   base,
   from,
+  mounted,
 }: {
   card: Card;
   lang: Lang;
   copy: HomeCopy;
   base: string;
   from: string;
+  /** false on SSR and the hydration render: the anchor is a clean URL until then */
+  mounted: boolean;
 }) {
   const { unit } = useUnit();
   const ko = lang === "ko";
@@ -52,7 +55,9 @@ export function TimingCard({
   // a year with no green month (London, Paris) has no "sunniest" to point at: the badge
   // then names the one thing the bars do say — that it rains least there.
   const hasSunnyMonth = card.months.some((m) => m.tone === 0);
-  const href = `${base}/city/${card.slug}?w=${card.week}&from=${from}`;
+  const href = mounted
+    ? `${base}/city/${card.slug}?w=${card.week}${from ? `&from=${from}` : ""}`
+    : `${base}/city/${card.slug}`;
   const wetBand = rainBandText(card.wet.minRain, card.wet.maxRain, lang);
 
   return (

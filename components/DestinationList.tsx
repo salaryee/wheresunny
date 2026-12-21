@@ -15,6 +15,7 @@ import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
+import { useMounted } from "./use-mounted";
 import type { ExploreItem } from "@/lib/explore";
 import type { Lang } from "@/lib/types";
 
@@ -72,6 +73,8 @@ export function DestinationList({
   const s = v3(lang);
   const copy = homeCopy(lang);
   const { unit } = useUnit();
+  // SSR links stay clean (no `?from=`); after hydration they carry the departure again
+  const mounted = useMounted();
   const base = lang === "ko" ? "/ko" : "";
 
   // the departure a link named rides in the address bar, not in the page
@@ -137,7 +140,7 @@ export function DestinationList({
     return (
       <Link
         key={it.slug}
-        href={`${base}/city/${it.slug}?from=${from}`}
+        href={mounted && from ? `${base}/city/${it.slug}?from=${from}` : `${base}/city/${it.slug}`}
         aria-label={`${cityName} · ${country} · ${s.explore.recommended(monthLabel(monthIndex(it.bestStart, 2027), lang), monthLabel(monthIndex(it.bestEnd, 2027), lang))}`}
         className="flex min-w-0 flex-col gap-[7px] rounded-[14px] border border-line bg-white px-[12px] py-[11px] no-underline shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1]"
       >

@@ -15,9 +15,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 /* yeti is Naver's crawler and does not carry "bot" in its UA ("Yeti/1.1 (NHN
    Corp.; ...)"); a 307 to /ko would hide the root's verification meta from the
-   Search Advisor ownership check, so it counts as a crawler here. */
+   Search Advisor ownership check, so it counts as a crawler here.
+   mediapartners-google is the AdSense crawler: its UA carries neither "bot" nor
+   "crawler" ("Mediapartners-Google"), so a KR country header would otherwise get
+   the 307 to /ko instead of reading the English root. AdsBot-Google and
+   AdsBot-Google-Mobile both contain "bot" and are matched by the same rule. */
 const BOTS =
-  /bot|crawler|spider|yeti|facebookexternalhit|slackbot|telegrambot|kakaotalk|whatsapp|discordbot|embedly|preview|headless/i;
+  /bot|crawler|spider|yeti|mediapartners-google|facebookexternalhit|slackbot|telegrambot|kakaotalk|whatsapp|discordbot|embedly|preview|headless/i;
 
 const YEAR = 60 * 60 * 24 * 365;
 

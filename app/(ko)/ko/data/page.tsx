@@ -3,7 +3,7 @@ import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/
 import { DocCard, DocPage, DocSection, InLink, OutLink, P, StatRow, UL } from "@/components/DocPage";
 
 export const metadata: Metadata = {
-  title: "데이터와 출처 — NASA POWER·WMO 평년값·GeoNames",
+  title: "데이터와 출처 — NASA POWER·WMO 평년값·TourismAPI",
   description:
     `${CITY_COUNT}개 여행지 52주의 근거: NASA POWER 일별 자료(2016–2025), WMO 1991–2020 기후평년값, 1.0mm 강수일 기준, 일수×강수량(mm) 복합 판정, 여행 쾌적도 점수, 연 1회 갱신 주기를 정리했습니다.`,
   alternates: { canonical: "/ko/data", languages: { en: "/data", ko: "/ko/data", "x-default": "/data" } },
@@ -127,13 +127,6 @@ export default function DataKo() {
             <span className="mt-[4px] block text-[12.5px] font-medium leading-[1.6] text-[#475569]">
               125개국의 월별 국제선 도착 지수(100 = 평균인 달, 2025년 말까지 자료). 성수기·비수기 표시에만 써요. 자료가
               없는 나라는 계절 표기를 하지 않아요.
-            </span>
-          </DocCard>
-          <DocCard>
-            <b className="block text-[13.5px] font-extrabold tracking-[-0.02em] text-[#0F1728]">GeoNames (CC BY 4.0)</b>
-            <span className="mt-[4px] block text-[12.5px] font-medium leading-[1.6] text-[#475569]">
-              지명, 국가 코드, 도시 중심 좌표를 확인하고 NASA 요청이 맞는 격자칸을 가리키게 하는 데 썼어요.{" "}
-              <OutLink href="https://www.geonames.org/">CC BY 4.0</OutLink> 라이선스예요.
             </span>
           </DocCard>
           <DocCard>

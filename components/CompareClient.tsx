@@ -22,6 +22,7 @@ import { UnitToggle } from "./Toggles";
 import { useUnit } from "./UnitProvider";
 import { canNativeShare, shareLink } from "./share";
 import { readFromParam } from "./visit";
+import { useMounted } from "./use-mounted";
 import { trackGaEvent } from "@/lib/ga";
 import type { City, Lang } from "@/lib/types";
 
@@ -229,6 +230,8 @@ export function CompareClient({
   const [copied, setCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [from, setFrom] = useState("");
+  // the back link is a clean URL in SSR HTML; the week and departure ride along after mount
+  const mounted = useMounted();
 
   const nameA = lang === "ko" ? a.ko : a.en;
   const nameB = lang === "ko" ? b.ko : b.en;
@@ -349,7 +352,7 @@ export function CompareClient({
 
         <div className="pt-4 sm:pt-5">
           <Link
-            href={`${base}/city/${a.slug}?w=${week}${from ? `&from=${from}` : ""}`}
+            href={mounted ? `${base}/city/${a.slug}?w=${week}${from ? `&from=${from}` : ""}` : `${base}/city/${a.slug}`}
             className="inline-flex items-center gap-[3px] text-[12.5px] font-bold text-[#475569] no-underline"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

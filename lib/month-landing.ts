@@ -324,7 +324,7 @@ export function monthSeo(month: number, lang: Lang): { title: string; descriptio
   }
   return {
     title: `Best Places to Visit in ${MONTHS_EN_LONG[month]} for Sunny Weather`,
-    description: `${MONTHS_EN_LONG[month]}'s ${TOP_N} driest of ${CITY_COUNT} destinations: rainy days a week, weekly rainfall in inches and daytime highs in °F, ranked from 10 years of NASA data and WMO 1990–2020 normals.`,
+    description: `${MONTHS_EN_LONG[month]}'s ${TOP_N} driest of ${CITY_COUNT} destinations: rainy days a week, weekly rainfall in inches and daytime highs in °F, ranked from 10 years of NASA data and WMO 1991–2020 normals.`,
   };
 }
 
@@ -361,7 +361,7 @@ export function monthCopy(month: number, lang: Lang): MonthCopy {
       ? `${m}에 비가 가장 적은 해외여행지 ${TOP_N}곳이에요. ${CITY_COUNT}개 도시의 ${m} 주간 평균을 NASA 10년 관측과 WMO 30년 평년값으로 비교했어요. ${
           SEASON_KO[month]
         }`
-      : `The ${TOP_N} destinations with the fewest rainy days in ${m}, out of the ${CITY_COUNT} this site tracks — weekly averages from 10 years of NASA data and WMO 1990–2020 normals. ${
+      : `The ${TOP_N} destinations with the fewest rainy days in ${m}, out of the ${CITY_COUNT} this site tracks — weekly averages from 10 years of NASA data and WMO 1991–2020 normals. ${
           SEASON_EN[month]
         }`,
     facts,

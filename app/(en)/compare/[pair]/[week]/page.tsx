@@ -4,7 +4,8 @@ import { CompareClient } from "@/components/CompareClient";
 import { resolvePair, resolveWeek } from "@/lib/data";
 import { compareSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
-import { isIndexablePair, canonicalCompare, pairAddress } from "@/lib/compare-pairs";
+import { canonicalCompare, pairAddress } from "@/lib/compare-pairs";
+import { isProtectedComparePair } from "@/lib/seo-allowlist";
 
 export const revalidate = 604800;
 
@@ -43,13 +44,17 @@ export function generateMetadata({
   const [a, b] = pair;
   const w = resolveWeek(params.week);
   const { title, description } = compareSeo(a, b, w, "en");
-  const listed = isIndexablePair(params.pair) ? canonicalCompare(params.pair) : null;
+  // only the 16 protected pairs (lib/seo-allowlist.ts) are indexable while the site
+  // is in its AdSense re-review window; every other pair is `noindex, follow` and
+  // keeps the week it was asked for as its canonical (the two orders still fold)
+  const allowed = isProtectedComparePair(params.pair);
+  const listed = allowed ? canonicalCompare(params.pair) : null;
   const address = listed?.address ?? pairAddress(params.pair) ?? `${a.slug}-vs-${b.slug}`;
   const cw = listed?.week ?? w;
   return {
     title,
     description,
-    robots: { index: isIndexablePair(params.pair), follow: true },
+    robots: { index: allowed, follow: true },
     alternates: {
       canonical: `/compare/${address}/w${cw}`,
       languages: { en: `/compare/${address}/w${cw}`, ko: `/ko/compare/${address}/w${cw}`, "x-default": `/compare/${address}/w${cw}` },

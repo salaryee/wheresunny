@@ -3,7 +3,7 @@ import { CITY_COUNT, EXCLUDED_CITIES, REGIONAL_CITIES, STATION_CITIES } from "@/
 import { DocCard, DocPage, DocSection, InLink, OutLink, P, StatRow, UL } from "@/components/DocPage";
 
 export const metadata: Metadata = {
-  title: "Data & sources — NASA POWER, WMO normals, GeoNames",
+  title: "Data & sources — NASA POWER, WMO normals, TourismAPI",
   description:
     `Where the ${CITY_COUNT} destinations' 52 weeks come from: NASA POWER daily data (2016–2025), WMO 1991–2020 climate normals, the 1.0 mm rainy-day rule, the days × millimetres grade, the trip comfort score, and the yearly update cycle.`,
   alternates: { canonical: "/data", languages: { en: "/data", ko: "/ko/data", "x-default": "/data" } },
@@ -129,14 +129,6 @@ export default function DataPage() {
             <span className="mt-[4px] block text-[12.5px] font-medium leading-[1.6] text-[#475569]">
               Monthly international arrival indexes for 125 countries (100 = an average month, data through late 2025).
               Used only for the peak / quiet season label; countries the API does not cover show no season claim.
-            </span>
-          </DocCard>
-          <DocCard>
-            <b className="block text-[13.5px] font-extrabold tracking-[-0.02em] text-[#0F1728]">GeoNames (CC BY 4.0)</b>
-            <span className="mt-[4px] block text-[12.5px] font-medium leading-[1.6] text-[#475569]">
-              Place names, country codes and city-centre coordinates, used to check the destination list and to point the
-              NASA request at the right grid cell. Licensed{" "}
-              <OutLink href="https://www.geonames.org/">CC BY 4.0</OutLink>.
             </span>
           </DocCard>
           <DocCard>

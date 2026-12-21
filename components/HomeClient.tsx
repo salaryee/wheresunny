@@ -20,6 +20,7 @@ import { UnitToggle } from "./Toggles";
 import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
 import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
+import { useMounted } from "./use-mounted";
 
 /**
  * The home screen, rebuilt around the question a reader actually arrives with:
@@ -107,6 +108,8 @@ export function HomeClient({
   const ko = lang === "ko";
   const base = ko ? "/ko" : "";
   const { unit } = useUnit();
+  // SSR links stay clean (no `?from=`/`?w=`); after hydration they carry them again
+  const mounted = useMounted();
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const [from, setFrom] = useState(initialFrom);
@@ -227,7 +230,7 @@ export function HomeClient({
             </div>
 
             {/* the ten cities readers opened most recently; a tap opens that city */}
-            <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} />
+            <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
           </div>
         </section>
 
@@ -283,7 +286,7 @@ export function HomeClient({
 
           <div className="mt-[14px] grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5">
             {tab?.cards.map((c) => (
-              <TimingCard key={c.slug} card={c} lang={lang} copy={copy} base={base} from={from} />
+              <TimingCard key={c.slug} card={c} lang={lang} copy={copy} base={base} from={from} mounted={mounted} />
             ))}
           </div>
 
@@ -338,7 +341,7 @@ export function HomeClient({
                 {revRows.map((row, i) => (
                   <Link
                     key={row.slug}
-                    href={`${base}/city/${row.slug}?w=${row.week}&from=${from}`}
+                    href={mounted ? `${base}/city/${row.slug}?w=${row.week}&from=${from}` : `${base}/city/${row.slug}`}
                     onClick={() =>
                       trackGaEvent("select_city", {
                         city_slug: row.slug,

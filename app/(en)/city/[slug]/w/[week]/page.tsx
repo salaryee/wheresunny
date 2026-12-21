@@ -43,8 +43,12 @@ export function generateMetadata({ params }: { params: { slug: string; week: str
   return {
     title,
     description,
-    // the overview is the page search engines should keep; a week is the answer
-    // a reader shares, so it points at the week's own address
+    // every city-week page (24,856 of them, including the 4 GSC-visible ones —
+    // dubai/w/50 and perth/w/50 in both languages) is `noindex, follow`: thin
+    // near-duplicates of the overview that only spend crawl budget. Its canonical
+    // stays its own clean address so a returning reader or a re-open later lands on
+    // the exact week they shared.
+    robots: { index: false, follow: true },
     alternates: {
       canonical: `/city/${city.slug}/w/${w}`,
       languages: { en: `/city/${city.slug}/w/${w}`, ko: `/ko/city/${city.slug}/w/${w}`, "x-default": `/city/${city.slug}/w/${w}` },

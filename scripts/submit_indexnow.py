@@ -26,6 +26,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -36,6 +37,8 @@ HOST = "wheresunny.app"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 BATCH = 500
 UA = "wheresunny-indexnow/1.0 (+https://wheresunny.app)"
+# city-week pages are always `noindex, follow` (lib/seo-allowlist.ts) — never push them
+WEEK_PAGE = re.compile(r"/city/[^/]+/w/\d+/?$")
 
 
 def key_from_public() -> str:
@@ -129,6 +132,16 @@ def main() -> int:
     if dropped:
         print(f"  skipped {dropped} URL(s) not on {HOST}")
     urls = mine
+
+    # AdSense re-review (Phase 1, 2026-12-21): sitemap.xml now lists only the
+    # allowlisted URLs (app/sitemap.ts ← lib/seo-allowlist.ts: 172 URLs). A
+    # `noindex, follow` page — every city-week page, non-Tier-1 city overview,
+    # unprotected comparison — must never be pushed to IndexNow, so week paths are
+    # dropped again here even if a future edit lets one into the sitemap by mistake.
+    noindex_pages = [u for u in urls if WEEK_PAGE.search(u)]
+    if noindex_pages:
+        print(f"  skipped {len(noindex_pages)} noindex week URL(s): {noindex_pages[0]} …")
+    urls = [u for u in urls if not WEEK_PAGE.search(u)]
 
     if args.dry_run:
         for i in range(0, len(urls), BATCH):

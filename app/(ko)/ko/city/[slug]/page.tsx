@@ -6,6 +6,7 @@ import { faqJsonLd } from "@/lib/city-faq";
 import { timingOf } from "@/lib/timing";
 import { cityOverviewSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
+import { isTier1City } from "@/lib/seo-allowlist";
 
 /**
  * 52주 한눈에 보기 — 도시를 공유하고 검색에 노출하는 URL이에요. 검색 파라미터를
@@ -30,6 +31,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title,
     description,
+    // Tier 1 cities (lib/seo-allowlist.ts) stay indexable; every other overview is
+    // `noindex, follow` until the page is deepened in Phase 2 — its self-canonical
+    // stays as it is so a reader's link and a future re-open point at one URL
+    robots: { index: isTier1City(city.slug), follow: true },
     alternates: {
       canonical: `/ko/city/${city.slug}`,
       languages: { en: `/city/${city.slug}`, ko: `/ko/city/${city.slug}`, "x-default": `/city/${city.slug}` },

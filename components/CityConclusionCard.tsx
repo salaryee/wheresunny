@@ -55,7 +55,10 @@ export function CityConclusionCard({
   }, []);
 
   const conclusion = useMemo(() => cityConclusion(city, lang), [city, lang]);
-  const badges = conclusionBadges(conclusion, mounted ? unit : lang === "en" ? "f" : "c", lang);
+  // the server HTML and the hydration render print the same unit (°C on both
+  // languages, matching the monthly table and the timeline); the reader's °F
+  // toggle / US geo default takes over once the page has mounted
+  const badges = conclusionBadges(conclusion, mounted ? unit : "c", lang);
 
   /** the other side of each comparison that names this city, at most three */
   const chips = useMemo(() => {

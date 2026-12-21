@@ -47,7 +47,20 @@ export function tickerSignature(items: TickerItem[]): string {
   return items.map((i) => `${i.slug}:${i.rank}:${i.views}:${i.showCount ? 1 : 0}`).join("|");
 }
 
-export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items: TickerItem[]; base: string; from: string }) {
+export function TrendingTicker({
+  lang,
+  items,
+  base,
+  from,
+  mounted,
+}: {
+  lang: Lang;
+  items: TickerItem[];
+  base: string;
+  from: string;
+  /** false on SSR and the hydration render: the anchor is a clean URL until then */
+  mounted: boolean;
+}) {
   const [slide, setSlide] = useState<{ cur: number; prev: number | null }>({ cur: 0, prev: null });
   const [paused, setPaused] = useState(false);
   const count = items.length;
@@ -112,14 +125,15 @@ export function TrendingTicker({ lang, items, base, from }: { lang: Lang; items:
           lang={lang}
           base={base}
           from={from}
+          mounted={mounted}
           className="ticker-swap-out"
           outgoing
         />
       ) : null}
       {slide.prev !== null && slide.prev !== cur ? (
-        <Row key={`out-${slide.prev}`} item={items[slide.prev]} lang={lang} base={base} from={from} className="ticker-out" outgoing />
+        <Row key={`out-${slide.prev}`} item={items[slide.prev]} lang={lang} base={base} from={from} mounted={mounted} className="ticker-out" outgoing />
       ) : null}
-      <Row key={`in-${cur}`} item={current} lang={lang} base={base} from={from} className={swap ? "ticker-swap-in" : "ticker-in"} />
+      <Row key={`in-${cur}`} item={current} lang={lang} base={base} from={from} mounted={mounted} className={swap ? "ticker-swap-in" : "ticker-in"} />
     </div>
   );
 }
@@ -129,6 +143,7 @@ function Row({
   lang,
   base,
   from,
+  mounted,
   className,
   outgoing,
 }: {
@@ -136,6 +151,7 @@ function Row({
   lang: Lang;
   base: string;
   from: string;
+  mounted: boolean;
   className?: string;
   outgoing?: boolean;
 }) {
@@ -150,7 +166,7 @@ function Row({
 
   return (
     <Link
-      href={`${base}/city/${item.slug}?from=${from}`}
+      href={mounted && from ? `${base}/city/${item.slug}?from=${from}` : `${base}/city/${item.slug}`}
       tabIndex={outgoing ? -1 : undefined}
       aria-hidden={outgoing ? "true" : undefined}
       onClick={

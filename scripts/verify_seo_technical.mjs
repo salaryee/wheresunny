@@ -42,8 +42,17 @@ const argBase = process.argv.indexOf("--base");
 const BASE = (argBase > 0 ? process.argv[argBase + 1] : SITE).replace(/\/$/, "");
 const UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 
-const WHITELIST = JSON.parse(readFileSync(path.join(ROOT, "data/seo-compare-whitelist.json"), "utf8")).pairs;
-const INDEXABLE = new Set(WHITELIST);
+/* Phase 1 (2026-12-21): the re-review allowlist lives in lib/seo-allowlist.ts — the
+   51 Tier 1 city overviews and the 16 protected comparisons. `data/seo-compare-whitelist.json`
+   is still the 195 pairs the site links for readers, but only the 16 are indexable now. */
+const ALLOW_SRC = readFileSync(path.join(ROOT, "lib/seo-allowlist.ts"), "utf8");
+function allowArray(name) {
+  const m = new RegExp(`${name}\\s*=\\s*\\[([\\s\\S]*?)\\]\\s*as const`).exec(ALLOW_SRC);
+  if (!m) throw new Error(`lib/seo-allowlist.ts: cannot find ${name}`);
+  return [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+}
+const TIER1 = new Set(allowArray("TIER1_CITY_SLUGS"));
+const INDEXABLE = new Set(allowArray("PROTECTED_COMPARE_PAIRS"));
 
 /*
  * The one address of each comparison, as the site itself states it: the `<loc>` of a
@@ -204,6 +213,38 @@ function hreflangs(html) {
   );
 }
 
+/* ------------------------------------------- 4b · Phase 1 noindex allowlist */
+
+{
+  const listedCity = "dubai"; // Tier 1
+  const otherCity = "london"; // outside Tier 1
+  const okCity = await page(`/city/${listedCity}`);
+  const noCity = await page(`/city/${otherCity}`);
+  check(
+    "Tier 1 도시 개요 index / 밖 도시 noindex",
+    meta(okCity.html, ROBOTS) === "index, follow" &&
+      meta(noCity.html, ROBOTS) === "noindex, follow" &&
+      meta(noCity.html, CANONICAL) === `${SITE}/city/${otherCity}` &&
+      !TIER1.has(otherCity),
+    `/${listedCity} robots "${meta(okCity.html, ROBOTS)}" · /${otherCity} robots "${meta(noCity.html, ROBOTS)}" canonical ${meta(noCity.html, CANONICAL)}`
+  );
+  for (const p of ["/city/dubai/w/50", "/ko/city/perth/w/50", "/city/bangkok/w/20"]) {
+    const w = await page(p);
+    check(
+      `주간 페이지 noindex + self-canonical (${p})`,
+      w.status === 200 && meta(w.html, ROBOTS) === "noindex, follow" && meta(w.html, CANONICAL) === SITE + p,
+      `HTTP ${w.status} · robots "${meta(w.html, ROBOTS)}" · canonical ${meta(w.html, CANONICAL)}`
+    );
+  }
+  // no SSR anchor may carry ?from= or ?w= any more
+  let param = 0;
+  for (const p of ["/", "/ko", "/destinations", "/ko/destinations", "/city/bangkok", "/compare/seattle-vs-vancouver/w28"]) {
+    const pg = await page(p);
+    param += [...pg.html.matchAll(/href="([^"]+)"/g)].filter((m) => /[?&](from|w)=/.test(m[1])).length;
+  }
+  check("SSR 내부링크 ?from=/?w= 잔여 0", param === 0, `표본 6페이지 쿼리 링크 ${param}개`);
+}
+
 /* ------------------------------------------------------- 5 · the foot of a city */
 
 {
@@ -256,16 +297,21 @@ function hreflangs(html) {
   const compares = locs.filter((u) => /\/compare\//.test(u));
   const listedPairs = new Set(compares.map((u) => /\/(?:ko\/)?compare\/([^/]+)\/w\d+$/.exec(u)?.[1]).filter(Boolean));
   const strays = [...listedPairs].filter((p) => !INDEXABLE.has(p));
+  const policies = locs.filter((u) => /\/(about|data|privacy|terms|contact)$/.test(u));
+  const expectedTotal = 4 + months.length + policies.length + TIER1.size * 2 + INDEXABLE.size * 2;
   check(
     "sitemap.xml URL 구성",
     res.status === 200 &&
-      cities.length === 478 &&
+      cities.length === TIER1.size * 2 &&
       months.length === 24 &&
-      compares.length === WHITELIST.length * 2 &&
+      policies.length === 10 &&
+      compares.length === INDEXABLE.size * 2 &&
+      locs.length === 172 &&
+      locs.length === expectedTotal &&
       compareClean(listedPairs) &&
       strays.length === 0 &&
       new Set(locs).size === locs.length,
-    `HTTP ${res.status} · 전체 ${locs.length} · 도시 ${cities.length} · 월별 ${months.length} · 비교 ${compares.length}(쌍 ${listedPairs.size}) · 목록 밖 쌍 ${strays.length} · 중복 ${locs.length - new Set(locs).size}`
+    `HTTP ${res.status} · 전체 ${locs.length} · 도시 ${cities.length} · 월별 ${months.length} · 정책 ${policies.length} · 비교 ${compares.length}(쌍 ${listedPairs.size}) · 목록 밖 쌍 ${strays.length} · 중복 ${locs.length - new Set(locs).size}`
   );
 
   function compareClean(pairs) {
