@@ -79,10 +79,11 @@ function tempPair(hi: string, lo: string): string {
  *
  * English is worded to the same two lines: "Rain 1.8 d" is the site's own compact
  * form (WeekShiftCard rows), and "64/100" is the comfort score the selected-week
- * panel calls "Trip comfort 92 / 100". Both lines are `whitespace-nowrap`; the
- * widest English line ("Rain 2.1 d · 19.8 mm · 27°/26° · 73/100 · 🌤️ Mostly clear",
- * 11 px) measures 278 px inside the 294 px card at 360 px, so a line that would not
- * fit shows up in the 0-overflow check instead of silently wrapping to a third line.
+ * panel calls "Trip comfort 92 / 100". Both lines are `whitespace-nowrap`; across
+ * the 52 Tier 1 cities the widest English line (Bora Bora: "Rain 1.7 d · 14.3 mm ·
+ * 27°/26° · 77/100 · 🌤️ Mostly clear", 11 px) measures 285 px inside the 294 px card
+ * at 360 px, so a line that would not fit shows up in the 0-overflow check instead
+ * of silently wrapping to a third line.
  */
 function KeyNumberCards({ rows, lang }: { rows: string[][]; lang: Lang }) {
   const ko = lang === "ko";
