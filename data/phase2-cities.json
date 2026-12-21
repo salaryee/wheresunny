@@ -65,7 +65,7 @@
    "en": {
     "table": {
      "title": "Denver in numbers",
-     "caption": "Denver — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Denver — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Nov W4 with 0.7 rainy days and 3.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -128,7 +128,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Denver's year turns",
     "turning": [
@@ -139,9 +139,9 @@
     "dates": {
      "title": "Denver data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (DENVER-STAPLETON, 10.7 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Denver (DENVER-STAPLETON, 10.7 km) and WMO 1991–2020 station normals (58.9 days, 390.0 mm a year).",
+      "A rainy day is 1 mm or more; Denver's driest window opens at w48 (Nov W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 92/100 at Jul W2."
      ]
     },
     "faq": {
@@ -165,7 +165,7 @@
    "ko": {
     "table": {
      "title": "덴버 핵심 수치",
-     "caption": "덴버 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "덴버 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 11월 4주에 열리며 주당 비 0.7일·3.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -228,7 +228,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "덴버의 전환 변곡점",
     "turning": [
@@ -239,9 +239,9 @@
     "dates": {
      "title": "덴버 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(DENVER-STAPLETON, 10.7 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 덴버의 NASA POWER 2016~2025 주간 평균(DENVER-STAPLETON, 10.7 km)과 WMO 1991~2020 관측소 평년값 (58.9일, 390mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 덴버의 건조 구간은 11월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 92점은 7월 2주예요."
      ]
     },
     "faq": {
@@ -267,7 +267,7 @@
    "en": {
     "table": {
      "title": "Sarajevo in numbers",
-     "caption": "Sarajevo — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Sep W4 ties at 20.8 mm.",
+     "caption": "Sarajevo — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W5 with 1.6 rainy days and 14.7 mm. Sep W4 ties at 20.8 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -330,7 +330,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Sarajevo's year turns",
     "turning": [
@@ -341,9 +341,9 @@
     "dates": {
      "title": "Sarajevo data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (SARAJEVO, 1.6 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Sarajevo (SARAJEVO, 1.6 km) and WMO 1991–2020 station normals (113.5 days, 949.5 mm a year).",
+      "A rainy day is 1 mm or more; Sarajevo's driest window opens at w31 (Jul W5); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 86/100 at Aug W1."
      ]
     },
     "faq": {
@@ -367,7 +367,7 @@
    "ko": {
     "table": {
      "title": "사라예보 핵심 수치",
-     "caption": "사라예보 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 9월 4주와 같은 20.8mm예요.",
+     "caption": "사라예보 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 5주에 열리며 주당 비 1.6일·14.7mm예요. 가장 비 많은 한 주는 9월 4주와 같은 20.8mm예요.",
      "head": [
       "구간",
       "주차",
@@ -430,7 +430,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "사라예보의 전환 변곡점",
     "turning": [
@@ -441,9 +441,9 @@
     "dates": {
      "title": "사라예보 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(SARAJEVO, 1.6 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 사라예보의 NASA POWER 2016~2025 주간 평균(SARAJEVO, 1.6 km)과 WMO 1991~2020 관측소 평년값 (113.5일, 950mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 사라예보의 건조 구간은 7월 5주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 86점은 8월 1주예요."
      ]
     },
     "faq": {
@@ -469,7 +469,7 @@
    "en": {
     "table": {
      "title": "Tallinn in numbers",
-     "caption": "Tallinn — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Tallinn — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Apr W2 with 1.6 rainy days and 8.2 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -532,7 +532,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Tallinn's year turns",
     "turning": [
@@ -543,9 +543,9 @@
     "dates": {
      "title": "Tallinn data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Tallinn-Harku, 9.6 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Tallinn (Tallinn-Harku, 9.6 km) and WMO 1991–2020 station normals (124.4 days, 700.0 mm a year).",
+      "A rainy day is 1 mm or more; Tallinn's driest window opens at w15 (Apr W2); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 76/100 at Jul W3."
      ]
     },
     "faq": {
@@ -569,7 +569,7 @@
    "ko": {
     "table": {
      "title": "탈린 핵심 수치",
-     "caption": "탈린 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "탈린 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 4월 2주에 열리며 주당 비 1.6일·8.2mm예요.",
      "head": [
       "구간",
       "주차",
@@ -632,7 +632,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "탈린의 전환 변곡점",
     "turning": [
@@ -643,9 +643,9 @@
     "dates": {
      "title": "탈린 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Tallinn-Harku, 9.6 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 탈린의 NASA POWER 2016~2025 주간 평균(Tallinn-Harku, 9.6 km)과 WMO 1991~2020 관측소 평년값 (124.4일, 700mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 탈린의 건조 구간은 4월 2주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 76점은 7월 3주예요."
      ]
     },
     "faq": {
@@ -671,7 +671,7 @@
    "en": {
     "table": {
      "title": "Los Angeles in numbers",
-     "caption": "Los Angeles — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Los Angeles — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jun W4 with 0.0 rainy days and 0.3 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -734,7 +734,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Los Angeles's year turns",
     "turning": [
@@ -745,9 +745,9 @@
     "dates": {
      "title": "Los Angeles data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (LOS_ANGELES_INTL_AP, 18.4 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Los Angeles (LOS_ANGELES_INTL_AP, 18.4 km) and WMO 1991–2020 station normals (27.0 days, 310.9 mm a year).",
+      "A rainy day is 1 mm or more; Los Angeles's driest window opens at w26 (Jun W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 100/100 at Jul W1."
      ]
     },
     "faq": {
@@ -771,7 +771,7 @@
    "ko": {
     "table": {
      "title": "로스앤젤레스 핵심 수치",
-     "caption": "로스앤젤레스 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "로스앤젤레스 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 6월 4주에 열리며 주당 비 0.0일·0.3mm예요.",
      "head": [
       "구간",
       "주차",
@@ -834,7 +834,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "로스앤젤레스의 전환 변곡점",
     "turning": [
@@ -845,9 +845,9 @@
     "dates": {
      "title": "로스앤젤레스 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(LOS_ANGELES_INTL_AP, 18.4 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 로스앤젤레스의 NASA POWER 2016~2025 주간 평균(LOS_ANGELES_INTL_AP, 18.4 km)과 WMO 1991~2020 관측소 평년값 (27.0일, 311mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 로스앤젤레스의 건조 구간은 6월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 100점은 7월 1주예요."
      ]
     },
     "faq": {
@@ -873,7 +873,7 @@
    "en": {
     "table": {
      "title": "Bora Bora in numbers",
-     "caption": "Bora Bora — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Dec W3 ties at 56.6 mm.",
+     "caption": "Bora Bora — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W4 with 1.7 rainy days and 14.3 mm. Dec W3 ties at 56.6 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -936,7 +936,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Bora Bora's year turns",
     "turning": [
@@ -947,9 +947,9 @@
     "dates": {
      "title": "Bora Bora data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (BORA, 6.2 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Bora Bora (BORA, 6.2 km) and WMO 1991–2020 station normals (147.1 days, 1,654.1 mm a year).",
+      "A rainy day is 1 mm or more; Bora Bora's driest window opens at w30 (Jul W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 78/100 at Jul W5."
      ]
     },
     "faq": {
@@ -973,7 +973,7 @@
    "ko": {
     "table": {
      "title": "보라보라 핵심 수치",
-     "caption": "보라보라 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 12월 3주와 같은 56.6mm예요.",
+     "caption": "보라보라 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 4주에 열리며 주당 비 1.7일·14.3mm예요. 가장 비 많은 한 주는 12월 3주와 같은 56.6mm예요.",
      "head": [
       "구간",
       "주차",
@@ -1036,7 +1036,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "보라보라의 전환 변곡점",
     "turning": [
@@ -1047,9 +1047,9 @@
     "dates": {
      "title": "보라보라 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(BORA, 6.2 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 보라보라의 NASA POWER 2016~2025 주간 평균(BORA, 6.2 km)과 WMO 1991~2020 관측소 평년값 (147.1일, 1,654mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 보라보라의 건조 구간은 7월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 78점은 7월 5주예요."
      ]
     },
     "faq": {
@@ -1075,7 +1075,7 @@
    "en": {
     "table": {
      "title": "New York in numbers",
-     "caption": "New York — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jun W2 ties at 26.9 mm.",
+     "caption": "New York — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Oct W3 with 1.5 rainy days and 23.6 mm. Jun W2 ties at 26.9 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -1138,7 +1138,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How New York's year turns",
     "turning": [
@@ -1149,9 +1149,9 @@
     "dates": {
      "title": "New York data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (NEW_YORK_CNTRL_PK_TWR, 8.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for New York (NEW_YORK_CNTRL_PK_TWR, 8.0 km) and WMO 1991–2020 station normals (100.4 days, 1,258.2 mm a year).",
+      "A rainy day is 1 mm or more; New York's driest window opens at w42 (Oct W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 79/100 at Aug W4."
      ]
     },
     "faq": {
@@ -1175,7 +1175,7 @@
    "ko": {
     "table": {
      "title": "뉴욕 핵심 수치",
-     "caption": "뉴욕 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 6월 2주와 같은 26.9mm예요.",
+     "caption": "뉴욕 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 10월 3주에 열리며 주당 비 1.5일·23.6mm예요. 가장 비 많은 한 주는 6월 2주와 같은 26.9mm예요.",
      "head": [
       "구간",
       "주차",
@@ -1238,7 +1238,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "뉴욕의 전환 변곡점",
     "turning": [
@@ -1249,9 +1249,9 @@
     "dates": {
      "title": "뉴욕 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(NEW_YORK_CNTRL_PK_TWR, 8.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 뉴욕의 NASA POWER 2016~2025 주간 평균(NEW_YORK_CNTRL_PK_TWR, 8.0 km)과 WMO 1991~2020 관측소 평년값 (100.4일, 1,258mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 뉴욕의 건조 구간은 10월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 79점은 8월 4주예요."
      ]
     },
     "faq": {
@@ -1277,7 +1277,7 @@
    "en": {
     "table": {
      "title": "San Francisco in numbers",
-     "caption": "San Francisco — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "San Francisco — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W1 with 0.0 rainy days and 0.1 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -1340,7 +1340,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How San Francisco's year turns",
     "turning": [
@@ -1351,9 +1351,9 @@
     "dates": {
      "title": "San Francisco data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (SAN_FRANCISCO_INTL_AP, 17.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for San Francisco (SAN_FRANCISCO_INTL_AP, 17.9 km) and WMO 1991–2020 station normals (51.2 days, 499.1 mm a year).",
+      "A rainy day is 1 mm or more; San Francisco's driest window opens at w27 (Jul W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 91/100 at Sep W1."
      ]
     },
     "faq": {
@@ -1377,7 +1377,7 @@
    "ko": {
     "table": {
      "title": "샌프란시스코 핵심 수치",
-     "caption": "샌프란시스코 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "샌프란시스코 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 1주에 열리며 주당 비 0.0일·0.1mm예요.",
      "head": [
       "구간",
       "주차",
@@ -1440,7 +1440,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "샌프란시스코의 전환 변곡점",
     "turning": [
@@ -1451,9 +1451,9 @@
     "dates": {
      "title": "샌프란시스코 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(SAN_FRANCISCO_INTL_AP, 17.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 샌프란시스코의 NASA POWER 2016~2025 주간 평균(SAN_FRANCISCO_INTL_AP, 17.9 km)과 WMO 1991~2020 관측소 평년값 (51.2일, 499mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 샌프란시스코의 건조 구간은 7월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 91점은 9월 1주예요."
      ]
     },
     "faq": {
@@ -1479,7 +1479,7 @@
    "en": {
     "table": {
      "title": "Queenstown in numbers",
-     "caption": "Queenstown — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jan W3 ties at 11.9 mm.",
+     "caption": "Queenstown — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W5 with 1.0 rainy days and 4.5 mm. Jan W3 ties at 11.9 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -1542,7 +1542,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Queenstown's year turns",
     "turning": [
@@ -1553,9 +1553,9 @@
     "dates": {
      "title": "Queenstown data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Lauder_Observatory, 80.2 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Queenstown (Lauder_Observatory, 80.2 km) and WMO 1991–2020 station normals (68.0 days, 431.1 mm a year).",
+      "A rainy day is 1 mm or more; Queenstown's driest window opens at w31 (Jul W5); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 65/100 at Jan W2."
      ]
     },
     "faq": {
@@ -1579,7 +1579,7 @@
    "ko": {
     "table": {
      "title": "퀸스타운 핵심 수치",
-     "caption": "퀸스타운 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 1월 3주와 같은 11.9mm예요.",
+     "caption": "퀸스타운 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 5주에 열리며 주당 비 1.0일·4.5mm예요. 가장 비 많은 한 주는 1월 3주와 같은 11.9mm예요.",
      "head": [
       "구간",
       "주차",
@@ -1642,7 +1642,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "퀸스타운의 전환 변곡점",
     "turning": [
@@ -1653,9 +1653,9 @@
     "dates": {
      "title": "퀸스타운 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Lauder_Observatory, 80.2 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 퀸스타운의 NASA POWER 2016~2025 주간 평균(Lauder_Observatory, 80.2 km)과 WMO 1991~2020 관측소 평년값 (68.0일, 431mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 퀸스타운의 건조 구간은 7월 5주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 65점은 1월 2주예요."
      ]
     },
     "faq": {
@@ -1681,7 +1681,7 @@
    "en": {
     "table": {
      "title": "Toronto in numbers",
-     "caption": "Toronto — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Apr W2 ties at 15.3 mm.",
+     "caption": "Toronto — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Aug W3 with 1.6 rainy days and 12.0 mm. Apr W2 ties at 15.3 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -1744,7 +1744,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Toronto's year turns",
     "turning": [
@@ -1755,9 +1755,9 @@
     "dates": {
      "title": "Toronto data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Toronto_City, 1.6 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Toronto (Toronto_City, 1.6 km) and WMO 1991–2020 station normals (104.6 days, 668.7 mm a year).",
+      "A rainy day is 1 mm or more; Toronto's driest window opens at w34 (Aug W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 83/100 at Aug W4."
      ]
     },
     "faq": {
@@ -1781,7 +1781,7 @@
    "ko": {
     "table": {
      "title": "토론토 핵심 수치",
-     "caption": "토론토 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 4월 2주와 같은 15.3mm예요.",
+     "caption": "토론토 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 8월 3주에 열리며 주당 비 1.6일·12.0mm예요. 가장 비 많은 한 주는 4월 2주와 같은 15.3mm예요.",
      "head": [
       "구간",
       "주차",
@@ -1844,7 +1844,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "토론토의 전환 변곡점",
     "turning": [
@@ -1855,9 +1855,9 @@
     "dates": {
      "title": "토론토 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Toronto_City, 1.6 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 토론토의 NASA POWER 2016~2025 주간 평균(Toronto_City, 1.6 km)과 WMO 1991~2020 관측소 평년값 (104.6일, 669mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 토론토의 건조 구간은 8월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 83점은 8월 4주예요."
      ]
     },
     "faq": {
@@ -1883,7 +1883,7 @@
    "en": {
     "table": {
      "title": "Miami in numbers",
-     "caption": "Miami — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Miami — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Feb W3 with 0.9 rainy days and 14.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -1946,7 +1946,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Miami's year turns",
     "turning": [
@@ -1957,9 +1957,9 @@
     "dates": {
      "title": "Miami data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (MIAMI_INTL_AP, 12.8 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Miami (MIAMI_INTL_AP, 12.8 km) and WMO 1991–2020 station normals (112.4 days, 1,712.3 mm a year).",
+      "A rainy day is 1 mm or more; Miami's driest window opens at w8 (Feb W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 89/100 at Mar W1."
      ]
     },
     "faq": {
@@ -1983,7 +1983,7 @@
    "ko": {
     "table": {
      "title": "마이애미 핵심 수치",
-     "caption": "마이애미 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "마이애미 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 2월 3주에 열리며 주당 비 0.9일·14.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -2046,7 +2046,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "마이애미의 전환 변곡점",
     "turning": [
@@ -2057,9 +2057,9 @@
     "dates": {
      "title": "마이애미 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(MIAMI_INTL_AP, 12.8 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 마이애미의 NASA POWER 2016~2025 주간 평균(MIAMI_INTL_AP, 12.8 km)과 WMO 1991~2020 관측소 평년값 (112.4일, 1,712mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 마이애미의 건조 구간은 2월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 89점은 3월 1주예요."
      ]
     },
     "faq": {
@@ -2085,7 +2085,7 @@
    "en": {
     "table": {
      "title": "Gold Coast in numbers",
-     "caption": "Gold Coast — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Gold Coast — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W3 with 0.9 rainy days and 11.7 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -2148,7 +2148,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Gold Coast's year turns",
     "turning": [
@@ -2159,9 +2159,9 @@
     "dates": {
      "title": "Gold Coast data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (GoldCoastSeaway, 9.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Gold Coast (GoldCoastSeaway, 9.1 km) and WMO 1991–2020 station normals (95.7 days, 1,251.6 mm a year).",
+      "A rainy day is 1 mm or more; Gold Coast's driest window opens at w29 (Jul W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 85/100 at Sep W3."
      ]
     },
     "faq": {
@@ -2185,7 +2185,7 @@
    "ko": {
     "table": {
      "title": "골드코스트 핵심 수치",
-     "caption": "골드코스트 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "골드코스트 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 3주에 열리며 주당 비 0.9일·11.7mm예요.",
      "head": [
       "구간",
       "주차",
@@ -2248,7 +2248,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "골드코스트의 전환 변곡점",
     "turning": [
@@ -2259,9 +2259,9 @@
     "dates": {
      "title": "골드코스트 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(GoldCoastSeaway, 9.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 골드코스트의 NASA POWER 2016~2025 주간 평균(GoldCoastSeaway, 9.1 km)과 WMO 1991~2020 관측소 평년값 (95.7일, 1,252mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 골드코스트의 건조 구간은 7월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 85점은 9월 3주예요."
      ]
     },
     "faq": {
@@ -2287,7 +2287,7 @@
    "en": {
     "table": {
      "title": "San Diego in numbers",
-     "caption": "San Diego — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "San Diego — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Aug W1 with 0.0 rainy days and 0.2 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -2350,7 +2350,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How San Diego's year turns",
     "turning": [
@@ -2361,9 +2361,9 @@
     "dates": {
      "title": "San Diego data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (SAN_DIEGO_LINDBERGH_FLD, 2.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for San Diego (SAN_DIEGO_LINDBERGH_FLD, 2.9 km) and WMO 1991–2020 station normals (29.2 days, 248.6 mm a year).",
+      "A rainy day is 1 mm or more; San Diego's driest window opens at w32 (Aug W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 100/100 at Jul W1."
      ]
     },
     "faq": {
@@ -2387,7 +2387,7 @@
    "ko": {
     "table": {
      "title": "샌디에이고 핵심 수치",
-     "caption": "샌디에이고 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "샌디에이고 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 8월 1주에 열리며 주당 비 0.0일·0.2mm예요.",
      "head": [
       "구간",
       "주차",
@@ -2450,7 +2450,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "샌디에이고의 전환 변곡점",
     "turning": [
@@ -2461,9 +2461,9 @@
     "dates": {
      "title": "샌디에이고 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(SAN_DIEGO_LINDBERGH_FLD, 2.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 샌디에이고의 NASA POWER 2016~2025 주간 평균(SAN_DIEGO_LINDBERGH_FLD, 2.9 km)과 WMO 1991~2020 관측소 평년값 (29.2일, 249mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 샌디에이고의 건조 구간은 8월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 100점은 7월 1주예요."
      ]
     },
     "faq": {
@@ -2489,7 +2489,7 @@
    "en": {
     "table": {
      "title": "Lima in numbers",
-     "caption": "Lima — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run).",
+     "caption": "Lima — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Aug W4 with 0.0 rainy days and 0.3 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -2552,7 +2552,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Lima's year turns",
     "turning": [
@@ -2563,9 +2563,9 @@
     "dates": {
      "title": "Lima data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Chacallutaaeropuertoarica, 1004.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Lima (regional normals, Chacallutaaeropuertoarica, 1004.5 km) and WMO 1991–2020 station normals (0.8 days, 37.4 mm a year).",
+      "A rainy day is 1 mm or more; Lima's driest window opens at w35 (Aug W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 93/100 at Apr W5."
      ]
     },
     "faq": {
@@ -2589,7 +2589,7 @@
    "ko": {
     "table": {
      "title": "리마 핵심 수치",
-     "caption": "리마 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간).",
+     "caption": "리마 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 8월 4주에 열리며 주당 비 0.0일·0.3mm예요.",
      "head": [
       "구간",
       "주차",
@@ -2652,7 +2652,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "리마의 전환 변곡점",
     "turning": [
@@ -2663,9 +2663,9 @@
     "dates": {
      "title": "리마 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Chacallutaaeropuertoarica, 1004.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 리마의 NASA POWER 2016~2025 주간 평균(regional normals, Chacallutaaeropuertoarica, 1004.5 km)과 WMO 1991~2020 관측소 평년값 (0.8일, 37mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 리마의 건조 구간은 8월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 93점은 4월 5주예요."
      ]
     },
     "faq": {
@@ -2691,7 +2691,7 @@
    "en": {
     "table": {
      "title": "Vilnius in numbers",
-     "caption": "Vilnius — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jul W2 ties at 19.6 mm.",
+     "caption": "Vilnius — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Apr W1 with 1.8 rainy days and 10.4 mm. Jul W2 ties at 19.6 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -2754,7 +2754,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Vilnius's year turns",
     "turning": [
@@ -2765,9 +2765,9 @@
     "dates": {
      "title": "Vilnius data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (OSHMYANY, 50.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Vilnius (OSHMYANY, 50.5 km) and WMO 1991–2020 station normals (117.5 days, 658.4 mm a year).",
+      "A rainy day is 1 mm or more; Vilnius's driest window opens at w14 (Apr W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 69/100 at Aug W2."
      ]
     },
     "faq": {
@@ -2791,7 +2791,7 @@
    "ko": {
     "table": {
      "title": "빌뉴스 핵심 수치",
-     "caption": "빌뉴스 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 7월 2주와 같은 19.6mm예요.",
+     "caption": "빌뉴스 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 4월 1주에 열리며 주당 비 1.8일·10.4mm예요. 가장 비 많은 한 주는 7월 2주와 같은 19.6mm예요.",
      "head": [
       "구간",
       "주차",
@@ -2854,7 +2854,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "빌뉴스의 전환 변곡점",
     "turning": [
@@ -2865,9 +2865,9 @@
     "dates": {
      "title": "빌뉴스 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(OSHMYANY, 50.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 빌뉴스의 NASA POWER 2016~2025 주간 평균(OSHMYANY, 50.5 km)과 WMO 1991~2020 관측소 평년값 (117.5일, 658mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 빌뉴스의 건조 구간은 4월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 69점은 8월 2주예요."
      ]
     },
     "faq": {
@@ -2893,7 +2893,7 @@
    "en": {
     "table": {
      "title": "Cancún in numbers",
-     "caption": "Cancún — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Cancún — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Mar W3 with 0.6 rainy days and 9.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -2956,7 +2956,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Cancún's year turns",
     "turning": [
@@ -2967,9 +2967,9 @@
     "dates": {
      "title": "Cancún data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Libertad, 359.8 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Cancún (regional normals, Libertad, 359.8 km) and WMO 1991–2020 station normals (101.0 days, 1,243.1 mm a year).",
+      "A rainy day is 1 mm or more; Cancún's driest window opens at w12 (Mar W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 88/100 at Mar W4."
      ]
     },
     "faq": {
@@ -2993,7 +2993,7 @@
    "ko": {
     "table": {
      "title": "칸쿤 핵심 수치",
-     "caption": "칸쿤 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "칸쿤 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 3월 3주에 열리며 주당 비 0.6일·9.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -3056,7 +3056,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "칸쿤의 전환 변곡점",
     "turning": [
@@ -3067,9 +3067,9 @@
     "dates": {
      "title": "칸쿤 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Libertad, 359.8 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 칸쿤의 NASA POWER 2016~2025 주간 평균(regional normals, Libertad, 359.8 km)과 WMO 1991~2020 관측소 평년값 (101.0일, 1,243mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 칸쿤의 건조 구간은 3월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 88점은 3월 4주예요."
      ]
     },
     "faq": {
@@ -3095,7 +3095,7 @@
    "en": {
     "table": {
      "title": "Tulum in numbers",
-     "caption": "Tulum — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Tulum — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Mar W3 with 0.6 rainy days and 8.9 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -3158,7 +3158,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Tulum's year turns",
     "turning": [
@@ -3169,9 +3169,9 @@
     "dates": {
      "title": "Tulum data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Libertad, 236.6 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Tulum (regional normals, Libertad, 236.6 km) and WMO 1991–2020 station normals (101.0 days, 1,253.5 mm a year).",
+      "A rainy day is 1 mm or more; Tulum's driest window opens at w12 (Mar W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 88/100 at Mar W4."
      ]
     },
     "faq": {
@@ -3195,7 +3195,7 @@
    "ko": {
     "table": {
      "title": "툴룸 핵심 수치",
-     "caption": "툴룸 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "툴룸 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 3월 3주에 열리며 주당 비 0.6일·8.9mm예요.",
      "head": [
       "구간",
       "주차",
@@ -3258,7 +3258,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "툴룸의 전환 변곡점",
     "turning": [
@@ -3269,9 +3269,9 @@
     "dates": {
      "title": "툴룸 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Libertad, 236.6 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 툴룸의 NASA POWER 2016~2025 주간 평균(regional normals, Libertad, 236.6 km)과 WMO 1991~2020 관측소 평년값 (101.0일, 1,254mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 툴룸의 건조 구간은 3월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 88점은 3월 4주예요."
      ]
     },
     "faq": {
@@ -3297,7 +3297,7 @@
    "en": {
     "table": {
      "title": "Boston in numbers",
-     "caption": "Boston — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run). Dec W3 ties at 24.7 mm.",
+     "caption": "Boston — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Aug W3 with 1.5 rainy days and 20.0 mm. Dec W3 ties at 24.7 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -3360,7 +3360,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Boston's year turns",
     "turning": [
@@ -3371,9 +3371,9 @@
     "dates": {
      "title": "Boston data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (BOSTON_LOGAN_INTL_AP, 3.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Boston (BOSTON_LOGAN_INTL_AP, 3.9 km) and WMO 1991–2020 station normals (100.2 days, 1,106.8 mm a year).",
+      "A rainy day is 1 mm or more; Boston's driest window opens at w34 (Aug W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 82/100 at Aug W4."
      ]
     },
     "faq": {
@@ -3397,7 +3397,7 @@
    "ko": {
     "table": {
      "title": "보스턴 핵심 수치",
-     "caption": "보스턴 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간). 가장 비 많은 한 주는 12월 3주와 같은 24.7mm예요.",
+     "caption": "보스턴 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 8월 3주에 열리며 주당 비 1.5일·20.0mm예요. 가장 비 많은 한 주는 12월 3주와 같은 24.7mm예요.",
      "head": [
       "구간",
       "주차",
@@ -3460,7 +3460,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "보스턴의 전환 변곡점",
     "turning": [
@@ -3471,9 +3471,9 @@
     "dates": {
      "title": "보스턴 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(BOSTON_LOGAN_INTL_AP, 3.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 보스턴의 NASA POWER 2016~2025 주간 평균(BOSTON_LOGAN_INTL_AP, 3.9 km)과 WMO 1991~2020 관측소 평년값 (100.2일, 1,107mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 보스턴의 건조 구간은 8월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 82점은 8월 4주예요."
      ]
     },
     "faq": {
@@ -3499,7 +3499,7 @@
    "en": {
     "table": {
      "title": "Jakarta in numbers",
-     "caption": "Jakarta — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run).",
+     "caption": "Jakarta — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Aug W2 with 0.7 rainy days and 12.5 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -3562,7 +3562,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Jakarta's year turns",
     "turning": [
@@ -3573,9 +3573,9 @@
     "dates": {
      "title": "Jakarta data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (StasiunMeteorologiKemayoran, 5.8 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Jakarta (StasiunMeteorologiKemayoran, 5.8 km) and WMO 1991–2020 station normals (118.1 days, 1,933.3 mm a year).",
+      "A rainy day is 1 mm or more; Jakarta's driest window opens at w33 (Aug W2); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 84/100 at Aug W4."
      ]
     },
     "faq": {
@@ -3599,7 +3599,7 @@
    "ko": {
     "table": {
      "title": "자카르타 핵심 수치",
-     "caption": "자카르타 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간).",
+     "caption": "자카르타 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 8월 2주에 열리며 주당 비 0.7일·12.5mm예요.",
      "head": [
       "구간",
       "주차",
@@ -3662,7 +3662,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "자카르타의 전환 변곡점",
     "turning": [
@@ -3673,9 +3673,9 @@
     "dates": {
      "title": "자카르타 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(StasiunMeteorologiKemayoran, 5.8 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 자카르타의 NASA POWER 2016~2025 주간 평균(StasiunMeteorologiKemayoran, 5.8 km)과 WMO 1991~2020 관측소 평년값 (118.1일, 1,933mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 자카르타의 건조 구간은 8월 2주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 84점은 8월 4주예요."
      ]
     },
     "faq": {
@@ -3701,7 +3701,7 @@
    "en": {
     "table": {
      "title": "San Juan in numbers",
-     "caption": "San Juan — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "San Juan — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Mar W3 with 1.8 rainy days and 20.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -3764,7 +3764,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How San Juan's year turns",
     "turning": [
@@ -3775,9 +3775,9 @@
     "dates": {
      "title": "San Juan data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (SAN_JUAN_L_M_MARIN_AP, 10.7 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for San Juan (SAN_JUAN_L_M_MARIN_AP, 10.7 km) and WMO 1991–2020 station normals (155.3 days, 1,520.6 mm a year).",
+      "A rainy day is 1 mm or more; San Juan's driest window opens at w12 (Mar W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 79/100 at Apr W1."
      ]
     },
     "faq": {
@@ -3801,7 +3801,7 @@
    "ko": {
     "table": {
      "title": "산후안 핵심 수치",
-     "caption": "산후안 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "산후안 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 3월 3주에 열리며 주당 비 1.8일·20.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -3864,7 +3864,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "산후안의 전환 변곡점",
     "turning": [
@@ -3875,9 +3875,9 @@
     "dates": {
      "title": "산후안 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(SAN_JUAN_L_M_MARIN_AP, 10.7 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 산후안의 NASA POWER 2016~2025 주간 평균(SAN_JUAN_L_M_MARIN_AP, 10.7 km)과 WMO 1991~2020 관측소 평년값 (155.3일, 1,521mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 산후안의 건조 구간은 3월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 79점은 4월 1주예요."
      ]
     },
     "faq": {
@@ -3903,7 +3903,7 @@
    "en": {
     "table": {
      "title": "Las Vegas in numbers",
-     "caption": "Las Vegas — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Las Vegas — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at May W2 with 0.1 rainy days and 0.3 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -3966,7 +3966,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Las Vegas's year turns",
     "turning": [
@@ -3977,9 +3977,9 @@
     "dates": {
      "title": "Las Vegas data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (LAS_VEGAS_MCCARRAN_AP, 11.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Las Vegas (LAS_VEGAS_MCCARRAN_AP, 11.1 km) and WMO 1991–2020 station normals (16.9 days, 106.0 mm a year).",
+      "A rainy day is 1 mm or more; Las Vegas's driest window opens at w20 (May W2); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 99/100 at May W2."
      ]
     },
     "faq": {
@@ -4003,7 +4003,7 @@
    "ko": {
     "table": {
      "title": "라스베이거스 핵심 수치",
-     "caption": "라스베이거스 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "라스베이거스 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 5월 2주에 열리며 주당 비 0.1일·0.3mm예요.",
      "head": [
       "구간",
       "주차",
@@ -4066,7 +4066,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "라스베이거스의 전환 변곡점",
     "turning": [
@@ -4077,9 +4077,9 @@
     "dates": {
      "title": "라스베이거스 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(LAS_VEGAS_MCCARRAN_AP, 11.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 라스베이거스의 NASA POWER 2016~2025 주간 평균(LAS_VEGAS_MCCARRAN_AP, 11.1 km)과 WMO 1991~2020 관측소 평년값 (16.9일, 106mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 라스베이거스의 건조 구간은 5월 2주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 99점은 5월 2주예요."
      ]
     },
     "faq": {
@@ -4105,7 +4105,7 @@
    "en": {
     "table": {
      "title": "Dubai in numbers",
-     "caption": "Dubai — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Dubai — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at May W4 with 0.1 rainy days and 0.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -4168,7 +4168,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Dubai's year turns",
     "turning": [
@@ -4179,9 +4179,9 @@
     "dates": {
      "title": "Dubai data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (DubaiIntlAirport, 8.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Dubai (DubaiIntlAirport, 8.0 km) and WMO 1991–2020 station normals (21.4 days, 79.1 mm a year).",
+      "A rainy day is 1 mm or more; Dubai's driest window opens at w22 (May W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 95/100 at Nov W4."
      ]
     },
     "faq": {
@@ -4205,7 +4205,7 @@
    "ko": {
     "table": {
      "title": "두바이 핵심 수치",
-     "caption": "두바이 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "두바이 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 5월 4주에 열리며 주당 비 0.1일·0.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -4268,7 +4268,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "두바이의 전환 변곡점",
     "turning": [
@@ -4279,9 +4279,9 @@
     "dates": {
      "title": "두바이 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(DubaiIntlAirport, 8.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 두바이의 NASA POWER 2016~2025 주간 평균(DubaiIntlAirport, 8.0 km)과 WMO 1991~2020 관측소 평년값 (21.4일, 79mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 두바이의 건조 구간은 5월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 95점은 11월 4주예요."
      ]
     },
     "faq": {
@@ -4307,7 +4307,7 @@
    "en": {
     "table": {
      "title": "San Sebastián in numbers",
-     "caption": "San Sebastián — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "San Sebastián — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W4 with 2.0 rainy days and 23.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -4370,7 +4370,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How San Sebastián's year turns",
     "turning": [
@@ -4381,9 +4381,9 @@
     "dates": {
      "title": "San Sebastián data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (SANSEBASTIANIGUELDO, 5.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for San Sebastián (SANSEBASTIANIGUELDO, 5.0 km) and WMO 1991–2020 station normals (143.0 days, 1,566.3 mm a year).",
+      "A rainy day is 1 mm or more; San Sebastián's driest window opens at w30 (Jul W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 76/100 at Aug W1."
      ]
     },
     "faq": {
@@ -4407,7 +4407,7 @@
    "ko": {
     "table": {
      "title": "산세바스티안 핵심 수치",
-     "caption": "산세바스티안 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "산세바스티안 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 4주에 열리며 주당 비 2.0일·23.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -4470,7 +4470,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "산세바스티안의 전환 변곡점",
     "turning": [
@@ -4481,9 +4481,9 @@
     "dates": {
      "title": "산세바스티안 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(SANSEBASTIANIGUELDO, 5.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 산세바스티안의 NASA POWER 2016~2025 주간 평균(SANSEBASTIANIGUELDO, 5.0 km)과 WMO 1991~2020 관측소 평년값 (143.0일, 1,566mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 산세바스티안의 건조 구간은 7월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 76점은 8월 1주예요."
      ]
     },
     "faq": {
@@ -4509,7 +4509,7 @@
    "en": {
     "table": {
      "title": "Dubrovnik in numbers",
-     "caption": "Dubrovnik — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Dubrovnik — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jun W4 with 0.8 rainy days and 12.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -4572,7 +4572,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Dubrovnik's year turns",
     "turning": [
@@ -4583,9 +4583,9 @@
     "dates": {
      "title": "Dubrovnik data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Trebinje, 21.6 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Dubrovnik (Trebinje, 21.6 km) and WMO 1991–2020 station normals (99.4 days, 1,576.2 mm a year).",
+      "A rainy day is 1 mm or more; Dubrovnik's driest window opens at w26 (Jun W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 92/100 at Jul W2."
      ]
     },
     "faq": {
@@ -4609,7 +4609,7 @@
    "ko": {
     "table": {
      "title": "두브로브니크 핵심 수치",
-     "caption": "두브로브니크 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "두브로브니크 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 6월 4주에 열리며 주당 비 0.8일·12.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -4672,7 +4672,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "두브로브니크의 전환 변곡점",
     "turning": [
@@ -4683,9 +4683,9 @@
     "dates": {
      "title": "두브로브니크 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Trebinje, 21.6 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 두브로브니크의 NASA POWER 2016~2025 주간 평균(Trebinje, 21.6 km)과 WMO 1991~2020 관측소 평년값 (99.4일, 1,576mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 두브로브니크의 건조 구간은 6월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 92점은 7월 2주예요."
      ]
     },
     "faq": {
@@ -4711,7 +4711,7 @@
    "en": {
     "table": {
      "title": "Brisbane in numbers",
-     "caption": "Brisbane — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Brisbane — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W3 with 0.7 rainy days and 6.7 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -4774,7 +4774,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Brisbane's year turns",
     "turning": [
@@ -4785,9 +4785,9 @@
     "dates": {
      "title": "Brisbane data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (ArcherfieldAirport, 11.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Brisbane (ArcherfieldAirport, 11.5 km) and WMO 1991–2020 station normals (77.6 days, 919.8 mm a year).",
+      "A rainy day is 1 mm or more; Brisbane's driest window opens at w29 (Jul W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 88/100 at Sep W3."
      ]
     },
     "faq": {
@@ -4811,7 +4811,7 @@
    "ko": {
     "table": {
      "title": "브리즈번 핵심 수치",
-     "caption": "브리즈번 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "브리즈번 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 3주에 열리며 주당 비 0.7일·6.7mm예요.",
      "head": [
       "구간",
       "주차",
@@ -4874,7 +4874,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "브리즈번의 전환 변곡점",
     "turning": [
@@ -4885,9 +4885,9 @@
     "dates": {
      "title": "브리즈번 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(ArcherfieldAirport, 11.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 브리즈번의 NASA POWER 2016~2025 주간 평균(ArcherfieldAirport, 11.5 km)과 WMO 1991~2020 관측소 평년값 (77.6일, 920mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 브리즈번의 건조 구간은 7월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 88점은 9월 3주예요."
      ]
     },
     "faq": {
@@ -4913,7 +4913,7 @@
    "en": {
     "table": {
      "title": "Phuket in numbers",
-     "caption": "Phuket — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Sep W2 ties at 81.8 mm.",
+     "caption": "Phuket — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jan W5 with 0.6 rainy days and 7.2 mm. Sep W2 ties at 81.8 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -4976,7 +4976,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Phuket's year turns",
     "turning": [
@@ -4987,9 +4987,9 @@
     "dates": {
      "title": "Phuket data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Phuket, 0.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Phuket (Phuket, 0.9 km) and WMO 1991–2020 station normals (145.9 days, 2,271.5 mm a year).",
+      "A rainy day is 1 mm or more; Phuket's driest window opens at w5 (Jan W5); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 84/100 at Feb W1."
      ]
     },
     "faq": {
@@ -5013,7 +5013,7 @@
    "ko": {
     "table": {
      "title": "푸켓 핵심 수치",
-     "caption": "푸켓 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 9월 2주와 같은 81.8mm예요.",
+     "caption": "푸켓 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 1월 5주에 열리며 주당 비 0.6일·7.2mm예요. 가장 비 많은 한 주는 9월 2주와 같은 81.8mm예요.",
      "head": [
       "구간",
       "주차",
@@ -5076,7 +5076,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "푸켓의 전환 변곡점",
     "turning": [
@@ -5087,9 +5087,9 @@
     "dates": {
      "title": "푸켓 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Phuket, 0.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 푸켓의 NASA POWER 2016~2025 주간 평균(Phuket, 0.9 km)과 WMO 1991~2020 관측소 평년값 (145.9일, 2,272mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 푸켓의 건조 구간은 1월 5주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 84점은 2월 1주예요."
      ]
     },
     "faq": {
@@ -5115,7 +5115,7 @@
    "en": {
     "table": {
      "title": "Ushuaia in numbers",
-     "caption": "Ushuaia — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Apr W3 ties at 11.0 mm.",
+     "caption": "Ushuaia — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Oct W1 with 1.5 rainy days and 6.6 mm. Apr W3 ties at 11.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -5178,7 +5178,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Ushuaia's year turns",
     "turning": [
@@ -5189,9 +5189,9 @@
     "dates": {
      "title": "Ushuaia data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (USHUAIA_AERO, 4.2 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Ushuaia (USHUAIA_AERO, 4.2 km) and WMO 1991–2020 station normals (99.1 days, 457.9 mm a year).",
+      "A rainy day is 1 mm or more; Ushuaia's driest window opens at w40 (Oct W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 54/100 at Oct W3."
      ]
     },
     "faq": {
@@ -5215,7 +5215,7 @@
    "ko": {
     "table": {
      "title": "우수아이아 핵심 수치",
-     "caption": "우수아이아 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 4월 3주와 같은 11.0mm예요.",
+     "caption": "우수아이아 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 10월 1주에 열리며 주당 비 1.5일·6.6mm예요. 가장 비 많은 한 주는 4월 3주와 같은 11.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -5278,7 +5278,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "우수아이아의 전환 변곡점",
     "turning": [
@@ -5289,9 +5289,9 @@
     "dates": {
      "title": "우수아이아 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(USHUAIA_AERO, 4.2 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 우수아이아의 NASA POWER 2016~2025 주간 평균(USHUAIA_AERO, 4.2 km)과 WMO 1991~2020 관측소 평년값 (99.1일, 458mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 우수아이아의 건조 구간은 10월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 54점은 10월 3주예요."
      ]
     },
     "faq": {
@@ -5317,7 +5317,7 @@
    "en": {
     "table": {
      "title": "Chiang Mai in numbers",
-     "caption": "Chiang Mai — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Chiang Mai — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jan W4 with 0.2 rainy days and 2.5 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -5380,7 +5380,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Chiang Mai's year turns",
     "turning": [
@@ -5391,9 +5391,9 @@
     "dates": {
      "title": "Chiang Mai data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (ChiangMai, 2.3 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Chiang Mai (ChiangMai, 2.3 km) and WMO 1991–2020 station normals (91.6 days, 1,139.2 mm a year).",
+      "A rainy day is 1 mm or more; Chiang Mai's driest window opens at w4 (Jan W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 98/100 at Feb W3."
      ]
     },
     "faq": {
@@ -5417,7 +5417,7 @@
    "ko": {
     "table": {
      "title": "치앙마이 핵심 수치",
-     "caption": "치앙마이 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "치앙마이 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 1월 4주에 열리며 주당 비 0.2일·2.5mm예요.",
      "head": [
       "구간",
       "주차",
@@ -5480,7 +5480,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "치앙마이의 전환 변곡점",
     "turning": [
@@ -5491,9 +5491,9 @@
     "dates": {
      "title": "치앙마이 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(ChiangMai, 2.3 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 치앙마이의 NASA POWER 2016~2025 주간 평균(ChiangMai, 2.3 km)과 WMO 1991~2020 관측소 평년값 (91.6일, 1,139mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 치앙마이의 건조 구간은 1월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 98점은 2월 3주예요."
      ]
     },
     "faq": {
@@ -5519,7 +5519,7 @@
    "en": {
     "table": {
      "title": "Amsterdam in numbers",
-     "caption": "Amsterdam — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Amsterdam — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Mar W3 with 1.9 rainy days and 10.1 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -5582,7 +5582,7 @@
        "⛅ Mixed skies"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Amsterdam's year turns",
     "turning": [
@@ -5593,9 +5593,9 @@
     "dates": {
      "title": "Amsterdam data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (AmsterdamSchipholAp, 9.3 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Amsterdam (AmsterdamSchipholAp, 9.3 km) and WMO 1991–2020 station normals (133.2 days, 850.3 mm a year).",
+      "A rainy day is 1 mm or more; Amsterdam's driest window opens at w12 (Mar W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 69/100 at Jul W3."
      ]
     },
     "faq": {
@@ -5619,7 +5619,7 @@
    "ko": {
     "table": {
      "title": "암스테르담 핵심 수치",
-     "caption": "암스테르담 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "암스테르담 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 3월 3주에 열리며 주당 비 1.9일·10.1mm예요.",
      "head": [
       "구간",
       "주차",
@@ -5682,7 +5682,7 @@
        "⛅ 맑다 흐렸다"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "암스테르담의 전환 변곡점",
     "turning": [
@@ -5693,9 +5693,9 @@
     "dates": {
      "title": "암스테르담 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(AmsterdamSchipholAp, 9.3 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 암스테르담의 NASA POWER 2016~2025 주간 평균(AmsterdamSchipholAp, 9.3 km)과 WMO 1991~2020 관측소 평년값 (133.2일, 850mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 암스테르담의 건조 구간은 3월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 69점은 7월 3주예요."
      ]
     },
     "faq": {
@@ -5721,7 +5721,7 @@
    "en": {
     "table": {
      "title": "Santorini in numbers",
-     "caption": "Santorini — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Dec W2 ties at 19.3 mm.",
+     "caption": "Santorini — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W3 with 0.1 rainy days and 0.9 mm. Dec W2 ties at 19.3 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -5784,7 +5784,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Santorini's year turns",
     "turning": [
@@ -5795,9 +5795,9 @@
     "dates": {
      "title": "Santorini data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Bodrum, 191.7 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Santorini (regional normals, Bodrum, 191.7 km) and WMO 1991–2020 station normals (59.7 days, 435.7 mm a year).",
+      "A rainy day is 1 mm or more; Santorini's driest window opens at w29 (Jul W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 92/100 at Jun W2."
      ]
     },
     "faq": {
@@ -5821,7 +5821,7 @@
    "ko": {
     "table": {
      "title": "산토리니 핵심 수치",
-     "caption": "산토리니 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 12월 2주와 같은 19.3mm예요.",
+     "caption": "산토리니 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 3주에 열리며 주당 비 0.1일·0.9mm예요. 가장 비 많은 한 주는 12월 2주와 같은 19.3mm예요.",
      "head": [
       "구간",
       "주차",
@@ -5884,7 +5884,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "산토리니의 전환 변곡점",
     "turning": [
@@ -5895,9 +5895,9 @@
     "dates": {
      "title": "산토리니 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Bodrum, 191.7 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 산토리니의 NASA POWER 2016~2025 주간 평균(regional normals, Bodrum, 191.7 km)과 WMO 1991~2020 관측소 평년값 (59.7일, 436mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 산토리니의 건조 구간은 7월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 92점은 6월 2주예요."
      ]
     },
     "faq": {
@@ -5923,7 +5923,7 @@
    "en": {
     "table": {
      "title": "Bali · Seminyak in numbers",
-     "caption": "Bali · Seminyak — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Bali · Seminyak — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Aug W3 with 1.1 rainy days and 8.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -5986,7 +5986,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Bali · Seminyak's year turns",
     "turning": [
@@ -5997,9 +5997,9 @@
     "dates": {
      "title": "Bali · Seminyak data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (StasiunMeteorologiBanyuwangi, 103.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Bali · Seminyak (StasiunMeteorologiBanyuwangi, 103.9 km) and WMO 1991–2020 station normals (141.9 days, 1,241.9 mm a year).",
+      "A rainy day is 1 mm or more; Bali · Seminyak's driest window opens at w34 (Aug W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 84/100 at Aug W4."
      ]
     },
     "faq": {
@@ -6023,7 +6023,7 @@
    "ko": {
     "table": {
      "title": "발리 스미냑 핵심 수치",
-     "caption": "발리 스미냑 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "발리 스미냑 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 8월 3주에 열리며 주당 비 1.1일·8.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -6086,7 +6086,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "발리 스미냑의 전환 변곡점",
     "turning": [
@@ -6097,9 +6097,9 @@
     "dates": {
      "title": "발리 스미냑 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(StasiunMeteorologiBanyuwangi, 103.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 발리 스미냑의 NASA POWER 2016~2025 주간 평균(StasiunMeteorologiBanyuwangi, 103.9 km)과 WMO 1991~2020 관측소 평년값 (141.9일, 1,242mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 발리 스미냑의 건조 구간은 8월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 84점은 8월 4주예요."
      ]
     },
     "faq": {
@@ -6125,7 +6125,7 @@
    "en": {
     "table": {
      "title": "Cebu in numbers",
-     "caption": "Cebu — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jul W2 ties at 47.6 mm.",
+     "caption": "Cebu — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Apr W2 with 1.1 rainy days and 14.9 mm. Jul W2 ties at 47.6 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -6188,7 +6188,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Cebu's year turns",
     "turning": [
@@ -6199,9 +6199,9 @@
     "dates": {
      "title": "Cebu data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (MactanInternationalAirportCebu, 7.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Cebu (MactanInternationalAirportCebu, 7.0 km) and WMO 1991–2020 station normals (137.9 days, 1,685.5 mm a year).",
+      "A rainy day is 1 mm or more; Cebu's driest window opens at w15 (Apr W2); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 78/100 at Apr W3."
      ]
     },
     "faq": {
@@ -6225,7 +6225,7 @@
    "ko": {
     "table": {
      "title": "세부 핵심 수치",
-     "caption": "세부 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 7월 2주와 같은 47.6mm예요.",
+     "caption": "세부 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 4월 2주에 열리며 주당 비 1.1일·14.9mm예요. 가장 비 많은 한 주는 7월 2주와 같은 47.6mm예요.",
      "head": [
       "구간",
       "주차",
@@ -6288,7 +6288,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "세부의 전환 변곡점",
     "turning": [
@@ -6299,9 +6299,9 @@
     "dates": {
      "title": "세부 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(MactanInternationalAirportCebu, 7.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 세부의 NASA POWER 2016~2025 주간 평균(MactanInternationalAirportCebu, 7.0 km)과 WMO 1991~2020 관측소 평년값 (137.9일, 1,686mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 세부의 건조 구간은 4월 2주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 78점은 4월 3주예요."
      ]
     },
     "faq": {
@@ -6327,7 +6327,7 @@
    "en": {
     "table": {
      "title": "Lombok in numbers",
-     "caption": "Lombok — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Lombok — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Aug W2 with 0.3 rainy days and 5.1 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -6390,7 +6390,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Lombok's year turns",
     "turning": [
@@ -6401,9 +6401,9 @@
     "dates": {
      "title": "Lombok data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, StasiunMeteorologiBanyuwangi, 221.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Lombok (regional normals, StasiunMeteorologiBanyuwangi, 221.9 km) and WMO 1991–2020 station normals (141.9 days, 1,409.9 mm a year).",
+      "A rainy day is 1 mm or more; Lombok's driest window opens at w33 (Aug W2); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 90/100 at Aug W4."
      ]
     },
     "faq": {
@@ -6427,7 +6427,7 @@
    "ko": {
     "table": {
      "title": "롬복 핵심 수치",
-     "caption": "롬복 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "롬복 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 8월 2주에 열리며 주당 비 0.3일·5.1mm예요.",
      "head": [
       "구간",
       "주차",
@@ -6490,7 +6490,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "롬복의 전환 변곡점",
     "turning": [
@@ -6501,9 +6501,9 @@
     "dates": {
      "title": "롬복 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, StasiunMeteorologiBanyuwangi, 221.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 롬복의 NASA POWER 2016~2025 주간 평균(regional normals, StasiunMeteorologiBanyuwangi, 221.9 km)과 WMO 1991~2020 관측소 평년값 (141.9일, 1,410mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 롬복의 건조 구간은 8월 2주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 90점은 8월 4주예요."
      ]
     },
     "faq": {
@@ -6529,7 +6529,7 @@
    "en": {
     "table": {
      "title": "Penang in numbers",
-     "caption": "Penang — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Oct W3 ties at 76.0 mm.",
+     "caption": "Penang — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jan W3 with 1.3 rainy days and 19.4 mm. Oct W3 ties at 76.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -6592,7 +6592,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Penang's year turns",
     "turning": [
@@ -6603,9 +6603,9 @@
     "dates": {
      "title": "Penang data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (BayanLepas, 14.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Penang (BayanLepas, 14.5 km) and WMO 1991–2020 station normals (142.6 days, 2,331.0 mm a year).",
+      "A rainy day is 1 mm or more; Penang's driest window opens at w3 (Jan W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 80/100 at Feb W1."
      ]
     },
     "faq": {
@@ -6629,7 +6629,7 @@
    "ko": {
     "table": {
      "title": "페낭 핵심 수치",
-     "caption": "페낭 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 10월 3주와 같은 76.0mm예요.",
+     "caption": "페낭 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 1월 3주에 열리며 주당 비 1.3일·19.4mm예요. 가장 비 많은 한 주는 10월 3주와 같은 76.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -6692,7 +6692,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "페낭의 전환 변곡점",
     "turning": [
@@ -6703,9 +6703,9 @@
     "dates": {
      "title": "페낭 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(BayanLepas, 14.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 페낭의 NASA POWER 2016~2025 주간 평균(BayanLepas, 14.5 km)과 WMO 1991~2020 관측소 평년값 (142.6일, 2,331mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 페낭의 건조 구간은 1월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 80점은 2월 1주예요."
      ]
     },
     "faq": {
@@ -6731,7 +6731,7 @@
    "en": {
     "table": {
      "title": "Tenerife in numbers",
-     "caption": "Tenerife — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Nov W3 ties at 8.4 mm.",
+     "caption": "Tenerife — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jun W2 with 0.0 rainy days and 0.3 mm. Nov W3 ties at 8.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -6794,7 +6794,7 @@
        "☀️ Ideal"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Tenerife's year turns",
     "turning": [
@@ -6805,9 +6805,9 @@
     "dates": {
      "title": "Tenerife data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (STACRUZDETENERIFE, 0.4 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Tenerife (STACRUZDETENERIFE, 0.4 km) and WMO 1991–2020 station normals (28.5 days, 209.1 mm a year).",
+      "A rainy day is 1 mm or more; Tenerife's driest window opens at w24 (Jun W2); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 92/100 at Sep W1."
      ]
     },
     "faq": {
@@ -6831,7 +6831,7 @@
    "ko": {
     "table": {
      "title": "테네리페 핵심 수치",
-     "caption": "테네리페 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 11월 3주와 같은 8.4mm예요.",
+     "caption": "테네리페 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 6월 2주에 열리며 주당 비 0.0일·0.3mm예요. 가장 비 많은 한 주는 11월 3주와 같은 8.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -6894,7 +6894,7 @@
        "☀️ 아주 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "테네리페의 전환 변곡점",
     "turning": [
@@ -6905,9 +6905,9 @@
     "dates": {
      "title": "테네리페 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(STACRUZDETENERIFE, 0.4 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 테네리페의 NASA POWER 2016~2025 주간 평균(STACRUZDETENERIFE, 0.4 km)과 WMO 1991~2020 관측소 평년값 (28.5일, 209mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 테네리페의 건조 구간은 6월 2주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 92점은 9월 1주예요."
      ]
     },
     "faq": {
@@ -6933,7 +6933,7 @@
    "en": {
     "table": {
      "title": "Wellington in numbers",
-     "caption": "Wellington — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run). Jul W3 ties at 24.8 mm.",
+     "caption": "Wellington — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Jan W3 with 1.4 rainy days and 14.2 mm. Jul W3 ties at 24.8 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -6996,7 +6996,7 @@
        "⛅ Mixed skies"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Wellington's year turns",
     "turning": [
@@ -7007,9 +7007,9 @@
     "dates": {
      "title": "Wellington data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Wellington_Aero_AWS, 5.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Wellington (Wellington_Aero_AWS, 5.5 km) and WMO 1991–2020 station normals (110.5 days, 973.6 mm a year).",
+      "A rainy day is 1 mm or more; Wellington's driest window opens at w3 (Jan W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 73/100 at Jan W5."
      ]
     },
     "faq": {
@@ -7033,7 +7033,7 @@
    "ko": {
     "table": {
      "title": "웰링턴 핵심 수치",
-     "caption": "웰링턴 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간). 가장 비 많은 한 주는 7월 3주와 같은 24.8mm예요.",
+     "caption": "웰링턴 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 1월 3주에 열리며 주당 비 1.4일·14.2mm예요. 가장 비 많은 한 주는 7월 3주와 같은 24.8mm예요.",
      "head": [
       "구간",
       "주차",
@@ -7096,7 +7096,7 @@
        "⛅ 맑다 흐렸다"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "웰링턴의 전환 변곡점",
     "turning": [
@@ -7107,9 +7107,9 @@
     "dates": {
      "title": "웰링턴 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Wellington_Aero_AWS, 5.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 웰링턴의 NASA POWER 2016~2025 주간 평균(Wellington_Aero_AWS, 5.5 km)과 WMO 1991~2020 관측소 평년값 (110.5일, 974mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 웰링턴의 건조 구간은 1월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 73점은 1월 5주예요."
      ]
     },
     "faq": {
@@ -7135,7 +7135,7 @@
    "en": {
     "table": {
      "title": "Seoul in numbers",
-     "caption": "Seoul — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jul W2 ties at 93.6 mm.",
+     "caption": "Seoul — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jan W4 with 0.8 rainy days and 6.9 mm. Jul W2 ties at 93.6 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -7198,7 +7198,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Seoul's year turns",
     "turning": [
@@ -7209,9 +7209,9 @@
     "dates": {
      "title": "Seoul data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Seoul, 1.2 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Seoul (Seoul, 1.2 km) and WMO 1991–2020 station normals (79.7 days, 1,417.9 mm a year).",
+      "A rainy day is 1 mm or more; Seoul's driest window opens at w4 (Jan W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 81/100 at Jun W2."
      ]
     },
     "faq": {
@@ -7235,7 +7235,7 @@
    "ko": {
     "table": {
      "title": "서울 핵심 수치",
-     "caption": "서울 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 7월 2주와 같은 93.6mm예요.",
+     "caption": "서울 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 1월 4주에 열리며 주당 비 0.8일·6.9mm예요. 가장 비 많은 한 주는 7월 2주와 같은 93.6mm예요.",
      "head": [
       "구간",
       "주차",
@@ -7298,7 +7298,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "서울의 전환 변곡점",
     "turning": [
@@ -7309,9 +7309,9 @@
     "dates": {
      "title": "서울 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Seoul, 1.2 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 서울의 NASA POWER 2016~2025 주간 평균(Seoul, 1.2 km)과 WMO 1991~2020 관측소 평년값 (79.7일, 1,418mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 서울의 건조 구간은 1월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 81점은 6월 2주예요."
      ]
     },
     "faq": {
@@ -7337,7 +7337,7 @@
    "en": {
     "table": {
      "title": "Lijiang in numbers",
-     "caption": "Lijiang — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jul W3 ties at 57.2 mm.",
+     "caption": "Lijiang — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Nov W4 with 0.1 rainy days and 0.9 mm. Jul W3 ties at 57.2 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -7400,7 +7400,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Lijiang's year turns",
     "turning": [
@@ -7411,9 +7411,9 @@
     "dates": {
      "title": "Lijiang data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (LIJING, 4.8 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Lijiang (LIJING, 4.8 km) and WMO 1991–2020 station normals (94.1 days, 968.1 mm a year).",
+      "A rainy day is 1 mm or more; Lijiang's driest window opens at w48 (Nov W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 73/100 at May W1."
      ]
     },
     "faq": {
@@ -7437,7 +7437,7 @@
    "ko": {
     "table": {
      "title": "리장 핵심 수치",
-     "caption": "리장 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 7월 3주와 같은 57.2mm예요.",
+     "caption": "리장 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 11월 4주에 열리며 주당 비 0.1일·0.9mm예요. 가장 비 많은 한 주는 7월 3주와 같은 57.2mm예요.",
      "head": [
       "구간",
       "주차",
@@ -7500,7 +7500,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "리장의 전환 변곡점",
     "turning": [
@@ -7511,9 +7511,9 @@
     "dates": {
      "title": "리장 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(LIJING, 4.8 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 리장의 NASA POWER 2016~2025 주간 평균(LIJING, 4.8 km)과 WMO 1991~2020 관측소 평년값 (94.1일, 968mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 리장의 건조 구간은 11월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 73점은 5월 1주예요."
      ]
     },
     "faq": {
@@ -7539,7 +7539,7 @@
    "en": {
     "table": {
      "title": "Yogyakarta in numbers",
-     "caption": "Yogyakarta — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Yogyakarta — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W4 with 1.0 rainy days and 12.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -7602,7 +7602,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Yogyakarta's year turns",
     "turning": [
@@ -7613,9 +7613,9 @@
     "dates": {
      "title": "Yogyakarta data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, StasiunGeofisikaMalang, 232.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Yogyakarta (regional normals, StasiunGeofisikaMalang, 232.5 km) and WMO 1991–2020 station normals (160.4 days, 2,140.6 mm a year).",
+      "A rainy day is 1 mm or more; Yogyakarta's driest window opens at w30 (Jul W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 84/100 at Aug W3."
      ]
     },
     "faq": {
@@ -7639,7 +7639,7 @@
    "ko": {
     "table": {
      "title": "족자카르타 핵심 수치",
-     "caption": "족자카르타 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "족자카르타 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 4주에 열리며 주당 비 1.0일·12.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -7702,7 +7702,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "족자카르타의 전환 변곡점",
     "turning": [
@@ -7713,9 +7713,9 @@
     "dates": {
      "title": "족자카르타 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, StasiunGeofisikaMalang, 232.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 족자카르타의 NASA POWER 2016~2025 주간 평균(regional normals, StasiunGeofisikaMalang, 232.5 km)과 WMO 1991~2020 관측소 평년값 (160.4일, 2,141mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 족자카르타의 건조 구간은 7월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 84점은 8월 3주예요."
      ]
     },
     "faq": {
@@ -7741,7 +7741,7 @@
    "en": {
     "table": {
      "title": "Da Nang in numbers",
-     "caption": "Da Nang — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Oct W2 ties at 209.9 mm.",
+     "caption": "Da Nang — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Feb W3 with 0.8 rainy days and 14.5 mm. Oct W2 ties at 209.9 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -7804,7 +7804,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Da Nang's year turns",
     "turning": [
@@ -7815,9 +7815,9 @@
     "dates": {
      "title": "Da Nang data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Salavane, 196.8 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Da Nang (regional normals, Salavane, 196.8 km) and WMO 1991–2020 station normals (130.0 days, 2,942.9 mm a year).",
+      "A rainy day is 1 mm or more; Da Nang's driest window opens at w8 (Feb W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 85/100 at Mar W1."
      ]
     },
     "faq": {
@@ -7841,7 +7841,7 @@
    "ko": {
     "table": {
      "title": "다낭 핵심 수치",
-     "caption": "다낭 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 10월 2주와 같은 209.9mm예요.",
+     "caption": "다낭 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 2월 3주에 열리며 주당 비 0.8일·14.5mm예요. 가장 비 많은 한 주는 10월 2주와 같은 209.9mm예요.",
      "head": [
       "구간",
       "주차",
@@ -7904,7 +7904,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "다낭의 전환 변곡점",
     "turning": [
@@ -7915,9 +7915,9 @@
     "dates": {
      "title": "다낭 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Salavane, 196.8 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 다낭의 NASA POWER 2016~2025 주간 평균(regional normals, Salavane, 196.8 km)과 WMO 1991~2020 관측소 평년값 (130.0일, 2,943mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 다낭의 건조 구간은 2월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 85점은 3월 1주예요."
      ]
     },
     "faq": {
@@ -7943,7 +7943,7 @@
    "en": {
     "table": {
      "title": "Kyoto in numbers",
-     "caption": "Kyoto — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Kyoto — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Dec W1 with 1.2 rainy days and 12.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -8006,7 +8006,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Kyoto's year turns",
     "turning": [
@@ -8017,9 +8017,9 @@
     "dates": {
      "title": "Kyoto data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Osaka, 43.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Kyoto (Osaka, 43.1 km) and WMO 1991–2020 station normals (98.2 days, 1,338.3 mm a year).",
+      "A rainy day is 1 mm or more; Kyoto's driest window opens at w49 (Dec W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 78/100 at Jul W5."
      ]
     },
     "faq": {
@@ -8043,7 +8043,7 @@
    "ko": {
     "table": {
      "title": "교토 핵심 수치",
-     "caption": "교토 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "교토 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 12월 1주에 열리며 주당 비 1.2일·12.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -8106,7 +8106,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "교토의 전환 변곡점",
     "turning": [
@@ -8117,9 +8117,9 @@
     "dates": {
      "title": "교토 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Osaka, 43.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 교토의 NASA POWER 2016~2025 주간 평균(Osaka, 43.1 km)과 WMO 1991~2020 관측소 평년값 (98.2일, 1,338mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 교토의 건조 구간은 12월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 78점은 7월 5주예요."
      ]
     },
     "faq": {
@@ -8145,7 +8145,7 @@
    "en": {
     "table": {
      "title": "Bangkok in numbers",
-     "caption": "Bangkok — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run). Sep W2 ties at 78.4 mm.",
+     "caption": "Bangkok — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Dec W1 with 0.2 rainy days and 3.1 mm. Sep W2 ties at 78.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -8208,7 +8208,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Bangkok's year turns",
     "turning": [
@@ -8219,9 +8219,9 @@
     "dates": {
      "title": "Bangkok data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (BangkokMetropolis, 7.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Bangkok (BangkokMetropolis, 7.1 km) and WMO 1991–2020 station normals (105.3 days, 1,702.2 mm a year).",
+      "A rainy day is 1 mm or more; Bangkok's driest window opens at w49 (Dec W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 93/100 at Dec W3."
      ]
     },
     "faq": {
@@ -8245,7 +8245,7 @@
    "ko": {
     "table": {
      "title": "방콕 핵심 수치",
-     "caption": "방콕 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간). 가장 비 많은 한 주는 9월 2주와 같은 78.4mm예요.",
+     "caption": "방콕 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 12월 1주에 열리며 주당 비 0.2일·3.1mm예요. 가장 비 많은 한 주는 9월 2주와 같은 78.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -8308,7 +8308,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "방콕의 전환 변곡점",
     "turning": [
@@ -8319,9 +8319,9 @@
     "dates": {
      "title": "방콕 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(BangkokMetropolis, 7.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 방콕의 NASA POWER 2016~2025 주간 평균(BangkokMetropolis, 7.1 km)과 WMO 1991~2020 관측소 평년값 (105.3일, 1,702mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 방콕의 건조 구간은 12월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 93점은 12월 3주예요."
      ]
     },
     "faq": {
@@ -8347,7 +8347,7 @@
    "en": {
     "table": {
      "title": "Osaka in numbers",
-     "caption": "Osaka — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Osaka — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Dec W4 with 1.1 rainy days and 11.1 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -8410,7 +8410,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Osaka's year turns",
     "turning": [
@@ -8421,9 +8421,9 @@
     "dates": {
      "title": "Osaka data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Osaka, 2.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Osaka (Osaka, 2.0 km) and WMO 1991–2020 station normals (98.2 days, 1,338.3 mm a year).",
+      "A rainy day is 1 mm or more; Osaka's driest window opens at w52 (Dec W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 75/100 at Jul W5."
      ]
     },
     "faq": {
@@ -8447,7 +8447,7 @@
    "ko": {
     "table": {
      "title": "오사카 핵심 수치",
-     "caption": "오사카 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "오사카 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 12월 4주에 열리며 주당 비 1.1일·11.1mm예요.",
      "head": [
       "구간",
       "주차",
@@ -8510,7 +8510,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "오사카의 전환 변곡점",
     "turning": [
@@ -8521,9 +8521,9 @@
     "dates": {
      "title": "오사카 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Osaka, 2.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 오사카의 NASA POWER 2016~2025 주간 평균(Osaka, 2.0 km)과 WMO 1991~2020 관측소 평년값 (98.2일, 1,338mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 오사카의 건조 구간은 12월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 75점은 7월 5주예요."
      ]
     },
     "faq": {
@@ -8549,7 +8549,7 @@
    "en": {
     "table": {
      "title": "Tokyo in numbers",
-     "caption": "Tokyo — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run). Oct W2 ties at 53.0 mm.",
+     "caption": "Tokyo — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Dec W3 with 1.0 rainy days and 13.3 mm. Oct W2 ties at 53.0 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -8612,7 +8612,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Tokyo's year turns",
     "turning": [
@@ -8623,9 +8623,9 @@
     "dates": {
      "title": "Tokyo data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Tokyo, 5.4 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Tokyo (Tokyo, 5.4 km) and WMO 1991–2020 station normals (102.5 days, 1,598.2 mm a year).",
+      "A rainy day is 1 mm or more; Tokyo's driest window opens at w51 (Dec W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 72/100 at Jul W5."
      ]
     },
     "faq": {
@@ -8649,7 +8649,7 @@
    "ko": {
     "table": {
      "title": "도쿄 핵심 수치",
-     "caption": "도쿄 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간). 가장 비 많은 한 주는 10월 2주와 같은 53.0mm예요.",
+     "caption": "도쿄 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 12월 3주에 열리며 주당 비 1.0일·13.3mm예요. 가장 비 많은 한 주는 10월 2주와 같은 53.0mm예요.",
      "head": [
       "구간",
       "주차",
@@ -8712,7 +8712,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "도쿄의 전환 변곡점",
     "turning": [
@@ -8723,9 +8723,9 @@
     "dates": {
      "title": "도쿄 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Tokyo, 5.4 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 도쿄의 NASA POWER 2016~2025 주간 평균(Tokyo, 5.4 km)과 WMO 1991~2020 관측소 평년값 (102.5일, 1,598mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 도쿄의 건조 구간은 12월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 72점은 7월 5주예요."
      ]
     },
     "faq": {
@@ -8751,7 +8751,7 @@
    "en": {
     "table": {
      "title": "Paris in numbers",
-     "caption": "Paris — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 5-week run).",
+     "caption": "Paris — 10-year weekly normals; four weeks per driest window, the wet peak is the 5-week run, and the best window opens at Aug W3 with 1.5 rainy days and 11.5 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -8814,7 +8814,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Paris's year turns",
     "turning": [
@@ -8825,9 +8825,9 @@
     "dates": {
      "title": "Paris data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (PARIS_MONTSOURIS, 4.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Paris (PARIS_MONTSOURIS, 4.0 km) and WMO 1991–2020 station normals (108.9 days, 634.3 mm a year).",
+      "A rainy day is 1 mm or more; Paris's driest window opens at w34 (Aug W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 79/100 at Jul W2."
      ]
     },
     "faq": {
@@ -8851,7 +8851,7 @@
    "ko": {
     "table": {
      "title": "파리 핵심 수치",
-     "caption": "파리 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 5주 구간).",
+     "caption": "파리 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 5주 구간이에요. 가장 좋은 창은 8월 3주에 열리며 주당 비 1.5일·11.5mm예요.",
      "head": [
       "구간",
       "주차",
@@ -8914,7 +8914,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "파리의 전환 변곡점",
     "turning": [
@@ -8925,9 +8925,9 @@
     "dates": {
      "title": "파리 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(PARIS_MONTSOURIS, 4.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 파리의 NASA POWER 2016~2025 주간 평균(PARIS_MONTSOURIS, 4.0 km)과 WMO 1991~2020 관측소 평년값 (108.9일, 634mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 파리의 건조 구간은 8월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 79점은 7월 2주예요."
      ]
     },
     "faq": {
@@ -8953,7 +8953,7 @@
    "en": {
     "table": {
      "title": "Fukuoka in numbers",
-     "caption": "Fukuoka — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jul W2 ties at 67.5 mm.",
+     "caption": "Fukuoka — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Oct W1 with 1.6 rainy days and 22.1 mm. Jul W2 ties at 67.5 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -9016,7 +9016,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Fukuoka's year turns",
     "turning": [
@@ -9027,9 +9027,9 @@
     "dates": {
      "title": "Fukuoka data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Fukuoka, 2.6 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Fukuoka (Fukuoka, 2.6 km) and WMO 1991–2020 station normals (112.6 days, 1,687.0 mm a year).",
+      "A rainy day is 1 mm or more; Fukuoka's driest window opens at w40 (Oct W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 76/100 at Oct W1."
      ]
     },
     "faq": {
@@ -9053,7 +9053,7 @@
    "ko": {
     "table": {
      "title": "후쿠오카 핵심 수치",
-     "caption": "후쿠오카 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 7월 2주와 같은 67.5mm예요.",
+     "caption": "후쿠오카 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 10월 1주에 열리며 주당 비 1.6일·22.1mm예요. 가장 비 많은 한 주는 7월 2주와 같은 67.5mm예요.",
      "head": [
       "구간",
       "주차",
@@ -9116,7 +9116,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "후쿠오카의 전환 변곡점",
     "turning": [
@@ -9127,9 +9127,9 @@
     "dates": {
      "title": "후쿠오카 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Fukuoka, 2.6 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 후쿠오카의 NASA POWER 2016~2025 주간 평균(Fukuoka, 2.6 km)과 WMO 1991~2020 관측소 평년값 (112.6일, 1,687mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 후쿠오카의 건조 구간은 10월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 76점은 10월 1주예요."
      ]
     },
     "faq": {
@@ -9155,7 +9155,7 @@
    "en": {
     "table": {
      "title": "Sapporo in numbers",
-     "caption": "Sapporo — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Sep W2 ties at 33.2 mm.",
+     "caption": "Sapporo — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at May W3 with 1.7 rainy days and 13.5 mm. Sep W2 ties at 33.2 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -9218,7 +9218,7 @@
        "🌤️ Mostly clear"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Sapporo's year turns",
     "turning": [
@@ -9229,9 +9229,9 @@
     "dates": {
      "title": "Sapporo data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Sapporo, 2.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Sapporo (Sapporo, 2.1 km) and WMO 1991–2020 station normals (143.5 days, 1,146.3 mm a year).",
+      "A rainy day is 1 mm or more; Sapporo's driest window opens at w21 (May W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 75/100 at Jul W4."
      ]
     },
     "faq": {
@@ -9255,7 +9255,7 @@
    "ko": {
     "table": {
      "title": "삿포로 핵심 수치",
-     "caption": "삿포로 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 9월 2주와 같은 33.2mm예요.",
+     "caption": "삿포로 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 5월 3주에 열리며 주당 비 1.7일·13.5mm예요. 가장 비 많은 한 주는 9월 2주와 같은 33.2mm예요.",
      "head": [
       "구간",
       "주차",
@@ -9318,7 +9318,7 @@
        "🌤️ 대체로 맑음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "삿포로의 전환 변곡점",
     "turning": [
@@ -9329,9 +9329,9 @@
     "dates": {
      "title": "삿포로 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Sapporo, 2.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 삿포로의 NASA POWER 2016~2025 주간 평균(Sapporo, 2.1 km)과 WMO 1991~2020 관측소 평년값 (143.5일, 1,146mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 삿포로의 건조 구간은 5월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 75점은 7월 4주예요."
      ]
     },
     "faq": {
@@ -9357,7 +9357,7 @@
    "en": {
     "table": {
      "title": "Nha Trang in numbers",
-     "caption": "Nha Trang — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Oct W3 ties at 86.8 mm.",
+     "caption": "Nha Trang — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Feb W1 with 0.5 rainy days and 7.4 mm. Oct W3 ties at 86.8 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -9420,7 +9420,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Nha Trang's year turns",
     "turning": [
@@ -9431,9 +9431,9 @@
     "dates": {
      "title": "Nha Trang data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Pakse, 482.5 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Nha Trang (regional normals, Pakse, 482.5 km) and WMO 1991–2020 station normals (129.0 days, 1,955.8 mm a year).",
+      "A rainy day is 1 mm or more; Nha Trang's driest window opens at w6 (Feb W1); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 87/100 at Feb W1."
      ]
     },
     "faq": {
@@ -9457,7 +9457,7 @@
    "ko": {
     "table": {
      "title": "나트랑 핵심 수치",
-     "caption": "나트랑 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 10월 3주와 같은 86.8mm예요.",
+     "caption": "나트랑 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 2월 1주에 열리며 주당 비 0.5일·7.4mm예요. 가장 비 많은 한 주는 10월 3주와 같은 86.8mm예요.",
      "head": [
       "구간",
       "주차",
@@ -9520,7 +9520,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "나트랑의 전환 변곡점",
     "turning": [
@@ -9531,9 +9531,9 @@
     "dates": {
      "title": "나트랑 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Pakse, 482.5 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 나트랑의 NASA POWER 2016~2025 주간 평균(regional normals, Pakse, 482.5 km)과 WMO 1991~2020 관측소 평년값 (129.0일, 1,956mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 나트랑의 건조 구간은 2월 1주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 87점은 2월 1주예요."
      ]
     },
     "faq": {
@@ -9559,7 +9559,7 @@
    "en": {
     "table": {
      "title": "Phu Quoc in numbers",
-     "caption": "Phu Quoc — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Sep W2 ties at 65.3 mm.",
+     "caption": "Phu Quoc — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jan W5 with 0.6 rainy days and 3.5 mm. Sep W2 ties at 65.3 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -9622,7 +9622,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Phu Quoc's year turns",
     "turning": [
@@ -9633,9 +9633,9 @@
     "dates": {
      "title": "Phu Quoc data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, Trad, 208.0 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Phu Quoc (regional normals, Trad, 208.0 km) and WMO 1991–2020 station normals (170.8 days, 1,769.8 mm a year).",
+      "A rainy day is 1 mm or more; Phu Quoc's driest window opens at w5 (Jan W5); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 86/100 at Feb W1."
      ]
     },
     "faq": {
@@ -9659,7 +9659,7 @@
    "ko": {
     "table": {
      "title": "푸꾸옥 핵심 수치",
-     "caption": "푸꾸옥 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 9월 2주와 같은 65.3mm예요.",
+     "caption": "푸꾸옥 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 1월 5주에 열리며 주당 비 0.6일·3.5mm예요. 가장 비 많은 한 주는 9월 2주와 같은 65.3mm예요.",
      "head": [
       "구간",
       "주차",
@@ -9722,7 +9722,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "푸꾸옥의 전환 변곡점",
     "turning": [
@@ -9733,9 +9733,9 @@
     "dates": {
      "title": "푸꾸옥 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, Trad, 208.0 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 푸꾸옥의 NASA POWER 2016~2025 주간 평균(regional normals, Trad, 208.0 km)과 WMO 1991~2020 관측소 평년값 (170.8일, 1,770mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 푸꾸옥의 건조 구간은 1월 5주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 86점은 2월 1주예요."
      ]
     },
     "faq": {
@@ -9761,7 +9761,7 @@
    "en": {
     "table": {
      "title": "Taipei in numbers",
-     "caption": "Taipei — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Taipei — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Oct W3 with 2.3 rainy days and 30.5 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -9824,7 +9824,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Taipei's year turns",
     "turning": [
@@ -9835,9 +9835,9 @@
     "dates": {
      "title": "Taipei data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (regional normals, FUZHOU, 257.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Taipei (regional normals, FUZHOU, 257.1 km) and WMO 1991–2020 station normals (105.5 days, 1,916.8 mm a year).",
+      "A rainy day is 1 mm or more; Taipei's driest window opens at w42 (Oct W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 73/100 at Oct W4."
      ]
     },
     "faq": {
@@ -9861,7 +9861,7 @@
    "ko": {
     "table": {
      "title": "타이베이 핵심 수치",
-     "caption": "타이베이 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "타이베이 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 10월 3주에 열리며 주당 비 2.3일·30.5mm예요.",
      "head": [
       "구간",
       "주차",
@@ -9924,7 +9924,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "타이베이의 전환 변곡점",
     "turning": [
@@ -9935,9 +9935,9 @@
     "dates": {
      "title": "타이베이 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(regional normals, FUZHOU, 257.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 타이베이의 NASA POWER 2016~2025 주간 평균(regional normals, FUZHOU, 257.1 km)과 WMO 1991~2020 관측소 평년값 (105.5일, 1,917mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 타이베이의 건조 구간은 10월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 73점은 10월 4주예요."
      ]
     },
     "faq": {
@@ -9963,7 +9963,7 @@
    "en": {
     "table": {
      "title": "Kuala Lumpur in numbers",
-     "caption": "Kuala Lumpur — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Kuala Lumpur — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Jul W3 with 2.3 rainy days and 38.2 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -10026,7 +10026,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Kuala Lumpur's year turns",
     "turning": [
@@ -10037,9 +10037,9 @@
     "dates": {
      "title": "Kuala Lumpur data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (Subang, 14.9 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Kuala Lumpur (Subang, 14.9 km) and WMO 1991–2020 station normals (167.2 days, 2,847.1 mm a year).",
+      "A rainy day is 1 mm or more; Kuala Lumpur's driest window opens at w29 (Jul W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 69/100 at Jun W4."
      ]
     },
     "faq": {
@@ -10063,7 +10063,7 @@
    "ko": {
     "table": {
      "title": "쿠알라룸푸르 핵심 수치",
-     "caption": "쿠알라룸푸르 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "쿠알라룸푸르 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 7월 3주에 열리며 주당 비 2.3일·38.2mm예요.",
      "head": [
       "구간",
       "주차",
@@ -10126,7 +10126,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "쿠알라룸푸르의 전환 변곡점",
     "turning": [
@@ -10137,9 +10137,9 @@
     "dates": {
      "title": "쿠알라룸푸르 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(Subang, 14.9 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 쿠알라룸푸르의 NASA POWER 2016~2025 주간 평균(Subang, 14.9 km)과 WMO 1991~2020 관측소 평년값 (167.2일, 2,847mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 쿠알라룸푸르의 건조 구간은 7월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 69점은 6월 4주예요."
      ]
     },
     "faq": {
@@ -10165,7 +10165,7 @@
    "en": {
     "table": {
      "title": "Perth in numbers",
-     "caption": "Perth — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run). Jul W3 ties at 32.1 mm.",
+     "caption": "Perth — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Dec W3 with 0.3 rainy days and 3.3 mm. Jul W3 ties at 32.1 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -10228,7 +10228,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Perth's year turns",
     "turning": [
@@ -10239,9 +10239,9 @@
     "dates": {
      "title": "Perth data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (PerthMetro, 4.1 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Perth (PerthMetro, 4.1 km) and WMO 1991–2020 station normals (80.2 days, 723.5 mm a year).",
+      "A rainy day is 1 mm or more; Perth's driest window opens at w51 (Dec W3); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 98/100 at Jan W1."
      ]
     },
     "faq": {
@@ -10265,7 +10265,7 @@
    "ko": {
     "table": {
      "title": "퍼스 핵심 수치",
-     "caption": "퍼스 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간). 가장 비 많은 한 주는 7월 3주와 같은 32.1mm예요.",
+     "caption": "퍼스 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 12월 3주에 열리며 주당 비 0.3일·3.3mm예요. 가장 비 많은 한 주는 7월 3주와 같은 32.1mm예요.",
      "head": [
       "구간",
       "주차",
@@ -10328,7 +10328,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "퍼스의 전환 변곡점",
     "turning": [
@@ -10339,9 +10339,9 @@
     "dates": {
      "title": "퍼스 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(PerthMetro, 4.1 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 퍼스의 NASA POWER 2016~2025 주간 평균(PerthMetro, 4.1 km)과 WMO 1991~2020 관측소 평년값 (80.2일, 724mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 퍼스의 건조 구간은 12월 3주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 98점은 1월 1주예요."
      ]
     },
     "faq": {
@@ -10367,7 +10367,7 @@
    "en": {
     "table": {
      "title": "Guam · Tumon in numbers",
-     "caption": "Guam · Tumon — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the 4-week run).",
+     "caption": "Guam · Tumon — 10-year weekly normals; four weeks per driest window, the wet peak is the 4-week run, and the best window opens at Feb W4 with 2.6 rainy days and 17.4 mm.",
      "head": [
       "Window",
       "Weeks",
@@ -10430,7 +10430,7 @@
        "🌧️ Rainy"
       ]
      ],
-     "note": "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+     "note": "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
     },
     "turningTitle": "How Guam · Tumon's year turns",
     "turning": [
@@ -10441,9 +10441,9 @@
     "dates": {
      "title": "Guam · Tumon data and dates",
      "lines": [
-      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals (GUAM_INTL_AP, 2.3 km).",
-      "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: NASA POWER 2016–2025 weekly normals for Guam · Tumon (GUAM_INTL_AP, 2.3 km) and WMO 1991–2020 station normals (211.4 days, 2,492.3 mm a year).",
+      "A rainy day is 1 mm or more; Guam · Tumon's driest window opens at w9 (Feb W4); weeks run from 1 January, never monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data · comfort peak 69/100 at Mar W1."
      ]
     },
     "faq": {
@@ -10467,7 +10467,7 @@
    "ko": {
     "table": {
      "title": "괌 핵심 수치",
-     "caption": "괌 — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 4주 구간).",
+     "caption": "괌 — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 4주 구간이에요. 가장 좋은 창은 2월 4주에 열리며 주당 비 2.6일·17.4mm예요.",
      "head": [
       "구간",
       "주차",
@@ -10530,7 +10530,7 @@
        "🌧️ 비 잦음"
       ]
      ],
-     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+     "note": "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
     },
     "turningTitle": "괌의 전환 변곡점",
     "turning": [
@@ -10541,9 +10541,9 @@
     "dates": {
      "title": "괌 데이터와 시점",
      "lines": [
-      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(GUAM_INTL_AP, 2.3 km).",
-      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020: 괌의 NASA POWER 2016~2025 주간 평균(GUAM_INTL_AP, 2.3 km)과 WMO 1991~2020 관측소 평년값 (211.4일, 2,492mm)을 섞었어요.",
+      "비 오는 날은 하루 1mm 이상이고, 괌의 건조 구간은 2월 4주에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 69점은 3월 1주예요."
      ]
     },
     "faq": {

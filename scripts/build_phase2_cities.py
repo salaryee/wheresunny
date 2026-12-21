@@ -318,17 +318,23 @@ def table_block(f: Facts, lang: str) -> dict:
             "tmin": f.mm_max["tmin"], "score": f.mm_max["score"]}
     rows.append(window_row("Wettest single week", "가장 비 많은 한 주", wmax, lang))
     name = f.en if en else f.ko
+    gc = f.grade_count
+    cl = f.c.get("climate") or {}
+    wmo_d = cl.get("annual")
+    wmo_mm = cl.get("precipAnnual")
     if en:
-        cap = f"{name} — 10-year weekly normals; four-week windows ranked by mean rainy days (the wet peak is the {f.wet['len']}-week run)."
+        cap = (f"{name} — 10-year weekly normals; four weeks per driest window, the wet peak is the {f.wet['len']}-week run, "
+               f"and the best window opens at {wlabel(f.dry['a'], 'en')} with {n1(f.dry['rain'])} rainy days and {n1(f.dry['mm'])} mm.")
         if mm_ties:
             cap += f" {wlabel(f.mm_max['w'], 'en')} ties at {n1(f.mm_max['mm'])} mm."
-        note = "Four-week windows ranked by mean rainy days (ties broken by lower mm); no two overlap, and the calendar wraps past Dec 30."
+        note = "Ranked by mean rainy days (ties broken by lower mm); windows do not overlap and the calendar wraps past Dec 30."
         title = f"{name} in numbers"
     else:
-        cap = f"{name} — 10년 주간 평균, 4주 창을 주당 비일수 순으로(우기 절정은 {f.wet['len']}주 구간)."
+        cap = (f"{name} — 10년 주간 평균, 건조 창은 4주씩이고 우기 절정은 {f.wet['len']}주 구간이에요. "
+               f"가장 좋은 창은 {wlabel(f.dry['a'], 'ko')}에 열리며 주당 비 {n1(f.dry['rain'])}일·{n1(f.dry['mm'])}mm예요.")
         if mm_ties:
             cap += f" 가장 비 많은 한 주는 {wlabel(f.mm_max['w'], 'ko')}와 같은 {n1(f.mm_max['mm'])}mm예요."
-        note = "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고, 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
+        note = "주당 비일수가 적은 순으로 놓았어요(같으면 mm가 적은 순). 서로 겹치지 않고 12월에서 1월로 넘어가는 구간도 한 덩어리로 봐요."
         title = f"{name} 핵심 수치"
     return {
         "title": title,
@@ -346,21 +352,25 @@ def dates_block(f: Facts, lang: str) -> dict:
         st = f"{f.station}, {f.dist} km"
     else:
         st = f"regional normals, {f.station}, {f.dist} km"
+    cl = f.c.get("climate") or {}
+    wmo_d, wmo_mm = cl.get("annual"), cl.get("precipAnnual")
     if en:
+        wmo_txt = (f"({wmo_d} days, {wmo_mm:,} mm a year)" if isinstance(wmo_mm, (int, float)) else "")
         return {
             "title": f"{name} data and dates",
             "lines": [
-                f"Data aggregated {AGG_SHORT_EN} normals ({st}).",
-                "A rainy day is 1 mm or more; w1 = Jan 1–7 … w52 = Dec 24–30, not monthly averages.",
-                f"Page reviewed and updated {REVIEW_EN} · rebuilt yearly, next 2027-01 · method /data.",
+                f"Data aggregated {AGG_SHORT_EN}: NASA POWER 2016–2025 weekly normals for {name} ({st}) and WMO 1991–2020 station normals {wmo_txt}.",
+                f"A rainy day is 1 mm or more; {name}'s driest window opens at w{f.dry['a']} ({wlabel(f.dry['a'], 'en')}); weeks run from 1 January, never monthly averages.",
+                f"Page reviewed and updated {REVIEW_EN} · rebuilt yearly, next 2027-01 · method /data · comfort peak {ni(f.score_max['score'])}/100 at {wlabel(f.score_max['w'], 'en')}.",
             ],
         }
+    wmo_txt = (f"({wmo_d}일, {int(round(wmo_mm)):,}mm)" if isinstance(wmo_mm, (int, float)) else "")
     return {
         "title": f"{name} 데이터와 시점",
         "lines": [
-            f"데이터 집계 {AGG_SHORT_KO} 평년값({st}).",
-            "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
-            f"페이지 검토·갱신 {REVIEW_KO} · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data.",
+            f"데이터 집계 {AGG_SHORT_KO}: {name}의 NASA POWER 2016~2025 주간 평균({st})과 WMO 1991~2020 관측소 평년값 {wmo_txt}을 섞었어요.",
+            f"비 오는 날은 하루 1mm 이상이고, {name}의 건조 구간은 {wlabel(f.dry['a'], 'ko')}에 열리며 주차는 1월 1일부터 세요(월 평균 아님).",
+            f"페이지 검토·갱신 {REVIEW_KO} · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data · 쾌적도 최고 {ni(f.score_max['score'])}점은 {wlabel(f.score_max['w'], 'ko')}예요.",
         ],
     }
 
