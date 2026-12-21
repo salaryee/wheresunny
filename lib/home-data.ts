@@ -1,15 +1,16 @@
 import { CITIES } from "./data";
-import { monthOutlook, nextMonth, type MonthOutlook } from "./signal";
-import { clearestWeekInMonth, popularPool } from "./region-board";
+import { nextMonth } from "./signal";
+import { popularPool } from "./region-board";
 import { placeOf } from "./labels";
 import { timingOf, type CityTiming } from "./timing";
 import type { City, Lang } from "./types";
-import type { CityIndexEntry, ReverseMonth, TimingCard, TimingTab, TimingWindow } from "./home-types";
+import type { CityIndexEntry, TimingCard, TimingTab, TimingWindow } from "./home-types";
 
 /**
  * Everything the revamped home screen needs, computed once on the server from the
- * same 52 weekly cells the city screen draws: the regional timing feed, the reverse
- * "which month, where?" board, and the preloaded city index search filters against.
+ * same 52 weekly cells the city screen draws: the regional timing feed and the
+ * preloaded city index search filters against. The monthly board's table is its own
+ * module (lib/vacation-table.ts: month × region → clearest cities).
  *
  * Nothing here is estimated and no number is recomputed in the browser, so a card and
  * the city page it opens can never disagree.
@@ -29,9 +30,6 @@ const TABS: { id: string; ko: string; en: string; regions: string[] | null }[] =
 
 /** six cards per tab: two rows at `lg:grid-cols-3`, and a scroll a phone can finish */
 const TAKE = 6;
-/** the reverse board carries up to 24 places a month; the client reveals them 6 → 12 → 24 */
-const REVERSE_TAKE = 24;
-
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 function wireWindow(w: TimingWindow): TimingWindow {
@@ -71,84 +69,11 @@ export function timingFeed(lang: Lang): TimingTab[] {
   });
 }
 
-/**
- * How good a place is *this* month, on the three things a "where should I go in
- * {month}" answer is made of:
- *
- *  · comfort — the month's weather-fit score (0–100), the same number the city page
- *    prints, worth up to 45 points. Rainy days alone are not enough: a dry month that
- *    is 39°C is not a month a traveller wants.
- *  · seasonal contrast — the weekly rainy days this month gives up against the city's
- *    own wettest week of the year, up to three days, 20 points. This is what separates
- *    "it happens to be dry here" from "this is *the* month to go": a desert that is dry
- *    in all twelve months scores nothing here, while the Andaman coast in January, its
- *    monsoon five rainy days a week behind it, earns the whole 20.
- *  · fame — the popular pool's booking weight (1.6–3.05), 25 points across its span, so
- *    a name travellers recognise wins a near-tie against a name they do not.
- *
- * A month whose daytime high is above 34°C or below 12°C loses 20 points: however
- * little it rains, it is pushed behind the months a traveller can actually use.
- */
-const REVERSE_WEIGHT = { comfort: 45, contrast: 20, contrastSpan: 3, fame: 25, extreme: 20 };
-const FAME_FLOOR = 1.6;
-const FAME_SPAN = 1.45;
-
-/** one city, with the twelve months resolved once instead of once per month */
-type Candidate = { city: City; fame: number; wettest: number; months: (MonthOutlook | null)[] };
-
-function monthScore(o: MonthOutlook, c: Candidate): number {
-  const contrast = Math.min(REVERSE_WEIGHT.contrastSpan, Math.max(0, c.wettest - o.rain));
-  const s =
-    (REVERSE_WEIGHT.comfort * o.score) / 100 +
-    (REVERSE_WEIGHT.fame * (c.fame - FAME_FLOOR)) / FAME_SPAN +
-    (REVERSE_WEIGHT.contrast * contrast) / REVERSE_WEIGHT.contrastSpan;
-  return o.tmax > 34 || o.tmax < 12 ? s - REVERSE_WEIGHT.extreme : s;
-}
-
-/**
- * "The dates are set — where is it dry?" Every destination in the pool, every month,
- * ranked by the score above, so each month surfaces the places that are clear *then*
- * rather than the same handful of all-year deserts.
- */
-export function reverseBoard(lang: Lang): ReverseMonth[] {
-  const candidates: Candidate[] = popularPool().map(({ city, score }) => ({
-    city,
-    fame: score,
-    wettest: Math.max(...city.weeks.map((w) => w.rain)),
-    months: Array.from({ length: 12 }, (_, m) => monthOutlook(city, m)),
-  }));
-
-  return Array.from({ length: 12 }, (_, m) => {
-    const rows = candidates
-      .flatMap((c) => {
-        const o = c.months[m];
-        return o ? [{ c, o, rank: monthScore(o, c) }] : [];
-      })
-      .sort((a, b) => b.rank - a.rank || b.o.score - a.o.score || a.o.rain - b.o.rain)
-      .slice(0, REVERSE_TAKE)
-      .map(({ c, o }) => {
-        const { name, country } = placeOf(c.city, lang);
-        return {
-          slug: c.city.slug,
-          name,
-          country,
-          cc: c.city.cc,
-          rain: r1(o.rain),
-          hi: Math.round(o.tmax),
-          comfort: Math.round(o.score),
-          week: clearestWeekInMonth(c.city, m),
-        };
-      });
-    return { m, rows };
-  });
-}
-
 export function homeData(lang: Lang) {
   return {
-    /** next month in Korea — where the reverse board starts */
+    /** next month in Korea — where the monthly vacation board starts */
     month: nextMonth(),
     tabs: timingFeed(lang),
-    reverse: reverseBoard(lang),
   };
 }
 

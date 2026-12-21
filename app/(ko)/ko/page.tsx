@@ -3,6 +3,7 @@ import { HomeClient } from "@/components/HomeClient";
 import { GuidesStrip } from "@/components/GuidesStrip";
 import { cityIndex, homeData } from "@/lib/home-data";
 import { holidaySeed } from "@/lib/holiday-seed";
+import { vacationTable } from "@/lib/vacation-table";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
 import { DESC_KO, VALUE_KO, ogImage } from "@/lib/metadata";
@@ -55,7 +56,7 @@ export default async function Page() {
         lang="ko"
         month={home.month}
         tabs={home.tabs}
-        reverse={home.reverse}
+        vacationTable={vacationTable()}
         cityIndex={cityIndex()}
         trending={trending}
         initialFrom={from}

@@ -95,7 +95,7 @@ export function TimingCard({
         </div>
         <span
           className={`inline-flex shrink-0 items-center gap-[3px] rounded-full px-[8px] py-[4px] text-[11.5px] font-bold leading-none tracking-[-0.01em] ${
-            hasSunnyMonth ? "bg-[#ECFDF5] text-[#047857]" : "bg-[#F1F5F9] text-[#475569]"
+            hasSunnyMonth ? "bg-[#ECFDF3] text-[#027A48]" : "bg-[#F1F5F9] text-[#475569]"
           }`}
         >
           {hasSunnyMonth ? <WeatherGlyph tone="ideal" size={12} /> : null}

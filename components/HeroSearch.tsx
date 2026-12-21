@@ -243,15 +243,15 @@ export function HeroSearch({
         </div>
       ) : null}
 
-      <p className="mt-[8px] text-center text-[11.5px] font-semibold tracking-[-0.01em] text-[#64748B]">{copy.searchHint}</p>
+      <p className="mt-[6px] text-center text-[11.5px] font-semibold tracking-[-0.01em] text-[#64748B]">{copy.searchHint}</p>
 
-      <div className="mt-[12px] flex flex-wrap items-center justify-center gap-[7px]">
+      <div className="mt-[8px] flex flex-wrap items-center justify-center gap-[6px]">
         {copy.chips.map((chip) => (
           <button
             key={chip.slug}
             type="button"
             onClick={() => pick(chip.slug, "chip")}
-            className="h-[44px] rounded-full border border-[#E5E8EB] bg-white px-[15px] text-[13.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.03)] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+            className="h-[40px] rounded-full border border-[#E5E8EB] bg-white px-[15px] text-[13.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.03)] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
           >
             {chip.label}
           </button>

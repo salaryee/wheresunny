@@ -6,12 +6,12 @@ import { getGeo } from "@/lib/geo-client";
 import { trackGaEvent } from "@/lib/ga";
 import { homeCopy } from "@/lib/home-copy";
 import type { HolidaySeed } from "@/lib/holiday-seed";
-import type { CityIndexEntry, ReverseMonth, TimingTab } from "@/lib/home-types";
+import type { CityIndexEntry, TimingTab } from "@/lib/home-types";
+import { monthPath } from "@/lib/month-links";
 import { placeOf } from "@/lib/labels";
-import { tempValue } from "@/lib/origin";
-import { monthName, rainDaysText } from "@/lib/timing-words";
+import { monthName } from "@/lib/timing-words";
 import type { Lang } from "@/lib/types";
-import { CountryFlag } from "./CountryFlag";
+import type { VacationTable } from "@/lib/vacation-picks";
 import { HeroSearch } from "./HeroSearch";
 import { HolidayCard } from "./HolidayCard";
 import { OriginSheet } from "./OriginSheet";
@@ -20,7 +20,6 @@ import { SiteHeader } from "./SiteHeader";
 import { BAR, TimingCard } from "./TimingCard";
 import { UnitToggle } from "./Toggles";
 import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
-import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
 
@@ -31,11 +30,13 @@ import { useMounted } from "./use-mounted";
  *   1. header: brand, the departure city, the language
  *   2. hero: the promise in one line, then a box that answers on the first keystroke
  *      (the whole city index rides with the page; no request, no spinner)
- *   3. the holiday card: the reader's next days off, and the clearest places for them
+ *   3. the unified 3-mode card: 연휴 · 연차로 최대 · 기간 선택 — the reader's own days
+ *      off, or the leave they can add, or a trip length, and the clearest places for
+ *      each (components/HolidayCard.tsx)
  *   4. the timing feed: five regional tabs of twelve-bar cards, each opening the city
  *      screen on the very week it just recommended
- *   5. the reverse board: month in, driest places out, for the reader whose dates are
- *      fixed but destination is not
+ *   5. the month rank row — 1~12월 links to the monthly pages (SEO internal links kept
+ *      after the vacation board moved up into the card's 기간 선택 tab)
  *   6. the guides strip, the data note, then the footer
  *
  * Every number on the page was computed on the server from the same 52 weekly cells the
@@ -81,18 +82,16 @@ function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>
 const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
 
 /**
- * The reverse board opens with six places and grows by six on each tap — 6 → 12 → 24 —
- * then folds back to six. Every month already arrives with its full 24 rows from the
- * server, so a tap never waits on a request.
+ * The month rank row is the light replacement for the old vacation board: after the
+ * card's 기간 선택 tab took the duration + month picker to the first screen, all that
+ * stays down here is the 1~12월 link chips to the monthly landing pages, so the flow
+ * reads 주요 여행지 1년 날씨 타이밍 → 월별 전체 순위 → 함께 읽으면 좋은 글.
  */
-const REVERSE_FIRST = 6;
-const REVERSE_SECOND = 12;
-
 export function HomeClient({
   lang,
   month,
   tabs,
-  reverse,
+  vacationTable,
   cityIndex,
   trending,
   initialFrom,
@@ -100,10 +99,11 @@ export function HomeClient({
   holiday,
 }: {
   lang: Lang;
-  /** next month in Korea, 0–11 — where the reverse board starts */
+  /** next month in Korea, 0–11 — where the monthly board starts */
   month: number;
   tabs: TimingTab[];
-  reverse: ReverseMonth[];
+  /** month × region → the clearest cities (Content B: 휴가 기간별 가장 맑은 곳) */
+  vacationTable: VacationTable;
   cityIndex: CityIndexEntry[];
   /** the cities opened most recently, each with its real count */
   trending: TrendingSeed[];
@@ -116,7 +116,6 @@ export function HomeClient({
   const copy = homeCopy(lang);
   const ko = lang === "ko";
   const base = ko ? "/ko" : "";
-  const { unit } = useUnit();
   // SSR links stay clean (no `?from=`/`?w=`); after hydration they carry them again
   const mounted = useMounted();
 
@@ -124,24 +123,10 @@ export function HomeClient({
   const [from, setFrom] = useState(initialFrom);
   const [originSheet, setOriginSheet] = useState(false);
   const [tabId, setTabId] = useState(tabs[0]?.id ?? "popular");
-  const [revMonth, setRevMonth] = useState(month);
-  const [revShown, setRevShown] = useState(REVERSE_FIRST);
   const picked = useRef(false);
 
   const originName = bySlug.has(from) ? placeOf(bySlug.get(from)!, lang).name : from;
   const tab = tabs.find((t) => t.id === tabId) ?? tabs[0];
-  const rev = reverse.find((r) => r.m === revMonth) ?? reverse[0];
-  const revTotal = rev?.rows.length ?? 0;
-  const revRows = rev ? rev.rows.slice(0, revShown) : [];
-  const revMore = revShown < revTotal;
-  const revNext = revShown < REVERSE_SECOND ? REVERSE_SECOND : revTotal;
-
-  /** a new month always starts folded to six, whatever the last one was reading */
-  const pickRevMonth = (m: number) => {
-    setRevMonth(m);
-    setRevShown(REVERSE_FIRST);
-    trackGaEvent("month_chip_click", { month: m + 1, lang });
-  };
 
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
   const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
@@ -224,7 +209,7 @@ export function HomeClient({
           }}
         />
 
-        <section className="pt-4 lg:pt-8">
+        <section className="pt-3 lg:pt-8">
           <div className="mx-auto w-full max-w-2xl text-center">
             {/* the sentence break is deliberate: "비 안 / 오는" from a balanced wrap
                 reads as a typo, so the question gets its own line */}
@@ -232,11 +217,11 @@ export function HomeClient({
               <span className="block">{copy.heroTitleLead}</span>
               <span className="block">{copy.heroTitleRest}</span>
             </h1>
-            <p className="m-0 mt-[9px] text-[13.5px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all] [text-wrap:balance] sm:text-[14.5px]">
+            <p className="m-0 mt-[7px] text-[13.5px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all] [text-wrap:balance] sm:text-[14.5px]">
               {copy.heroSub}
             </p>
 
-            <div className="mt-[16px] text-left">
+            <div className="mt-[12px] text-left">
               <HeroSearch lang={lang} copy={copy} cityIndex={cityIndex} base={base} from={from} />
             </div>
 
@@ -245,7 +230,7 @@ export function HomeClient({
           </div>
         </section>
 
-        {/* the reader's next days off, answered in one card */}
+        {/* 내 일정에 딱 맞는 가장 맑은 곳 — unified 3-mode card: 연휴 · 연차로 최대 · 기간 선택 */}
         <HolidayCard
           lang={lang}
           copy={copy}
@@ -254,8 +239,11 @@ export function HomeClient({
           mounted={mounted}
           cityIndex={cityIndex}
           initialChips={holiday.chips}
+          initialAllChips={holiday.allChips}
           table={holiday.table}
           initialOrigin={holiday.origin}
+          vacationTable={vacationTable}
+          month={month}
         />
 
         {/* the whole year lives on the city screen; here is the shape of it */}
@@ -322,121 +310,39 @@ export function HomeClient({
           </Link>
         </section>
 
-        {/* dates fixed, destination open */}
-        <section className="mt-[34px] lg:mt-[44px]">
-          <h2 className="m-0 flex items-start gap-[7px] text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]">
+        {/* 월별 전체 순위 보기 — the light link row that replaced the vacation board.
+            The duration + month picker now lives in the card's 기간 선택 tab; the
+            monthly landing pages (/ko/month/N · /best-time/{month}) keep their
+            internal links here, between the timing feed and the guides strip. */}
+        <section aria-labelledby="month-rank-title" className="mt-[28px] lg:mt-[38px]">
+          <h2
+            id="month-rank-title"
+            className="m-0 flex items-start gap-[7px] text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]"
+          >
             {/* a calendar drawn in ink instead of the 🗓 emoji, which some systems print as a box */}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mt-[4px] shrink-0 text-[#A85B00] sm:mt-[5px]">
               <rect x="3.5" y="5.5" width="17" height="15" rx="2.6" stroke="currentColor" strokeWidth="2" />
               <path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            <span className="min-w-0">{copy.reverseTitle}</span>
+            <span className="min-w-0">{copy.monthRankTitle}</span>
           </h2>
           <p className="m-0 mt-[6px] text-[12.5px] font-semibold leading-[1.5] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[13px]">
-            {copy.reverseSub}
+            {copy.monthRankSub}
           </p>
-
-          <div className="mt-[14px] grid grid-cols-4 gap-2 md:grid-cols-6 lg:grid-cols-12">
-            {reverse.map((r) => {
-              const on = r.m === revMonth;
-              return (
-                <button
-                  key={r.m}
-                  type="button"
-                  onClick={() => pickRevMonth(r.m)}
-                  aria-pressed={on}
-                  className={`inline-flex h-[44px] items-center justify-center rounded-[12px] border text-[13px] font-bold leading-none tracking-[-0.02em] transition-colors ${
-                    on
-                      ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
-                      : "border-[#E5E8EB] bg-white text-[#334155] hover:border-[#CBD5E1]"
-                  }`}
-                >
-                  {monthName(r.m, lang)}
-                </button>
-              );
-            })}
+          <div className="mt-[10px] flex flex-wrap items-center gap-[6px]">
+            {Array.from({ length: 12 }, (_, m) => (
+              <Link
+                key={m}
+                href={monthPath(lang, m)}
+                onClick={() => trackGaEvent("vacation_month_open", { month: m + 1, lang, source: "month_row" })}
+                className="inline-flex h-[40px] items-center justify-center rounded-full border border-[#E5E8EB] bg-white px-[10px] text-[13px] font-bold leading-none tracking-[-0.02em] text-[#334155] no-underline transition-colors tnum hover:border-[#CBD5E1] hover:text-[#0F1728]"
+              >
+                {monthName(m, lang)}
+              </Link>
+            ))}
           </div>
-
-          {rev ? (
-            <div className="mt-[16px]">
-              <h3 className="m-0 text-[15.5px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
-                {copy.reverseHead(monthName(rev.m, lang))}
-              </h3>
-              <p className="m-0 mt-[4px] text-[11.5px] font-semibold leading-[1.45] tracking-[-0.01em] text-[#64748B] [word-break:keep-all]">
-                {copy.reverseHint}
-              </p>
-
-              <div className="mt-[10px] grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
-                {revRows.map((row, i) => (
-                  <Link
-                    key={row.slug}
-                    href={mounted ? `${base}/city/${row.slug}?w=${row.week}&from=${from}` : `${base}/city/${row.slug}`}
-                    onClick={() =>
-                      trackGaEvent("select_city", {
-                        city_slug: row.slug,
-                        month: rev.m + 1,
-                        lang,
-                        source: "reverse",
-                      })
-                    }
-                    className="flex items-center gap-[9px] rounded-[14px] border border-[#E5E8EB] bg-white px-[11px] py-[10px] no-underline transition-colors hover:border-[#CBD5E1]"
-                  >
-                    <span
-                      className={`w-[16px] shrink-0 text-right text-[12.5px] font-extrabold leading-none tracking-[-0.02em] tnum ${
-                        i < 3 ? "text-[#A86000]" : "text-[#64748B]"
-                      }`}
-                    >
-                      {i + 1}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex min-w-0 items-center gap-[4px]">
-                        <CountryFlag cc={row.cc} className="shrink-0 text-[13px] leading-none" />
-                        <span className="truncate text-[14px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
-                          {row.name}
-                        </span>
-                      </span>
-                      {row.country ? (
-                        <span className="mt-[2px] block truncate text-[11px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#64748B]">
-                          {row.country}
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="shrink-0 text-right">
-                      <span className="block whitespace-nowrap text-[11.5px] font-bold leading-none tracking-[-0.01em] text-[#0F1728] tnum">
-                        {ko ? `쾌적도 ${row.comfort}점` : `Comfort ${row.comfort}`}
-                      </span>
-                      <span className="mt-[3px] block whitespace-nowrap text-[11px] font-semibold leading-none tracking-[-0.01em] text-[#475569] tnum">
-                        {rainDaysText(row.rain, lang)} · {ko ? "낮" : "High"} {tempValue(row.hi, unit)}°
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-
-              {revTotal > REVERSE_FIRST ? (
-                <button
-                  type="button"
-                  onClick={() => setRevShown(revMore ? Math.min(revTotal, revNext) : REVERSE_FIRST)}
-                  aria-expanded={revShown > REVERSE_FIRST}
-                  className="mt-[10px] flex h-[44px] w-full items-center justify-center gap-[5px] rounded-[14px] border border-[#E5E8EB] bg-white text-[13px] font-bold tracking-[-0.02em] text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
-                >
-                  {revMore ? copy.reverseMore(revShown, revTotal) : copy.reverseLess}
-                  {/* a drawn chevron, not the ▾/▴ glyphs some fonts do not carry */}
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className={`shrink-0 transition-transform ${revShown > REVERSE_FIRST ? "rotate-180" : ""}`}
-                  >
-                    <path d="M5.5 9l6.5 6.5L18.5 9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              ) : null}
-            </div>
-          ) : null}
         </section>
+
 
         {/* guides: close to the end of the page, beside the data note they explain */}
         {guidesStrip}

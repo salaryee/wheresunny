@@ -11,14 +11,14 @@ import { HOLIDAY_REGIONS, HOLIDAY_TOP, type HolidayCell, type HolidayTable } fro
  * short-haul and one long-haul row: even when the departure city itself sits on top
  * of its region, a second and third are there to take its place.
  *
- * The temperature guard is the one `gradeOf` already applies to "ideal": a week whose
- * daytime high stays under 5°C or reaches 36°C is never sold as the clearest week
- * (February's Beijing is dry at 4°C, and July's Doha is dry at 42°C — neither is a
- * beach week).
+ * The temperature guard is the one the site's grade and monthly pages use: a week
+ * whose daytime high stays under 5°C or reaches 35.5°C is never sold as the clearest
+ * week (February's Beijing is dry at 4°C, and July's Doha is dry at 42°C — neither
+ * is a beach week).
  */
 
 const COLD_GUARD = 5;
-const HOT_GUARD = 36;
+const HOT_GUARD = 35.5;
 
 let ALL: HolidayTable | null = null;
 

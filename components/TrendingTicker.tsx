@@ -110,7 +110,7 @@ export function TrendingTicker({
 
   return (
     <div
-      className="relative mt-[10px] h-[40px] min-h-[40px] w-full overflow-hidden"
+      className="relative mt-[6px] h-[40px] min-h-[40px] w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}

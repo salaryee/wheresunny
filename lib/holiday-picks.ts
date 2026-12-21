@@ -13,18 +13,36 @@ import type { Lang } from "./types";
  * ranking. The weekly candidates come from `lib/holiday-table.ts` as a compact
  * table: per week, per region, the three clearest cities.
  *
- * The rules the brief fixed:
- *  · two short-haul places + one long-haul place per holiday, no toggle — the
- *    Korean home reads short-haul as Southeast + East Asia; the English home takes
- *    the departure's own region and its neighbours;
+ * The rules the brief fixed (2026-12-22, 연휴·징검다리 업그레이드):
+ *  · the chips are no longer a fixed 설·5월·추석 list — for both languages the next
+ *    three real breaks are computed from the country's holiday file by walking the
+ *    calendar from today. One break is one connected cluster of days off (weekends,
+ *    public holidays, and the weekdays between them when leave bridges the gap);
+ *    the nearest three clusters by start date become the chips.
+ *  · each cluster carries every worthwhile way to take it — at most one option per
+ *    leave count 0–3, the longest window for that count, starting and ending on a
+ *    natural day off (leave is never booked just to end a trip early):
+ *        0 days of leave → 3+ days off   (3일 연휴 · 4일 연휴)
+ *        1 day  of leave → 4+ days off   (5/4 연차 시 5일)
+ *        2 days of leave → 6+ days off   (9/13·9/17 연차 시 9일)
+ *        3 days of leave → 8+ days off   (2/10–12 연차 시 9일)
+ *    A longer leave that buys no extra day over a shorter one is dropped.
+ *  · the line under the pills says what the break is worth: `3일 연휴` or
+ *    `5/4 연차 시 5일` (KO) · `3-day weekend` or `5 days with May 4 off` (EN).
+ *    A break with two or more options turns that line into option pills, each
+ *    naming its dates and length: `2/6–9 · 4일` | `2/6–14 · 연차 3일(9일)`
+ *    (EN: `Feb 6–9 · 4d` | `Feb 6–14 · +3d off (9d)`). The chip's own days/leave/
+ *    detail follow the first option (fewest leave days).
+ *  · the city rows follow the break length: a 3–4 day break stays short-haul
+ *    (3 near places); a 5+ day break gets two near and one long-haul place, so a
+ *    one-week trip can justify the long flight.
  *  · order: fewest rainy days → least rain → highest comfort, with the same
- *    temperature guard the site's grade uses (below 5° or 36°+ is never sold as
+ *    temperature guard the site's grade uses (below 5° or 35.5°+ is never sold as
  *    the clearest week);
  *  · the departure city itself is never recommended (the Korean home also keeps
  *    its outbound promise and leaves out Korean cities);
- *  · the reader's country decides the English chips: its next three real days off
- *    (long weekends and multi-day holidays first), falling back to three
- *    representative season weeks when the country has no holiday file.
+ *  · the reader's country decides the English chips: its holiday file, falling back
+ *    to three representative season weeks when the country has no holiday file.
  */
 
 /** the ten regions the table is bucketed by, in the order its arrays use */
@@ -50,17 +68,55 @@ export type HolidayCell = [number, number, number, number, number, number, numbe
 /** week 1–52 → one bucket per HOLIDAY_REGIONS entry, best first */
 export type HolidayTable = Partial<Record<number, HolidayCell[][]>>;
 
+/** one way to take a break: a date range and the leave it costs */
+export type HolidayOption = {
+  /** stable key — the option's identity and the GA event's `option` value */
+  key: string;
+  /** first and last day of the break, YYYY-MM-DD */
+  start: string;
+  end: string;
+  /** consecutive days off from start to end, both inclusive */
+  days: number;
+  /** weekdays of leave inside the break: 0–3 */
+  leaveDays: number;
+  /** the leave dates, YYYY-MM-DD (empty for a natural break) */
+  leaveDates: string[];
+  /** compact date range: "2/6–14" · "Feb 6–14" */
+  span: string;
+  /** the option pill's text: "2/6–9 · 4일" · "2/6–14 · 연차 3일(9일)" */
+  pill: string;
+  /** the full line, for the pill's title/aria: "설날 · 2/6–14 · 2/10–12 연차 시 9일" */
+  detail: string;
+};
+
 export type HolidayChip = {
   /** stable key — the chip's identity and the GA event's `holiday` value */
   key: string;
-  /** what the pill says: 설 연휴 · New Year's */
+  /** what the pill says: 설 연휴 · Christmas */
   label: string;
-  /** the holiday's full name for the line under the pills and the pill's title */
+  /** a pill-sized short form for the chip row when the name is long (EN: Martin Luther King → MLK Day) */
+  short?: string;
+  /** the break's short name for the `연차로 최대` chips — no 연휴 suffix: 설날 · 추석 · 5월 · 부처님오신날 */
+  breakName?: string;
+  /** the holiday's full name for the pill's title */
   name: string;
   /** 1–52 */
   week: number;
   /** the week the holiday falls in: "2월 1주 (2월 5–11일)" · "Jan 1 – 7" */
   weekText: string;
+  /** the line under the pills — name · dates · break length or leave hint.
+   *  Absent on the season-week fallback of a country with no holiday file.
+   *  For a multi-option break this is the first option's line (the card shows the
+   *  options as pills instead). */
+  detail?: string;
+  /** days off in the break: natural run, or the bridged run with leave */
+  days?: number;
+  /** the first weekday leave date (YYYY-MM-DD) the break needs; null for a natural break */
+  leave?: string | null;
+  /** every worthwhile way to take the break (연차 0·1·2·3일), longest per leave count.
+   *  A single-option break keeps a one-item list: the card shows a detail line when
+   *  there is only one, and the year sheet reads the widest entry (the last one). */
+  options?: HolidayOption[];
 };
 
 export type HolidayPick = {
@@ -105,8 +161,9 @@ function byWeather(a: HolidayCell, b: HolidayCell): number {
 }
 
 /**
- * The three rows for one holiday week: two short-haul, one long-haul, best weather
- * first. Empty until the table carries that week.
+ * The three rows for one holiday week, best weather first. A short break (3–4 days)
+ * stays short-haul: three near places. A 5+ day break takes two near places and one
+ * long-haul place. Empty until the table carries that week.
  */
 export function pickHolidayCities(
   table: HolidayTable,
@@ -114,7 +171,8 @@ export function pickHolidayCities(
   cityIndex: CityIndexEntry[],
   lang: Lang,
   originSlug: string,
-  originRegion: string
+  originRegion: string,
+  days?: number
 ): HolidayPick[] {
   const buckets = table[week];
   if (!buckets) return [];
@@ -148,109 +206,539 @@ export function pickHolidayCities(
       });
   };
 
+  // a short break cannot justify a long flight: three near places
+  if (days !== undefined && days <= 4) return collect(true).slice(0, 3);
   return [...collect(true).slice(0, 2), ...collect(false).slice(0, 1)];
 }
 
-/* ------------------------------------------------------------------ chips */
+/* ------------------------------------------------------------------ calendar */
+
+const DAY_MS = 86400000;
 
 /** the reader's calendar day in Korea, as YYYY-MM-DD */
 function kstDay(now: Date): string {
   return new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
-type WeekHit = { year: number; week: number; days: HolidayDay[]; major: boolean };
+/** a day as a whole number of days since 1970-01-01 (UTC) */
+function dayNum(iso: string): number {
+  return Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);
+}
 
-/** holiday weeks on or after today, in calendar order, across every year in the file */
-function upcomingWeekHits(file: HolidayFile, now: Date): WeekHit[] {
-  const today = kstDay(now);
-  const years = Object.keys(file.years ?? {})
-    .map(Number)
-    .sort((a, b) => a - b);
-  const hits: WeekHit[] = [];
-  for (const y of years) {
-    const weeks = file.years[String(y)] ?? {};
-    const keys = Object.keys(weeks)
-      .map(Number)
-      .sort((a, b) => a - b);
-    for (const w of keys) {
-      const days = (weeks[String(w)] ?? []).filter((d) => d.date >= today);
-      if (!days.length) continue;
-      // a name that repeats inside the week (설날, Golden Week) or the file's own
-      // long-weekend flag makes it a break worth planning around
-      const counts = new Map<string, number>();
-      for (const d of days) counts.set(d.local, (counts.get(d.local) ?? 0) + 1);
-      const major = days.some((d) => d.long) || [...counts.values()].some((n) => n >= 2);
-      hits.push({ year: y, week: w, days, major });
+/** day number → YYYY-MM-DD */
+function isoOfDay(n: number): string {
+  return new Date(n * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** 0 Sunday … 6 Saturday */
+function weekdayOf(n: number): number {
+  return new Date(n * DAY_MS).getUTCDay();
+}
+
+function isWeekend(n: number): boolean {
+  const d = weekdayOf(n);
+  return d === 0 || d === 6;
+}
+
+/** week 1 = Jan 1–7 … week 52 = Dec 24–31, the same bins the holiday file and data use */
+function weekOfIso(iso: string): number {
+  const [y, m, d] = iso.split("-").map(Number);
+  const doy = (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / DAY_MS;
+  return Math.min(52, Math.floor(doy / 7) + 1);
+}
+
+/** every holiday date in the file, keyed by day number */
+function allHolidays(file: HolidayFile): Map<number, HolidayDay> {
+  const map = new Map<number, HolidayDay>();
+  for (const y of Object.keys(file.years ?? {})) {
+    const weeks = file.years[y] ?? {};
+    for (const w of Object.keys(weeks)) {
+      for (const d of weeks[w] ?? []) {
+        const n = dayNum(d.date);
+        if (!map.has(n)) map.set(n, d);
+      }
     }
   }
-  return hits;
+  return map;
 }
 
-/** the day that names a holiday week: a repeated name, else the long one, else the first */
-function mainDayOf(days: HolidayDay[]): HolidayDay {
-  const counts = new Map<string, { day: HolidayDay; n: number }>();
-  for (const d of days) {
-    const row = counts.get(d.local) ?? { day: d, n: 0 };
-    row.n += 1;
-    counts.set(d.local, row);
+type Run = { start: number; end: number; days: number };
+/** one way to take a cluster: a consecutive window and the weekdays of leave inside it */
+type BreakWindow = { start: number; end: number; days: number; leave: number[] };
+/** one break (공휴일 클러스터) and every worthwhile way to take it, fewest leave first */
+type HolidayCluster = { start: number; end: number; windows: BreakWindow[] };
+
+/** the most leave days an option may ask for (연차 3일) */
+const MAX_LEAVE = 3;
+/** the shortest break each leave count has to buy to be worth showing: 0일→3+, 1일→4+, 2일→6+, 3일→8+ */
+const MIN_DAYS = [3, 4, 6, 8];
+
+/**
+ * Every break from today, with its leave options. A break is a connected cluster of
+ * natural days off (weekends + public holidays) where the gaps between them fit in the
+ * leave budget. Inside a cluster a window is a run of consecutive day-off blocks: it
+ * starts and ends on a natural day off (leave is never booked just to end a trip
+ * early) and the weekdays between the blocks are the leave it costs. For each leave
+ * count 0–3 the longest qualifying window is kept — 0일 3+ · 1일 4+ · 2일 6+ · 3일 8+ —
+ * and an option that buys no extra day over a shorter leave is dropped. Clusters are
+ * sorted by their earliest option's start date.
+ */
+function holidayClusters(hols: Map<number, HolidayDay>, todayN: number): HolidayCluster[] {
+  const dates = [...hols.keys()].sort((a, b) => a - b);
+  if (!dates.length) return [];
+  const lo = dates[0] - 7;
+  const hi = dates[dates.length - 1] + 7;
+  const off = (n: number) => n >= lo && n <= hi && (isWeekend(n) || hols.has(n));
+
+  // maximal runs of consecutive natural days off
+  const runs: Run[] = [];
+  for (let n = lo; n <= hi; ) {
+    if (!off(n)) {
+      n += 1;
+      continue;
+    }
+    let e = n;
+    while (e + 1 <= hi && off(e + 1)) e += 1;
+    runs.push({ start: n, end: e, days: e - n + 1 });
+    n = e + 1;
   }
-  const repeated = [...counts.values()].filter((v) => v.n >= 2).sort((a, b) => b.n - a.n)[0];
-  return repeated?.day ?? days.find((d) => d.long) ?? days[0];
+
+  // every window of consecutive runs whose gaps fit in the leave budget
+  const wins: BreakWindow[] = [];
+  for (let i = 0; i < runs.length; i += 1) {
+    const leave: number[] = [];
+    for (let j = i; j < runs.length; j += 1) {
+      if (j > i) {
+        for (let d = runs[j - 1].end + 1; d < runs[j].start; d += 1) leave.push(d);
+      }
+      const lc = leave.length;
+      if (lc > MAX_LEAVE) break;
+      const start = runs[i].start;
+      const end = runs[j].end;
+      const days = end - start + 1;
+      if (days < MIN_DAYS[lc]) continue;
+      const w: BreakWindow = { start, end, days, leave: [...leave] };
+      if (!holidaysIn(hols, w).length) continue; // a break needs a public holiday
+      if (end < todayN || !upcomingHoliday(hols, w, todayN)) continue;
+      wins.push(w);
+    }
+  }
+
+  // windows that overlap are ways to take the same break — one cluster per break
+  wins.sort((a, b) => a.start - b.start || b.end - a.end);
+  const groups: BreakWindow[][] = [];
+  let reach = -1;
+  for (const w of wins) {
+    if (groups.length && w.start <= reach) {
+      groups[groups.length - 1].push(w);
+      reach = Math.max(reach, w.end);
+    } else {
+      groups.push([w]);
+      reach = w.end;
+    }
+  }
+
+  const out: HolidayCluster[] = [];
+  for (const g of groups) {
+    // one option per leave count, fewest leave first: the longest window for that
+    // leave count, and a longer leave that buys no extra day over a shorter one dropped
+    const best = new Map<number, BreakWindow>();
+    for (const w of g) {
+      const lc = w.leave.length;
+      const prev = best.get(lc);
+      if (!prev || w.days > prev.days) best.set(lc, w);
+    }
+    const windows: BreakWindow[] = [];
+    for (const lc of [...best.keys()].sort((a, b) => a - b)) {
+      const w = best.get(lc)!;
+      if (windows.length && w.days <= windows[windows.length - 1].days) continue;
+      windows.push(w);
+    }
+    out.push({
+      start: Math.min(...windows.map((w) => w.start)),
+      end: Math.max(...windows.map((w) => w.end)),
+      windows,
+    });
+  }
+  return out.sort((a, b) => a.start - b.start);
 }
 
-/** "Martin Luther King, Jr. Day" on a pill reads "Martin Luther King" — the week line carries the full name */
+/** the window still has a public holiday on or after today (a break already over is not "next") */
+function upcomingHoliday(hols: Map<number, HolidayDay>, w: BreakWindow, todayN: number): boolean {
+  for (let n = Math.max(w.start, todayN); n <= w.end; n += 1) {
+    if (hols.has(n)) return true;
+  }
+  return false;
+}
+
+function holidaysIn(hols: Map<number, HolidayDay>, w: BreakWindow): { day: HolidayDay; n: number }[] {
+  const out: { day: HolidayDay; n: number }[] = [];
+  for (let n = w.start; n <= w.end; n += 1) {
+    const h = hols.get(n);
+    if (h) out.push({ day: h, n });
+  }
+  return out;
+}
+
+/** "12/25–27" · "12/30–1/2" · "Dec 25–27" · "Dec 30 – Jan 2" */
+function spanText(start: number, end: number, lang: Lang): string {
+  const s = new Date(start * DAY_MS);
+  const e = new Date(end * DAY_MS);
+  const sm = s.getUTCMonth() + 1;
+  const sd = s.getUTCDate();
+  const em = e.getUTCMonth() + 1;
+  const ed = e.getUTCDate();
+  if (lang === "ko") return sm === em ? `${sm}/${sd}–${ed}` : `${sm}/${sd}–${em}/${ed}`;
+  return sm === em ? `${MONTHS_EN[sm - 1]} ${sd}–${ed}` : `${MONTHS_EN[sm - 1]} ${sd} – ${MONTHS_EN[em - 1]} ${ed}`;
+}
+
+/** the leave dates compactly: "2/10–12" (a run) · "5/4·5/6·5/7" (scattered) · "May 4–6" / "May 4, 6, 7" */
+function leaveList(leave: number[], lang: Lang): string {
+  const groups: number[][] = [];
+  for (const d of leave) {
+    const g = groups[groups.length - 1];
+    if (g && d === g[g.length - 1] + 1) g.push(d);
+    else groups.push([d]);
+  }
+  const part = (g: number[]): string => {
+    const s = new Date(g[0] * DAY_MS);
+    const e = new Date(g[g.length - 1] * DAY_MS);
+    if (lang === "ko") {
+      const head = `${s.getUTCMonth() + 1}/${s.getUTCDate()}`;
+      return g.length > 1 ? `${head}–${e.getUTCDate()}` : head;
+    }
+    const head = `${MONTHS_EN[s.getUTCMonth()]} ${s.getUTCDate()}`;
+    return g.length > 1 ? `${head}–${e.getUTCDate()}` : head;
+  };
+  return groups.map(part).join(lang === "ko" ? "·" : ", ");
+}
+
+/** `3일 연휴` · `5/4 연차 시 5일` · `3-day weekend` · `5 days with May 4 off` */
+function breakHint(w: BreakWindow, lang: Lang): string {
+  if (w.leave.length) {
+    const list = leaveList(w.leave, lang);
+    return lang === "ko" ? `${list} 연차 시 ${w.days}일` : `${w.days} days with ${list} off`;
+  }
+  if (lang === "ko") return `${w.days}일 연휴`;
+  return w.days === 3 ? "3-day weekend" : `${w.days}-day break`;
+}
+
+/** `a 6-day break` · `an 8-day break` — the article follows how the number is said, not its first digit */
+function enArticle(days: number): string {
+  const n = Math.abs(days);
+  return n === 8 || n === 11 || n === 18 || (n >= 80 && n <= 89) || Math.floor((n % 1000) / 100) === 8 ? "an" : "a";
+}
+
+/** the option pill: `2/6–9 · 4일` · `2/6–14 · 연차 3일(9일)` (EN: `Feb 6–9 · 4d` · `Feb 6–14 · +3d off (9d)`) */
+function optionPill(w: BreakWindow, lang: Lang): string {
+  const span = spanText(w.start, w.end, lang);
+  if (lang === "ko") {
+    return w.leave.length ? `${span} · 연차 ${w.leave.length}일(${w.days}일)` : `${span} · ${w.days}일`;
+  }
+  return w.leave.length ? `${span} · +${w.leave.length}d off (${w.days}d)` : `${span} · ${w.days}d`;
+}
+
+/** "Christmas Day" on a pill reads "Christmas" — the detail line uses the same short form */
 function pillLabel(name: string): string {
   return name.replace(/\s+Day$/i, "").split(",")[0].trim();
 }
 
-function chipOf(hit: WeekHit, key: string, label: string, name: string, lang: Lang): HolidayChip {
+/** the chip row fits three pills and `All` in 304 px: long US names get a short pill form */
+const EN_SHORT: Record<string, string> = {
+  "Martin Luther King": "MLK Day",
+  "Juneteenth National Independence": "Juneteenth",
+  "Independence": "July 4th",
+};
+
+function shortLabel(label: string): string | undefined {
+  const s = EN_SHORT[label];
+  return s && s.length < label.length ? s : undefined;
+}
+
+/** EN break names for the PTO chips: the pill drops `Day` from a one-word name, the chip keeps the real name */
+const EN_BREAK_NAME: Record<string, string> = {
+  Veterans: "Veterans Day",
+  Memorial: "Memorial Day",
+  Presidents: "Presidents Day",
+  Columbus: "Columbus Day",
+  Labour: "Labour Day",
+};
+
+/** the full line of one option, for its title/aria: `설날 · 2/6–14 · 2/10–12 연차 시 9일` */
+function optionDetail(hols: Map<number, HolidayDay>, w: BreakWindow, lang: Lang): string {
+  const rows = holidaysIn(hols, w);
+  const nameOf = (d: HolidayDay) => (lang === "ko" ? d.local : d.en || d.local);
+  const names = [...new Set(rows.map((r) => nameOf(r.day)))];
+  const head = lang === "ko" ? names.join("·") : names.map(pillLabel).join(", ");
+  return `${head} · ${spanText(w.start, w.end, lang)} · ${breakHint(w, lang)}`;
+}
+
+function chipFromCluster(hols: Map<number, HolidayDay>, c: HolidayCluster, lang: Lang): HolidayChip {
+  // the break's name and anchor come from its widest option — the holiday (or pair of
+  // holidays) the whole cluster is about, e.g. 노동절 + 어린이날 → 5월 연휴
+  const widest = c.windows[c.windows.length - 1];
+  const rows = holidaysIn(hols, widest);
+  const nameOf = (d: HolidayDay) => (lang === "ko" ? d.local : d.en || d.local);
+
+  const counts = new Map<string, { n: number; first: { day: HolidayDay; n: number } }>();
+  for (const row of rows) {
+    const k = nameOf(row.day);
+    const hit = counts.get(k);
+    if (hit) hit.n += 1;
+    else counts.set(k, { n: 1, first: row });
+  }
+  const repeated = [...counts.values()]
+    .filter((v) => v.n >= 2)
+    .sort((a, b) => b.n - a.n)[0]?.first;
+  const anchor = repeated ?? rows.find((r) => r.day.long) ?? rows[0];
+
+  const anchorIso = isoOfDay(anchor.n);
+  const anchorDate = new Date(anchor.n * DAY_MS);
+  const anchorYear = anchorDate.getUTCFullYear();
+  const week = weekOfIso(anchorIso);
   const weekText =
     lang === "ko"
-      ? `${weekName(hit.week, "ko")} (${weekRangeShort(hit.week, "ko", hit.year)})`
-      : weekRangeShort(hit.week, "en", hit.year);
-  return { key, label, name, week: hit.week, weekText };
-}
+      ? `${weekName(week, "ko")} (${weekRangeShort(week, "ko", anchorYear)})`
+      : weekRangeShort(week, "en", anchorYear);
 
-/** the Korean home's three fixed chips: 설 연휴 · 5월 연휴 · 추석 연휴, read from KR.json */
-function koreanChips(file: HolidayFile, now: Date): HolidayChip[] {
-  const hits = upcomingWeekHits(file, now);
-  const seollal = hits.find((h) => h.days.some((d) => d.local === "설날"));
-  // May Day / Children's Day week: the first May week from today onward
-  const may = hits.find((h) => h.days.some((d) => new Date(`${d.date}T00:00:00Z`).getUTCMonth() === 4));
-  const chuseok = hits.find((h) => h.days.some((d) => d.local === "추석"));
-  const slots: [WeekHit | undefined, string, string][] = [
-    [seollal, "kr-seollal", "설 연휴"],
-    [may, "kr-may", "5월 연휴"],
-    [chuseok, "kr-chuseok", "추석 연휴"],
-  ];
-  const out = slots
-    .flatMap(([hit, key, label]) => (hit ? [{ hit, chip: chipOf(hit, key, label, label, "ko") }] : []))
-    .sort((a, b) => a.hit.year - b.hit.year || a.hit.week - b.hit.week)
-    .map((x) => x.chip);
-  return out.length === 3 ? out : [];
-}
+  const names = [...new Set(rows.map((r) => nameOf(r.day)))];
+  const mainName = nameOf(anchor.day);
 
-/** the English home's chips: the country's next three days off, long breaks first */
-function englishChips(file: HolidayFile, now: Date): HolidayChip[] {
-  const hits = upcomingWeekHits(file, now);
-  if (!hits.length) return [];
-  const picked: WeekHit[] = [];
-  for (const wantMajor of [true, false]) {
-    for (const h of hits) {
-      if (picked.length >= 3) break;
-      if (wantMajor && !h.major) continue;
-      if (picked.some((p) => p.week === h.week)) continue;
-      picked.push(h);
+  let label: string;
+  let name: string;
+  let breakName: string;
+  if (lang === "ko") {
+    name = repeated ? mainName : names.length >= 2 ? names.join("·") : mainName;
+    if (repeated) {
+      // 설날 → 설 연휴, 추석 → 추석 연휴 (a repeated name is a multi-day holiday)
+      label = `${mainName === "설날" ? "설" : mainName} 연휴`;
+      breakName = mainName;
+    } else if (names.length >= 2) {
+      // two different holidays in one break (노동절 + 어린이날) read as that month's break
+      const month = anchorDate.getUTCMonth() + 1;
+      label = `${month}월 연휴`;
+      breakName = `${month}월`;
+    } else {
+      label = mainName;
+      // 부처님 오신 날 → 부처님오신날 (the PTO chip writes it as one word)
+      breakName = mainName.replace(/\s+/g, "");
     }
+  } else {
+    name = mainName;
+    label = pillLabel(mainName);
+    breakName = EN_BREAK_NAME[label] ?? shortLabel(label) ?? label;
   }
-  return picked
-    .sort((a, b) => a.year - b.year || a.week - b.week)
-    .map((h) => {
-      const main = mainDayOf(h.days);
-      const name = main.en || main.local || main.date;
-      return chipOf(h, `holiday-${h.year}-w${h.week}`, pillLabel(name), name, "en");
-    });
+
+  const options: HolidayOption[] = c.windows.map((w) => ({
+    key: `opt-${isoOfDay(w.start)}-${isoOfDay(w.end)}`,
+    start: isoOfDay(w.start),
+    end: isoOfDay(w.end),
+    days: w.days,
+    leaveDays: w.leave.length,
+    leaveDates: w.leave.map(isoOfDay),
+    span: spanText(w.start, w.end, lang),
+    pill: optionPill(w, lang),
+    detail: optionDetail(hols, w, lang),
+  }));
+  const first = options[0];
+
+  return {
+    key: `holiday-${anchorIso}`,
+    label,
+    short: lang === "en" ? shortLabel(label) : undefined,
+    breakName,
+    name,
+    week,
+    weekText,
+    detail: first.detail,
+    days: first.days,
+    leave: first.leaveDates[0] ?? null,
+    options,
+  };
 }
+
+/* ------------------------------------------------------------ unified 3-mode card */
+
+/**
+ * One break as one of the card's three modes uses it: the chip it came from, the
+ * option it takes, and the words the chips and the summary line print.
+ */
+export type HolidayBreak = {
+  /** stable key — `${chip.key}@${option.key}` (the pure mode uses the chip key alone) */
+  key: string;
+  chip: HolidayChip;
+  /** the option the mode uses; null for a country with no holiday file (season-week fallback) */
+  option: HolidayOption | null;
+  /** short name without the 연휴 suffix: 추석 · 5월 · 설날 · 부처님오신날 */
+  breakName: string;
+  /** compact chip label: `추석 6일` · `추석 9일(2일)` · `Chuseok 6d` */
+  label: string;
+  /** one-line summary under the chips: `추석 · 9/11–16 · 9/13 연차 1일 시 6일` */
+  detail: string;
+  days: number;
+  leaveDays: number;
+  /** first day of the break, YYYY-MM-DD ("" for a season-week fallback) */
+  start: string;
+};
+
+/** `3일 연휴` · `3-day weekend` / `4-day break` */
+function breakDaysText(days: number, lang: Lang): string {
+  if (lang === "ko") return `${days}일 연휴`;
+  return days === 3 ? "3-day weekend" : `${days}-day break`;
+}
+
+/**
+ * The `연휴` mode — breaks taken with no leave at all (연차 0일 기준). A break only
+ * counts when its first option costs no leave: 부처님 오신 날 needs one day off for a
+ * 4-day break, so it belongs to `연차로 최대` instead. A country with no holiday file
+ * keeps its three season weeks, unchanged.
+ */
+export function pureHolidayBreaks(chips: HolidayChip[], lang: Lang): HolidayBreak[] {
+  const out: HolidayBreak[] = [];
+  for (const chip of chips) {
+    const opts = chip.options ?? [];
+    if (!opts.length) {
+      const label = chip.short ?? chip.label;
+      out.push({
+        key: chip.key,
+        chip,
+        option: null,
+        breakName: label,
+        label,
+        detail: chip.detail ?? `${chip.name} · ${chip.weekText}`,
+        days: 0,
+        leaveDays: 0,
+        start: "",
+      });
+      continue;
+    }
+    const zero = opts.find((o) => o.leaveDays === 0);
+    if (!zero) continue;
+    // 탭 1 summary: no leave needed — `연차 없이 3일 쉴 수 있어요 · 12/25–27`
+    // (EN: `3 days off, no leave needed · Dec 25–27`)
+    const detail =
+      lang === "ko"
+        ? `연차 없이 ${zero.days}일 쉴 수 있어요 · ${zero.span}`
+        : `${zero.days} days off, no leave needed · ${zero.span}`;
+    out.push({
+      key: chip.key,
+      chip,
+      option: zero,
+      breakName: chip.breakName ?? chip.label,
+      label: chip.short ?? chip.label,
+      detail,
+      days: zero.days,
+      leaveDays: 0,
+      start: zero.start,
+    });
+  }
+  return out;
+}
+
+/**
+ * The `연차로 최대` mode — the golden breaks a worker gets by spending up to N days of
+ * leave (N = 1·2·3).
+ *  · a break's option is the longest one costing 1..N days (a tie goes to fewer leave
+ *    days — 추석's 9 days is taken with 2, never with 3);
+ *  · the top three are ordered by days off (longest first), then by start date — the
+ *    KR result for 1일 is 추석 6일 · 5월 5일 · 부처님오신날 4일, for 2일 is 추석 9일(2일) ·
+ *    5월 5일(1일) · 부처님오신날 4일(1일), for 3일 is 설날 9일(3일) · 5월 9일(3일) ·
+ *    추석 9일(2일);
+ *  · when a country has fewer than three breaks that reward leave (the US has two),
+ *    the row is filled with its longest natural breaks so the row is never empty;
+ *  · the label carries the leave count only when the three rows do not agree on it
+ *    (`추석 6일` when all cost 1 day · `추석 9일(2일)` when they differ).
+ */
+export function ptoBreaks(chips: HolidayChip[], ptoDays: number, lang: Lang): HolidayBreak[] {
+  type Row = { chip: HolidayChip; option: HolidayOption; breakName: string; days: number; leaveDays: number; start: string };
+  const withLeave: Row[] = [];
+  for (const chip of chips) {
+    const opts = chip.options ?? [];
+    if (!opts.length) continue;
+    let best: HolidayOption | null = null;
+    for (const o of opts) {
+      if (o.leaveDays < 1 || o.leaveDays > ptoDays) continue;
+      if (!best || o.days > best.days || (o.days === best.days && o.leaveDays < best.leaveDays)) best = o;
+    }
+    if (!best) continue;
+    withLeave.push({
+      chip,
+      option: best,
+      breakName: chip.breakName ?? chip.label,
+      days: best.days,
+      leaveDays: best.leaveDays,
+      start: best.start,
+    });
+  }
+  const byDays = (a: Row, b: Row) => b.days - a.days || a.start.localeCompare(b.start);
+  withLeave.sort(byDays);
+  const top: Row[] = withLeave.slice(0, 3);
+  if (top.length < 3) {
+    const have = new Set(top.map((r) => r.chip.key));
+    const natural: Row[] = [];
+    for (const chip of chips) {
+      if (have.has(chip.key)) continue;
+      const z = (chip.options ?? []).find((o) => o.leaveDays === 0);
+      if (!z) continue;
+      natural.push({ chip, option: z, breakName: chip.breakName ?? chip.label, days: z.days, leaveDays: 0, start: z.start });
+    }
+    natural.sort(byDays);
+    top.push(...natural.slice(0, 3 - top.length));
+  }
+  const mixed = new Set(top.map((r) => r.leaveDays)).size > 1;
+  return top.map((r) => {
+    const span = r.option.span;
+    const list = leaveList(r.option.leaveDates.map(dayNum), lang);
+    const label =
+      lang === "ko"
+        ? `${r.breakName} ${r.days}일${mixed && r.leaveDays > 0 ? `(${r.leaveDays}일)` : ""}`
+        : `${r.breakName} ${r.days}d${mixed && r.leaveDays > 0 ? ` (+${r.leaveDays}d)` : ""}`;
+    // 탭 2 summary: the leave dates, the leave it costs, and the days it buys —
+    // `9/13 하루만 쓰면 추석에 6일 떠나요` (EN: `Take Sep 13 off for a 6-day break`).
+    // A natural break that fills the last row (countries with fewer leave breaks) says
+    // it needs no leave instead.
+    const detail =
+      r.leaveDays > 0
+        ? lang === "ko"
+          ? `${list} ${r.leaveDays === 1 ? "하루만" : `${r.leaveDays}일`} 쓰면 ${r.breakName}에 ${r.days}일 떠나요`
+          : `Take ${list} off for ${enArticle(r.days)} ${r.days}-day break`
+        : lang === "ko"
+          ? `연차 없이 ${r.days}일 쉴 수 있어요 · ${span}`
+          : `${r.days} days off, no leave needed · ${span}`;
+    return {
+      key: `${r.chip.key}@${r.option.key}`,
+      chip: r.chip,
+      option: r.option,
+      breakName: r.breakName,
+      label,
+      detail,
+      days: r.days,
+      leaveDays: r.leaveDays,
+      start: r.start,
+    };
+  });
+}
+
+/**
+ * Every real break in a country's holiday file over the next 12 months, in date order,
+ * each with its leave options (연차 0·1·2·3일). The first three are the card's chip row;
+ * the rest fill the `전체` bottom sheet. Today is 2026-12-22, so the Korean file runs
+ * from Christmas through Hangul Day (11 breaks) and stops before next Christmas.
+ * The same code answers both languages — the Korean home and the English home no
+ * longer keep a fixed list.
+ */
+export const HOLIDAY_YEAR_DAYS = 365;
+
+export function holidayChipsFromFile(file: HolidayFile | null, lang: Lang, now: Date = new Date()): HolidayChip[] {
+  if (!file) return fallbackHolidayChips(lang);
+  const hols = allHolidays(file);
+  const todayN = dayNum(kstDay(now));
+  const clusters = holidayClusters(hols, todayN).filter((c) => c.start <= todayN + HOLIDAY_YEAR_DAYS);
+  const chips = clusters.map((c) => chipFromCluster(hols, c, lang));
+  return chips.length >= 3 ? chips : fallbackHolidayChips(lang);
+}
+
+/* ------------------------------------------------------------------ fallback */
 
 /**
  * Which third of its month a week opens in: w6 starts Feb 5 (Early), w19 starts May 7
@@ -276,12 +764,13 @@ export function fallbackHolidayChips(lang: Lang): HolidayChip[] {
   });
 }
 
-export function holidayChipsFromFile(file: HolidayFile | null, lang: Lang, now: Date = new Date()): HolidayChip[] {
-  if (!file) return fallbackHolidayChips(lang);
-  const chips = lang === "ko" ? koreanChips(file, now) : englishChips(file, now);
-  return chips.length === 3 ? chips : fallbackHolidayChips(lang);
-}
-
 export function holidayChipsSignature(chips: HolidayChip[]): string {
-  return chips.map((c) => `${c.key}@${c.week}:${c.label}`).join("|");
+  return chips
+    .map(
+      (c) =>
+        `${c.key}@${c.week}:${c.label}:${c.breakName ?? ""}:${c.detail ?? c.weekText}:${(c.options ?? [])
+          .map((o) => `${o.key}=${o.pill}`)
+          .join(",")}`
+    )
+    .join("|");
 }

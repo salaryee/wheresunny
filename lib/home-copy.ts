@@ -24,11 +24,33 @@ export type HomeCopy = {
   bestTime: string;
   originPrefix: string;
   originAria: string;
-  /** the holiday card under the hero: 제목 · 행 문구 */
+  /** the unified card under the hero: 제목 */
   holidayTitle: string;
+  /** the card's 1st-tier intent tabs: 연휴 · 연차 활용 · 기간별 */
+  modeAria: string;
+  modeHoliday: string;
+  modePto: string;
+  modeLength: string;
+  /** 연휴 mode: 순수 연휴 칩 줄 */
+  holidayChoose: string;
   holidayRain: (rain: number) => string;
   holidayHigh: (deg: number) => string;
   holidayDelta: (originName: string, rainDelta: number, hiDelta: number) => string;
+  /** the per-city green badge beside the key numbers (맑음 · Sunny) */
+  holidaySunny: string;
+  /** the last pill in the chip row that opens the year sheet (전체 · All) */
+  holidayAll: string;
+  holidayAllAria: string;
+  /** the bottom sheet listing every break in the next 12 months */
+  holidaySheetTitle: string;
+  holidaySheetSub: string;
+  holidaySheetBase: (days: number) => string;
+  holidaySheetMax: (days: number, leaveDays: number) => string;
+  /** 연차 활용 mode: 연차 일수 칩 · 황금연휴 선택 줄 · 안내 */
+  ptoChoose: string;
+  ptoOptions: string[];
+  ptoBreakAria: string;
+  ptoEmpty: string;
   timingTitle: string;
   legend: string[];
   legendNote: string;
@@ -40,13 +62,16 @@ export type HomeCopy = {
   /** `2~4월 비 가장 적음` — the slate badge, for a year with no green month (London, Paris) */
   leastRainBadge: (span: string) => string;
   seeDetail: string;
-  reverseTitle: string;
-  reverseSub: string;
-  reverseHead: (month: string) => string;
-  reverseHint: string;
-  /** `더보기 (6/24)` — how many are shown now, of how many the month has */
-  reverseMore: (shown: number, total: number) => string;
-  reverseLess: string;
+  /** 기간 선택 mode: 기간 칩 · 달 선택 · 추천 행 · 전체 순위 링크 */
+  vacationChooseLength: string;
+  vacationChooseMonth: string;
+  vacationTiers: { id: "short" | "mid" | "long"; label: string; hint: string }[];
+  vacationHead: (month: string, tier: string) => string;
+  vacationComfort: (score: number) => string;
+  vacationOpen: (month: string) => string;
+  /** 하단 월별 전체 순위 보기 링크 칩 줄 */
+  monthRankTitle: string;
+  monthRankSub: string;
   trust: string;
   places: (n: number) => string;
 };
@@ -72,15 +97,31 @@ const KO: HomeCopy = {
   bestTime: "최적기",
   originPrefix: "출발",
   originAria: "출발지 선택",
-  holidayTitle: "다음 연휴에 가장 맑은 곳",
+  holidayTitle: "언제 가세요? 비 덜 오는 곳부터 볼게요",
+  modeAria: "일정 기준 선택",
+  modeHoliday: "연휴",
+  modePto: "연차 활용",
+  modeLength: "기간별",
+  holidayChoose: "연휴 선택",
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
   holidayDelta: (originName, rainDelta, hiDelta) => {
-    const rain = rainDelta <= -0.3 ? `${originName}보다 맑고` : rainDelta >= 0.3 ? `${originName}보다 비 잦고` : "";
+    const rain = rainDelta <= -0.3 ? `${originName}보다 비 덜 오고` : rainDelta >= 0.3 ? `${originName}보다 비 잦고` : "";
     const temp = hiDelta >= 1 ? `+${hiDelta}° 따뜻` : hiDelta <= -1 ? `${hiDelta}° 추움` : "체감 비슷";
     if (rain) return `${rain} ${temp}`;
     return temp === "체감 비슷" ? temp : `체감 ${temp}`;
   },
+  holidaySunny: "맑음",
+  holidayAll: "전체",
+  holidayAllAria: "남은 연휴 전체 보기",
+  holidaySheetTitle: "남은 연휴 한눈에 보기",
+  holidaySheetSub: "고르신 연휴에 비 덜 오는 곳을 바로 보여드려요",
+  holidaySheetBase: (days) => `${days}일 연휴`,
+  holidaySheetMax: (days, leaveDays) => (leaveDays ? `최대 ${days}일(연차 ${leaveDays}일)` : `최대 ${days}일`),
+  ptoChoose: "연차 일수 선택",
+  ptoOptions: ["1일 쓰면", "2일 쓰면", "3일 쓰면"],
+  ptoBreakAria: "황금연휴 선택",
+  ptoEmpty: "이 나라 공휴일에는 연차를 더할 연휴가 아직 없어요",
   timingTitle: "주요 여행지 1년 날씨 타이밍",
   legend: ["맑음", "보통", "비 잦음"],
   legendNote: "칸 하나가 한 달 · 누르면 가장 맑은 주간",
@@ -90,12 +131,18 @@ const KO: HomeCopy = {
   dryBadge: (span) => `${span} 가장 맑음`,
   leastRainBadge: (span) => `${span} 비 가장 적음`,
   seeDetail: "52주 상세 보기",
-  reverseTitle: "휴가 날짜는 정해졌는데 어디 갈지 고민이라면?",
-  reverseSub: "달을 고르면 그달이 가장 맑고 쾌적한 도시를 보여드려요.",
-  reverseHead: (month) => `${month}에 가장 맑은 곳`,
-  reverseHint: "쾌적도와 그달의 계절 변화를 함께 본 순위예요 · 누르면 그 달 가장 맑은 주간으로 가요",
-  reverseMore: (shown, total) => `더보기 (${shown}/${total})`,
-  reverseLess: "접기",
+  vacationChooseLength: "휴가 기간 선택",
+  vacationChooseMonth: "휴가 달 선택",
+  vacationTiers: [
+    { id: "short", label: "3~4일", hint: "가까운 동아시아·동남아로 가볍게 좋아요" },
+    { id: "mid", label: "5~6일", hint: "오세아니아·중동까지 여유 있게 좋아요" },
+    { id: "long", label: "7일+", hint: "멀리 유럽·미주까지 떠나기 좋아요" },
+  ],
+  vacationHead: (month, tier) => `${month} ${tier} 휴가에 비 덜 오는 곳`,
+  vacationComfort: (score) => `쾌적도 ${score}점`,
+  vacationOpen: (month) => `${month} 비 덜 오는 도시 더 보기`,
+  monthRankTitle: "월별 비 덜 오는 도시 보기",
+  monthRankSub: "1월부터 12월까지, 달마다 비가 덜 오는 도시 순위예요",
   trust:
     "WhereSunny는 100% 기상 예보가 아닌, NASA POWER 최근 10년(2016–2025) 일별 강수 데이터와 WMO 30년 기후 평년값(1991–2020)을 기반으로 비 맞을 확률이 낮은 주간을 안내합니다.",
   places: (n) => `${n}개 도시 전체 보기`,
@@ -122,7 +169,12 @@ const EN: HomeCopy = {
   bestTime: "Best time",
   originPrefix: "From",
   originAria: "Choose departure city",
-  holidayTitle: "Sunniest places for your next holiday",
+  holidayTitle: "Go where it's sunny on your days off",
+  modeAria: "Choose how to pick",
+  modeHoliday: "Holidays",
+  modePto: "Add days off",
+  modeLength: "Trip length",
+  holidayChoose: "Choose a holiday",
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayHigh: (deg) => `${deg}°`,
   // One line at 360 px: rain · temp · feels-like, each card the same shape as the Korean one.
@@ -137,6 +189,17 @@ const EN: HomeCopy = {
         ? `wetter than ${originName}`
         : "about the same feel";
   },
+  holidaySunny: "Sunny",
+  holidayAll: "All",
+  holidayAllAria: "See every break this year",
+  holidaySheetTitle: "Every break this year",
+  holidaySheetSub: "Pick one to see where it's driest",
+  holidaySheetBase: (days) => (days === 3 ? "3-day weekend" : `${days}-day break`),
+  holidaySheetMax: (days, leaveDays) => (leaveDays ? `up to ${days} days (+${leaveDays} days off)` : `up to ${days} days`),
+  ptoChoose: "Choose days off",
+  ptoOptions: ["+1 day", "+2 days", "+3 days"],
+  ptoBreakAria: "Choose a break",
+  ptoEmpty: "No public-holiday breaks to extend for this country yet",
   timingTitle: "Annual Dry-Season Timing by Destination",
   legend: ["Dry", "Mixed", "Rainy"],
   legendNote: "1 bar = 1 month · tap a city",
@@ -146,12 +209,18 @@ const EN: HomeCopy = {
   dryBadge: (span) => `Sunniest ${span}`,
   leastRainBadge: (span) => `Driest ${span}`,
   seeDetail: "See all 52 weeks",
-  reverseTitle: "Already have dates? Find where it's driest",
-  reverseSub: "Pick your month and see where it is sunniest and most comfortable then.",
-  reverseHead: (month) => `Driest places in ${month}`,
-  reverseHint: "Ranked by comfort and how dry that month is for each place · tap for its clearest week",
-  reverseMore: (shown, total) => `Show more (${shown}/${total})`,
-  reverseLess: "Show less",
+  vacationChooseLength: "Choose trip length",
+  vacationChooseMonth: "Choose a month",
+  vacationTiers: [
+    { id: "short", label: "3–4 days", hint: "Easy short trips nearby" },
+    { id: "mid", label: "5–6 days", hint: "Medium-haul spots open up" },
+    { id: "long", label: "7+ days", hint: "Anywhere, long-haul included" },
+  ],
+  vacationHead: (month, tier) => `Driest spots for ${tier} in ${month}`,
+  vacationComfort: (score) => `Comfort ${score}`,
+  vacationOpen: (month) => `See all ${month} picks`,
+  monthRankTitle: "Driest cities by month",
+  monthRankSub: "The driest cities for every month, January to December",
   trust:
     "WhereSunny is a historical probability guide—not a guaranteed forecast—powered by 10 years of daily NASA POWER data (2016–2025) and 30-year WMO climate normals (1991–2020).",
   places: (n) => `Browse all ${n} cities`,
