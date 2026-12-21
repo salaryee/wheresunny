@@ -1,6 +1,7 @@
 import type { City, Lang } from "./types";
 import { timingOf } from "./timing";
 import { runLabel } from "./timing-words";
+import { gradeOf } from "./comfort";
 import { withJosa } from "./v3";
 
 /**
@@ -176,6 +177,48 @@ function weekLabelOf(w: number, lang: Lang): string {
   return runLabel(w, w, lang);
 }
 
+/* ---------------------------------------------------------------- the wet season edge */
+
+/**
+ * The rainy season as the 52-week grid paints it: the longest run of consecutive
+ * 🌧️ (wet-grade) weeks, wrapping New Year (Bali w48 → w14, Bangkok w19 → w43), when
+ * it lasts three weeks or more. This is the boundary the 3-second answer needs — the
+ * best 4–14-week dry window (`timing.dry`) is the *clearest* stretch inside a longer
+ * dry season, so its last week is not "the last chance before the rains".
+ */
+type WetSeason = { a: number; len: number };
+
+const WET_SEASON = new Map<string, WetSeason | null>();
+
+function wetSeasonOf(city: City): WetSeason | null {
+  if (WET_SEASON.has(city.slug)) return WET_SEASON.get(city.slug) ?? null;
+  const wet = city.weeks.filter((k) => gradeOf(k.rain, k.mm, k.tmax).tone === "wet").map((k) => k.w);
+  let best: WetSeason | null = null;
+  if (wet.length === 52) {
+    best = { a: 1, len: 52 };
+  } else if (wet.length) {
+    const set = new Set(wet);
+    for (const a of wet) {
+      if (set.has(((a - 2 + 52) % 52) + 1)) continue; // not the start of a run
+      let len = 0;
+      let w = a;
+      while (set.has(w) && len < 52) {
+        len += 1;
+        w = (w % 52) + 1;
+      }
+      if (!best || len > best.len) best = { a, len };
+    }
+  }
+  const out = best && best.len >= 3 ? best : null;
+  WET_SEASON.set(city.slug, out);
+  return out;
+}
+
+/** one decimal, the way the weekly cells read: 2.4 */
+function n1(x: number): string {
+  return (Math.round(x * 10) / 10).toFixed(1);
+}
+
 /* ---------------------------------------------------------------- the answer */
 
 export function cityConclusion(city: City, lang: Lang): CityConclusion {
@@ -193,35 +236,48 @@ export function cityConclusion(city: City, lang: Lang): CityConclusion {
     // a run of 1.5 rainy days a week is the driest stretch of a tropical island, not a
     // dry season: the copy must not promise that the rain stops (Singapore, Taipei)
     const realDry = dry.rain < 1.5;
-    // …and a wet season of under three days a week is not a season to flee either
-    const realWet = wet.rain >= 3.0;
+    const headline = realDry
+      ? ko
+        ? `${span}에 가는 게 가장 좋아요`
+        : `Best time to go: ${first} to ${last}`
+      : ko
+        ? `${withJosa(span, "이", "가")} 1년 중 비가 가장 적어요`
+        : `Driest stretch of the year: ${first} to ${last}`;
+
+    // The turning sentence names where the rainy season really begins and ends —
+    // the grain of the grid's own 🌧️ weeks — never the edge of the 4–14-week dry
+    // window, which sits in the middle of a longer dry season (Bali: the dry window
+    // ends Sep W2, the wet grade returns Nov W4; Bangkok: Dec W4 is not "before the
+    // wet season", which starts May W1).
+    const ws = wetSeasonOf(city);
+    if (ws) {
+      const wetSpan = label(runOf(city, ws.a, ws.len), lang);
+      const prev = ((ws.a - 2 + 52) % 52) + 1;
+      const prevLabel = weekLabelOf(prev, lang);
+      return {
+        kind,
+        headline,
+        turning: ko
+          ? `우기는 ${wetSpan}이고, 그 전 ${prevLabel}까지는 비가 잦지 않아요`
+          : `The wet season is ${wetSpan}; ${prevLabel} is the last week before it.`,
+        rainyDays: dry.rain,
+        highC: dry.hi,
+        labels: [span, first, last, wetSpan, prevLabel],
+      };
+    }
+
+    // No three-week run of wet-grade weeks: name the wettest stretch for what it is
+    // rather than calling any part of the year a wet-season edge (Sydney, Santorini).
+    const wetSpan = label(wet, lang);
     return {
       kind,
-      headline: realDry
-        ? ko
-          ? `${span}에 가는 게 가장 좋아요`
-          : `Best time to go: ${first} to ${last}`
-        : ko
-          ? `${withJosa(span, "이", "가")} 1년 중 비가 가장 적어요`
-          : `Driest stretch of the year: ${first} to ${last}`,
+      headline,
       turning: ko
-        ? realDry && realWet
-          ? `${first}부터 비가 그치고, ${withJosa(last, "이", "가")} 우기 전 마지막 기회예요`
-          : realDry
-            ? `${first}부터 비가 그치고, ${last}까지가 1년 중 가장 맑아요`
-            : realWet
-              ? `${first}부터 비가 줄어들고, ${withJosa(last, "이", "가")} 우기 전 마지막 기회예요`
-              : `${first}부터 비가 줄어들고, ${last}까지가 한 해 중 가장 나아요`
-        : realDry && realWet
-          ? `Dry weather kicks in ${first} · Last dry week is ${last}`
-          : realDry
-            ? `Rain eases from ${first} · Clearest run ends ${last}`
-            : realWet
-              ? `Rain eases from ${first} · Last window before the wet season is ${last}`
-              : `Rain eases from ${first} · Best run ends ${last}`,
+        ? `비가 가장 잦은 때는 ${wetSpan}로 주당 비 ${n1(wet.rain)}일이에요`
+        : `The wettest stretch is ${wetSpan} — about ${n1(wet.rain)} rainy days a week.`,
       rainyDays: dry.rain,
       highC: dry.hi,
-      labels: [span, first, last],
+      labels: [span, first, last, wetSpan],
     };
   }
 

@@ -128,6 +128,33 @@ export function outfitTransition(destMaxC: number, originMaxC: number): Outfit {
   };
 }
 
+/**
+ * NOAA heat index in °C from air temperature and relative humidity — the Rothfusz
+ * regression above 80 °F, and the NWS simple formula below it, so the number stays
+ * close to the air temperature in cool air and turns into the "feels like" figure
+ * where humidity matters. Used only for the departure-vs-destination delta line.
+ */
+export function heatIndexC(tC: number, rh: number): number {
+  const t = (tC * 9) / 5 + 32;
+  const r = Math.max(0, Math.min(100, rh));
+  let hi = 0.5 * (t + 61 + (t - 68) * 1.2 + r * 0.094);
+  if ((hi + t) / 2 >= 80) {
+    hi =
+      -42.379 +
+      2.04901523 * t +
+      10.14333127 * r -
+      0.22475541 * t * r -
+      6.83783e-3 * t * t -
+      5.481717e-2 * r * r +
+      1.22874e-3 * t * t * r +
+      8.5282e-4 * t * r * r -
+      1.99e-6 * t * t * r * r;
+    if (r < 13 && t >= 80 && t <= 112) hi -= ((13 - r) / 4) * Math.sqrt((17 - Math.abs(t - 95)) / 17);
+    if (r > 85 && t >= 80 && t <= 87) hi += ((r - 85) / 10) * ((87 - t) / 5);
+  }
+  return ((hi - 32) * 5) / 9;
+}
+
 /** what the destination itself asks for, in one short phrase */
 export function outfitLayer(lang: Lang, tmaxC: number): string {
   const key = outfitLayerKey(tmaxC);

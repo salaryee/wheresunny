@@ -58,25 +58,97 @@ export function SectionHeading({ children, level = 2 }: { children: ReactNode; l
   );
 }
 
-export function TableBlock({ table, lang }: { table: DeepTable; lang: Lang }) {
+/** "8월 3주 ~ 9월 2주 34~37주차" -> "8월 3주 ~ 9월 2주 (34~37주차)"; a single week ("2월 2주") stays as is */
+function koWeeks(v: string): string {
+  const m = v.match(/^(.*\S)\s+(\d+(?:~\d+)?주차)$/);
+  return m ? `${m[1]} (${m[2]})` : v;
+}
+
+/** "28°C" + "22°C" -> "28°/22°" (the U+2212 minus on a sub-zero low is kept) */
+function tempPair(hi: string, lo: string): string {
+  return `${hi.replace(/°C$/, "")}°/${lo.replace(/°C$/, "")}°`;
+}
+
+/**
+ * The city key-numbers table (8 columns: window, weeks, rainy days, mm, day high,
+ * night low, comfort, grade) as one 2-line card per row for phones (<sm):
+ *   건기 최장 1 · 8월 3주 ~ 9월 2주 (34~37주차)
+ *   비 1.1일 · 8.4mm · 28°/22° · 82점 · ☀️ 아주 맑음
+ * The 560 px-wide table only shows from `sm:` up, so a phone has no horizontal
+ * scroller at all (measured scrollWidth > clientWidth = 0 on 360/390 px).
+ *
+ * English is worded to the same two lines: "Rain 1.8 d" is the site's own compact
+ * form (WeekShiftCard rows), and "64/100" is the comfort score the selected-week
+ * panel calls "Trip comfort 92 / 100". Both lines are `whitespace-nowrap`; the
+ * widest English line ("Rain 2.1 d · 19.8 mm · 27°/26° · 73/100 · 🌤️ Mostly clear",
+ * 11 px) measures 278 px inside the 294 px card at 360 px, so a line that would not
+ * fit shows up in the 0-overflow check instead of silently wrapping to a third line.
+ */
+function KeyNumberCards({ rows, lang }: { rows: string[][]; lang: Lang }) {
+  const ko = lang === "ko";
+  return (
+    <ul className="m-0 grid list-none grid-cols-1 gap-[6px] p-0 sm:hidden">
+      {rows.map((r, i) => {
+        const [label, weeks, rain, mm, hi, lo, comfort, grade] = r;
+        return (
+          <li key={i} className="rounded-[12px] bg-[#F8FAFC] px-[6px] py-[7px]">
+            <p
+              className={`m-0 whitespace-nowrap font-extrabold leading-[1.35] tracking-[-0.02em] text-[#0F1728] tnum ${
+                ko ? "text-[12.5px]" : "text-[11.5px]"
+              }`}
+            >
+              {label} · {ko ? koWeeks(weeks) : weeks}
+            </p>
+            <p
+              className={`m-0 mt-[1px] whitespace-nowrap font-semibold leading-[1.35] tracking-[-0.03em] text-[#475569] tnum ${
+                ko ? "text-[11.5px]" : "text-[11px]"
+              }`}
+            >
+              {ko
+                ? `비 ${rain} · ${mm}mm · ${tempPair(hi, lo)} · ${comfort} · ${grade}`
+                : `Rain ${rain} d · ${mm} mm · ${tempPair(hi, lo)} · ${comfort}/100 · ${grade}`}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function TableBlock({
+  table,
+  lang,
+  mobileCards = false,
+}: {
+  table: DeepTable;
+  lang: Lang;
+  /** render the 8-column key-numbers table as 2-line cards below `sm:` (city pages) */
+  mobileCards?: boolean;
+}) {
   const firstLeft = true;
+  const cards = mobileCards && table.head.length === 8;
   return (
     <div className="mt-4 max-w-[65ch] sm:max-w-none">
-      <div className="rounded-[18px] border border-line bg-white px-3 pb-3 pt-3 shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:px-4 sm:pb-4 sm:pt-4">
+      <div
+        className={`rounded-[18px] border border-line bg-white pb-3 pt-3 shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:px-4 sm:pb-4 sm:pt-4 ${
+          cards ? "px-2.5" : "px-3"
+        }`}
+      >
         <p className="m-0 mb-2 max-w-[65ch] text-[12.5px] font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
           {table.title ? <span className="block text-[13.5px] font-extrabold text-[#0F1728]">{table.title}</span> : null}
           {table.caption}
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-left">
+        {cards ? <KeyNumberCards rows={table.rows} lang={lang} /> : null}
+        <div className={`overflow-x-auto ${cards ? "hidden sm:block" : ""}`}>
+          <table className={`w-full border-collapse text-left ${cards ? "min-w-[520px]" : "min-w-[560px]"}`}>
             <thead>
               <tr>
                 {table.head.map((h, i) => (
                   <th
                     key={i}
                     scope="col"
-                    className={`border-b border-line py-2 pr-2 text-[12px] font-extrabold uppercase tracking-[-0.01em] text-[#475569] ${
-                      i === 0 ? "text-left" : "text-left"
+                    className={`border-b border-line py-2 pr-2 text-left text-[12px] font-extrabold tracking-[-0.01em] text-[#475569] ${
+                      cards ? "whitespace-nowrap" : "uppercase"
                     }`}
                   >
                     {h}

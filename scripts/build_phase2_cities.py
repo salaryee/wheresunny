@@ -23,6 +23,8 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+from station_display import station_display
+
 ROOT = Path(__file__).resolve().parent.parent
 WEEKLY = ROOT / "data" / "weekly.json"
 ALLOWLIST = ROOT / "lib" / "seo-allowlist.ts"
@@ -349,9 +351,9 @@ def dates_block(f: Facts, lang: str) -> dict:
     en = lang == "en"
     name = f.en if en else f.ko
     if f.mode == "station":
-        st = f"{f.station}, {f.dist} km"
+        st = f"{station_display(f.station)}, {f.dist} km"
     else:
-        st = f"regional normals, {f.station}, {f.dist} km"
+        st = f"regional normals, {station_display(f.station)}, {f.dist} km"
     cl = f.c.get("climate") or {}
     wmo_d, wmo_mm = cl.get("annual"), cl.get("precipAnnual")
     if en:

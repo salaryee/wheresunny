@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getGeo, type GeoInfo } from "@/lib/geo-client";
-import type { HolidayFile } from "@/lib/holidays";
+import { HOLIDAY_FILE_MISSING, type HolidayFile } from "@/lib/holidays";
 
 /**
  * The reader's country, and its public holidays, fetched once per session.
@@ -40,20 +40,28 @@ export function useGeo(): GeoInfo | null {
 }
 
 export function useCountryHolidays(geo: GeoInfo | null): HolidayFile | null {
-  const code = geo?.country ?? null;
-  const [file, setFile] = useState<HolidayFile | null>(null);
+  return useHolidayFile(geo?.country ?? null);
+}
+
+/** one country's holiday file by ISO-2 code — the origin's own, or the destination's */
+export function useHolidayFile(code: string | null | undefined): HolidayFile | null {
+  const raw = code ? code.toUpperCase() : null;
+  // a country with no holiday file is not requested at all (no 404 in the console)
+  const key = raw && !HOLIDAY_FILE_MISSING.has(raw) ? raw : null;
+  const [state, setState] = useState<{ code: string | null; file: HolidayFile | null }>({ code: null, file: null });
   useEffect(() => {
-    if (!code) {
-      setFile(null);
+    if (!key) {
+      setState({ code: null, file: null });
       return;
     }
     let live = true;
-    holidayFile(code).then((f) => {
-      if (live) setFile(f);
+    holidayFile(key).then((f) => {
+      if (live) setState({ code: key, file: f });
     });
     return () => {
       live = false;
     };
-  }, [code]);
-  return file;
+  }, [key]);
+  // a file for another code is never handed out while the new one is loading
+  return state.code === key ? state.file : null;
 }

@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { City, Lang } from "@/lib/types";
 import { cityConclusion, conclusionBadges } from "@/lib/conclusion";
 import { cityCopy } from "@/lib/city-copy";
 import type { CompareLink } from "@/lib/cross-links";
 import { withJosa } from "@/lib/v3";
+import { trackGaEvent } from "@/lib/ga";
 import { ArrowRight } from "./ArrowRight";
+import { TrackLink } from "./TrackLink";
 import { useUnit } from "./UnitProvider";
 
 /**
@@ -37,6 +38,7 @@ export function CityConclusionCard({
   onCompare,
   compares,
   base = "",
+  week,
 }: {
   city: City;
   lang: Lang;
@@ -46,6 +48,8 @@ export function CityConclusionCard({
   compares?: CompareLink[];
   /** `/ko` on the Korean screen: every chip is a plain path, like the rest of the site */
   base?: string;
+  /** the week selected on the screen — comparison chips open that same week */
+  week: number;
 }) {
   const s = cityCopy(lang);
   const { unit } = useUnit();
@@ -101,7 +105,10 @@ export function CityConclusionCard({
         <div className="mt-[11px] border-t border-[#F1F5F9] pt-[9px]">
           <button
             type="button"
-            onClick={onCompare}
+            onClick={() => {
+              trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "conclusion_cta" });
+              onCompare?.();
+            }}
             className="inline-flex min-h-[24px] items-center gap-[3px] text-[12.5px] font-[700] tracking-[-0.02em] text-[#1D4ED8]"
           >
             {s.compareCta}
@@ -110,13 +117,15 @@ export function CityConclusionCard({
           {chips.length ? (
             <div className="mt-[6px] -mb-[1px] flex flex-wrap items-center gap-[5px]">
               {chips.map(({ link, other }) => (
-                <Link
+                <TrackLink
                   key={link.pair}
-                  href={`${base}/compare/${link.pair}/w${link.week}`}
+                  href={`${base}/compare/${link.pair}/w${week}`}
+                  event="compare_click"
+                  params={{ city: city.slug, target: link.pair, week, lang, source: "conclusion_chip" }}
                   className="relative inline-flex items-center whitespace-nowrap rounded-full border border-[#E1E9F3] bg-white px-[9px] py-[4px] text-[11.5px] font-[650] tracking-[-0.01em] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
                 >
                   {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
-                </Link>
+                </TrackLink>
               ))}
             </div>
           ) : null}

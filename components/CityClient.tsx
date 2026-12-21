@@ -7,26 +7,25 @@ import { toUnit, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
 import { timingOf } from "@/lib/timing";
 import { gradeOf } from "@/lib/comfort";
-import { rainDaysText } from "@/lib/timing-words";
 import { placeOf } from "@/lib/labels";
-import { outfitTransition, tempDelta } from "@/lib/origin";
-import { inRun, packTips, rainValue, shareLine, weekDates, weekShort, weekTitle } from "@/lib/city-week";
+import { heatIndexC, outfitTransition, tempDelta } from "@/lib/origin";
+import { inRun, packTips, rainValue, shareLine, weekDates, weekTitle } from "@/lib/city-week";
 import { cityCopy } from "@/lib/city-copy";
 import { runLabel } from "@/lib/timing-words";
 import { WeekChart } from "./WeekChart";
+import { WeekShiftCard } from "./WeekShiftCard";
 import { MonthSummary } from "./MonthSummary";
 import { WeatherGlyph } from "./WeatherGlyph";
-import { useCountryHolidays, useGeo } from "./useHolidays";
+import { useGeo, useHolidayFile } from "./useHolidays";
 import { countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { trackCityView } from "@/lib/view-track";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-import { CitySummary } from "./CitySummary";
 import { CityConclusionCard } from "./CityConclusionCard";
 import { CityCrossLinks } from "./CityCrossLinks";
-import type { CityCrossLinks as CrossLinks } from "@/lib/cross-links";
+import type { CityCrossLinks as CrossLinks, SameWeekRegion } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
 import { UnitToggle } from "./Toggles";
 import { useUnit } from "./UnitProvider";
@@ -40,11 +39,16 @@ type OriginState = { meta: CityMetaLite; series: Series };
 /**
  * One city screen, two columns.
  *
- *   left  — the city, the three timing cards, the 52-week chart, the "±3 weeks"
- *           insight, then the year cut into months
+ *   left  — the city, the 3-second answer, the ±1–2-week shift card (TOP 1: own
+ *           holidays and peak season folded in), the three timing cards, the
+ *           52-week chart, then the year cut into months
  *   right — the selected week, stuck to the screen while the year scrolls past:
- *           its real dates, rain, temperatures (with the departure city's delta),
- *           the reader's own holidays, what to pack, and the line to send a friend
+ *           its real dates, rain, temperatures (with the departure city's rain and
+ *           heat-index delta), the reader's own holidays, what to pack, and the
+ *           line to send a friend
+ *
+ * Below both columns: the key-numbers table, guides, folded data/date line and the
+ * same-week region alternatives with the comparisons (TOP 2, `CityCrossLinks`).
  *
  * The week lives in `?w=`, so a link can name it and the chart, the cards and the
  * panel always agree. `/city/x` (no week) opens the same week the home card
@@ -58,6 +62,7 @@ export function CityClient({
   origin,
   originSeries,
   crossLinks,
+  sameWeek,
   deep,
 }: {
   city: City;
@@ -65,9 +70,11 @@ export function CityClient({
   initialWeek: number;
   origin: CityMetaLite;
   originSeries: Series;
-  /** the four sunny neighbours and three comparisons below the FAQ (server-built) */
+  /** the three comparisons and the region's sunny neighbours, built on the server */
   crossLinks?: CrossLinks;
-  /** Phase 2 SSR deep body for Tier 1 cities (table, turning points, dates, FAQ, checklist, guides) */
+  /** the same-week region board for the bottom alternatives card (TOP 2) */
+  sameWeek?: SameWeekRegion;
+  /** Phase 2 SSR deep body for Tier 1 cities (key numbers, guides, data dates) */
   deep?: React.ReactNode;
 }) {
   const s = cityCopy(lang);
@@ -86,9 +93,16 @@ export function CityClient({
   const localOrigin = useRef(false);
   /** the departure a link named (`?from=`), read from the address bar after mount */
   const urlFrom = useRef<string | null>(null);
+  // the reader's own public holidays are the departure city's country's — what `?from=`
+  // names, which is also how the IP default arrives. The destination's holiday file is
+  // loaded for the ±2-week badges only; 15 destination countries have no file and
+  // simply show no local badge (nothing is estimated for them).
   const geo = useGeo();
-  const holidayFile = useCountryHolidays(geo);
-  const holidayLabel = geo?.country ? (lang === "ko" ? `${countryKo(geo.country)} 공휴일` : `${geo.country} holidays`) : "";
+  const originCode = originState.meta.cc ?? null;
+  const originHoliday = useHolidayFile(originCode);
+  const destHoliday = useHolidayFile(city.cc);
+  const holidayFile = originHoliday;
+  const holidayLabel = originCode ? (lang === "ko" ? `${countryKo(originCode)} 공휴일` : `${originCode} holidays`) : "";
 
   const year = weekYear(week);
   const plan = useMemo(() => bestPlan(city), [city]);
@@ -96,27 +110,6 @@ export function CityClient({
   const place = placeOf(city, lang);
   const originName = lang === "ko" ? originState.meta.ko : originState.meta.en;
   const k = city.weeks[week - 1];
-
-  /**
-   * ±3 weeks that carry at least 1.5 fewer rainy days and a daytime high of 10 °C or
-   * more — the one case where moving the trip is worth saying out loud. The closest
-   * week wins ties, because a reader can move a week more easily than a month.
-   */
-  const better = useMemo(() => {
-    const cur = city.weeks[week - 1];
-    let best: { w: number; n: number; dir: "before" | "after"; score: number } | null = null;
-    for (let d = 1; d <= 3; d++) {
-      for (const dir of ["before", "after"] as const) {
-        const w = ((week - 1 + (dir === "after" ? d : -d) + 52) % 52) + 1;
-        const nk = city.weeks[w - 1];
-        if (nk.rain > cur.rain - 1.5) continue;
-        if (nk.tmax < 10) continue;
-        const score = (cur.rain - nk.rain) * 2 - d * 0.15;
-        if (!best || score > best.score) best = { w, n: d, dir, score };
-      }
-    }
-    return best;
-  }, [city.weeks, week]);
 
   useEffect(() => {
     setWeek(initialWeek);
@@ -157,12 +150,12 @@ export function CityClient({
     if (!slug || slug === originState.meta.slug) return;
     let live = true;
     fetch(`/api/series/${slug}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ slug: string; en: string; ko: string; cEn: string; cKo: string; series: Series }>) : null))
+      .then((r) => (r.ok ? (r.json() as Promise<{ slug: string; en: string; ko: string; cEn: string; cKo: string; cc: string; series: Series }>) : null))
       .then((d) => {
         if (!live || !d || !d.series) return;
         localOrigin.current = true;
         setOriginState({
-          meta: { slug: d.slug, en: d.en, ko: d.ko, cEn: d.cEn, cKo: d.cKo },
+          meta: { slug: d.slug, en: d.en, ko: d.ko, cEn: d.cEn, cKo: d.cKo, cc: d.cc },
           series: d.series,
         });
       })
@@ -191,8 +184,17 @@ export function CityClient({
    * bar keeps naming the week (so a copied URL opens the same one). `/w/20` links
    * collapse back to `?w=20`, which middleware rewrites to the cached week page.
    */
-  const changeWeek = (w: number) => {
+  const changeWeek = (
+    w: number,
+    source?: "timing_card" | "shift_row",
+    extra?: Record<string, string | number>
+  ) => {
     if (w === week) return;
+    if (source === "timing_card") {
+      trackGaEvent("timing_card_click", { city: city.slug, week_from: week, week_to: w, lang, ...extra });
+    } else if (source === "shift_row") {
+      trackGaEvent("week_shift_click", { city: city.slug, week_from: week, week_to: w, lang, ...extra });
+    }
     setWeek(w);
     try {
       const url = new URL(window.location.href);
@@ -205,6 +207,7 @@ export function CityClient({
   };
 
   const pickOrigin = async (slug: string, meta: CityMetaLite) => {
+    trackGaEvent("origin_change", { city: city.slug, from: originState.meta.slug, to: slug, lang });
     localOrigin.current = true;
     const put = (next: OriginState) => {
       setOriginState(next);
@@ -262,9 +265,11 @@ export function CityClient({
   const onShare = async () => {
     const outcome = await shareLink({ ...share(), url: shareUrl() });
     trackGaEvent("share", {
+      action: "share",
       method: canNativeShare() ? "native" : "clipboard",
       content_type: "city",
       item_id: city.slug,
+      week,
       lang,
       result: outcome,
     });
@@ -275,9 +280,11 @@ export function CityClient({
   const onCopy = async () => {
     const ok = await copyToClipboard(`${share().text}\n${shareUrl()}`);
     trackGaEvent("share", {
+      action: "copy",
       method: "clipboard",
       content_type: "city",
       item_id: city.slug,
+      week,
       lang,
       result: ok ? "copied" : "failed",
     });
@@ -328,7 +335,7 @@ export function CityClient({
                   <div className="min-w-0">
                     <h1 className="m-0 flex min-w-0 items-center gap-x-2 text-[26px] font-extrabold leading-[1.15] tracking-[-0.05em] text-[#0F1728] sm:text-[30px]">
                       <CountryFlag cc={city.cc} className="shrink-0 text-[22px] leading-none sm:text-[24px]" />
-                      <span className="min-w-0 [word-break:keep-all]">{place.name}</span>
+                      <span className="min-w-0 shrink-0 [word-break:keep-all]">{place.name}</span>
                       {place.country ? (
                         <span className="min-w-0 text-[15px] font-bold leading-none tracking-[-0.03em] text-[#5A6678] sm:text-[16px]">
                           · {place.country}
@@ -339,7 +346,10 @@ export function CityClient({
                   <div className="flex shrink-0 items-center gap-[10px] self-end sm:self-auto">
                     <button
                       type="button"
-                      onClick={() => setPicker(true)}
+                      onClick={() => {
+                        trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "header_compare" });
+                        setPicker(true);
+                      }}
                       aria-label={s.compareAria}
                       className="inline-flex h-[36px] items-center gap-[5px] rounded-full bg-[#EFF6FF] px-[11px] text-[12.5px] font-semibold tracking-[-0.02em] text-[#1D4ED8]"
                     >
@@ -361,7 +371,25 @@ export function CityClient({
               onCompare={() => setPicker(true)}
               compares={crossLinks?.compares}
               base={base}
+              week={week}
             />
+
+            {/* TOP 1 — ±1–2 weeks around the selected week, own holidays, peak season */}
+            <div className="mt-3">
+              <WeekShiftCard
+                city={city}
+                week={week}
+                year={year}
+                lang={lang}
+                unit={unit}
+                texts={s}
+                originHoliday={originHoliday}
+                originCode={originCode}
+                destHoliday={destHoliday}
+                destCode={city.cc}
+                onPick={(w, off) => changeWeek(w, "shift_row", { offset: off })}
+              />
+            </div>
           </div>
 
           {/* ------------------------------------------------------- 2. the three timings */}
@@ -406,7 +434,7 @@ export function CityClient({
                   <button
                     key={card.key}
                     type="button"
-                    onClick={() => changeWeek(card.a)}
+                    onClick={() => changeWeek(card.a, "timing_card", { card: card.key })}
                     aria-pressed={on}
                     className={`flex h-full flex-col rounded-[15px] border px-[10px] py-[10px] text-left transition-colors sm:px-[12px] ${
                       on
@@ -466,38 +494,16 @@ export function CityClient({
                   week={week}
                   year={year}
                   unit={unit}
-                  onPick={changeWeek}
+                  onPick={(w) => changeWeek(w)}
+                  onCommit={(w, via, fromWeek) =>
+                    trackGaEvent("week_chart_click", { city: city.slug, week_from: fromWeek, week_to: w, lang, via })
+                  }
                   holidayWeeks={holidayWeeksOfYear(holidayFile, year)}
                   holidayLabel={holidayLabel}
                   texts={s}
                 />
               </div>
             </div>
-
-            {better ? (
-              <div className="mt-3 flex flex-col items-start gap-2 rounded-[16px] border border-[#F4DDB4] bg-[linear-gradient(180deg,#FFFDF8_0%,#FFFFFF_60%)] px-[13px] py-[12px] shadow-[0_2px_6px_rgba(168,91,0,.05)] sm:flex-row sm:items-center sm:gap-3">
-                <p className="m-0 min-w-0 flex-1 text-[13px] font-bold leading-[1.5] tracking-[-0.02em] text-[#334155] [word-break:keep-all]">
-                  <span aria-hidden="true">💡 </span>
-                  {s.banner(
-                    weekShort(week, lang, year),
-                    better.n,
-                    better.dir === "before" ? s.bannerBefore : s.bannerAfter,
-                    weekShort(better.w, lang, year),
-                    rainDaysText(city.weeks[better.w - 1].rain, lang)
-                  )}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => changeWeek(better.w)}
-                  className="inline-flex h-[34px] shrink-0 items-center gap-1 rounded-full bg-[#0F1728] px-[13px] text-[12px] font-bold tracking-[-0.01em] text-white"
-                >
-                  {s.bannerCta(weekShort(better.w, lang, year))}
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 12h13M13 6.5 18.5 12 13 17.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </div>
-            ) : null}
           </div>
 
           {/* ------------------------------------------------------- 4. the selected week */}
@@ -512,7 +518,7 @@ export function CityClient({
                 originName={originName}
                 originSeries={originState.series}
                 holidayFile={holidayFile}
-                holidayCountry={geo?.country ?? null}
+                holidayCountry={originCode}
                 native={native}
                 texts={s}
                 shareText={share().text}
@@ -528,8 +534,21 @@ export function CityClient({
           </div>
         </div>
 
-        {deep ?? <CitySummary city={city} lang={lang} months={false} />}
-        {crossLinks ? <CityCrossLinks links={crossLinks} city={{ en: city.en, ko: city.ko }} lang={lang} /> : null}
+        {deep}
+        {crossLinks ? (
+          <CityCrossLinks
+            links={crossLinks}
+            sameWeek={sameWeek}
+            city={{ slug: city.slug, en: city.en, ko: city.ko }}
+            lang={lang}
+            week={week}
+            year={year}
+            unit={unit}
+            originSlug={originState.meta.slug}
+            curRain={k.rain}
+            curTmax={k.tmax}
+          />
+        ) : null}
         <SiteFooter lang={lang} wide className="mt-6" />
       </div>
 
@@ -541,7 +560,16 @@ export function CityClient({
         lang={lang}
         title={s.compareAria}
         exclude={city.slug}
-        onPick={(slug) => router.push(`${base}/compare/${city.slug}-vs-${slug}/w${week}`)}
+        onPick={(slug) => {
+          trackGaEvent("compare_click", {
+            city: city.slug,
+            target: `${city.slug}-vs-${slug}`,
+            week,
+            lang,
+            source: "picker",
+          });
+          router.push(`${base}/compare/${city.slug}-vs-${slug}/w${week}`);
+        }}
       />
     </div>
   );
@@ -621,6 +649,12 @@ function WeekPanel({
   // 3칸 카드 한 칸(390px에서 94.7px)에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가
   // 두 자릿수면 억지로 한 줄에 밀어넣으면 옆 칸을 집고 넘어가므로 그때만 줄바꿈을 허용한다
   const deltaInline = originName.length <= 3 && Math.abs(delta) <= 9;
+  // departure delta for the 1-line label: rainy days and NOAA heat index (T + RH)
+  const originRain = originSeries.rain[week - 1];
+  const rainDelta = Math.round((k.rain - originRain) * 10) / 10;
+  const hiDelta = Math.round(heatIndexC(k.tmax, k.rh) - heatIndexC(originSeries.tmax[week - 1], originSeries.rh[week - 1]));
+  const signedText = (v: number, digits: number) =>
+    v === 0 ? "0" : `${v > 0 ? "+" : "-"}${Math.abs(v).toFixed(digits)}`;
 
   return (
     <section
@@ -700,6 +734,12 @@ function WeekPanel({
           />
         </div>
       </div>
+
+      <p className="mb-0 mt-[8px] text-center text-[11px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#475569] tnum [word-break:keep-all]">
+        {lang === "ko"
+          ? `출발지 ${originName} 대비 · 비일수 ${signedText(rainDelta, 1)}일 · 체감 ${signedText(hiDelta, 0)}°`
+          : `vs ${originName} · rainy days ${signedText(rainDelta, 1)} · feels ${signedText(hiDelta, 0)}°`}
+      </p>
 
       {holiday ? (
         <div className="mt-[10px] flex items-start gap-[9px] rounded-[14px] border border-[#F2D9A8] bg-[#FFF8EA] px-[12px] py-[10px]">

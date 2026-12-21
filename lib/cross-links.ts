@@ -44,6 +44,26 @@ export type CompareLink = {
   week: number;
   /** which city has fewer rainy days that week; null when they are within half a day */
   drier: "a" | "b" | null;
+  /** the same answer for every week (index w−1) — the bottom block follows the reader's `?w=` */
+  drierWeek: ("a" | "b" | null)[];
+};
+
+/**
+ * The same-week board for one city's region: where the city stands that week, and
+ * the three other cities in the region with the fewest rainy days.
+ *
+ * Built on the server from the same 52-week cells the page draws, once per city per
+ * week, and sent to the client in a small shape: names live in `pool`, and each week
+ * holds three `[pool index, rainy days × 10, daytime high × 10]` triples.
+ */
+export type SameWeekRegion = {
+  region: string;
+  /** cities in the region, including this one */
+  total: number;
+  /** rank[w−1] — this city's place in the region that week, 1 = fewest rainy days */
+  rank: number[];
+  pool: { slug: string; ko: string; en: string }[];
+  alts: [number, number, number][][];
 };
 
 export type CityCrossLinks = {
@@ -104,6 +124,12 @@ function compareLink(pair: string): CompareLink | null {
   const ra = a.weeks[week - 1].rain;
   const rb = b.weeks[week - 1].rain;
   const drier = Math.abs(ra - rb) < 0.5 ? null : ra < rb ? "a" : "b";
+  const drierWeek: ("a" | "b" | null)[] = [];
+  for (let w = 1; w <= 52; w++) {
+    const wa = a.weeks[w - 1].rain;
+    const wb = b.weeks[w - 1].rain;
+    drierWeek.push(Math.abs(wa - wb) < 0.5 ? null : wa < wb ? "a" : "b");
+  }
   return {
     pair,
     enA: shortCityName(a.en, a.countryEn, "en"),
@@ -112,6 +138,7 @@ function compareLink(pair: string): CompareLink | null {
     koB: shortCityName(b.ko, b.countryKo, "ko"),
     week,
     drier,
+    drierWeek,
   };
 }
 
@@ -141,4 +168,53 @@ export function cityCrossLinks(city: City): CityCrossLinks {
     cities: sunnyCitiesInRegion(city, 4),
     compares: comparesForCity(city, 3),
   };
+}
+
+const SAME_WEEK = new Map<string, SameWeekRegion>();
+
+/**
+ * For every week of the year: this city's rank in its region by rainy days (then mm),
+ * and the three other cities in the region with the fewest rainy days that week.
+ * Ties fall to the higher comfort score, then to the slug, so the order never drifts.
+ */
+export function sameWeekRegion(city: City): SameWeekRegion {
+  const hit = SAME_WEEK.get(city.slug);
+  if (hit) return hit;
+  const region = CITIES.filter((c) => c.region === city.region);
+  const pool: { slug: string; ko: string; en: string }[] = [];
+  const poolIndex = new Map<string, number>();
+  const indexOf = (c: City): number => {
+    const found = poolIndex.get(c.slug);
+    if (found !== undefined) return found;
+    const i = pool.length;
+    pool.push({
+      slug: c.slug,
+      ko: shortCityName(c.ko, c.countryKo, "ko"),
+      en: shortCityName(c.en, c.countryEn, "en"),
+    });
+    poolIndex.set(c.slug, i);
+    return i;
+  };
+  const rank: number[] = [];
+  const alts: [number, number, number][][] = [];
+  for (let w = 1; w <= 52; w++) {
+    const sorted = region.slice().sort((x, y) => {
+      const a = x.weeks[w - 1];
+      const b = y.weeks[w - 1];
+      return a.rain - b.rain || a.mm - b.mm || b.score - a.score || (x.slug < y.slug ? -1 : 1);
+    });
+    rank.push(sorted.findIndex((c) => c.slug === city.slug) + 1);
+    alts.push(
+      sorted
+        .filter((c) => c.slug !== city.slug)
+        .slice(0, 3)
+        .map((c) => {
+          const k = c.weeks[w - 1];
+          return [indexOf(c), Math.round(k.rain * 10), Math.round(k.tmax * 10)] as [number, number, number];
+        })
+    );
+  }
+  const out: SameWeekRegion = { region: city.region, total: region.length, rank, pool, alts };
+  SAME_WEEK.set(city.slug, out);
+  return out;
 }

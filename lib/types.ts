@@ -62,6 +62,8 @@ export interface CityMetaLite {
   ko: string;
   cEn: string;
   cKo: string;
+  /** ISO-2 country code of the departure city — its public holidays are the reader's own */
+  cc: string;
 }
 
 /** 52-week series of one city (index 0 = week 1), rounded for the wire */

@@ -309,8 +309,8 @@ def text_en(a: CFacts, b: CFacts, w: int, pf: dict, rng: random.Random) -> dict:
     # ---------------- data & dates
     def st(c: CFacts) -> str:
         if c.mode == "station":
-            return f"{c.en}: {c.station}, {c.dist} km"
-        return f"{c.en}: regional normals, {c.station}, {c.dist} km"
+            return f"{c.en}: {B.station_display(c.station)}, {c.dist} km"
+        return f"{c.en}: regional normals, {B.station_display(c.station)}, {c.dist} km"
 
     dates = {
         "title": "Data and dates",
@@ -521,8 +521,8 @@ def text_ko(a: CFacts, b: CFacts, w: int, pf: dict, rng: random.Random) -> dict:
 
     def st(c: CFacts) -> str:
         if c.mode == "station":
-            return f"{c.ko}: {c.station} {c.dist}km"
-        return f"{c.ko}: 지역 보정 평년값, {c.station} {c.dist}km"
+            return f"{c.ko}: {B.station_display(c.station)} {c.dist}km"
+        return f"{c.ko}: 지역 보정 평년값, {B.station_display(c.station)} {c.dist}km"
 
     dates = {
         "title": "데이터와 시점",

@@ -15,6 +15,7 @@ export async function GET(_req: Request, { params }: { params: { slug: string } 
       ko: city.ko,
       cEn: city.countryEn,
       cKo: city.countryKo,
+      cc: city.cc,
       series: seriesOf(city),
     },
     { headers: { "cache-control": "public, max-age=3600, s-maxage=604800, stale-while-revalidate=2592000" } }

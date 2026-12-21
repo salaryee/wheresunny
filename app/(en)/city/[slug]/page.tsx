@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CityScreen } from "@/components/CityScreen";
 import { CITIES, getCity } from "@/lib/data";
-import { faqJsonLd } from "@/lib/city-faq";
 import { timingOf } from "@/lib/timing";
 import { cityOverviewSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
@@ -53,10 +52,6 @@ export default function Page({ params }: { params: { slug: string } }) {
   const city = getCity(params.slug);
   if (!city) notFound();
 
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(city, "en")) }} />
-      <CityScreen city={city} lang="en" />
-    </>
-  );
+  // the FAQ block (and its FAQPage JSON-LD) was removed from city screens on 2026-12-21
+  return <CityScreen city={city} lang="en" />;
 }

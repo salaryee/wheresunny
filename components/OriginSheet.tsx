@@ -20,7 +20,7 @@ export function OriginSheet({
   onClose: () => void;
   lang: Lang;
   value: string;
-  onPick: (slug: string, meta: { slug: string; en: string; ko: string; cEn: string; cKo: string }) => void;
+  onPick: (slug: string, meta: { slug: string; en: string; ko: string; cEn: string; cKo: string; cc: string }) => void;
 }) {
   const s = t(lang);
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -95,7 +95,7 @@ export function OriginSheet({
                 key={r.slug}
                 type="button"
                 onClick={() => {
-                  onPick(r.slug, { slug: r.slug, en: r.en, ko: r.ko, cEn: r.cEn, cKo: r.cKo });
+                  onPick(r.slug, { slug: r.slug, en: r.en, ko: r.ko, cEn: r.cEn, cKo: r.cKo, cc: r.cc });
                   onClose();
                 }}
                 className={`flex w-full items-center justify-between gap-3 rounded-lg px-2 py-[9px] text-left ${

@@ -10,6 +10,15 @@ import type { Lang } from "./types";
  */
 
 export type HolidayDay = { date: string; local: string; en: string; long: boolean };
+
+/**
+ * Destination countries with no holiday file under public/data/holidays (15 of the
+ * 205 Nager.Date covers as of 2026-12-21). Screens never guess a local holiday for
+ * them: the ±2-week card simply shows the departure country's holidays only.
+ */
+export const HOLIDAY_FILE_MISSING: ReadonlySet<string> = new Set([
+  "AE", "AZ", "FJ", "GU", "IL", "IN", "JO", "LK", "MU", "MV", "MY", "NP", "QA", "TH", "TW",
+]);
 export type HolidayFile = {
   code: string;
   name: string;
@@ -53,6 +62,31 @@ export function holidayWeeksOfYear(file: HolidayFile | null, year: number): Set<
 
 export function holidaysInWeek(file: HolidayFile | null, year: number, week: number): HolidayDay[] {
   return file?.years?.[String(year)]?.[String(week)] ?? [];
+}
+
+/**
+ * The short name of the holiday worth flagging in a week — for the ±2-week card's
+ * badges and its one-line comment: "광복절 연휴" · "Independence Day".
+ * Korean names are used only for Korean holidays; every other country's `en` name is
+ * shown instead of the local-language string.
+ */
+export function holidayShortName(days: HolidayDay[], lang: Lang, code: string): { name: string; long: boolean } | null {
+  if (!days.length) return null;
+  const counts = new Map<string, { day: HolidayDay; n: number }>();
+  for (const d of days) {
+    const row = counts.get(d.local) ?? { day: d, n: 0 };
+    row.n += 1;
+    counts.set(d.local, row);
+  }
+  const repeated = [...counts.values()].filter((v) => v.n >= 2).sort((a, b) => b.n - a.n)[0];
+  const longOne = days.find((d) => d.long);
+  const chosen = repeated?.day ?? longOne ?? days[0];
+  const long = Boolean(repeated) || Boolean(longOne);
+  if (lang === "ko" && code === "KR") {
+    const shortLocal = chosen.local === "설날" ? "설" : chosen.local;
+    return { name: long ? `${shortLocal} 연휴` : shortLocal, long };
+  }
+  return { name: chosen.en || chosen.local, long };
 }
 
 /** the one line a week card shows: "한국 연휴 겹침 · 설 연휴" / "US long weekend · Memorial Day" */

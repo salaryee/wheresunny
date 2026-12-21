@@ -40,6 +40,7 @@ export function WeekChart({
   year,
   unit,
   onPick,
+  onCommit,
   holidayWeeks,
   holidayLabel,
   texts,
@@ -50,12 +51,16 @@ export function WeekChart({
   year: number;
   unit: Unit;
   onPick: (w: number) => void;
+  /** one call per finished interaction (a tap, a drag, a key) — for GA4, never per drag step */
+  onCommit?: (week: number, via: "pointer" | "keyboard", fromWeek: number) => void;
   holidayWeeks: Set<number>;
   holidayLabel: string;
   texts: CityTexts;
 }) {
   const plotRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  /** the week the current tap/drag started on */
+  const gestureStart = useRef<number | null>(null);
   const [hover, setHover] = useState<{ w: number; x: number } | null>(null);
 
   const weeks = city.weeks;
@@ -115,6 +120,7 @@ export function WeekChart({
     else if (e.key === "PageUp") next = ((week - 1 - 4 + 52) % 52) + 1;
     if (!next) return;
     e.preventDefault();
+    if (next !== week) onCommit?.(next, "keyboard", week);
     onPick(next);
   };
 
@@ -173,6 +179,7 @@ export function WeekChart({
             )}
             onPointerDown={(e) => {
               dragging.current = true;
+              gestureStart.current = week;
               e.currentTarget.setPointerCapture?.(e.pointerId);
               move(e.clientX);
             }}
@@ -185,14 +192,22 @@ export function WeekChart({
               const w = weekAt(e.clientX);
               setHover(w ? { w, x: xFor(w) } : null);
             }}
-            onPointerUp={() => {
+            onPointerUp={(e) => {
+              if (dragging.current) {
+                const w = weekAt(e.clientX);
+                const from = gestureStart.current;
+                if (w && from !== null && w !== from) onCommit?.(w, "pointer", from);
+              }
               dragging.current = false;
+              gestureStart.current = null;
             }}
             onPointerCancel={() => {
               dragging.current = false;
+              gestureStart.current = null;
             }}
             onPointerLeave={() => {
               dragging.current = false;
+              gestureStart.current = null;
               setHover(null);
             }}
             onKeyDown={onKey}
