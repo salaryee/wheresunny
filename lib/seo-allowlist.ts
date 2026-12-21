@@ -6,7 +6,7 @@
  * `index` and appear in `sitemap.xml`. Everything else still answers a reader
  * normally, but its metadata says `noindex, follow` — city-week pages
  * (`/city/{slug}/w/{week}`, 239 × 52 × 2), city overviews outside Tier 1
- * (239 − 51 × 2), and comparisons outside the 16 protected pairs (28,441 − 16 × 2).
+ * (239 − 52 × 2), and comparisons outside the 16 protected pairs (28,441 − 16 × 2).
  *
  * It lives on its own, apart from `data/seo-compare-whitelist.json` (the 195 pairs
  * the site still *links* for readers), so re-opening a city or a pair batch by batch
@@ -21,7 +21,7 @@
  */
 
 /**
- * Tier 1 — the 51 city overviews that stay indexed.
+ * Tier 1 — the 52 city overviews that stay indexed.
  *
  * The first 50 are the diagnostic report's three tiers:
  *   A (30) — GSC impressions/queries (denver 181, dubai, los-angeles, bora-bora, …)
@@ -29,7 +29,9 @@
  *   C (15) — Korean clicks, GA4 conversions and the Naver blog cities
  * plus `perth`, whose `/ko/city/perth` page drew a GSC click (the `/w/50` week page
  * it landed on is now `noindex` like every other week page, so the overview is the
- * page that has to keep the click). 51 × 2 = 102 URLs.
+ * page that has to keep the click), and `guam` (Phase 2, 2026-12-21: added alongside the
+ * Tier 1 deep-content batch — Korean short-haul beach demand and the protected
+ * `guam-vs-honolulu` comparison). 52 × 2 = 104 URLs.
  */
 export const TIER1_CITY_SLUGS = [
   // Tier A — GSC impressions / queries
@@ -87,6 +89,8 @@ export const TIER1_CITY_SLUGS = [
   "kuala-lumpur",
   // GSC click (`/ko/city/perth?w=50&from=new-york`) — the one city added on top of 50
   "perth",
+  // Phase 2 (2026-12-21): short-haul beach hub named by the guides and guam-vs-honolulu
+  "guam",
 ] as const;
 
 const TIER1 = new Set<string>(TIER1_CITY_SLUGS);

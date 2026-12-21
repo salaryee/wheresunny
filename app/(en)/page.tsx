@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
+import { GuidesStrip } from "@/components/GuidesStrip";
 import { cityIndex, homeData } from "@/lib/home-data";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
@@ -56,6 +57,7 @@ export default async function Page() {
         cityIndex={cityIndex()}
         trending={trending}
         initialFrom={from}
+        guidesStrip={<GuidesStrip lang="en" />}
       />
       {/* Organization + WebSite in one @graph: the brand name, the mark and the
           three accounts that answer at their own URL (lib/site-schema.ts). */}

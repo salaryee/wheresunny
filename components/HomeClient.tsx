@@ -93,6 +93,7 @@ export function HomeClient({
   cityIndex,
   trending,
   initialFrom,
+  guidesStrip,
 }: {
   lang: Lang;
   /** next month in Korea, 0–11 — where the reverse board starts */
@@ -103,6 +104,8 @@ export function HomeClient({
   /** the cities opened most recently, each with its real count */
   trending: TrendingSeed[];
   initialFrom: string;
+  /** Phase 2 GuidesStrip rendered on the server, dropped in under the hero */
+  guidesStrip?: React.ReactNode;
 }) {
   const copy = homeCopy(lang);
   const ko = lang === "ko";
@@ -232,6 +235,7 @@ export function HomeClient({
             {/* the ten cities readers opened most recently; a tap opens that city */}
             <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
           </div>
+          {guidesStrip}
         </section>
 
         {/* the whole year lives on the city screen; here is the shape of it */}

@@ -6,6 +6,7 @@ import { compareSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
 import { canonicalCompare, pairAddress } from "@/lib/compare-pairs";
 import { isProtectedComparePair } from "@/lib/seo-allowlist";
+import { CompareDeep } from "@/components/CompareDeep";
 
 /**
  * A week of two cities never changes, so the answer is built the first time anyone
@@ -65,5 +66,7 @@ export default function Page({ params }: { params: { pair: string; week: string 
   const pair = resolvePair(params.pair);
   if (!pair) notFound();
   const w = resolveWeek(params.week);
-  return <CompareClient a={pair[0]} b={pair[1]} week={w} lang="ko" />;
+  const listed = isProtectedComparePair(params.pair) ? canonicalCompare(params.pair) : null;
+  const deep = listed && listed.week === w ? <CompareDeep pair={listed.address} week={w} lang="ko" /> : undefined;
+  return <CompareClient a={pair[0]} b={pair[1]} week={w} lang="ko" deep={deep} />;
 }

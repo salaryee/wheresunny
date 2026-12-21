@@ -24,7 +24,9 @@ import {
  * It is the explorer's month filter with an address of its own: the twenty driest
  * places of one month, each opening its city page, then the same month read by
  * region so the page says something a list of numbers cannot. Units are fixed to the
- * address — °F and inches on `/best-time/…`, °C and mm on `/ko/month/…` — because the
+ * address — °C and mm on both `/best-time/…` and `/ko/month/…` (Phase 2 "A안",
+ * 2026-12-21: the English address used to print °F/in and left one °C sentence in the
+ * filter note; it now matches the dataset's °C/mm everywhere) — because the
  * client-side °C/°F switch runs after the HTML and a crawler only sees the HTML.
  *
  * The screen is deliberately the same shell as /destinations (`max-w-6xl`, the wide
@@ -55,8 +57,8 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-        {/* the figures here are fixed to the address (°F/in · °C/mm), so a °C/°F switch
-            would move nothing on the page; it is left off rather than left dead */}
+        {/* the figures here are fixed to the address (°C/mm in both languages), so a
+            °C/°F switch would move nothing on the page; it is left off rather than left dead */}
         <SiteHeader lang={lang} wide segmented showUnit={false} />
 
         <div className="pt-4 lg:pt-6">

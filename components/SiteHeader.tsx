@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Brand } from "./Brand";
 import { LangToggle, UnitToggle } from "./Toggles";
 import type { Lang } from "@/lib/types";
@@ -31,12 +33,29 @@ export function SiteHeader({
   showUnit?: boolean;
 }) {
   const gutter = wide ? "-mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" : "-mx-5 px-5";
+  const pathname = usePathname() ?? "";
+  const guidesHref = lang === "ko" ? "/ko/guides" : "/guides";
+  const guidesActive = pathname === guidesHref || pathname.startsWith(`${guidesHref}/`);
   return (
     <header
       className={`sticky top-0 z-30 flex h-14 items-center justify-between gap-[10px] border-b border-line/60 bg-bg/85 backdrop-blur-md ${gutter}`}
     >
       <Brand lang={lang} />
       <div className="flex min-w-0 items-center gap-[8px]">
+        {/* Phase 2: Guides pill — sm and up only (at 360px the header has no room for
+            it; phones reach Guides from the home GuidesStrip, the footer link and the
+            CityGuides list under a city FAQ). */}
+        <Link
+          href={guidesHref}
+          aria-current={guidesActive ? "page" : undefined}
+          className={`hidden h-[32px] shrink-0 items-center rounded-full border px-[11px] text-[12.5px] font-bold tracking-[-0.02em] no-underline shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:inline-flex ${
+            guidesActive
+              ? "border-[#0F1728] bg-[#0F1728] text-white"
+              : "border-line bg-white text-[#334155]"
+          }`}
+        >
+          {lang === "ko" ? "가이드" : "Guides"}
+        </Link>
         {origin ? (
           <button
             type="button"

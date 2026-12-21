@@ -1,0 +1,4145 @@
+{
+ "meta": {
+  "generated": "2026-12-21",
+  "dataSource": "wheresunny/data/weekly.json (meta.generated 2026-12-11)",
+  "dataAggregation": "2026-01 · NASA POWER 2016–2025 · WMO 1991–2020",
+  "pageReviewUpdate": "2026-12",
+  "reviewed": "2026-12",
+  "published": "2026-12-21",
+  "slugs": [
+   "rainy-season-vs-monsoon-vs-wet-season",
+   "one-rainy-day-a-week-meaning",
+   "us-rain-seasons-by-week",
+   "balkans-by-week",
+   "baltics-nordics-shoulder-season",
+   "july-vs-september-europe",
+   "winter-sun-without-the-wet-weeks",
+   "australia-new-zealand-dec-mar",
+   "2027-long-weekends-rainy-weeks",
+   "short-haul-beaches-from-seoul",
+   "same-month-opposite-seasons",
+   "how-to-read-wheresunny"
+  ],
+  "note": "original editorial guides built only from weekly.json; not copied from todayoung2025 blog posts"
+ },
+ "guides": {
+  "rainy-season-vs-monsoon-vs-wet-season": {
+   "slug": "rainy-season-vs-monsoon-vs-wet-season",
+   "category": "rain",
+   "cities": [
+    "chiang-mai",
+    "tulum",
+    "bali-seminyak",
+    "phuket"
+   ],
+   "en": {
+    "title": "Rainy season vs monsoon vs wet season: what the words mean on a 52-week chart",
+    "dek": "Three words travellers use for the same rain — and the exact numbers that tell them apart on a week-by-week chart.",
+    "conclusion": [
+     "**On this site a rainy season is a run of weeks that grade 🌧️ Rainy — not a month on a travel brochure.**",
+     "A monsoon is the same thing on a larger scale: a seasonal wind shift that brings a long, heavy wet block and a clear dry one. A wet season is the loosest word of the three: any stretch with more rain than the rest of the year, even if no week reaches the 🌧️ cut."
+    ],
+    "intro": [
+     "Travellers ask 'when is the rainy season?' as if the answer were a month. On a 52-week chart the honest answer is a stretch of graded weeks, and the grade is deliberately strict: a week is 🌧️ Rainy when it averages 4.5 rainy days or more, or when at least 2 rainy days multiply with millimetres to reach 90.",
+     "That gives three different shapes. Chiang Mai, Bali and Phuket have long rainy seasons — 14, 19 and 32 weeks graded 🌧️ Rainy. Tulum has a real but short one: 12 weeks, from August into October. The word monsoon adds the reason — a seasonal reversal of winds — while 'wet season' can describe almost anything with a wetter half. The table and notes below show how the same four words turn into numbers."
+    ],
+    "sections": [
+     {
+      "heading": "What the three words mean on a 52-week chart",
+      "paragraphs": [
+       "**Rainy season.** A stretch of consecutive weeks graded 🌧️ Rainy. On this site that means an average of at least 4.5 rainy days a week, or at least 2 rainy days whose product with the week's millimetres reaches 90 — so three days and 40 mm counts, while three days and 20 mm does not. The longest such run is what the city page calls the rainy season.",
+       "**Monsoon.** The seasonal wind reversal that produces a long rainy season and a clear dry one. The chart does not measure wind; it measures rain, so a monsoon looks like a long 🌧️ block with steep edges. When a city's wet season lasts twenty weeks or more, with rainy days climbing quickly in spring and falling just as fast in autumn, the numbers are doing what a monsoon does.",
+       "**Wet season.** The loosest of the three. It can be the weeks that grade 🌧️ Rainy, or simply the wetter half of the year in a city that never reaches that grade. Tulum is a short, sharp version: its graded rainy season is 12 weeks from Aug W2 to Oct W5, with a peak stretch around 3.7 rainy days and 40 mm a week, and the heaviest single week is Jun W2 at 47.1 mm."
+      ]
+     },
+     {
+      "heading": "How the four destinations compare",
+      "paragraphs": [
+       "Chiang Mai is the clean case: its rainy season runs Jul W1 – Oct W1 (14 weeks graded 🌧️ Rainy), peaking at Aug W1–W4 with 3.8 rainy days and 49.9 mm a week. The heaviest week is Aug W2 (w33) at 50.4 mm, while the driest stretch, Jan W4 – Feb W2, averages 0.2 rainy days and 2.5 mm. Across the year: 25 ☀️ Ideal, 8 🌤️ Mostly clear, 2 ⛅ Mixed skies and 17 🌧️ Rainy weeks.",
+       "Tulum is the clean case: its rainy season runs Aug W2 – Oct W5 (12 weeks graded 🌧️ Rainy), peaking at Sep W2 – Oct W1 with 3.7 rainy days and 39.9 mm a week. The heaviest week is Jun W2 (w24) at 47.1 mm, while the driest stretch, Mar W3 – Apr W2, averages 0.6 rainy days and 8.9 mm. Across the year: 16 ☀️ Ideal, 17 🌤️ Mostly clear, 5 ⛅ Mixed skies and 14 🌧️ Rainy weeks.",
+       "Bali · Seminyak is the clean case: its rainy season runs Nov W4 – Apr W1 (19 weeks graded 🌧️ Rainy), peaking at Jan W4 – Feb W2 with 4.6 rainy days and 48.7 mm a week. The heaviest week is Feb W2 (w7) at 48.9 mm, while the driest stretch, Aug W3 – Sep W2, averages 1.1 rainy days and 8.4 mm. Across the year: 6 ☀️ Ideal, 24 🌤️ Mostly clear, 3 ⛅ Mixed skies and 19 🌧️ Rainy weeks.",
+       "Phuket is the clean case: its rainy season runs Apr W4 – Nov W4 (32 weeks graded 🌧️ Rainy), peaking at Sep W4 – Oct W3 with 4.6 rainy days and 77.4 mm a week. The heaviest week is Sep W2 (w37) at 81.8 mm, while the driest stretch, Jan W5 – Feb W3, averages 0.6 rainy days and 7.2 mm. Across the year: 14 ☀️ Ideal, 5 🌤️ Mostly clear, 1 ⛅ Mixed skies and 32 🌧️ Rainy weeks."
+      ],
+      "table": {
+       "title": "The four cities on the 52-week grade",
+       "caption": "10-year weekly normals (2026-01 aggregation). A rainy season here is the longest run of weeks graded 🌧️ Rainy (rainy days ≥ 4.5 a week, or ≥ 2 days with days × mm ≥ 90); stretches are the longest 4–14-week runs by mean rainy days.",
+       "head": [
+        "City",
+        "Rainy season (🌧️ run)",
+        "Wettest stretch",
+        "Wettest week",
+        "Driest stretch",
+        "🌧️ weeks"
+       ],
+       "rows": [
+        [
+         "Chiang Mai",
+         "Jul W1 – Oct W1 · 14 wks",
+         "Aug W1–W4 · 3.8 days · 49.9 mm",
+         "Aug W2 (w33) · 50.4 mm",
+         "Jan W4 – Feb W2 · 0.2 days · 2.5 mm",
+         "17 / 52"
+        ],
+        [
+         "Tulum",
+         "Aug W2 – Oct W5 · 12 wks",
+         "Sep W2 – Oct W1 · 3.7 days · 39.9 mm",
+         "Jun W2 (w24) · 47.1 mm",
+         "Mar W3 – Apr W2 · 0.6 days · 8.9 mm",
+         "14 / 52"
+        ],
+        [
+         "Bali · Seminyak",
+         "Nov W4 – Apr W1 · 19 wks",
+         "Jan W4 – Feb W2 · 4.6 days · 48.7 mm",
+         "Feb W2 (w7) · 48.9 mm",
+         "Aug W3 – Sep W2 · 1.1 days · 8.4 mm",
+         "19 / 52"
+        ],
+        [
+         "Phuket",
+         "Apr W4 – Nov W4 · 32 wks",
+         "Sep W4 – Oct W3 · 4.6 days · 77.4 mm",
+         "Sep W2 (w37) · 81.8 mm",
+         "Jan W5 – Feb W3 · 0.6 days · 7.2 mm",
+         "32 / 52"
+        ]
+       ],
+       "note": "A rainy day is 1 mm or more; weeks run from 1 January. Where a city has no 🌧️ Rainy week, the wetter stretch is still shown — it simply never reaches the grade."
+      }
+     },
+     {
+      "heading": "How to read the cut",
+      "paragraphs": [
+       "A week is graded on two axes at once: how many days it rains and how much falls. ☀️ Ideal is at most 1.5 rainy days and 25 mm; 🌤️ Mostly clear up to 2.5 days and 50 mm; 🌧️ Rainy is 4.5 days or more, or 2+ days with days × mm ≥ 90; everything else is ⛅ Mixed skies. A week with a daytime high under 5°C or at 36°C or more is pulled back from ☀️ Ideal to 🌤️ Mostly clear, because dry is not the same as a good trip.",
+       "So when a guide says 'rainy season', look for the 🌧️ weeks, not the month. A stretch of 3 rainy days and 25 mm a week feels very different from 3 days and 70 mm — and the grade separates them before your holiday does."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Rainy season questions",
+    "faq": [
+     {
+      "q": "Is a monsoon the same thing as a rainy season?",
+      "a": "Not quite. A monsoon is a seasonal wind reversal that brings a long wet block; a rainy season is the weeks that grade 🌧️ Rainy on this chart. Where a monsoon is at work the rainy season is long and its edges steep — Phuket's wet stretch, for example, puts 4.6+ rainy days and 70+ mm into the peak weeks."
+     },
+     {
+      "q": "Why does Tulum's wet season look shorter than Chiang Mai's?",
+      "a": "Because the grade needs consecutive 🌧️ weeks. Tulum's run is 12 weeks, from Aug W2 to Oct W5; Chiang Mai's is 14 weeks, Bali's 19 and Phuket's 32. Tulum's peak stretch (3.7+ rainy days) is real, but the run of weeks that clear the 🌧️ cut ends sooner."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/chiang-mai",
+      "label": "Chiang Mai"
+     },
+     {
+      "href": "/city/tulum",
+      "label": "Tulum"
+     },
+     {
+      "href": "/city/bali-seminyak",
+      "label": "Bali · Seminyak"
+     },
+     {
+      "href": "/city/phuket",
+      "label": "Phuket"
+     }
+    ]
+   },
+   "ko": {
+    "title": "우기·장마·건기, 52주 표에선 무엇이 다른가",
+    "dek": "여행자가 같은 비를 부르는 세 가지 말을, 주간 등급표에서는 어떤 숫자로 갈리는지 정리했어요.",
+    "conclusion": [
+     "**이 사이트에서 우기는 🌧️ 비 잦음 등급인 주가 이어진 구간이에요. 달력의 한 달이 아니에요.**",
+     "몬순은 같은 현상을 더 큰 규모로 부르는 말로, 계절풍이 바뀌며 길고 무거운 우기와 맑은 건기를 만드는 것이에요. 우기(wet season)는 셋 중 가장 느슨한 말로, 🌧️ 등급에 닿지 않아도 1년 중 더 비가 많은 쪽이면 쓸 수 있어요."
+    ],
+    "intro": [
+     "여행자들은 '우기가 언제예요?'를 달 이름처럼 묻지만, 52주 표에서 정직한 답은 등급이 붙은 주들이 이어진 구간이에요. 등급 기준은 꽤 엄격해요. 주당 비일수가 4.5일 이상이거나, 비일수가 2일 이상이면서 비일수×강수량(mm)이 90 이상이면 🌧️ 비 잦음이에요.",
+     "그래서 세 가지 모양이 나와요. 치앙마이·발리·푸켓은 긴 우기가 있어요. 🌧️ 비 잦음 주가 각각 14주·19주·32주 이어져요. 툴룸은 실제로 있지만 짧은 우기예요. 8월에서 10월로 이어지는 12주죠. 몬순은 여기에 이유(계절풍의 방향 전환)를 더한 말이고, '우기'는 비가 더 많은 반년을 두루 가리킬 수 있어요. 아래 표와 해설에서 같은 네 단어가 숫자로 어떻게 바뀌는지 보여드릴게요."
+    ],
+    "sections": [
+     {
+      "heading": "세 단어가 52주 표에서 뜻하는 것",
+      "paragraphs": [
+       "**우기(rainy season).** 🌧️ 비 잦음 등급인 주들이 연달아 이어진 구간이에요. 이 사이트에서는 주당 비일수 4.5일 이상, 또는 비일수 2일 이상이면서 그 주의 mm와 곱한 값이 90 이상이면 🌧️ 비 잦음이에요. 3일·40mm는 들어가고 3일·20mm는 안 들어가요. 이 구간이 가장 길게 이어진 곳을 도시 페이지에서는 우기라고 불러요.",
+       "**몬순.** 계절풍이 방향을 바꾸며 긴 우기와 맑은 건기를 만드는 현상이에요. 표는 바람이 아니라 비를 재니, 몬순은 양쪽 경계가 가파른 기다란 🌧️ 블록으로 보여요. 우기가 20주 이상 이어지고 봄에 비일수가 빠르게 오르며 가을에 빠르게 빠지는 곳이라면, 숫자가 몬순처럼 움직이는 거예요.",
+       "**우기(wet season).** 셋 중 가장 느슨한 말이에요. 🌧️ 비 잦음 주들이 이어진 구간일 수도 있고, 그 등급에 닿지 않는 도시에서 그냥 1년 중 더 비 많은 반년을 가리킬 수도 있어요. 툴룸은 짧고 날카로운 경우예요. 등급이 붙은 우기는 8월 2주~10월 5주 12주이고, 절정 구간은 주당 비 3.7일·40mm 안팎, 가장 비 많은 한 주는 6월 2주 47.1mm예요."
+      ]
+     },
+     {
+      "heading": "네 여행지는 어떻게 다른가",
+      "paragraphs": [
+       "치앙마이은 전형적인 경우예요. 우기는 7월 1주 ~ 10월 1주(🌧️ 비 잦음 14주)이고, 가장 습한 구간은 8월 1~4주로 주당 비 3.8일·49.9mm예요. 가장 비 많은 한 주는 8월 2주(33주차) 50.4mm이고, 가장 건조한 구간 1월 4주 ~ 2월 2주는 주당 비 0.2일·2.5mm예요. 1년 전체로는 ☀️ 아주 맑음 25주, 🌤️ 대체로 맑음 8주, ⛅ 맑다 흐렸다 2주, 🌧️ 비 잦음 17주예요.",
+       "툴룸은 전형적인 경우예요. 우기는 8월 2주 ~ 10월 5주(🌧️ 비 잦음 12주)이고, 가장 습한 구간은 9월 2주 ~ 10월 1주로 주당 비 3.7일·39.9mm예요. 가장 비 많은 한 주는 6월 2주(24주차) 47.1mm이고, 가장 건조한 구간 3월 3주 ~ 4월 2주는 주당 비 0.6일·8.9mm예요. 1년 전체로는 ☀️ 아주 맑음 16주, 🌤️ 대체로 맑음 17주, ⛅ 맑다 흐렸다 5주, 🌧️ 비 잦음 14주예요.",
+       "발리 스미냑은 전형적인 경우예요. 우기는 11월 4주 ~ 4월 1주(🌧️ 비 잦음 19주)이고, 가장 습한 구간은 1월 4주 ~ 2월 2주로 주당 비 4.6일·48.7mm예요. 가장 비 많은 한 주는 2월 2주(7주차) 48.9mm이고, 가장 건조한 구간 8월 3주 ~ 9월 2주는 주당 비 1.1일·8.4mm예요. 1년 전체로는 ☀️ 아주 맑음 6주, 🌤️ 대체로 맑음 24주, ⛅ 맑다 흐렸다 3주, 🌧️ 비 잦음 19주예요.",
+       "푸켓은 전형적인 경우예요. 우기는 4월 4주 ~ 11월 4주(🌧️ 비 잦음 32주)이고, 가장 습한 구간은 9월 4주 ~ 10월 3주로 주당 비 4.6일·77.4mm예요. 가장 비 많은 한 주는 9월 2주(37주차) 81.8mm이고, 가장 건조한 구간 1월 5주 ~ 2월 3주는 주당 비 0.6일·7.2mm예요. 1년 전체로는 ☀️ 아주 맑음 14주, 🌤️ 대체로 맑음 5주, ⛅ 맑다 흐렸다 1주, 🌧️ 비 잦음 32주예요."
+      ],
+      "table": {
+       "title": "네 도시를 52주 등급으로 보면",
+       "caption": "10년 주간 평균(2026-01 집계). 여기서 우기는 🌧️ 비 잦음 등급인 주가 가장 길게 이어진 구간(주당 비일수 4.5일 이상, 또는 2일 이상이면서 비일수×mm가 90 이상)이고, 구간 값은 4~14주 연속 구간을 평균 비일수 순으로 본 것이에요.",
+       "head": [
+        "도시",
+        "우기(🌧️ 연속 구간)",
+        "가장 습한 구간",
+        "가장 비 많은 한 주",
+        "가장 건조한 구간",
+        "🌧️ 주 수"
+       ],
+       "rows": [
+        [
+         "치앙마이",
+         "7월 1주 ~ 10월 1주 · 14주",
+         "8월 1~4주 · 3.8일 · 49.9mm",
+         "8월 2주(33주차) · 50.4mm",
+         "1월 4주 ~ 2월 2주 · 0.2일 · 2.5mm",
+         "17 / 52"
+        ],
+        [
+         "툴룸",
+         "8월 2주 ~ 10월 5주 · 12주",
+         "9월 2주 ~ 10월 1주 · 3.7일 · 39.9mm",
+         "6월 2주(24주차) · 47.1mm",
+         "3월 3주 ~ 4월 2주 · 0.6일 · 8.9mm",
+         "14 / 52"
+        ],
+        [
+         "발리 스미냑",
+         "11월 4주 ~ 4월 1주 · 19주",
+         "1월 4주 ~ 2월 2주 · 4.6일 · 48.7mm",
+         "2월 2주(7주차) · 48.9mm",
+         "8월 3주 ~ 9월 2주 · 1.1일 · 8.4mm",
+         "19 / 52"
+        ],
+        [
+         "푸켓",
+         "4월 4주 ~ 11월 4주 · 32주",
+         "9월 4주 ~ 10월 3주 · 4.6일 · 77.4mm",
+         "9월 2주(37주차) · 81.8mm",
+         "1월 5주 ~ 2월 3주 · 0.6일 · 7.2mm",
+         "32 / 52"
+        ]
+       ],
+       "note": "비 오는 날은 하루 1mm 이상 온 날이고, 주차는 1월 1일부터 세요. 🌧️ 비 잦음 주가 없는 도시도 가장 습한 구간은 표시했어요 — 다만 그 구간도 그 등급에는 닿지 않아요."
+      }
+     },
+     {
+      "heading": "기준선 읽는 법",
+      "paragraphs": [
+       "한 주의 등급은 두 축을 동시에 봐요. 비가 며칠 오는지와 얼마나 오는지예요. ☀️ 아주 맑음은 주당 비 1.5일·25mm 이하, 🌤️ 대체로 맑음은 2.5일·50mm 이하, 🌧️ 비 잦음은 4.5일 이상이거나 비일수 2일 이상이면서 비일수×mm가 90 이상이에요. 나머지는 ⛅ 맑다 흐렸다예요. 낮 최고가 5°C 아래이거나 36°C 이상인 주는 ☀️ 아주 맑음에서 🌤️ 대체로 맑음으로 내려가요. 건조해도 좋은 여행은 아니니까요.",
+       "그래서 가이드에서 '우기'라고 하면 달이 아니라 🌧️ 등급인 주들을 찾으면 돼요. 주당 비 3일·25mm인 구간과 3일·70mm인 구간은 체감이 전혀 다른데, 등급이 그 차이를 여행 전에 갈라줘요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "우기 질문",
+    "faq": [
+     {
+      "q": "몬순과 우기는 같은 말인가요?",
+      "a": "꼭 그렇지는 않아요. 몬순은 계절풍의 방향 전환으로 긴 우기를 만드는 현상이고, 우기는 이 표에서 🌧️ 비 잦음 등급인 주들 중 가장 긴 구간이에요. 몬순이 있는 곳에서는 우기가 길고 양쪽 경계가 가파른데, 푸켓은 절정 주간에 주당 4.6일 이상·70mm 이상이 들어가는 식이에요."
+     },
+     {
+      "q": "툴룸의 우기가 치앙마이보다 짧아 보이는 이유는 뭔가요?",
+      "a": "등급이 연달아 이어지는 🌧️ 주를 요구하기 때문이에요. 툴룸은 8월 2주~10월 5주 12주, 치앙마이는 14주, 발리 19주, 푸켓 32주예요. 툴룸의 절정 구간(주당 3.7일 이상)은 분명하지만, 🌧️ 기준을 넘는 주가 이어지는 길이가 더 짧아요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/chiang-mai",
+      "label": "치앙마이"
+     },
+     {
+      "href": "/ko/city/tulum",
+      "label": "툴룸"
+     },
+     {
+      "href": "/ko/city/bali-seminyak",
+      "label": "발리 스미냑"
+     },
+     {
+      "href": "/ko/city/phuket",
+      "label": "푸켓"
+     }
+    ]
+   }
+  },
+  "one-rainy-day-a-week-meaning": {
+   "slug": "one-rainy-day-a-week-meaning",
+   "category": "rain",
+   "cities": [
+    "los-angeles",
+    "san-diego",
+    "san-francisco",
+    "denver",
+    "miami"
+   ],
+   "en": {
+    "title": "What \"1 rainy day a week\" really means for a 7-day trip",
+    "dek": "An average of one wet day a week is not a promise of one wet day — here is how to read it across five US cities.",
+    "conclusion": [
+     "**'One rainy day a week' is an average across a decade, not a forecast for your week.**",
+     "Most of the difference between cities with the same average is how much falls on that day and how the wet weeks cluster. Check the wettest single week and the share of ☀️ Ideal weeks before you book."
+    ],
+    "intro": [
+     "Short descriptions love the phrase 'about one rainy day a week'. It reads as a small, steady risk: six dry days out of seven, wherever you go. The 52-week numbers tell a subtler story. The same weekly average can mean a 4-mm drizzle in Los Angeles or a 20-mm downpour in Miami.",
+     "This guide reads five American cities through that phrase: Los Angeles, San Diego, San Francisco, Denver and Miami. All five are often described as places where 'it rarely rains'. The table and notes show what each average is hiding — the driest four-week window, the single wettest week, and how many weeks reach ☀️ Ideal."
+    ],
+    "sections": [
+     {
+      "heading": "The average hides the two weeks that matter",
+      "paragraphs": [
+       "A weekly average is a mean over ten years and 52 weeks. When a city averages 1 rainy day a week, a trip still runs into the wettest single week of the year as easily as the dry ones — unless you pick the stretch. Look at two numbers before booking: the driest four-week window and the wettest week. If the two sit within half a day of each other, the average is honest. If the wettest week brings three times the rain of the driest, the average is hiding the season.",
+       "The second thing to check is what a 'rainy day' means. Every number on this page counts a day as rainy from 1 mm. So a week of one 1-mm drizzle reads exactly like a week of one 25-mm storm. The millimetre column is what tells them apart."
+      ]
+     },
+     {
+      "heading": "Five cities, five meanings",
+      "paragraphs": [
+       "Los Angeles averages 26.8 rainy days a year — 0.5 a week. That one day sounds harmless for a 7-day trip, and it mostly is: the driest stretch, Aug W1–W4, brings just 0.0 rainy days and 0.1 mm a week. The catch is the most humid-looking week: Feb W2 (w7) averages 1.2 rainy days and 19.0 mm, and the year has 52 ☀️ Ideal weeks out of 52.",
+       "San Diego averages 29.0 rainy days a year — 0.6 a week. That one day sounds harmless for a 7-day trip, and it mostly is: the driest stretch, Aug W1–W4, brings just 0.0 rainy days and 0.1 mm a week. The catch is the most humid-looking week: Feb W2 (w7) averages 1.3 rainy days and 14.0 mm, and the year has 51 ☀️ Ideal weeks out of 52.",
+       "San Francisco averages 50.9 rainy days a year — 1.0 a week. That one day sounds harmless for a 7-day trip, and it mostly is: the driest stretch, Jul W2–W5, brings just 0.0 rainy days and 0.0 mm a week. The catch is the most humid-looking week: Feb W2 (w7) averages 2.2 rainy days and 25.1 mm, and the year has 36 ☀️ Ideal weeks out of 52.",
+       "Denver averages 58.9 rainy days a year — 1.1 a week. That one day sounds harmless for a 7-day trip, and it mostly is: the driest stretch, Nov W4 – Dec W3, brings just 0.7 rainy days and 3.0 mm a week. The catch is the most humid-looking week: May W2 (w20) averages 1.7 rainy days and 13.2 mm, and the year has 40 ☀️ Ideal weeks out of 52.",
+       "Miami averages 111.8 rainy days a year — 2.2 a week. That one day sounds harmless for a 7-day trip, and it mostly is: the driest stretch, Feb W3 – Mar W2, brings just 0.9 rainy days and 14.0 mm a week. The catch is the most humid-looking week: Jun W2 (w24) averages 3.4 rainy days and 62.3 mm, and the year has 23 ☀️ Ideal weeks out of 52."
+      ],
+      "table": {
+       "title": "What one rainy day a week looks like",
+       "caption": "10-year weekly normals (2026-01 aggregation). Yearly figures are WMO 1991–2020 station normals; the driest stretch is the best 4-week dry window on the weekly grid.",
+       "head": [
+        "City",
+        "Rainy days/yr",
+        "Year average",
+        "Driest 4-week stretch",
+        "Wettest week",
+        "☀️ Ideal weeks"
+       ],
+       "rows": [
+        [
+         "Los Angeles",
+         "26.8 days",
+         "0.5 days/wk",
+         "Aug W1–W4 · 0.0 days · 0.1 mm",
+         "Feb W2 (w7) · 19.0 mm",
+         "52 / 52"
+        ],
+        [
+         "San Diego",
+         "29.0 days",
+         "0.6 days/wk",
+         "Aug W1–W4 · 0.0 days · 0.1 mm",
+         "Feb W2 (w7) · 14.0 mm",
+         "51 / 52"
+        ],
+        [
+         "San Francisco",
+         "50.9 days",
+         "1.0 days/wk",
+         "Jul W2–W5 · 0.0 days · 0.0 mm",
+         "Feb W2 (w7) · 25.1 mm",
+         "36 / 52"
+        ],
+        [
+         "Denver",
+         "58.9 days",
+         "1.1 days/wk",
+         "Nov W4 – Dec W3 · 0.7 days · 3.0 mm",
+         "May W2 (w20) · 13.2 mm",
+         "40 / 52"
+        ],
+        [
+         "Miami",
+         "111.8 days",
+         "2.2 days/wk",
+         "Feb W3 – Mar W2 · 0.9 days · 14.0 mm",
+         "Jun W2 (w24) · 62.3 mm",
+         "23 / 52"
+        ]
+       ],
+       "note": "A rainy day is 1 mm or more. 'One rainy day a week' describes the average — the wet weeks can still cluster."
+      }
+     },
+     {
+      "heading": "How to turn the average into a booking decision",
+      "paragraphs": [
+       "First, pick the driest stretch — the four weeks with the lowest mean rainy days. Second, check the wettest week: if your dates are fixed, that is the risk you are carrying. Third, weigh the type of rain: a ☀️ Ideal week needs 1.5 rainy days and 25 mm or less, so a city passing that test in its dry window is a fair bet; a week near 50 mm is not.",
+       "A 7-day trip is one business week longer than nothing: at the driest stretch of Los Angeles, San Diego or San Francisco, an average week carries under half a rainy day — the chance of a wet day on a given day of your trip stays low. In Denver the average is similar, but a cold winter week can still be dry, clear and freezing, which is why the daytime-high guard costs Denver a few ☀️ Ideal weeks."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "One rainy day questions",
+    "faq": [
+     {
+      "q": "If a city averages one rainy day a week, how many wet days should I expect on a 7-day trip?",
+      "a": "Expect one on average, not a cap. The weekly figure is a ten-year mean: the driest stretch can carry 0.0–1.0 days and the wettest single week 1.4–2.5 days. Pick the dry window and the expectation drops; travel in the wet week and it rises."
+     },
+     {
+      "q": "Which of these five cities is the wettest in its worst week?",
+      "a": "Miami, by a clear margin: its wettest single week brings far more millimetres than the others, which is why its 4.1-day peak and 21 🌧️ Rainy weeks stand out beside the dry-city averages."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/los-angeles",
+      "label": "Los Angeles"
+     },
+     {
+      "href": "/city/san-diego",
+      "label": "San Diego"
+     },
+     {
+      "href": "/city/san-francisco",
+      "label": "San Francisco"
+     },
+     {
+      "href": "/city/denver",
+      "label": "Denver"
+     },
+     {
+      "href": "/city/miami",
+      "label": "Miami"
+     }
+    ]
+   },
+   "ko": {
+    "title": "\"주당 비 1일\"이 7일 여행에서 뜻하는 것",
+    "dek": "주당 비 1일은 '하루는 비 온다'는 약속이 아니에요. 미국 5개 도시로 그 평균을 읽는 법을 봅니다.",
+    "conclusion": [
+     "**'주당 비 1일'은 10년 평균이지, 내 여행 주간의 예보가 아니에요.**",
+     " 같은 평균이라도 차이를 만드는 건 비가 오는 그날 얼마나 오는지, 비 잦은 주들이 어떻게 뭉치는지예요. 예약 전에 가장 비 많은 한 주와 ☀️ 아주 맑음 주의 수를 확인하세요."
+    ],
+    "intro": [
+     "짧은 소개글은 '주당 비 1일 정도'라는 말을 좋아해요. 작고 고른 위험처럼 들리죠. 7일 중 6일은 맑다는 식이에요. 그런데 52주 숫자는 더 미묘한 이야기를 해요. 같은 주당 평균이 로스앤젤레스에서는 4mm 이슬비일 수도, 마이애미에서는 20mm 소나기일 수도 있어요.",
+     "이 가이드는 '비가 거의 안 온다'고 자주 소개되는 다섯 미국 도시를 그 말로 읽어요. 로스앤젤레스·샌디에이고·샌프란시스코·덴버·마이애미예요. 표와 해설에서 각 평균이 숨기고 있는 것 — 가장 건조한 4주 창, 가장 비 많은 한 주, ☀️ 아주 맑음 주의 수 — 을 보여드릴게요."
+    ],
+    "sections": [
+     {
+      "heading": "평균은 정작 중요한 두 주를 숨긴다",
+      "paragraphs": [
+       "주간 평균은 10년, 52주의 평균이에요. 어떤 도시가 주당 비 1일이라고 해도, 여행은 맑은 주만큼 가장 비 잦은 한 주와도 마주칠 수 있어요. 구간을 고르지 않는다면요. 예약 전에 두 숫자를 보세요. 가장 건조한 4주 창과 가장 비 많은 한 주예요. 둘이 반나절 차이 안에 있으면 평균은 정직한 거예요. 가장 비 잦은 주가 가장 건조한 주의 세 배 비를 쏟는다면, 평균이 계절을 숨기고 있는 거예요.",
+       "두 번째로 확인할 건 '비 오는 날'의 뜻이에요. 이 페이지의 모든 숫자는 하루 1mm 이상이면 비 오는 날로 세요. 그래서 1mm 이슬비가 온 하루가 있는 주도, 25mm 폭우가 온 하루가 있는 주도 똑같이 '주당 비 1일'로 읽혀요. mm 열이 그 둘을 갈라줘요."
+      ]
+     },
+     {
+      "heading": "다섯 도시, 다섯 가지 뜻",
+      "paragraphs": [
+       "로스앤젤레스은 1년에 비일수 26.8일, 주당 0.5일이에요. 7일 여행에 하루라니 별일 아니라고 느껴지고, 대부분 그렇습니다. 가장 건조한 구간 8월 1~4주는 주당 비 0.0일·0.1mm에 그쳐요. 다만 가장 비 잦은 주인 2월 2주(7주차)는 주당 1.2일·19.0mm이고, 1년 52주 중 ☀️ 아주 맑음은 52주예요.",
+       "샌디에이고은 1년에 비일수 29.0일, 주당 0.6일이에요. 7일 여행에 하루라니 별일 아니라고 느껴지고, 대부분 그렇습니다. 가장 건조한 구간 8월 1~4주는 주당 비 0.0일·0.1mm에 그쳐요. 다만 가장 비 잦은 주인 2월 2주(7주차)는 주당 1.3일·14.0mm이고, 1년 52주 중 ☀️ 아주 맑음은 51주예요.",
+       "샌프란시스코은 1년에 비일수 50.9일, 주당 1.0일이에요. 7일 여행에 하루라니 별일 아니라고 느껴지고, 대부분 그렇습니다. 가장 건조한 구간 7월 2~5주는 주당 비 0.0일·0.0mm에 그쳐요. 다만 가장 비 잦은 주인 2월 2주(7주차)는 주당 2.2일·25.1mm이고, 1년 52주 중 ☀️ 아주 맑음은 36주예요.",
+       "덴버은 1년에 비일수 58.9일, 주당 1.1일이에요. 7일 여행에 하루라니 별일 아니라고 느껴지고, 대부분 그렇습니다. 가장 건조한 구간 11월 4주 ~ 12월 3주는 주당 비 0.7일·3.0mm에 그쳐요. 다만 가장 비 잦은 주인 5월 2주(20주차)는 주당 1.7일·13.2mm이고, 1년 52주 중 ☀️ 아주 맑음은 40주예요.",
+       "마이애미은 1년에 비일수 111.8일, 주당 2.2일이에요. 7일 여행에 하루라니 별일 아니라고 느껴지고, 대부분 그렇습니다. 가장 건조한 구간 2월 3주 ~ 3월 2주는 주당 비 0.9일·14.0mm에 그쳐요. 다만 가장 비 잦은 주인 6월 2주(24주차)는 주당 3.4일·62.3mm이고, 1년 52주 중 ☀️ 아주 맑음은 23주예요."
+      ],
+      "table": {
+       "title": "주당 비 1일은 실제로 어떤 모습인가",
+       "caption": "10년 주간 평균(2026-01 집계). 연간 값은 WMO 1991–2020 관측소 평년값이고, 가장 건조한 구간은 주간 격자에서 고른 4주 건조 창이에요.",
+       "head": [
+        "도시",
+        "연간 비일수",
+        "연평균",
+        "가장 건조한 4주",
+        "가장 비 많은 한 주",
+        "☀️ 아주 맑음 주"
+       ],
+       "rows": [
+        [
+         "로스앤젤레스",
+         "26.8일",
+         "주당 0.5일",
+         "8월 1~4주 · 0.0일 · 0.1mm",
+         "2월 2주(7주차) · 19.0mm",
+         "52 / 52"
+        ],
+        [
+         "샌디에이고",
+         "29.0일",
+         "주당 0.6일",
+         "8월 1~4주 · 0.0일 · 0.1mm",
+         "2월 2주(7주차) · 14.0mm",
+         "51 / 52"
+        ],
+        [
+         "샌프란시스코",
+         "50.9일",
+         "주당 1.0일",
+         "7월 2~5주 · 0.0일 · 0.0mm",
+         "2월 2주(7주차) · 25.1mm",
+         "36 / 52"
+        ],
+        [
+         "덴버",
+         "58.9일",
+         "주당 1.1일",
+         "11월 4주 ~ 12월 3주 · 0.7일 · 3.0mm",
+         "5월 2주(20주차) · 13.2mm",
+         "40 / 52"
+        ],
+        [
+         "마이애미",
+         "111.8일",
+         "주당 2.2일",
+         "2월 3주 ~ 3월 2주 · 0.9일 · 14.0mm",
+         "6월 2주(24주차) · 62.3mm",
+         "23 / 52"
+        ]
+       ],
+       "note": "비 오는 날은 하루 1mm 이상 온 날이에요. '주당 비 1일'은 평균을 말하고, 비 잦은 주들은 뭉쳐서 올 수 있어요."
+      }
+     },
+     {
+      "heading": "평균을 예약 결정으로 바꾸는 법",
+      "paragraphs": [
+       "첫째, 가장 건조한 구간 — 평균 비일수가 가장 적은 4주 — 을 고르세요. 둘째, 가장 비 잦은 주를 확인하세요. 날짜가 고정이라면 그게 내가 안고 가는 위험이에요. 셋째, 비의 성격을 보세요. ☀️ 아주 맑음 주가 되려면 주당 비 1.5일·25mm 이하여야 해요. 건조한 구간에서 이 기준을 통과하는 도시는 괜찮은 선택이고, 50mm에 가까운 주는 아니에요.",
+       "7일 여행은 딱 일주일이에요. 로스앤젤레스·샌디에이고·샌프란시스코의 가장 건조한 구간에서는 평균 주당 비일수가 0.5일 아래라, 여행 중 하루가 비 올 확률은 낮아요. 덴버는 평균이 비슷하지만 겨울의 맑은 주는 영하로 떨어질 수 있어서, 낮 최고 기준선 때문에 ☀️ 아주 맑음 주를 몇 주 잃어요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "주당 비 1일 질문",
+    "faq": [
+     {
+      "q": "주당 비 1일인 도시에서 7일 여행 중 며칠 비를 예상해야 하나요?",
+      "a": "평균적으로 하루를 예상하면 되고, 상한은 아니에요. 주간 수치는 10년 평균이라 가장 건조한 구간은 0.0~1.0일, 가장 비 잦은 한 주는 1.4~2.5일이에요. 건조한 구간을 고르면 기대값이 내려가고, 비 잦은 주에 가면 올라가요."
+     },
+     {
+      "q": "다섯 도시 중 가장 비 잦은 한 주가 가장 많은 곳은 어디인가요?",
+      "a": "마이애미예요. 가장 비 많은 한 주의 mm가 다른 도시보다 훨씬 많고, 4.1일의 정점과 🌧️ 비 잦음 21주가 건조한 도시들의 평균 옆에서 도드라져요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/los-angeles",
+      "label": "로스앤젤레스"
+     },
+     {
+      "href": "/ko/city/san-diego",
+      "label": "샌디에이고"
+     },
+     {
+      "href": "/ko/city/san-francisco",
+      "label": "샌프란시스코"
+     },
+     {
+      "href": "/ko/city/denver",
+      "label": "덴버"
+     },
+     {
+      "href": "/ko/city/miami",
+      "label": "마이애미"
+     }
+    ]
+   }
+  },
+  "us-rain-seasons-by-week": {
+   "slug": "us-rain-seasons-by-week",
+   "category": "rain",
+   "cities": [
+    "denver",
+    "los-angeles",
+    "san-francisco",
+    "seattle",
+    "boston",
+    "san-diego"
+   ],
+   "en": {
+    "title": "US rain seasons by week: Denver, Los Angeles, San Francisco, Seattle, Boston and San Diego",
+    "dek": "Six American cities, six different rain clocks — read week by week from the 52-week grid.",
+    "conclusion": [
+     "American rain is not one season — it is six separate clocks. Seattle, San Francisco, San Diego and Los Angeles do almost all their raining between late October and March and stay nearly rainless from June to September; Denver peaks in late April to May yet stays dry all year; Boston never reaches a rainy week at all.",
+     "The driest stretch lands in a different week in each: Jul W1 – Aug W1 in San Francisco, Jul W2–W5 in Seattle, Aug W1 – Sep W1 in San Diego, Aug W3 – Sep W2 in Boston, Jun W4 – Jul W3 in Los Angeles, Nov W4 – Dec W3 in Denver. The wettest single week runs from 13.2 mm in Denver (May W2) to 37.4 mm in Seattle (Nov W2)."
+    ],
+    "intro": [],
+    "sections": [
+     {
+      "heading": "The six rain clocks at a glance",
+      "paragraphs": [],
+      "table": {
+       "title": "The six rain clocks at a glance",
+       "caption": "10-year weekly normals (2026-01 aggregation). Stretches are the longest runs of 4–14 consecutive weeks with the lowest or highest mean rainy days; yearly figures are WMO 1991–2020 station normals. A rainy day is 1 mm or more.",
+       "head": [
+        "City",
+        "Clearest stretch",
+        "Wettest stretch",
+        "Wettest week",
+        "Rainy days/yr",
+        "Rain/yr"
+       ],
+       "rows": [
+        [
+         "Denver",
+         "Nov W4 – Dec W3 · 0.67 days/wk · 3.0 mm",
+         "Apr W5 – May W3 · 1.77 days/wk · 12.8 mm",
+         "May W2 (w20) · 13.2 mm",
+         "58.9",
+         "390 mm"
+        ],
+        [
+         "Los Angeles",
+         "Jun W4 – Jul W3 · 0.00 days/wk · 0.3 mm",
+         "Feb W1–W4 · 1.30 days/wk · 17.4 mm",
+         "Feb W1 (w7) · 19.0 mm",
+         "27.0",
+         "311 mm"
+        ],
+        [
+         "San Francisco",
+         "Jul W1 – Aug W1 (6 wks) · 0.00 days/wk · 0.1 mm",
+         "Feb W2 – Mar W1 · 2.35 days/wk · 21.4 mm",
+         "Feb W2 (w7) · 25.1 mm",
+         "51.2",
+         "499 mm"
+        ],
+        [
+         "Seattle",
+         "Jul W2–W5 · 0.55 days/wk · 3.8 mm",
+         "Dec W3 – Jan W2 · 4.00 days/wk · 32.9 mm",
+         "Nov W2 (w46) · 37.4 mm",
+         "125.0",
+         "999 mm"
+        ],
+        [
+         "Boston",
+         "Aug W3 – Sep W2 · 1.50 days/wk · 20.0 mm",
+         "Apr W5 – May W4 (5 wks) · 2.26 days/wk · 19.3 mm",
+         "Dec W3 (w51) · 24.7 mm",
+         "100.2",
+         "1,107 mm"
+        ],
+        [
+         "San Diego",
+         "Aug W1 – Sep W1 (5 wks) · 0.00 days/wk · 0.2 mm",
+         "Feb W2 – Mar W1 · 1.45 days/wk · 11.8 mm",
+         "Feb W1 (w7) · 14.0 mm",
+         "29.2",
+         "249 mm"
+        ]
+       ],
+       "note": ""
+      }
+     },
+     {
+      "heading": "Denver: a dry year that turns on temperature",
+      "paragraphs": [
+       "Denver's rain barely moves: 58.9 rainy days and 390 mm a year, every week between 0.6 and 1.8 rainy days and none above 13.2 mm. Its wettest stretch, Apr W5 – May W3, brings 1.77 rainy days and 12.8 mm a week; the wettest single week is May W2 at 13.2 mm. No week grades 🌧️ Rainy. Temperature decides: 40 weeks are ☀️ Ideal and 12 🌤️ Mostly clear — the four January opening weeks (highs of 4.1–4.7°C stay under the 5°C guard), six weeks of the late-April–May rain bump and two July weeks. The most comfortable week is Jul W2 (92/100, 31.1°C high); the warmest pleasant stretch is Sep W4 – Oct W3."
+      ]
+     },
+     {
+      "heading": "The Pacific coast: one wet season, four clocks",
+      "paragraphs": [
+       "All four Pacific cities put their rain in the cold half of the year and their dry weeks in summer, but the shape differs. San Francisco has the longest dry run — six weeks, Jul W1 – Aug W1, at 0.00 rainy days and 0.1 mm — against Seattle's Jul W2–W5 (0.55 days, 3.8 mm); San Diego (Aug W1 – Sep W1) and Los Angeles (Jun W4 – Jul W3) reach 0.00. In Jul W2 (w28) Los Angeles averages 0.0 days and 0.2 mm, San Diego 0.0 and 0.5, San Francisco 0.0 and 0.0, Seattle 0.7 and 3.4 (highs 30.1°C, 30.0°C, 22.6°C, 22.8°C).",
+       "The wettest weeks split three-to-one: San Francisco (Feb W2, 25.1 mm), Los Angeles (Feb W1, 19.0 mm) and San Diego (Feb W1, 14.0 mm) peak in February, while Seattle peaks on Nov W2 (37.4 mm, 3.9 rainy days). Seattle is the only one of the four with a wet season graded 🌧️ Rainy — Dec W3 – Jan W2 at 4.00 days and 32.9 mm — and 13 Rainy weeks in all (Jan W1–W4, Oct W5 – Dec W4). San Francisco has none, its wettest stretch Feb W2 – Mar W1 at 2.35 days and 21.4 mm; Los Angeles and San Diego none either. ☀️ Ideal weeks: Los Angeles 52, San Diego 51, San Francisco 36, Seattle 13."
+      ]
+     },
+     {
+      "heading": "Boston: no rainy week, a two-day rhythm",
+      "paragraphs": [
+       "Boston collects 100.2 rainy days and 1,107 mm a year but never concentrates them: weekly rainy days stay between 1.4 (Sep W1, w35) and 2.5 (Apr W5, w18), and no week grades 🌧️ Rainy. Its wettest stretch is Apr W5 – May W4 (2.26 days, 19.3 mm a week), its wettest single week Dec W3 (24.7 mm, tied by Dec W2). Only Aug W3 – Sep W2 (1.50 days, 20.0 mm, 26.1°C high) reaches ☀️ Ideal; the other 48 weeks are 🌤️ Mostly clear. With rain this even, temperature picks the week: January highs sit at 1.4–2.0°C, while Jul W4 (w30) reaches 28.8°C."
+      ]
+     },
+     {
+      "heading": "How to read a US rain week",
+      "paragraphs": [
+       "A rainy day means 1 mm or more, and the year is cut into weeks from 1 January — w1 is Jan 1–7, w28 is Jul 9–15, w52 is Dec 24–30 — not monthly averages. Each week gets a two-axis grade: ☀️ Ideal is at most 1.5 rainy days and 25 mm, dropped to 🌤️ Mostly clear if the daytime high is under 5°C or 36°C or more; 🌤️ Mostly clear is at most 2.5 days and 50 mm; 🌧️ Rainy is 4.5 or more rainy days, or at least 2 days multiplied by millimetres reaching 90; the rest is ⛅ Mixed skies."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated: 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 station normals (station IDs on /data).",
+      "Page reviewed and updated: 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "US rain questions",
+    "faq": [
+     {
+      "q": "Does it rain in Los Angeles in summer?",
+      "a": "Practically not. From Jun W4 to Jul W3 (w26–w27) the 10-year weekly normals give 0.00 rainy days and 0.3 mm a week, and in Jul W2 (w28) Los Angeles averages 0.0 days and 0.2 mm at a 30.1°C high. All 52 weeks of the Los Angeles year grade ☀️ Ideal."
+     },
+     {
+      "q": "Which of these six cities has the wettest single week of the year?",
+      "a": "Seattle, on Nov W2 (w46): 37.4 mm and 3.9 rainy days. Next come San Francisco on Feb W2 at 25.1 mm, Boston on Dec W3 at 24.7 mm, Los Angeles on Feb W1 at 19.0 mm, San Diego at 14.0 mm and Denver on May W2 at 13.2 mm. Only Seattle has a 🌧️ Rainy week."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/denver",
+      "label": "Denver"
+     },
+     {
+      "href": "/city/los-angeles",
+      "label": "Los Angeles"
+     },
+     {
+      "href": "/city/san-francisco",
+      "label": "San Francisco"
+     },
+     {
+      "href": "/city/boston",
+      "label": "Boston"
+     },
+     {
+      "href": "/city/san-diego",
+      "label": "San Diego"
+     },
+     {
+      "href": "/city/seattle",
+      "label": "Seattle"
+     }
+    ],
+    "extraLinks": [
+     {
+      "href": "/compare/seattle-vs-vancouver/w28",
+      "label": "Seattle vs Vancouver, week 28"
+     }
+    ]
+   },
+   "ko": {
+    "title": "미국 6개 도시, 주간으로 보는 비 시즌",
+    "dek": "여섯 미국 도시의 비 시계는 저마다 달라요. 52주 격자로 주 단위로 읽어 봅니다.",
+    "conclusion": [
+     "미국의 비 시즌은 여섯 개의 시계로 움직여요. 시애틀·샌프란시스코·샌디에이고·로스앤젤레스는 10월 말~3월에 비가 몰리고 6~9월은 마르며, 덴버는 4월 말~5월이 가장 비 잦고, 보스턴은 '비 잦음' 주가 없어요.",
+     "가장 맑은 구간의 시작 주는 샌프란시스코 7월 1주, 시애틀 7월 2주, 샌디에이고 8월 1주, 보스턴 8월 3주, 로스앤젤레스 6월 4주, 덴버 11월 4주로 저마다 달라요. 가장 비 많은 한 주는 덴버 5월 2주 13.2mm~시애틀 11월 2주 37.4mm예요."
+    ],
+    "intro": [],
+    "sections": [
+     {
+      "heading": "한눈에 보는 6개 도시의 비 시계",
+      "paragraphs": [],
+      "table": {
+       "title": "한눈에 보는 6개 도시의 비 시계",
+       "caption": "10년 주간 평균(2026-01 집계) · 구간은 4~14주 평균 비일수 기준 · 연간 값은 WMO 1991–2020 평년값 · 비 오는 날은 하루 1mm 이상",
+       "head": [
+        "도시",
+        "가장 맑은 구간",
+        "비 잦은 구간",
+        "가장 비 많은 주",
+        "연간 비일수",
+        "연간 강수량"
+       ],
+       "rows": [
+        [
+         "덴버",
+         "11월 4주~12월 3주 · 0.67일 · 3.0mm",
+         "4월 5주~5월 3주 · 1.77일 · 12.8mm",
+         "5월 2주(20주차) · 13.2mm",
+         "58.9일",
+         "390mm"
+        ],
+        [
+         "로스앤젤레스",
+         "6월 4주~7월 3주 · 0.00일 · 0.3mm",
+         "2월 1~4주 · 1.30일 · 17.4mm",
+         "2월 1주(7주차) · 19.0mm",
+         "27.0일",
+         "311mm"
+        ],
+        [
+         "샌프란시스코",
+         "7월 1주~8월 1주(6주) · 0.00일 · 0.1mm",
+         "2월 2주~3월 1주 · 2.35일 · 21.4mm",
+         "2월 2주(7주차) · 25.1mm",
+         "51.2일",
+         "499mm"
+        ],
+        [
+         "시애틀",
+         "7월 2~5주 · 0.55일 · 3.8mm",
+         "12월 3주~1월 2주 · 4.00일 · 32.9mm",
+         "11월 2주(46주차) · 37.4mm",
+         "125.0일",
+         "999mm"
+        ],
+        [
+         "보스턴",
+         "8월 3주~9월 2주 · 1.50일 · 20.0mm",
+         "4월 5주~5월 4주(5주) · 2.26일 · 19.3mm",
+         "12월 3주(51주차) · 24.7mm",
+         "100.2일",
+         "1,107mm"
+        ],
+        [
+         "샌디에이고",
+         "8월 1주~9월 1주(5주) · 0.00일 · 0.2mm",
+         "2월 2주~3월 1주 · 1.45일 · 11.8mm",
+         "2월 1주(7주차) · 14.0mm",
+         "29.2일",
+         "249mm"
+        ]
+       ],
+       "note": ""
+      }
+     },
+     {
+      "heading": "덴버: 비가 아니라 기온이 가르는 건조한 한 해",
+      "paragraphs": [
+       "덴버의 비는 일 년 내내 거의 움직이지 않아요. 연간 58.9일·390mm, 52주 내내 주당 0.6~1.8일·13.2mm 이하이고 '비 잦음' 주가 없어요(가장 비 많은 5월 2주(20주차) 13.2mm).",
+       "순위를 가르는 건 기온이에요. 40주는 ☀️ 아주 맑음, 12주는 🌤️ 대체로 맑음인데 1월 1~4주(낮 4.1~4.7°C)가 5°C 기준 아래라 내려갔고, 4월 말~5월 비 구간 6주와 7월 두 주도 들어요. 가장 쾌적한 주는 7월 2주(28주차, 92점·31.1°C)이고, 따뜻한 걷기 구간은 9월 4주~10월 3주예요."
+      ]
+     },
+     {
+      "heading": "태평양 연안 4곳: 겨울 우기 하나, 네 개의 시계",
+      "paragraphs": [
+       "태평양 연안 네 도시는 모두 겨울 우기·여름 건기지만 모양이 달라요. 가장 긴 건조 구간은 샌프란시스코 6주(7월 1주~8월 1주, 0.00일·0.1mm), 시애틀 7월 2~5주(0.55일·3.8mm), 샌디에이고 8월 1주~9월 1주와 로스앤젤레스 6월 4주~7월 3주(각 0.00일)예요. 7월 2주(28주차)에는 로스앤젤레스 0.0일·0.2mm, 샌디에이고 0.0일·0.5mm, 샌프란시스코 0.0일·0.0mm, 시애틀 0.7일·3.4mm이고 낮 최고는 30.1·30.0·22.6·22.8°C예요.",
+       "가장 비 많은 주는 샌프란시스코 2월 2주(25.1mm), 로스앤젤레스·샌디에이고 2월 1주(19.0·14.0mm), 시애틀 11월 2주(37.4mm·3.9일)예요. 🌧️ 비 잦음 구간은 시애틀만 12월 3주~1월 2주(4.00일·32.9mm, 1년 13주)이고 나머지 셋은 🌧️ 주가 없어요. ☀️ 아주 맑음 주는 로스앤젤레스 52·샌디에이고 51·샌프란시스코 36·시애틀 13주예요."
+      ]
+     },
+     {
+      "heading": "보스턴: '비 잦음' 주 없이 이틀 리듬",
+      "paragraphs": [
+       "보스턴은 연간 100.2일·1,107mm지만 비가 몰리지 않아요. 주당 비일수는 1.4일(9월 1주, 35주차)~2.5일(4월 5주, 18주차)이고 '비 잦음' 주는 없어요. 가장 비 많은 한 주는 12월 3주(51주차, 24.7mm·12월 2주와 같음)예요.",
+       "☀️ 아주 맑음 주는 8월 3주~9월 2주(1.50일·20.0mm·낮 26.1°C) 등 4주뿐이고 나머지 48주는 🌤️ 대체로 맑음이에요. 1월 낮 최고는 1.4~2.0°C까지 내려가고, 7월 4주(30주차)는 28.8°C까지 올라요."
+      ]
+     },
+     {
+      "heading": "미국 비 주간 읽는 법",
+      "paragraphs": [
+       "비 오는 날은 하루 1mm 이상이고, 1년을 1월 1일부터 7일씩 52주로 잘라요 — 1주차는 1월 1~7일, 28주차는 7월 9~15일, 52주차는 12월 24~30일이에요. ☀️ 아주 맑음은 비 1.5일·25mm 이하인 주인데 낮 최고가 5°C 미만이거나 36°C 이상이면 🌤️ 대체로 맑음으로 내려가요. 🌤️ 대체로 맑음은 2.5일·50mm 이하, 🌧️ 비 잦음은 4.5일 이상이거나 비일수 × mm가 90 이상이고, 나머지는 ⛅ 섞인 날씨예요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 기준일",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값(관측소 ID는 /ko/data).",
+      "페이지 검토·갱신 2026-12 · 매년 갱신, 다음 2027-01 · 방법 /ko/data · 도시별 덴버·로스앤젤레스·샌프란시스코·시애틀·보스턴·샌디에이고",
+      "시애틀 7월 2주(28주차) 수치는 색인 중인 시애틀 vs 밴쿠버 28주차 비교에서 나란히 볼 수 있어요."
+     ]
+    },
+    "faqTitle": "미국 비 주간 질문",
+    "faq": [
+     {
+      "q": "로스앤젤레스는 여름에 비가 오나요?",
+      "a": "거의 오지 않아요. 6월 4주~7월 3주(26~27주차) 주간 평균이 0.00일·0.3mm이고, 7월 2주(28주차)는 0.0일·0.2mm·낮 30.1°C예요. 52주 전부가 ☀️ 아주 맑음이에요."
+     },
+     {
+      "q": "6개 도시 중 가장 비 많은 한 주는 어디인가요?",
+      "a": "시애틀이 11월 2주(46주차) 37.4mm·3.9일로 가장 많고, 이어 샌프란시스코 25.1, 보스턴 24.7, 로스앤젤레스 19.0, 샌디에이고 14.0, 덴버 13.2mm 순이에요. 🌧️ 비 잦음 주가 있는 곳은 시애틀뿐이에요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/denver",
+      "label": "덴버"
+     },
+     {
+      "href": "/ko/city/los-angeles",
+      "label": "로스앤젤레스"
+     },
+     {
+      "href": "/ko/city/san-francisco",
+      "label": "샌프란시스코"
+     },
+     {
+      "href": "/ko/city/boston",
+      "label": "보스턴"
+     },
+     {
+      "href": "/ko/city/san-diego",
+      "label": "샌디에이고"
+     },
+     {
+      "href": "/ko/city/seattle",
+      "label": "시애틀"
+     }
+    ],
+    "extraLinks": [
+     {
+      "href": "/ko/compare/seattle-vs-vancouver/w28",
+      "label": "시애틀 vs 밴쿠버 28주차 비교"
+     }
+    ]
+   }
+  },
+  "balkans-by-week": {
+   "slug": "balkans-by-week",
+   "category": "season",
+   "cities": [
+    "sarajevo",
+    "dubrovnik"
+   ],
+   "en": {
+    "title": "Balkans by week: Sarajevo, Dubrovnik, Split and Kotor month by month",
+    "dek": "The Adriatic's dry season is real — but when it starts, peaks and ends differs by city. Here is the week-by-week version.",
+    "conclusion": [
+     "**In the Balkans the dry window is high summer — but where it starts and how wet autumn gets differs sharply between coast and inland.**",
+     "Dubrovnik (dry from late June) and Kotor (early July) have a short 🌧️ Rainy season in November–December; Sarajevo and Split (dry from late July) never reach the 🌧️ grade, and their wettest stretch is in spring (April–May)."
+    ],
+    "intro": [
+     "Ask about the best time to visit Bosnia or Dubrovnik and you will get a month as the answer: 'June', 'September', 'before the rain'. Month names blur the edges of a season that the 52-week grid can show precisely. In the Balkans the edges are worth knowing, because the coast and the inland have different wet calendars.",
+     "This guide reads Sarajevo and Dubrovnik — plus Split and Kotor for context — week by week. All numbers are the same 10-year weekly normals every city page uses; a rainy day is 1 mm or more, and weeks run from 1 January, not from the first of the month."
+    ],
+    "sections": [
+     {
+      "heading": "Where the dry season begins",
+      "paragraphs": [
+       "The dry stretch is the longest 4–14-week run with the lowest mean rainy days, measured week by week and allowed to cross the new year. In this group the stretches begin at different points: Dubrovnik's starts in late June and runs to mid-July; Kotor's starts in early July; Sarajevo's and Split's only start in late July and run into mid-August. None of the four is perfectly rainless — the grade is about how few days and how little rain, not zero.",
+       "The week labels matter because the shoulder weeks on either side of the dry run are where a trip can go wrong. The week before the dry stretch can still average a rainy day or more; the week after it starts climbing back toward autumn."
+      ]
+     },
+     {
+      "heading": "The four cities, week by week",
+      "paragraphs": [
+       "Sarajevo dries out in summer and soaks in the second half of the year: the driest stretch is Jul W5 – Aug W3 at 1.6 rainy days and 14.7 mm a week, with 1 ☀️ Ideal weeks across the year. The wettest stretch, Apr W4 – May W2, brings 2.7 rainy days and 19.5 mm a week; the heaviest single week is Sep W4 (w39) at 20.8 mm, with no 🌧️ Rainy week all year.",
+       "Dubrovnik dries out in summer and soaks in the second half of the year: the driest stretch is Jun W4 – Jul W3 at 0.8 rainy days and 12.4 mm a week, with 15 ☀️ Ideal weeks across the year. The wettest stretch, Nov W3 – Dec W2, brings 2.9 rainy days and 46.6 mm a week; the heaviest single week is Nov W2 (w46) at 48.2 mm, and 3 weeks in a row grade 🌧️ Rainy.",
+       "Split dries out in summer and soaks in the second half of the year: the driest stretch is Jul W5 – Aug W3 at 1.4 rainy days and 14.2 mm a week, with 5 ☀️ Ideal weeks across the year. The wettest stretch, Apr W3 – May W1, brings 2.6 rainy days and 17.4 mm a week; the heaviest single week is Sep W3 (w38) at 20.3 mm, with no 🌧️ Rainy week all year.",
+       "Kotor dries out in summer and soaks in the second half of the year: the driest stretch is Jul W2 – Aug W1 at 0.8 rainy days and 10.7 mm a week, with 14 ☀️ Ideal weeks across the year. The wettest stretch, Nov W3 – Dec W2, brings 3.1 rainy days and 54.9 mm a week; the heaviest single week is Dec W2 (w50) at 55.5 mm, and 8 weeks in a row grade 🌧️ Rainy."
+      ],
+      "table": {
+       "title": "The four Balkan cities on the 52-week grid",
+       "caption": "10-year weekly normals (2026-01 aggregation). Stretches are the longest 4–14-week runs by mean rainy days; a rainy day is 1 mm or more.",
+       "head": [
+        "City",
+        "Driest stretch",
+        "Wettest stretch",
+        "Wet peak days / mm",
+        "☀️ Ideal weeks"
+       ],
+       "rows": [
+        [
+         "Sarajevo",
+         "Jul W5 – Aug W3 · 1.6 days · 14.7 mm",
+         "Apr W4 – May W2 · 2.7 days · 19.5 mm",
+         "2.7 / 19.5",
+         "1 / 52"
+        ],
+        [
+         "Dubrovnik",
+         "Jun W4 – Jul W3 · 0.8 days · 12.4 mm",
+         "Nov W3 – Dec W2 · 2.9 days · 46.6 mm",
+         "2.9 / 46.6",
+         "15 / 52"
+        ],
+        [
+         "Split",
+         "Jul W5 – Aug W3 · 1.4 days · 14.2 mm",
+         "Apr W3 – May W1 · 2.6 days · 17.4 mm",
+         "2.6 / 17.4",
+         "5 / 52"
+        ],
+        [
+         "Kotor",
+         "Jul W2 – Aug W1 · 0.8 days · 10.7 mm",
+         "Nov W3 – Dec W2 · 3.1 days · 54.9 mm",
+         "3.1 / 54.9",
+         "14 / 52"
+        ]
+       ],
+       "note": "Split and Kotor are shown for context; they are not linked pages on this site yet."
+      }
+     },
+     {
+      "heading": "When the rain returns",
+      "paragraphs": [
+       "The wet stretch is the longest run with the highest mean rainy days, and here the group splits in two. Dubrovnik and Kotor — the coastal pair — have their wet stretch in November–December (around 20+ mm a week at the peak), with the wettest single week in November or December (Dubrovnik 48.2 mm in Nov W2, Kotor 55.5 mm in Dec W2). They are also the only two cities here with a graded 🌧️ Rainy season: 3 weeks for Dubrovnik, 8 for Kotor.",
+       "Sarajevo and Split — inland and the northern coast — never grade 🌧️ Rainy. Their wettest stretch is in spring (April–May), and their heaviest single week falls in late September (Sarajevo 20.8 mm in Sep W4, Split 20.3 mm in Sep W3). So if your dates are fixed in November or December, the coast is the wetter choice; in April or May it is the inland pair."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Balkans questions",
+    "faq": [
+     {
+      "q": "When is the best time to visit Sarajevo or Dubrovnik by the weekly data?",
+      "a": "Each city's dry stretch is on the table: Dubrovnik's starts in late June and runs to mid-July; Sarajevo's starts in late July and runs to mid-August. Dubrovnik has 15 ☀️ Ideal weeks a year, Sarajevo only 1 — a reminder that the inland city is cooler and wetter."
+     },
+     {
+      "q": "Is winter or autumn wetter on the Adriatic?",
+      "a": "On the coast (Dubrovnik, Kotor) the wettest stretch is November–December, with the heaviest week in November or December. Inland, Sarajevo and Split peak in April–May with their heaviest single week in late September."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/sarajevo",
+      "label": "Sarajevo"
+     },
+     {
+      "href": "/city/dubrovnik",
+      "label": "Dubrovnik"
+     }
+    ]
+   },
+   "ko": {
+    "title": "발칸 4개 도시, 주간으로 보는 건기",
+    "dek": "아드리아해 연안의 건기는 한여름이지만, 어디서 시작해 얼마나 젖는지는 해안과 내륙이 크게 달라요. 주 단위로 보여드립니다.",
+    "conclusion": [
+     "**발칸의 건조 창은 한여름이지만, 시작 주와 가을의 습함은 해안과 내륙이 확 갈려요.**",
+     "두브로브니크(6월 말 건조 시작)와 코토르(7월 초)는 11~12월에 짧은 🌧️ 비 잦음 우기가 있어요. 사라예보와 스플리트(7월 말 건조 시작)는 🌧️ 등급에 한 번도 닿지 않고, 가장 습한 구간이 봄(4~5월)이에요."
+    ],
+    "intro": [
+     "보스니아 여행 최적기나 두브로브니크 최적기를 물으면 대개 달 이름이 돌아와요. '6월', '9월', '비 오기 전에'. 달 이름은 계절의 경계를 흐려요. 52주 격자는 그 경계를 정확히 보여줘요. 발칸에서는 경계가 중요해요. 해안과 내륙의 비 달력이 다르니까요.",
+     "이 가이드는 사라예보와 두브로브니크, 그리고 참고로 스플리트·코토르를 주 단위로 읽어요. 모든 숫자는 도시 페이지가 쓰는 같은 10년 주간 평균이고, 비 오는 날은 하루 1mm 이상, 주차는 1일이 아니라 1월 1일부터 세요."
+    ],
+    "sections": [
+     {
+      "heading": "건기가 시작되는 곳",
+      "paragraphs": [
+       "건조 구간은 평균 비일수가 가장 적은 4~14주 연속 구간이에요. 주 단위로 재고, 연말에서 연초로 넘어가는 것도 허용해요. 이 묶음에서는 시작 주가 서로 달라요. 두브로브니크는 6월 말에서 7월 중순까지, 코토르는 7월 초부터 8월 첫째 주까지, 사라예보와 스플리트는 7월 말부터 8월 중순까지예요. 네 도시 모두 완전히 비 없는 여름은 아니고, 등급은 비일수와 비의 양이 얼마나 적은지를 봐요.",
+       "주 표기가 중요한 건 건조 구간 양옆의 어깨 주간 때문이에요. 건조 구간 바로 앞 주는 아직 주당 비일수 1일 이상일 수 있고, 바로 뒤 주는 가을을 향해 다시 올라가기 시작해요."
+      ]
+     },
+     {
+      "heading": "네 도시, 주 단위로",
+      "paragraphs": [
+       "사라예보은 여름에 마르고 하반기에 젖어요. 가장 건조한 구간은 7월 5주 ~ 8월 3주로 주당 비 1.6일·14.7mm이고, 1년 중 ☀️ 아주 맑음 주는 1주예요. 가장 습한 구간은 4월 4주 ~ 5월 2주로 주당 2.7일·19.5mm이고, 가장 비 많은 한 주는 9월 4주(39주차) 20.8mm이고 1년 중 🌧️ 비 잦음 주는 없어요.",
+       "두브로브니크은 여름에 마르고 하반기에 젖어요. 가장 건조한 구간은 6월 4주 ~ 7월 3주로 주당 비 0.8일·12.4mm이고, 1년 중 ☀️ 아주 맑음 주는 15주예요. 가장 습한 구간은 11월 3주 ~ 12월 2주로 주당 2.9일·46.6mm이고, 가장 비 많은 한 주는 11월 2주(46주차) 48.2mm이며 3주 연속 🌧️ 비 잦음 등급이에요.",
+       "스플리트은 여름에 마르고 하반기에 젖어요. 가장 건조한 구간은 7월 5주 ~ 8월 3주로 주당 비 1.4일·14.2mm이고, 1년 중 ☀️ 아주 맑음 주는 5주예요. 가장 습한 구간은 4월 3주 ~ 5월 1주로 주당 2.6일·17.4mm이고, 가장 비 많은 한 주는 9월 3주(38주차) 20.3mm이고 1년 중 🌧️ 비 잦음 주는 없어요.",
+       "코토르은 여름에 마르고 하반기에 젖어요. 가장 건조한 구간은 7월 2주 ~ 8월 1주로 주당 비 0.8일·10.7mm이고, 1년 중 ☀️ 아주 맑음 주는 14주예요. 가장 습한 구간은 11월 3주 ~ 12월 2주로 주당 3.1일·54.9mm이고, 가장 비 많은 한 주는 12월 2주(50주차) 55.5mm이며 8주 연속 🌧️ 비 잦음 등급이에요."
+      ],
+      "table": {
+       "title": "발칸 4개 도시를 52주 격자로",
+       "caption": "10년 주간 평균(2026-01 집계). 구간은 4~14주 연속 구간을 평균 비일수 순으로 본 것이고, 비 오는 날은 하루 1mm 이상이에요.",
+       "head": [
+        "도시",
+        "가장 건조한 구간",
+        "가장 습한 구간",
+        "우기 절정 일/ mm",
+        "☀️ 아주 맑음 주"
+       ],
+       "rows": [
+        [
+         "사라예보",
+         "7월 5주 ~ 8월 3주 · 1.6일 · 14.7mm",
+         "4월 4주 ~ 5월 2주 · 2.7일 · 19.5mm",
+         "2.7 / 19.5",
+         "1 / 52"
+        ],
+        [
+         "두브로브니크",
+         "6월 4주 ~ 7월 3주 · 0.8일 · 12.4mm",
+         "11월 3주 ~ 12월 2주 · 2.9일 · 46.6mm",
+         "2.9 / 46.6",
+         "15 / 52"
+        ],
+        [
+         "스플리트",
+         "7월 5주 ~ 8월 3주 · 1.4일 · 14.2mm",
+         "4월 3주 ~ 5월 1주 · 2.6일 · 17.4mm",
+         "2.6 / 17.4",
+         "5 / 52"
+        ],
+        [
+         "코토르",
+         "7월 2주 ~ 8월 1주 · 0.8일 · 10.7mm",
+         "11월 3주 ~ 12월 2주 · 3.1일 · 54.9mm",
+         "3.1 / 54.9",
+         "14 / 52"
+        ]
+       ],
+       "note": "스플리트와 코토르는 참고용으로 함께 실었어요. 이 사이트에 아직 연결된 페이지는 아니에요."
+      }
+     },
+     {
+      "heading": "비가 돌아오는 때",
+      "paragraphs": [
+       "우기 구간은 평균 비일수가 가장 많은 연속 구간이고, 여기서 묶음이 둘로 갈려요. 해안 쪽 두브로브니크와 코토르는 11~12월이 가장 습해요(절정에 주당 20mm 이상). 가장 비 많은 한 주도 11월이나 12월이에요. 두브로브니크 11월 2주 48.2mm, 코토르 12월 2주 55.5mm예요. 🌧️ 비 잦음 우기가 있는 곳도 이 둘뿐이에요. 두브로브니크 3주, 코토르 8주예요.",
+       "내륙의 사라예보와 스플리트는 🌧️ 비 잦음 등급에 한 번도 닿지 않아요. 가장 습한 구간은 봄(4~5월)이고, 가장 비 많은 한 주는 9월 말이에요(사라예보 9월 4주 20.8mm, 스플리트 9월 3주 20.3mm). 그래서 날짜가 11~12월에 고정이라면 해안이 더 습하고, 4~5월이라면 내륙 쪽이 더 습해요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "발칸 질문",
+    "faq": [
+     {
+      "q": "주간 데이터로 보면 사라예보나 두브로브니크는 언제 가는 게 좋나요?",
+      "a": "각 도시의 건조 구간은 표에 있어요. 두브로브니크는 6월 말에서 7월 중순까지, 사라예보는 7월 말에서 8월 중순까지예요. 두브로브니크는 1년에 ☀️ 아주 맑음 주가 15주, 사라예보는 1주뿐이에요. 내륙 도시가 더 서늘하고 습하다는 뜻이에요."
+     },
+     {
+      "q": "아드리아해는 겨울이 더 습한가요, 가을이 더 습한가요?",
+      "a": "해안(두브로브니크·코토르)은 11~12월이 가장 습하고, 가장 비 많은 한 주도 11~12월에 있어요. 내륙의 사라예보와 스플리트는 4~5월에 절정이고, 가장 비 많은 한 주는 9월 말이에요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/sarajevo",
+      "label": "사라예보"
+     },
+     {
+      "href": "/ko/city/dubrovnik",
+      "label": "두브로브니크"
+     }
+    ]
+   }
+  },
+  "baltics-nordics-shoulder-season": {
+   "slug": "baltics-nordics-shoulder-season",
+   "category": "season",
+   "cities": [
+    "tallinn",
+    "vilnius"
+   ],
+   "en": {
+    "title": "Baltics and Nordics shoulder season: Tallinn, Vilnius, Riga and Helsinki Apr–Sep",
+    "dek": "April to September is the whole usable window in the Baltics — within it, a few weeks are far drier than the rest.",
+    "conclusion": [
+     "**The Baltic shoulder season is April to September (26 weeks), and across it the cities average 1.8–2.1 rainy days a week.**",
+     "The driest four-week window is early — April — for Tallinn, Vilnius and Riga (1.5–1.8 days, 8–10 mm) and mid-July for Helsinki (1.5 days, 14 mm, 20°C). ☀️ Ideal weeks across the 26 weeks run from none in Vilnius to 6 in Helsinki."
+    ],
+    "intro": [
+     "In Tallinn and Vilnius, the travel year is short: winter is cold and dark, and April to September carries nearly all of the ☀️ Ideal weeks. That makes the shoulder season the whole season — and makes the exact weeks inside it worth knowing.",
+     "'Shoulder season' usually means the quieter weeks just outside the summer rush. On the 52-week grid it means something more precise: the 26 weeks starting in April through September. This guide reads that window week by week for Tallinn and Vilnius, with Riga and Helsinki alongside for context. All four cities sit at similar latitudes and share the same year shape: cool, wet and cold outside this span, milder and drier inside it."
+    ],
+    "sections": [
+     {
+      "heading": "What the April–September window looks like",
+      "paragraphs": [
+       "Averaged over the 26 weeks from April through September, the four cities run between 1.8 and 2.1 rainy days a week and highs of 15–19°C. That is not a dry season in the Mediterranean sense — ☀️ Ideal needs 1.5 rainy days or fewer, so most of the window sits at 🌤️ Mostly clear rather than ☀️ Ideal, with a handful of genuinely Ideal weeks (Tallinn 3, Vilnius 0, Riga 3, Helsinki 6 of 26).",
+       "The driest four consecutive weeks inside the window are not the same for all four. Tallinn's (Apr W3 – May W1: 1.7 days, 8.3 mm), Vilnius's (Apr W1–W4: 1.8 days, 9.7 mm) and Riga's (Apr W3 – May W1: 1.5 days, 9.4 mm) are early and cool, with a 9–12°C afternoon. Helsinki's is mid-July (Jul W2–W5: 1.5 days, 14.0 mm, 20°C) — a little more rain in millimetres, but much warmer days."
+      ]
+     },
+     {
+      "heading": "Four cities inside the same window",
+      "paragraphs": [
+       "Tallinn's April–September averages 2.1 rainy days and 14.0 mm a week at 16°C by day, with 3 of the 26 weeks graded ☀️ Ideal. The year's driest stretch, Apr W2 – May W1, averages 1.6 days and 8.2 mm; its wettest single week is Aug W2 (19.2 mm), and the daytime high peaks at 22°C at Jul W4.",
+       "Vilnius's April–September averages 2.1 rainy days and 15.2 mm a week at 19°C by day, with 0 of the 26 weeks graded ☀️ Ideal. The year's driest stretch, Apr W1–W5, averages 1.8 days and 10.4 mm; its wettest single week is Jul W2 (19.6 mm), and the daytime high peaks at 24°C at Jul W4.",
+       "Riga's April–September averages 2.0 rainy days and 14.3 mm a week at 18°C by day, with 3 of the 26 weeks graded ☀️ Ideal. The year's driest stretch, Apr W3 – May W1, averages 1.5 days and 9.4 mm; its wettest single week is Jul W2 (18.0 mm), and the daytime high peaks at 22°C at Jul W4.",
+       "Helsinki's April–September averages 1.8 rainy days and 12.5 mm a week at 15°C by day, with 6 of the 26 weeks graded ☀️ Ideal. The year's driest stretch, Jul W2–W5, averages 1.5 days and 14.0 mm; its wettest single week is Aug W2 (18.4 mm), and the daytime high peaks at 21°C at Jul W4."
+      ],
+      "table": {
+       "title": "April–September (weeks 14–39) in four Baltic and Nordic cities",
+       "caption": "10-year weekly normals (2026-01 aggregation). Apr–Sep figures average the 26 weeks whose starts fall between April 1 and September 30; the best window is the driest four consecutive weeks inside that span.",
+       "head": [
+        "City",
+        "Apr–Sep rainy days · mm",
+        "Apr–Sep highs / lows",
+        "☀️ Ideal weeks",
+        "Best four-week window"
+       ],
+       "rows": [
+        [
+         "Tallinn",
+         "2.1 days · 14.0 mm",
+         "16°C / 10°C",
+         "3 / 26",
+         "Apr W3 – May W1 · 1.7 days · 8.3 mm · 9°C"
+        ],
+        [
+         "Vilnius",
+         "2.1 days · 15.2 mm",
+         "19°C / 9°C",
+         "0 / 26",
+         "Apr W1–W4 · 1.8 days · 9.7 mm · 12°C"
+        ],
+        [
+         "Riga",
+         "2.0 days · 14.3 mm",
+         "18°C / 10°C",
+         "3 / 26",
+         "Apr W3 – May W1 · 1.5 days · 9.4 mm · 12°C"
+        ],
+        [
+         "Helsinki",
+         "1.8 days · 12.5 mm",
+         "15°C / 11°C",
+         "6 / 26",
+         "Jul W2–W5 · 1.5 days · 14.0 mm · 20°C"
+        ]
+       ],
+       "note": "Riga and Helsinki are shown for context; they are not linked pages on this site yet."
+      }
+     },
+     {
+      "heading": "Reading the shoulder weeks",
+      "paragraphs": [
+       "Two checks decide a Baltic or Nordic trip. First, the driest four-week window inside April–September: it is the week range with the lowest mean rainy days, and it is not always the warmest. Second, the daytime high: the 5°C guard pulls any week below 5°C back to 🌤️ Mostly clear, and even in September a cold week can feel like winter.",
+       "The wettest single week of the year is inside the window for all four — a summer week: Tallinn Aug W2 (19.2 mm), Vilnius Jul W2 (19.6 mm), Riga Jul W2 (18.0 mm) and Helsinki Aug W2 (18.4 mm). So a summer week can still be the wetter one in millimetres even when the season is at its best."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Baltic shoulder questions",
+    "faq": [
+     {
+      "q": "Is April or September better in Tallinn and Vilnius?",
+      "a": "On the grid, the best four-week windows fall in April for Tallinn, Vilnius and Riga and in mid-July for Helsinki. April is drier on rainy days but cooler (9–12°C); late September sits outside the window and is cooler than midsummer. Pick the four-week window in the table first."
+     },
+     {
+      "q": "Do Tallinn and Vilnius ever reach a dry 🌧️-free summer?",
+      "a": "None of the four cities has a single 🌧️ Rainy week in the year. The shoulder season holds their clearest weeks (Helsinki 6 of 26 ☀️ Ideal, Vilnius none), and the year outside it is the wetter one."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/tallinn",
+      "label": "Tallinn"
+     },
+     {
+      "href": "/city/vilnius",
+      "label": "Vilnius"
+     }
+    ]
+   },
+   "ko": {
+    "title": "발트·북유럽 어깨철: 탈린·빌뉴스·리가·헬싱키 4~9월",
+    "dek": "발트해 연안에서 여행할 수 있는 창은 4~9월 — 그 안에서도 유독 건조한 주들이 따로 있어요.",
+    "conclusion": [
+     "**발트의 어깨철은 4~9월 26주이고, 그동안 네 도시는 주당 평균 1.8~2.1일 비가 와요.**",
+     "가장 건조한 4주 창은 탈린·빌뉴스·리가가 이른 4월(1.5~1.8일, 8~10mm), 헬싱키가 7월 중순(1.5일, 14mm, 20°C)이에요. 26주 중 ☀️ 아주 맑음 주는 빌뉴스 0주에서 헬싱키 6주예요."
+    ],
+    "intro": [
+     "탈린과 빌뉴스에서 여행의 계절은 짧아요. 겨울은 춥고 어둡고, ☀️ 아주 맑음 주는 거의 다 4~9월에 몰려 있어요. 그래서 어깨철이 사실상 전부의 계절이고, 그 안에서 어떤 주인지가 중요해요.",
+     "'어깨철'은 보통 성수기 바로 앞뒤의 한산한 주를 뜻해요. 52주 격자에서는 좀 더 정확하게 4월부터 9월에 시작하는 26주를 말해요. 이 가이드는 탈린과 빌뉴스의 그 창을 주 단위로 읽고, 리가·헬싱키를 참고로 나란히 놓았어요. 네 도시는 비슷한 위도에 있고 같은 해 모양을 공유해요. 이 구간 밖은 서늘하고 비가 잦고 추우며, 안쪽은 온화하고 더 건조해요."
+    ],
+    "sections": [
+     {
+      "heading": "4~9월 창은 어떤 모습인가",
+      "paragraphs": [
+       "4월부터 9월까지 26주를 평균하면 네 도시는 주당 1.8~2.1일 비가 오고 낮 최고는 15~19°C예요. 지중해식 건기는 아니에요. ☀️ 아주 맑음 등급은 주당 1.5일 이하를 요구하니, 어깨철의 많은 주는 🌤️ 대체로 맑음에 머물고, 진짜 Ideal 주는 몇 주뿐이에요(탈린 3주, 빌뉴스 0주, 리가 3주, 헬싱키 6주 / 26주).",
+       "창 안에서 가장 건조한 4주 연속은 네 도시가 같지 않아요. 탈린(4월 3주~5월 1주: 1.7일, 8.3mm), 빌뉴스(4월 1~4주: 1.8일, 9.7mm), 리가(4월 3주~5월 1주: 1.5일, 9.4mm)는 이르고 서늘해서 낮이 9~12°C예요. 헬싱키는 7월 중순(7월 2~5주: 1.5일, 14.0mm, 20°C)이에요. mm는 조금 더 많지만 낮이 훨씬 따뜻해요."
+      ]
+     },
+     {
+      "heading": "같은 창 안의 네 도시",
+      "paragraphs": [
+       "탈린의 4~9월은 주당 평균 비 2.1일·14.0mm, 낮 16°C이고, 26주 중 ☀️ 아주 맑음 주는 3주예요. 1년 중 가장 건조한 구간 4월 2주 ~ 5월 1주는 주당 1.6일·8.2mm이고, 가장 비 많은 한 주는 8월 2주(19.2mm), 낮 최고는 7월 4주 22°C에서 정점을 찍어요.",
+       "빌뉴스의 4~9월은 주당 평균 비 2.1일·15.2mm, 낮 19°C이고, 26주 중 ☀️ 아주 맑음 주는 0주예요. 1년 중 가장 건조한 구간 4월 1~5주는 주당 1.8일·10.4mm이고, 가장 비 많은 한 주는 7월 2주(19.6mm), 낮 최고는 7월 4주 24°C에서 정점을 찍어요.",
+       "리가의 4~9월은 주당 평균 비 2.0일·14.3mm, 낮 18°C이고, 26주 중 ☀️ 아주 맑음 주는 3주예요. 1년 중 가장 건조한 구간 4월 3주 ~ 5월 1주는 주당 1.5일·9.4mm이고, 가장 비 많은 한 주는 7월 2주(18.0mm), 낮 최고는 7월 4주 22°C에서 정점을 찍어요.",
+       "헬싱키의 4~9월은 주당 평균 비 1.8일·12.5mm, 낮 15°C이고, 26주 중 ☀️ 아주 맑음 주는 6주예요. 1년 중 가장 건조한 구간 7월 2~5주는 주당 1.5일·14.0mm이고, 가장 비 많은 한 주는 8월 2주(18.4mm), 낮 최고는 7월 4주 21°C에서 정점을 찍어요."
+      ],
+      "table": {
+       "title": "4~9월(14~39주차) 발트·북유럽 네 도시",
+       "caption": "10년 주간 평균(2026-01 집계). 4~9월 값은 4월 1일~9월 30일에 시작하는 26주 평균이고, 가장 좋은 창은 그 안에서 가장 건조한 4주 연속이에요.",
+       "head": [
+        "도시",
+        "4~9월 주당 비일수 · mm",
+        "4~9월 낮/밤",
+        "☀️ 아주 맑음 주",
+        "가장 좋은 4주 창"
+       ],
+       "rows": [
+        [
+         "탈린",
+         "2.1일 · 14.0mm",
+         "16°C / 10°C",
+         "3 / 26",
+         "4월 3주 ~ 5월 1주 · 1.7일 · 8.3mm · 9°C"
+        ],
+        [
+         "빌뉴스",
+         "2.1일 · 15.2mm",
+         "19°C / 9°C",
+         "0 / 26",
+         "4월 1~4주 · 1.8일 · 9.7mm · 12°C"
+        ],
+        [
+         "리가",
+         "2.0일 · 14.3mm",
+         "18°C / 10°C",
+         "3 / 26",
+         "4월 3주 ~ 5월 1주 · 1.5일 · 9.4mm · 12°C"
+        ],
+        [
+         "헬싱키",
+         "1.8일 · 12.5mm",
+         "15°C / 11°C",
+         "6 / 26",
+         "7월 2~5주 · 1.5일 · 14.0mm · 20°C"
+        ]
+       ],
+       "note": "리가와 헬싱키는 참고용으로 함께 실었어요. 이 사이트에 아직 연결된 페이지는 아니에요."
+      }
+     },
+     {
+      "heading": "어깨철 주간 읽는 법",
+      "paragraphs": [
+       "발트·북유럽 여행은 두 가지로 결정돼요. 첫째, 4~9월 안에서 가장 건조한 4주 창이에요. 평균 비일수가 가장 적은 주 범위이고, 늘 가장 따뜻한 것도 아니에요. 둘째, 낮 최고 기온이에요. 5°C 기준선이 그 아래 주를 🌤️ 대체로 맑음으로 내리니까, 9월에도 추운 주는 겨울처럼 느껴질 수 있어요.",
+       "가장 비 많은 한 주는 네 도시 모두 창 안의 여름 주예요. 탈린 8월 2주(19.2mm), 빌뉴스 7월 2주(19.6mm), 리가 7월 2주(18.0mm), 헬싱키 8월 2주(18.4mm)예요. 시즌이 가장 좋을 때도 mm 기준으로는 여름 주가 가장 젖은 주가 될 수 있어요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "발트 어깨철 질문",
+    "faq": [
+     {
+      "q": "탈린과 빌뉴스는 4월이 나은가요, 9월이 나은가요?",
+      "a": "격자에서는 가장 좋은 4주 창이 탈린·빌뉴스·리가는 4월, 헬싱키는 7월 중순에 있어요. 4월은 비일수는 적지만 서늘하고(9~12°C), 9월 말은 창 밖이라 한여름보다 서늘해요. 표의 4주 창을 먼저 고르세요."
+     },
+     {
+      "q": "탈린과 빌뉴스는 여름에 비가 거의 안 오는 때가 있나요?",
+      "a": "네 도시 모두 1년 중 🌧️ 비 잦음 주는 한 주도 없어요. 어깨철이 가장 맑은 주를 담고(헬싱키 26주 중 ☀️ 아주 맑음 6주, 빌뉴스 0주), 그 밖의 1년이 더 습한 쪽이에요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/tallinn",
+      "label": "탈린"
+     },
+     {
+      "href": "/ko/city/vilnius",
+      "label": "빌뉴스"
+     }
+    ]
+   }
+  },
+  "july-vs-september-europe": {
+   "slug": "july-vs-september-europe",
+   "category": "season",
+   "cities": [
+    "san-sebastian",
+    "dubrovnik",
+    "amsterdam",
+    "paris",
+    "santorini"
+   ],
+   "en": {
+    "title": "July vs September in Europe: 10 cities where 8 weeks change the rain odds",
+    "dek": "Eight weeks separate high summer from early autumn. In some European cities that changes the rain; in others it changes the temperature.",
+    "conclusion": [
+     "**From July to September the rain odds mostly rise again — 8 of these 10 European cities have more rainy days in September — while the afternoons cool by 2–6°C.**",
+     "Only Paris and Prague dry out slightly. The biggest September jumps are in the Mediterranean and Adriatic (Dubrovnik, Barcelona, Rome, Porto), where July is the drier month but September is far cooler. Check your city's row before choosing."
+    ],
+    "intro": [
+     "July is what most people picture when they book a European summer. September is what more and more travellers actually pick: the crowds thin, the afternoons drop out of the 30s, and — in some cities — the rain odds change. The 52-week grid measures that change in weeks, not months, and the difference between July and September is roughly eight weeks.",
+     "This guide reads ten European cities across that gap: San Sebastián, Dubrovnik, Amsterdam, Paris and Santorini (linked), with Rome, Barcelona, London, Prague and Porto for context. Each month's figures are the average of the weeks starting inside it, so the comparison uses the same weekly cells every city page draws on."
+    ],
+    "sections": [
+     {
+      "heading": "What eight weeks change",
+      "paragraphs": [
+       "Two things move between July and September: the rain count and the afternoon high. In this set the rain count mostly rises — September is wetter in eight of the ten cities — and the biggest jumps are in the Mediterranean and Adriatic: Dubrovnik +0.9 days and +19.5 mm a week, Barcelona +0.9 days, Rome +0.8, Porto +0.6, Santorini +0.5. Only Paris (−0.1) and Prague (−0.4) are drier in September.",
+       "The afternoon high falls everywhere, by 2–6°C: Rome 34→28°C, Barcelona 31→27°C, Prague 26→21°C, Dubrovnik 28→25°C. That cool-down is the real September argument — the 36°C guard (a week at 36°C or more grades 🌤️ Mostly clear even when rainless) can also cost a hot July week its ☀️ Ideal grade."
+      ]
+     },
+     {
+      "heading": "Ten cities, July vs September",
+      "paragraphs": [
+       "San Sebastián: July averages 2.3 rainy days and 21.4 mm a week at 23°C; September brings 2.5 days and 27.7 mm at 22°C. September is wetter by 0.2 of a day and 6.4 mm a week. Over the year its driest stretch is Jul W4 – Aug W2 at 2.0 days, with 0 ☀️ Ideal weeks.",
+       "Dubrovnik: July averages 0.9 rainy days and 12.4 mm a week at 28°C; September brings 1.8 days and 31.9 mm at 25°C. September is wetter by 0.9 of a day and 19.5 mm a week. Over the year its driest stretch is Jun W4 – Jul W3 at 0.8 days, with 15 ☀️ Ideal weeks.",
+       "Amsterdam: July averages 2.4 rainy days and 19.0 mm a week at 22°C; September brings 2.6 days and 19.8 mm at 19°C. September is wetter by 0.1 of a day and 0.8 mm a week. Over the year its driest stretch is Mar W3 – Apr W3 at 1.9 days, with 0 ☀️ Ideal weeks.",
+       "Paris: July averages 1.7 rainy days and 13.3 mm a week at 25°C; September brings 1.7 days and 10.7 mm at 22°C. September is drier by 0.1 of a day and 2.7 mm a week. Over the year its driest stretch is Aug W3 – Sep W2 at 1.5 days, with 5 ☀️ Ideal weeks.",
+       "Santorini: July averages 0.2 rainy days and 0.9 mm a week at 27°C; September brings 0.7 days and 4.2 mm at 26°C. September is wetter by 0.5 of a day and 3.3 mm a week. Over the year its driest stretch is Jul W3 – Aug W1 at 0.1 days, with 33 ☀️ Ideal weeks.",
+       "Rome: July averages 0.7 rainy days and 9.1 mm a week at 34°C; September brings 1.5 days and 20.4 mm at 28°C. September is wetter by 0.8 of a day and 11.3 mm a week. Over the year its driest stretch is Jul W5 – Aug W3 at 0.6 days, with 24 ☀️ Ideal weeks.",
+       "Barcelona: July averages 0.5 rainy days and 7.0 mm a week at 31°C; September brings 1.4 days and 19.7 mm at 27°C. September is wetter by 0.9 of a day and 12.7 mm a week. Over the year its driest stretch is Jul W2–W5 at 0.5 days, with 50 ☀️ Ideal weeks.",
+       "London: July averages 1.8 rainy days and 10.2 mm a week at 23°C; September brings 1.9 days and 11.9 mm at 20°C. September is wetter by 0.0 of a day and 1.6 mm a week. Over the year its driest stretch is Jun W4 – Jul W3 at 1.7 days, with 2 ☀️ Ideal weeks.",
+       "Prague: July averages 2.2 rainy days and 17.0 mm a week at 26°C; September brings 1.8 days and 10.0 mm at 21°C. September is drier by 0.4 of a day and 7.0 mm a week. Over the year its driest stretch is Mar W3 – Apr W2 at 1.4 days, with 9 ☀️ Ideal weeks.",
+       "Porto: July averages 1.0 rainy days and 9.5 mm a week at 25°C; September brings 1.6 days and 23.3 mm at 24°C. September is wetter by 0.6 of a day and 13.8 mm a week. Over the year its driest stretch is Jul W3 – Aug W1 at 0.8 days, with 12 ☀️ Ideal weeks."
+      ],
+      "table": {
+       "title": "July vs September in ten European cities",
+       "caption": "10-year weekly normals (2026-01 aggregation). Each month is the average of the weeks that start inside it (July: w27–w30, September: w36–w39). A rainy day is 1 mm or more.",
+       "head": [
+        "City",
+        "Jul rainy days/wk",
+        "Sep rainy days/wk",
+        "Change",
+        "Jul mm/wk",
+        "Sep mm/wk",
+        "Jul high",
+        "Sep high"
+       ],
+       "rows": [
+        [
+         "San Sebastián",
+         "2.3",
+         "2.5",
+         "+0.2",
+         "21.4",
+         "27.7",
+         "23°C",
+         "22°C"
+        ],
+        [
+         "Dubrovnik",
+         "0.9",
+         "1.8",
+         "+0.9",
+         "12.4",
+         "31.9",
+         "28°C",
+         "25°C"
+        ],
+        [
+         "Amsterdam",
+         "2.4",
+         "2.6",
+         "+0.1",
+         "19.0",
+         "19.8",
+         "22°C",
+         "19°C"
+        ],
+        [
+         "Paris",
+         "1.7",
+         "1.7",
+         "-0.1",
+         "13.3",
+         "10.7",
+         "25°C",
+         "22°C"
+        ],
+        [
+         "Santorini",
+         "0.2",
+         "0.7",
+         "+0.5",
+         "0.9",
+         "4.2",
+         "27°C",
+         "26°C"
+        ],
+        [
+         "Rome",
+         "0.7",
+         "1.5",
+         "+0.8",
+         "9.1",
+         "20.4",
+         "34°C",
+         "28°C"
+        ],
+        [
+         "Barcelona",
+         "0.5",
+         "1.4",
+         "+0.9",
+         "7.0",
+         "19.7",
+         "31°C",
+         "27°C"
+        ],
+        [
+         "London",
+         "1.8",
+         "1.9",
+         "+0.0",
+         "10.2",
+         "11.9",
+         "23°C",
+         "20°C"
+        ],
+        [
+         "Prague",
+         "2.2",
+         "1.8",
+         "-0.4",
+         "17.0",
+         "10.0",
+         "26°C",
+         "21°C"
+        ],
+        [
+         "Porto",
+         "1.0",
+         "1.6",
+         "+0.6",
+         "9.5",
+         "23.3",
+         "25°C",
+         "24°C"
+        ]
+       ],
+       "note": "Rome, Barcelona, London, Prague and Porto are shown for context; they are not linked pages on this site yet."
+      }
+     },
+     {
+      "heading": "How to use the comparison",
+      "paragraphs": [
+       "Start with the change column: a negative number means September is drier, a positive one means July is. Then look at the millimetres, because a day-count change of 0.2 can hide a big jump in how much falls (Porto +0.6 days but +13.8 mm). Finally read the two high columns: Rome at 34°C in July against 28°C in September is a different holiday.",
+       "The city's own driest stretch is a separate question — for much of this set it is Mar–Apr (Amsterdam, Prague) or high summer (Barcelona, Rome, San Sebastián, Santorini), and Paris even peaks in Aug W3 – Sep W2. Use July vs September only to choose between the two; open the city page when the dates are free."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "July vs September questions",
+    "faq": [
+     {
+      "q": "Is September always drier than July in Europe?",
+      "a": "No — in these ten cities September is wetter in eight of them (Dubrovnik, Barcelona, Rome, Porto, Santorini, San Sebastián, Amsterdam, London) and drier only in Paris and Prague. Check each city's change column before assuming September is the dry month."
+     },
+     {
+      "q": "Why does the daytime high matter as much as rain between July and September?",
+      "a": "Because the afternoon drops 2–6°C: Rome 34→28°C, Barcelona 31→27°C, Prague 26→21°C. A 36°C week grades 🌤️ Mostly clear even when rainless, and a cooler afternoon is often what makes September feel better in the south, even where it has a little more rain."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/san-sebastian",
+      "label": "San Sebastián"
+     },
+     {
+      "href": "/city/dubrovnik",
+      "label": "Dubrovnik"
+     },
+     {
+      "href": "/city/amsterdam",
+      "label": "Amsterdam"
+     },
+     {
+      "href": "/city/paris",
+      "label": "Paris"
+     },
+     {
+      "href": "/city/santorini",
+      "label": "Santorini"
+     }
+    ]
+   },
+   "ko": {
+    "title": "7월 vs 9월 유럽 10곳, 8주가 바꾸는 비 확률",
+    "dek": "한여름과 초가을 사이는 8주. 유럽 도시마다 그 사이에 바뀌는 건 비일 수도, 기온일 수도 있어요.",
+    "conclusion": [
+     "**7월에서 9월로 가면 비 확률은 대체로 다시 올라요. 이 10개 도시 중 8곳이 9월에 비일수가 더 많고, 낮 기온은 2~6°C 내려가요.**",
+     "조금 마르는 곳은 파리와 프라하뿐이에요. 지중해·아드리아 쪽(두브로브니크·바르셀로나·로마·포르투)이 9월에 가장 많이 젖지만, 그만큼 낮이 훨씬 시원해요. 고르기 전에 내 도시의 행을 보세요."
+    ],
+    "intro": [
+     "유럽 여름을 예약할 때 사람들이 먼저 떠올리는 건 7월이에요. 그런데 요즘 더 많은 여행자가 고르는 건 9월이에요. 사람은 줄고, 낮 기온은 30°C대에서 내려오고, 도시에 따라 비 확률도 바뀌어요. 52주 격자는 그 변화를 달이 아니라 주로 재요. 7월과 9월의 간격은 약 8주예요.",
+     "이 가이드는 그 간격을 유럽 10개 도시로 읽어요. 산세바스티안·두브로브니크·암스테르담·파리·산토리니(링크), 그리고 참고로 로마·바르셀로나·런던·프라하·포르투예요. 각 달의 값은 그 달에 시작하는 주들의 평균이라, 모든 도시 페이지가 그리는 같은 주간 셀을 써요."
+    ],
+    "sections": [
+     {
+      "heading": "8주가 바꾸는 것",
+      "paragraphs": [
+       "7월과 9월 사이에 움직이는 건 두 가지예요. 비일수와 낮 최고예요. 이 묶음에서는 비일수가 대체로 올라요. 10곳 중 8곳이 9월에 더 습하고, 가장 크게 뛰는 곳은 지중해·아드리아 쪽이에요. 두브로브니크 +0.9일·+19.5mm/wk, 바르셀로나 +0.9일, 로마 +0.8일, 포르투 +0.6일, 산토리니 +0.5일이에요. 9월이 더 건조한 곳은 파리(−0.1일)와 프라하(−0.4일)뿐이에요.",
+       "낮 최고는 어디서나 2~6°C 내려가요. 로마 34→28°C, 바르셀로나 31→27°C, 프라하 26→21°C, 두브로브니크 28→25°C예요. 이 냉각이 9월을 고르는 진짜 이유예요. 36°C 기준선(비가 없어도 낮 최고 36°C 이상이면 🌤️ 대체로 맑음)이 7월의 더운 주에서 ☀️ 아주 맑음 등급을 가져갈 수도 있어요."
+      ]
+     },
+     {
+      "heading": "10개 도시, 7월 vs 9월",
+      "paragraphs": [
+       "산세바스티안은 7월에 주당 비 2.3일·21.4mm·낮 23°C, 9월에 2.5일·27.7mm·낮 22°C예요. 9월이 7월보다 주당 비 0.2일·6.4mm만큼 더 습해요. 1년 중 가장 건조한 구간은 7월 4주 ~ 8월 2주로 주당 2.0일이고, ☀️ 아주 맑음 주는 0주예요.",
+       "두브로브니크은 7월에 주당 비 0.9일·12.4mm·낮 28°C, 9월에 1.8일·31.9mm·낮 25°C예요. 9월이 7월보다 주당 비 0.9일·19.5mm만큼 더 습해요. 1년 중 가장 건조한 구간은 6월 4주 ~ 7월 3주로 주당 0.8일이고, ☀️ 아주 맑음 주는 15주예요.",
+       "암스테르담은 7월에 주당 비 2.4일·19.0mm·낮 22°C, 9월에 2.6일·19.8mm·낮 19°C예요. 9월이 7월보다 주당 비 0.1일·0.8mm만큼 더 습해요. 1년 중 가장 건조한 구간은 3월 3주 ~ 4월 3주로 주당 1.9일이고, ☀️ 아주 맑음 주는 0주예요.",
+       "파리은 7월에 주당 비 1.7일·13.3mm·낮 25°C, 9월에 1.7일·10.7mm·낮 22°C예요. 9월이 7월보다 주당 비 0.1일·2.7mm만큼 더 건조해요. 1년 중 가장 건조한 구간은 8월 3주 ~ 9월 2주로 주당 1.5일이고, ☀️ 아주 맑음 주는 5주예요.",
+       "산토리니은 7월에 주당 비 0.2일·0.9mm·낮 27°C, 9월에 0.7일·4.2mm·낮 26°C예요. 9월이 7월보다 주당 비 0.5일·3.3mm만큼 더 습해요. 1년 중 가장 건조한 구간은 7월 3주 ~ 8월 1주로 주당 0.1일이고, ☀️ 아주 맑음 주는 33주예요.",
+       "로마은 7월에 주당 비 0.7일·9.1mm·낮 34°C, 9월에 1.5일·20.4mm·낮 28°C예요. 9월이 7월보다 주당 비 0.8일·11.3mm만큼 더 습해요. 1년 중 가장 건조한 구간은 7월 5주 ~ 8월 3주로 주당 0.6일이고, ☀️ 아주 맑음 주는 24주예요.",
+       "바르셀로나은 7월에 주당 비 0.5일·7.0mm·낮 31°C, 9월에 1.4일·19.7mm·낮 27°C예요. 9월이 7월보다 주당 비 0.9일·12.7mm만큼 더 습해요. 1년 중 가장 건조한 구간은 7월 2~5주로 주당 0.5일이고, ☀️ 아주 맑음 주는 50주예요.",
+       "런던은 7월에 주당 비 1.8일·10.2mm·낮 23°C, 9월에 1.9일·11.9mm·낮 20°C예요. 9월이 7월보다 주당 비 0.0일·1.6mm만큼 더 습해요. 1년 중 가장 건조한 구간은 6월 4주 ~ 7월 3주로 주당 1.7일이고, ☀️ 아주 맑음 주는 2주예요.",
+       "프라하은 7월에 주당 비 2.2일·17.0mm·낮 26°C, 9월에 1.8일·10.0mm·낮 21°C예요. 9월이 7월보다 주당 비 0.4일·7.0mm만큼 더 건조해요. 1년 중 가장 건조한 구간은 3월 3주 ~ 4월 2주로 주당 1.4일이고, ☀️ 아주 맑음 주는 9주예요.",
+       "포르투은 7월에 주당 비 1.0일·9.5mm·낮 25°C, 9월에 1.6일·23.3mm·낮 24°C예요. 9월이 7월보다 주당 비 0.6일·13.8mm만큼 더 습해요. 1년 중 가장 건조한 구간은 7월 3주 ~ 8월 1주로 주당 0.8일이고, ☀️ 아주 맑음 주는 12주예요."
+      ],
+      "table": {
+       "title": "유럽 10개 도시, 7월 vs 9월",
+       "caption": "10년 주간 평균(2026-01 집계). 각 달은 그 달에 시작하는 주들의 평균이에요(7월 27~30주차, 9월 36~39주차). 비 오는 날은 하루 1mm 이상.",
+       "head": [
+        "도시",
+        "7월 비일수/wk",
+        "9월 비일수/wk",
+        "변화",
+        "7월 mm/wk",
+        "9월 mm/wk",
+        "7월 낮",
+        "9월 낮"
+       ],
+       "rows": [
+        [
+         "산세바스티안",
+         "2.3",
+         "2.5",
+         "+0.2",
+         "21.4",
+         "27.7",
+         "23°C",
+         "22°C"
+        ],
+        [
+         "두브로브니크",
+         "0.9",
+         "1.8",
+         "+0.9",
+         "12.4",
+         "31.9",
+         "28°C",
+         "25°C"
+        ],
+        [
+         "암스테르담",
+         "2.4",
+         "2.6",
+         "+0.1",
+         "19.0",
+         "19.8",
+         "22°C",
+         "19°C"
+        ],
+        [
+         "파리",
+         "1.7",
+         "1.7",
+         "-0.1",
+         "13.3",
+         "10.7",
+         "25°C",
+         "22°C"
+        ],
+        [
+         "산토리니",
+         "0.2",
+         "0.7",
+         "+0.5",
+         "0.9",
+         "4.2",
+         "27°C",
+         "26°C"
+        ],
+        [
+         "로마",
+         "0.7",
+         "1.5",
+         "+0.8",
+         "9.1",
+         "20.4",
+         "34°C",
+         "28°C"
+        ],
+        [
+         "바르셀로나",
+         "0.5",
+         "1.4",
+         "+0.9",
+         "7.0",
+         "19.7",
+         "31°C",
+         "27°C"
+        ],
+        [
+         "런던",
+         "1.8",
+         "1.9",
+         "+0.0",
+         "10.2",
+         "11.9",
+         "23°C",
+         "20°C"
+        ],
+        [
+         "프라하",
+         "2.2",
+         "1.8",
+         "-0.4",
+         "17.0",
+         "10.0",
+         "26°C",
+         "21°C"
+        ],
+        [
+         "포르투",
+         "1.0",
+         "1.6",
+         "+0.6",
+         "9.5",
+         "23.3",
+         "25°C",
+         "24°C"
+        ]
+       ],
+       "note": "로마·바르셀로나·런던·프라하·포르투는 참고용으로 함께 실었어요. 이 사이트에 아직 연결된 페이지는 아니에요."
+      }
+     },
+     {
+      "heading": "비교를 쓰는 법",
+      "paragraphs": [
+       "변화 열부터 보세요. 음수면 9월이 더 건조하고, 양수면 7월이 더 건조해요. 그다음 mm를 보세요. 비일수 0.2일 차이가 강수량의 큰 차이를 숨길 수 있어요(포르투 +0.6일이지만 +13.8mm). 마지막으로 두 낮 기온 열을 보세요. 로마 7월 34°C와 9월 28°C는 다른 휴일이에요.",
+       "도시 자체의 가장 건조한 구간은 따로 봐야 해요. 이 묶음에서는 3~4월(암스테르담·프라하)이거나 한여름(바르셀로나·로마·산세바스티안·산토리니)이고, 파리는 8월 3주~9월 2주가 절정이에요. 7월 vs 9월은 둘 중에 고를 때만 쓰고, 날짜가 자유롭다면 도시 페이지를 여세요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "7월 vs 9월 질문",
+    "faq": [
+     {
+      "q": "유럽에서 9월이 7월보다 항상 건조한가요?",
+      "a": "아니에요. 이 10개 도시에서는 8곳(두브로브니크·바르셀로나·로마·포르투·산토리니·산세바스티안·암스테르담·런던)이 9월에 더 습하고, 파리와 프라하만 더 건조해요. 9월이 건조한 달이라고 가정하기 전에 도시별 변화 열을 보세요."
+     },
+     {
+      "q": "7월과 9월 사이에 비만큼 낮 최고가 중요한 이유는 뭔가요?",
+      "a": "낮 기온이 2~6°C 내려가기 때문이에요. 로마 34→28°C, 바르셀로나 31→27°C, 프라하 26→21°C예요. 36°C인 주는 비가 없어도 🌤️ 대체로 맑음이고, 비가 조금 더 와도 9월이 더 낫게 느껴지는 건 시원한 낮 때문이에요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/san-sebastian",
+      "label": "산세바스티안"
+     },
+     {
+      "href": "/ko/city/dubrovnik",
+      "label": "두브로브니크"
+     },
+     {
+      "href": "/ko/city/amsterdam",
+      "label": "암스테르담"
+     },
+     {
+      "href": "/ko/city/paris",
+      "label": "파리"
+     },
+     {
+      "href": "/ko/city/santorini",
+      "label": "산토리니"
+     }
+    ]
+   }
+  },
+  "winter-sun-without-the-wet-weeks": {
+   "slug": "winter-sun-without-the-wet-weeks",
+   "category": "season",
+   "cities": [
+    "tenerife",
+    "cancun",
+    "tulum",
+    "san-juan",
+    "phuket",
+    "bali-seminyak"
+   ],
+   "en": {
+    "title": "Winter sun without the wet weeks: Canaries vs Caribbean vs Southeast Asia (Jan–Feb)",
+    "dek": "January and February are the peak of the northern winter. Three regions promise sun — but only some weeks in them are dry.",
+    "conclusion": [
+     "**In January–February, Tenerife and Phuket are the only two of these six that are ☀️ Ideal for all nine weeks of the window; the Caribbean cities are decent but not at their best, and Bali is in its wet season.**",
+     "Tenerife is the most consistent of the six — 52 ☀️ Ideal weeks a year and 0.9 rainy days a week in winter. Phuket's dry stretch sits right in the window. Cancún and Tulum peak in late March–early April, San Juan has no Ideal winter week, and Bali's dry stretch is August–September."
+    ],
+    "intro": [
+     "Winter sun is the oldest travel promise there is, and the 52-week grid cuts through it quickly. January and February are the northern hemisphere's coldest weeks and the southern hemisphere's midsummer; for travellers escaping both, the question is which destinations' dry season actually lands in those nine weeks.",
+     "This guide compares six winter-sun destinations from three regions: the Canaries (Tenerife), the Caribbean (Cancún, Tulum, San Juan) and Southeast Asia (Phuket, Bali · Seminyak). The numbers are the same 10-year weekly normals every city page shows, averaged over the weeks that start in January or February."
+    ],
+    "sections": [
+     {
+      "heading": "Three regions, three winter stories",
+      "paragraphs": [
+       "The Canaries sit at the latitude edge of the tropics: mild rather than hot. Tenerife is the outlier of all six — 52 of 52 weeks grade ☀️ Ideal, its wettest stretch is only Nov W2 – Dec W1, and January–February averages 0.9 rainy days and 7.3 mm a week at 19°C. Its driest stretch of the year is Jun W2 – Aug W2, but the winter is nearly as dry.",
+       "The Caribbean's sharp dry season is late winter to spring: Cancún and Tulum both have their driest four weeks at Mar W3 – Apr W2. January–February is close behind (1.8 and 1.6 rainy days, 15 and 12 mm), but their graded 🌧️ seasons run Aug–Oct, and only 3 and 5 of the nine winter weeks are ☀️ Ideal. San Juan is wetter all winter — 2.8 rainy days and 19.6 mm, no ☀️ Ideal week in the window — with a wet season Jun–Oct.",
+       "Southeast Asia splits in two. Phuket is in the dry half of its monsoon year: 0.8 rainy days and 9.7 mm in Jan–Feb, all nine weeks ☀️ Ideal, and its driest stretch (Jan W5 – Feb W3) sits right inside the window. Bali is the mirror image: Nov W4 – Apr W1 is its 🌧️ season, January–February brings 4.3 rainy days and 47.3 mm, and its dry stretch is Aug W3 – Sep W2."
+      ]
+     },
+     {
+      "heading": "Six cities, January–February",
+      "paragraphs": [
+       "Tenerife in January–February: 0.9 rainy days and 7.3 mm a week at 19°C by day, with 9 ☀️ Ideal weeks in the nine-week window. Its driest stretch of the year is Jun W2 – Aug W2 (0.0 days, 0.3 mm); the wettest single week is Nov W3 at 8.4 mm.",
+       "Cancún in January–February: 1.8 rainy days and 14.6 mm a week at 27°C by day, with 3 ☀️ Ideal weeks in the nine-week window. Its driest stretch of the year is Mar W3 – Apr W2 (0.6 days, 9.0 mm); the wettest single week is Jun W2 at 46.0 mm.",
+       "Tulum in January–February: 1.6 rainy days and 11.6 mm a week at 28°C by day, with 5 ☀️ Ideal weeks in the nine-week window. Its driest stretch of the year is Mar W3 – Apr W2 (0.6 days, 8.9 mm); the wettest single week is Jun W2 at 47.1 mm.",
+       "San Juan in January–February: 2.8 rainy days and 19.6 mm a week at 28°C by day, with 0 ☀️ Ideal weeks in the nine-week window. Its driest stretch of the year is Mar W3 – Apr W2 (1.8 days, 20.4 mm); the wettest single week is Nov W2 at 43.7 mm.",
+       "Phuket in January–February: 0.8 rainy days and 9.7 mm a week at 29°C by day, with 9 ☀️ Ideal weeks in the nine-week window. Its driest stretch of the year is Jan W5 – Feb W3 (0.6 days, 7.2 mm); the wettest single week is Sep W2 at 81.8 mm.",
+       "Bali · Seminyak in January–February: 4.3 rainy days and 47.3 mm a week at 28°C by day, with 0 ☀️ Ideal weeks in the nine-week window. Its driest stretch of the year is Aug W3 – Sep W2 (1.1 days, 8.4 mm); the wettest single week is Feb W2 at 48.9 mm."
+      ],
+      "table": {
+       "title": "January–February in six winter-sun destinations",
+       "caption": "10-year weekly normals (2026-01 aggregation). Jan–Feb averages the weeks whose start falls in January or February (9 weeks); ☀️ Ideal weeks are counted inside that window. The driest stretch is the city's best window anywhere in the year.",
+       "head": [
+        "City",
+        "Jan–Feb rainy days · mm",
+        "Jan–Feb high / low",
+        "☀️ Ideal weeks",
+        "Driest stretch of the year"
+       ],
+       "rows": [
+        [
+         "Tenerife",
+         "0.9 days · 7.3 mm",
+         "19°C / 17°C",
+         "9 / 9",
+         "Jun W2 – Aug W2 · 0.0 days · 0.3 mm"
+        ],
+        [
+         "Cancún",
+         "1.8 days · 14.6 mm",
+         "27°C / 23°C",
+         "3 / 9",
+         "Mar W3 – Apr W2 · 0.6 days · 9.0 mm"
+        ],
+        [
+         "Tulum",
+         "1.6 days · 11.6 mm",
+         "28°C / 23°C",
+         "5 / 9",
+         "Mar W3 – Apr W2 · 0.6 days · 8.9 mm"
+        ],
+        [
+         "San Juan",
+         "2.8 days · 19.6 mm",
+         "28°C / 24°C",
+         "0 / 9",
+         "Mar W3 – Apr W2 · 1.8 days · 20.4 mm"
+        ],
+        [
+         "Phuket",
+         "0.8 days · 9.7 mm",
+         "29°C / 26°C",
+         "9 / 9",
+         "Jan W5 – Feb W3 · 0.6 days · 7.2 mm"
+        ],
+        [
+         "Bali · Seminyak",
+         "4.3 days · 47.3 mm",
+         "28°C / 24°C",
+         "0 / 9",
+         "Aug W3 – Sep W2 · 1.1 days · 8.4 mm"
+        ]
+       ],
+       "note": "A rainy day is 1 mm or more; stretches are 4–14-week runs on the same weekly grid the city pages use."
+      }
+     },
+     {
+      "heading": "What separates the six",
+      "paragraphs": [
+       "Look at two numbers for each city: the ☀️ Ideal weeks inside the Jan–Feb window and the driest stretch anywhere in the year. Tenerife and Phuket are ☀️ Ideal in nine of nine winter weeks — Phuket's dry stretch sits inside the window, Tenerife's is in summer but its winter is still 0.9 rainy days a week. Cancún and Tulum manage 3 and 5 of 9; San Juan and Bali 0 of 9.",
+       "The other difference is the afternoon. Tenerife's winter afternoon is mild — 19°C, a light layer is enough; the Caribbean and Southeast Asian destinations run 27–29°C and humid. Both can be a good trip; they are different trips."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Winter sun questions",
+    "faq": [
+     {
+      "q": "Which of these six destinations is driest in January–February?",
+      "a": "Tenerife and Phuket are effectively tied at the top: Phuket 0.8 rainy days and 9.7 mm a week, Tenerife 0.9 days and 7.3 mm. Both are ☀️ Ideal in 9 of the 9 winter weeks; Phuket's dry stretch sits in the window, Tenerife's driest stretch is Jun–Aug but it stays dry all year (52 ☀️ Ideal weeks)."
+     },
+     {
+      "q": "Is Bali or Phuket dry in January and February?",
+      "a": "Phuket is — 0.8 rainy days and 9.7 mm a week, all nine weeks ☀️ Ideal, with its driest stretch Jan W5 – Feb W3. Bali is not: Jan–Feb is inside its Nov W4 – Apr W1 🌧️ season, averaging 4.3 rainy days and 47.3 mm; Bali's dry stretch is Aug W3 – Sep W2."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/tenerife",
+      "label": "Tenerife"
+     },
+     {
+      "href": "/city/cancun",
+      "label": "Cancún"
+     },
+     {
+      "href": "/city/tulum",
+      "label": "Tulum"
+     },
+     {
+      "href": "/city/san-juan",
+      "label": "San Juan"
+     },
+     {
+      "href": "/city/phuket",
+      "label": "Phuket"
+     },
+     {
+      "href": "/city/bali-seminyak",
+      "label": "Bali · Seminyak"
+     }
+    ]
+   },
+   "ko": {
+    "title": "1~2월 겨울 햇살: 카나리아 vs 카리브 vs 동남아",
+    "dek": "1~2월은 북반구 겨울의 한복판이에요. 세 지역이 햇살을 약속하지만, 그중 정말 건조한 주는 일부뿐이에요.",
+    "conclusion": [
+     "**1~2월에 여섯 곳 중 9주 내내 ☀️ 아주 맑음인 곳은 테네리페와 푸켓 둘뿐이에요. 카리브 도시들은 괜찮지만 최적기는 아니고, 발리는 우기 한복판이에요.**",
+     "테네리페는 여섯 곳 중 가장 일관돼요. 1년 52주 전부 ☀️ 아주 맑음이고 겨울에도 주당 0.9일이에요. 푸켓은 건조 구간이 바로 이 창에 있어요. 칸쿤·툴룸은 3월 말~4월 초가 절정, 산후안은 겨울 Ideal 주가 0주, 발리의 건조 구간은 8~9월이에요."
+    ],
+    "intro": [
+     "겨울 햇살은 가장 오래된 여행의 약속이고, 52주 격자는 그 약속을 빠르게 갈라요. 1~2월은 북반구의 가장 추운 주이자 남반구의 한여름이에요. 둘 다 피해 가려는 여행자에게는 어느 여행지의 건기가 정말 이 9주에 오는지가 질문이에요.",
+     "이 가이드는 세 지역의 겨울 햇살 여행지 여섯 곳을 비교해요. 카나리아(테네리페), 카리브(칸쿤·툴룸·산후안), 동남아(푸켓·발리 스미냑)예요. 숫자는 모든 도시 페이지가 보여주는 같은 10년 주간 평균을 1월·2월에 시작하는 주들로 평균한 값이에요."
+    ],
+    "sections": [
+     {
+      "heading": "세 지역, 세 가지 겨울 이야기",
+      "paragraphs": [
+       "카나리아는 열대의 경계 위도에 있어요. 뜨겁기보다는 온화하죠. 테네리페는 여섯 곳 중 이례적이에요. 52주 전부가 ☀️ 아주 맑음이고, 가장 습한 구간도 11월 2주~12월 1주뿐이며, 1~2월은 주당 0.9일·7.3mm·낮 19°C예요. 1년 중 가장 건조한 구간은 6월 2주~8월 2주지만 겨울도 거의 그만큼 건조해요.",
+       "카리브의 뚜렷한 건기는 늦겨울~봄이에요. 칸쿤과 툴룸 모두 가장 건조한 4주가 3월 3주~4월 2주예요. 1~2월도 가깝긴 해요(1.8일·14.6mm, 1.6일·11.6mm). 다만 🌧️ 우기가 8~10월에 있고, 겨울 9주 중 ☀️ 아주 맑음은 칸쿤 3주, 툴룸 5주뿐이에요. 산후안은 겨울 내내 더 습해요. 주당 2.8일·19.6mm, 창 안 Ideal 주 0주이고, 우기는 6~10월이에요.",
+       "동남아는 둘로 갈려요. 푸켓은 몬순 1년의 건조한 반쪽이라 1~2월에 0.8일·9.7mm, 9주 모두 ☀️ 아주 맑음이고 가장 건조한 구간(1월 5주~2월 3주)이 바로 창 안에 있어요. 발리는 반대 거울이에요. 11월 4주~4월 1주가 🌧️ 우기이고 1~2월에 주당 4.3일·47.3mm이며, 건조 구간은 8월 3주~9월 2주예요."
+      ]
+     },
+     {
+      "heading": "여섯 도시, 1~2월",
+      "paragraphs": [
+       "테네리페의 1~2월은 주당 비 0.9일·7.3mm, 낮 19°C이고, 9주 창 안에서 ☀️ 아주 맑음 주는 9주예요. 1년 중 가장 건조한 구간은 6월 2주 ~ 8월 2주(주당 0.0일·0.3mm)이고, 가장 비 많은 한 주는 11월 3주 8.4mm예요.",
+       "칸쿤의 1~2월은 주당 비 1.8일·14.6mm, 낮 27°C이고, 9주 창 안에서 ☀️ 아주 맑음 주는 3주예요. 1년 중 가장 건조한 구간은 3월 3주 ~ 4월 2주(주당 0.6일·9.0mm)이고, 가장 비 많은 한 주는 6월 2주 46.0mm예요.",
+       "툴룸의 1~2월은 주당 비 1.6일·11.6mm, 낮 28°C이고, 9주 창 안에서 ☀️ 아주 맑음 주는 5주예요. 1년 중 가장 건조한 구간은 3월 3주 ~ 4월 2주(주당 0.6일·8.9mm)이고, 가장 비 많은 한 주는 6월 2주 47.1mm예요.",
+       "산후안의 1~2월은 주당 비 2.8일·19.6mm, 낮 28°C이고, 9주 창 안에서 ☀️ 아주 맑음 주는 0주예요. 1년 중 가장 건조한 구간은 3월 3주 ~ 4월 2주(주당 1.8일·20.4mm)이고, 가장 비 많은 한 주는 11월 2주 43.7mm예요.",
+       "푸켓의 1~2월은 주당 비 0.8일·9.7mm, 낮 29°C이고, 9주 창 안에서 ☀️ 아주 맑음 주는 9주예요. 1년 중 가장 건조한 구간은 1월 5주 ~ 2월 3주(주당 0.6일·7.2mm)이고, 가장 비 많은 한 주는 9월 2주 81.8mm예요.",
+       "발리 스미냑의 1~2월은 주당 비 4.3일·47.3mm, 낮 28°C이고, 9주 창 안에서 ☀️ 아주 맑음 주는 0주예요. 1년 중 가장 건조한 구간은 8월 3주 ~ 9월 2주(주당 1.1일·8.4mm)이고, 가장 비 많은 한 주는 2월 2주 48.9mm예요."
+      ],
+      "table": {
+       "title": "겨울 햇살 6개 여행지의 1~2월",
+       "caption": "10년 주간 평균(2026-01 집계). 1~2월은 1월·2월에 시작하는 9주 평균이고, ☀️ 아주 맑음 주는 그 창 안에서 센 값이에요. 가장 건조한 구간은 1년 전체에서 가장 좋은 창이에요.",
+       "head": [
+        "도시",
+        "1~2월 비일수 · mm",
+        "1~2월 낮/밤",
+        "☀️ 아주 맑음 주",
+        "1년 중 가장 건조한 구간"
+       ],
+       "rows": [
+        [
+         "테네리페",
+         "0.9일 · 7.3mm",
+         "19°C / 17°C",
+         "9 / 9",
+         "6월 2주 ~ 8월 2주 · 0.0일 · 0.3mm"
+        ],
+        [
+         "칸쿤",
+         "1.8일 · 14.6mm",
+         "27°C / 23°C",
+         "3 / 9",
+         "3월 3주 ~ 4월 2주 · 0.6일 · 9.0mm"
+        ],
+        [
+         "툴룸",
+         "1.6일 · 11.6mm",
+         "28°C / 23°C",
+         "5 / 9",
+         "3월 3주 ~ 4월 2주 · 0.6일 · 8.9mm"
+        ],
+        [
+         "산후안",
+         "2.8일 · 19.6mm",
+         "28°C / 24°C",
+         "0 / 9",
+         "3월 3주 ~ 4월 2주 · 1.8일 · 20.4mm"
+        ],
+        [
+         "푸켓",
+         "0.8일 · 9.7mm",
+         "29°C / 26°C",
+         "9 / 9",
+         "1월 5주 ~ 2월 3주 · 0.6일 · 7.2mm"
+        ],
+        [
+         "발리 스미냑",
+         "4.3일 · 47.3mm",
+         "28°C / 24°C",
+         "0 / 9",
+         "8월 3주 ~ 9월 2주 · 1.1일 · 8.4mm"
+        ]
+       ],
+       "note": "비 오는 날은 하루 1mm 이상, 구간은 도시 페이지가 쓰는 같은 주간 격자의 4~14주 연속이에요."
+      }
+     },
+     {
+      "heading": "여섯 곳을 가르는 것",
+      "paragraphs": [
+       "도시마다 두 숫자를 보세요. 1~2월 창 안의 ☀️ 아주 맑음 주와 1년 중 가장 건조한 구간이에요. 테네리페와 푸켓은 겨울 9주가 모두 ☀️ 아주 맑음이에요. 푸켓은 건조 구간이 창 안에 있고, 테네리페는 건조 구간이 여름이지만 겨울에도 주당 0.9일이에요. 칸쿤 3주, 툴룸 5주, 산후안과 발리는 0주예요.",
+       "또 다른 차이는 낮 기온이에요. 테네리페의 겨울 낮은 19°C로 온화해서 얇은 겉옷이면 돼요. 카리브와 동남아는 27~29°C로 덥고 습해요. 둘 다 좋은 여행이지만 다른 여행이에요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "겨울 햇살 질문",
+    "faq": [
+     {
+      "q": "이 여섯 곳 중 1~2월에 가장 건조한 곳은 어디인가요?",
+      "a": "테네리페와 푸켓이 사실상 공동 1위예요. 푸켓 주당 0.8일·9.7mm, 테네리페 주당 0.9일·7.3mm예요. 둘 다 겨울 9주 전부 ☀️ 아주 맑음이고, 푸켓은 건조 구간이 창 안에, 테네리페는 가장 건조한 구간이 6~8월이지만 1년 내내 건조해요(52주 모두 ☀️ 아주 맑음)."
+     },
+     {
+      "q": "발리와 푸켓은 1월과 2월에 건조한가요?",
+      "a": "푸켓은 그래요. 주당 0.8일·9.7mm, 9주 모두 ☀️ 아주 맑음이고 가장 건조한 구간이 1월 5주~2월 3주예요. 발리는 아니에요. 1~2월이 11월 4주~4월 1주 🌧️ 우기 안이고 주당 4.3일·47.3mm예요. 발리의 건조 구간은 8월 3주~9월 2주예요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/tenerife",
+      "label": "테네리페"
+     },
+     {
+      "href": "/ko/city/cancun",
+      "label": "칸쿤"
+     },
+     {
+      "href": "/ko/city/tulum",
+      "label": "툴룸"
+     },
+     {
+      "href": "/ko/city/san-juan",
+      "label": "산후안"
+     },
+     {
+      "href": "/ko/city/phuket",
+      "label": "푸켓"
+     },
+     {
+      "href": "/ko/city/bali-seminyak",
+      "label": "발리 스미냑"
+     }
+    ]
+   }
+  },
+  "australia-new-zealand-dec-mar": {
+   "slug": "australia-new-zealand-dec-mar",
+   "category": "season",
+   "cities": [
+    "brisbane",
+    "gold-coast",
+    "queenstown",
+    "wellington"
+   ],
+   "en": {
+    "title": "Australia and New Zealand Dec–Mar: Brisbane, Gold Coast, Sydney, Melbourne, Cairns, Queenstown, Wellington",
+    "dek": "The southern summer is the busy season Down Under — and on the 52-week grid it is not the same weather in Queensland, Victoria and New Zealand.",
+    "conclusion": [
+     "**December to March is summer in Australia and New Zealand — but it is the wet season in tropical Queensland, a wetter half in Brisbane and the Gold Coast, and a run of clear weeks in the south.**",
+     "Brisbane and the Gold Coast carry a summer rain peak (none of the 17 weeks reaches ☀️ Ideal); Cairns is in its tropical wet season. Queenstown (13 of 17 ☀️ Ideal weeks) and Wellington (8 of 17) have their warmest and clearest stretch now."
+    ],
+    "intro": [
+     "The southern summer runs from December to March: 17 weeks on the 52-week grid, starting in the first week of December and ending in the last week of March. For a traveller coming from the northern winter it is the obvious escape — and for Australian and New Zealand cities it is also their peak season, which makes the week-by-week numbers worth reading carefully.",
+     "This guide reads Brisbane, the Gold Coast, Queenstown and Wellington in detail, with Sydney, Melbourne and Cairns alongside for context. All figures are the same 10-year weekly normals every city page uses. December through March is averaged over every week whose start falls in those four months."
+    ],
+    "sections": [
+     {
+      "heading": "One season, several climates",
+      "paragraphs": [
+       "The southern summer is not one kind of weather. Queensland's south-east — Brisbane and the Gold Coast — has hot, humid months with a summer rain peak: 2.0 and 2.4 rainy days a week and 0 of 17 ☀️ Ideal weeks. Sydney and Melbourne are a little drier and more variable, and tropical Cairns is in its wettest months of the year (3.4 rainy days, 81.8 mm). Across the Tasman, Queenstown sits in the southern alps and is both mild and quite clear in summer (13 of 17 ☀️ Ideal weeks, 1.3 rainy days, 10.6 mm); Wellington is windier and changeable (8 of 17).",
+       "That is why the Dec–Mar average hides more than it shows. The table lists each city's driest stretch of the year so you can see whether the southern summer actually contains it: Queenstown's is in winter (Jul W5 – Aug W4), Wellington's falls right in the season (Jan W3 – Feb W1), and Brisbane's and the Gold Coast's are in July–August."
+      ]
+     },
+     {
+      "heading": "Seven cities over December–March",
+      "paragraphs": [
+       "Brisbane in December–March: 2.0 rainy days and 27.7 mm a week at 29°C by day, with 0 ☀️ Ideal weeks out of 17. The year's driest stretch is Jul W3 – Aug W1 (0.7 days, 6.7 mm) and the wettest single week is Feb W2 at 34.7 mm.",
+       "Gold Coast in December–March: 2.4 rainy days and 34.0 mm a week at 29°C by day, with 0 ☀️ Ideal weeks out of 17. The year's driest stretch is Jul W3 – Aug W1 (0.9 days, 11.7 mm) and the wettest single week is Feb W2 at 45.8 mm.",
+       "Queenstown in December–March: 1.3 rainy days and 10.6 mm a week at 16°C by day, with 13 ☀️ Ideal weeks out of 17. The year's driest stretch is Jul W5 – Aug W4 (1.0 days, 4.5 mm) and the wettest single week is Jan W3 at 11.9 mm.",
+       "Wellington in December–March: 1.6 rainy days and 14.8 mm a week at 19°C by day, with 8 ☀️ Ideal weeks out of 17. The year's driest stretch is Jan W3 – Feb W1 (1.4 days, 14.2 mm) and the wettest single week is Jul W3 at 24.8 mm.",
+       "Sydney in December–March: 2.0 rainy days and 24.2 mm a week at 25°C by day, with 1 ☀️ Ideal weeks out of 17. The year's driest stretch is Aug W4 – Sep W3 (1.3 days, 15.2 mm) and the wettest single week is Jun W2 at 33.4 mm.",
+       "Melbourne in December–March: 1.3 rainy days and 11.1 mm a week at 25°C by day, with 15 ☀️ Ideal weeks out of 17. The year's driest stretch is Feb W3 – Mar W2 (1.0 days, 9.6 mm) and the wettest single week is Nov W2 at 14.3 mm.",
+       "Cairns in December–March: 3.4 rainy days and 81.8 mm a week at 29°C by day, with 0 ☀️ Ideal weeks out of 17. The year's driest stretch is Aug W2 – Sep W1 (0.9 days, 6.2 mm) and the wettest single week is Feb W2 at 118.8 mm."
+      ],
+      "table": {
+       "title": "December–March in Australia and New Zealand",
+       "caption": "10-year weekly normals (2026-01 aggregation). Dec–Mar averages the weeks whose start falls in December through March (17 weeks — the southern summer). The driest stretch is the city's best window anywhere in the year.",
+       "head": [
+        "City",
+        "Dec–Mar rainy days · mm",
+        "Dec–Mar high / low",
+        "☀️ Ideal weeks",
+        "Driest stretch of the year"
+       ],
+       "rows": [
+        [
+         "Brisbane",
+         "2.0 days · 27.7 mm",
+         "29°C / 22°C",
+         "0 / 17",
+         "Jul W3 – Aug W1 · 0.7 days · 6.7 mm"
+        ],
+        [
+         "Gold Coast",
+         "2.4 days · 34.0 mm",
+         "29°C / 21°C",
+         "0 / 17",
+         "Jul W3 – Aug W1 · 0.9 days · 11.7 mm"
+        ],
+        [
+         "Queenstown",
+         "1.3 days · 10.6 mm",
+         "16°C / 6°C",
+         "13 / 17",
+         "Jul W5 – Aug W4 · 1.0 days · 4.5 mm"
+        ],
+        [
+         "Wellington",
+         "1.6 days · 14.8 mm",
+         "19°C / 14°C",
+         "8 / 17",
+         "Jan W3 – Feb W1 · 1.4 days · 14.2 mm"
+        ],
+        [
+         "Sydney",
+         "2.0 days · 24.2 mm",
+         "25°C / 20°C",
+         "1 / 17",
+         "Aug W4 – Sep W3 · 1.3 days · 15.2 mm"
+        ],
+        [
+         "Melbourne",
+         "1.3 days · 11.1 mm",
+         "25°C / 15°C",
+         "15 / 17",
+         "Feb W3 – Mar W2 · 1.0 days · 9.6 mm"
+        ],
+        [
+         "Cairns",
+         "3.4 days · 81.8 mm",
+         "29°C / 23°C",
+         "0 / 17",
+         "Aug W2 – Sep W1 · 0.9 days · 6.2 mm"
+        ]
+       ],
+       "note": "Sydney, Melbourne and Cairns are shown for context; they are not linked pages on this site yet."
+      }
+     },
+     {
+      "heading": "How to pick a southern-summer week",
+      "paragraphs": [
+       "Start with the ☀️ Ideal count for Dec–Mar: it tells you how much of the season is genuinely clear. Then compare the Dec–Mar average with the city's driest stretch of the year. If the driest stretch falls inside the season, the southern summer is the right time; if it falls outside — in the southern autumn or winter — summer is the wetter half and you should plan around it.",
+       "The day–night gap also matters in the south: New Zealand's summer days can be mild, and nights cool sharply. A light jacket is part of the packing list even in January."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Southern summer questions",
+    "faq": [
+     {
+      "q": "Is December to March a good time to visit Australia and New Zealand?",
+      "a": "It is summer and the warmest stretch of the year, but not uniformly dry: Brisbane and the Gold Coast carry a summer rain peak, tropical Cairns is in its wet season (3.4 rainy days, 81.8 mm), while Queenstown (13 of 17 ☀️ Ideal weeks) and Wellington (8 of 17) look best. Check each city's Dec–Mar row and its driest stretch."
+     },
+     {
+      "q": "Which city in the table is driest over December–March?",
+      "a": "Melbourne is lowest among the seven at 1.3 rainy days a week, just ahead of Queenstown (1.3); Wellington 1.6; the Queensland cities and Sydney near 2.0; Cairns 3.4 in its tropical wet season."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/brisbane",
+      "label": "Brisbane"
+     },
+     {
+      "href": "/city/gold-coast",
+      "label": "Gold Coast"
+     },
+     {
+      "href": "/city/queenstown",
+      "label": "Queenstown"
+     },
+     {
+      "href": "/city/wellington",
+      "label": "Wellington"
+     }
+    ]
+   },
+   "ko": {
+    "title": "호주·뉴질랜드 12~3월 주간 비교",
+    "dek": "남반구의 여름은 성수기이자, 퀸즐랜드와 뉴질랜드에서 전혀 다른 날씨를 뜻해요.",
+    "conclusion": [
+     "**12~3월은 호주·뉴질랜드의 여름이지만, 열대 퀸즐랜드는 우기이고 브리즈번·골드코스트는 더 습한 반쪽, 남쪽은 맑은 주들이 이어져요.**",
+     "브리즈번과 골드코스트는 여름비가 몰려 17주 중 ☀️ 아주 맑음이 0주이고, 케언스는 열대 우기예요. 퀸스타운(17주 중 13주 ☀️ 아주 맑음)과 웰링턴(8주)은 지금이 가장 따뜻하고 맑은 시기예요."
+    ],
+    "intro": [
+     "남반구의 여름은 12월부터 3월까지예요. 52주 격자로는 17주, 12월 첫 주부터 3월 마지막 주까지예요. 북반구 겨울에서 오는 여행자에게는 뻔한 탈출구이고, 호주·뉴질랜드 도시에게는 성수기이기도 해서 주간 숫자를 꼼꼼히 볼 이유가 있어요.",
+     "이 가이드는 브리즈번·골드코스트·퀸스타운·웰링턴을 자세히, 시드니·멜버른·케언스를 참고로 읽어요. 모든 수치는 도시 페이지가 쓰는 같은 10년 주간 평균이에요. 12~3월 값은 그 네 달에 시작하는 주들로 평균했어요."
+    ],
+    "sections": [
+     {
+      "heading": "하나의 계절, 여러 기후",
+      "paragraphs": [
+       "남반구의 여름이 한 가지 날씨인 건 아니에요. 퀸즐랜드 남동부(브리즈번·골드코스트)는 덥고 습하며 여름에 비가 몰려요. 주당 2.0일·2.4일이고 17주 중 ☀️ 아주 맑음은 0주예요. 시드니·멜버른은 조금 더 건조하고 변덕스럽고, 열대 케언스는 1년 중 가장 습한 달들이에요(주당 3.4일·81.8mm). 태즈먼해 건너 퀸스타운은 남알프스에 있어 여름에도 온화하고 꽤 맑으며(17주 중 ☀️ 아주 맑음 13주, 주당 1.3일·10.6mm), 웰링턴은 바람이 세고 변덕스러워요(8주).",
+       "그래서 12~3월 평균은 보여주는 것보다 숨기는 게 많아요. 표에는 각 도시의 1년 중 가장 건조한 구간이 있어서 남반구 여름이 그 안에 있는지 볼 수 있어요. 퀸스타운은 겨울(7월 5주~8월 4주), 웰링턴은 시즌 안(1월 3주~2월 1주), 브리즈번과 골드코스트는 7~8월이에요."
+      ]
+     },
+     {
+      "heading": "12~3월의 일곱 도시",
+      "paragraphs": [
+       "브리즈번의 12~3월은 주당 비 2.0일·27.7mm, 낮 29°C이고, 17주 중 ☀️ 아주 맑음 주는 0주예요. 1년 중 가장 건조한 구간은 7월 3주 ~ 8월 1주(주당 0.7일·6.7mm)이고, 가장 비 많은 한 주는 2월 2주 34.7mm예요.",
+       "골드코스트의 12~3월은 주당 비 2.4일·34.0mm, 낮 29°C이고, 17주 중 ☀️ 아주 맑음 주는 0주예요. 1년 중 가장 건조한 구간은 7월 3주 ~ 8월 1주(주당 0.9일·11.7mm)이고, 가장 비 많은 한 주는 2월 2주 45.8mm예요.",
+       "퀸스타운의 12~3월은 주당 비 1.3일·10.6mm, 낮 16°C이고, 17주 중 ☀️ 아주 맑음 주는 13주예요. 1년 중 가장 건조한 구간은 7월 5주 ~ 8월 4주(주당 1.0일·4.5mm)이고, 가장 비 많은 한 주는 1월 3주 11.9mm예요.",
+       "웰링턴의 12~3월은 주당 비 1.6일·14.8mm, 낮 19°C이고, 17주 중 ☀️ 아주 맑음 주는 8주예요. 1년 중 가장 건조한 구간은 1월 3주 ~ 2월 1주(주당 1.4일·14.2mm)이고, 가장 비 많은 한 주는 7월 3주 24.8mm예요.",
+       "시드니의 12~3월은 주당 비 2.0일·24.2mm, 낮 25°C이고, 17주 중 ☀️ 아주 맑음 주는 1주예요. 1년 중 가장 건조한 구간은 8월 4주 ~ 9월 3주(주당 1.3일·15.2mm)이고, 가장 비 많은 한 주는 6월 2주 33.4mm예요.",
+       "멜버른의 12~3월은 주당 비 1.3일·11.1mm, 낮 25°C이고, 17주 중 ☀️ 아주 맑음 주는 15주예요. 1년 중 가장 건조한 구간은 2월 3주 ~ 3월 2주(주당 1.0일·9.6mm)이고, 가장 비 많은 한 주는 11월 2주 14.3mm예요.",
+       "케언즈의 12~3월은 주당 비 3.4일·81.8mm, 낮 29°C이고, 17주 중 ☀️ 아주 맑음 주는 0주예요. 1년 중 가장 건조한 구간은 8월 2주 ~ 9월 1주(주당 0.9일·6.2mm)이고, 가장 비 많은 한 주는 2월 2주 118.8mm예요."
+      ],
+      "table": {
+       "title": "호주·뉴질랜드의 12~3월",
+       "caption": "10년 주간 평균(2026-01 집계). 12~3월은 12월부터 3월에 시작하는 17주(남반구의 여름) 평균이고, 가장 건조한 구간은 1년 전체에서 가장 좋은 창이에요.",
+       "head": [
+        "도시",
+        "12~3월 비일수 · mm",
+        "12~3월 낮/밤",
+        "☀️ 아주 맑음 주",
+        "1년 중 가장 건조한 구간"
+       ],
+       "rows": [
+        [
+         "브리즈번",
+         "2.0일 · 27.7mm",
+         "29°C / 22°C",
+         "0 / 17",
+         "7월 3주 ~ 8월 1주 · 0.7일 · 6.7mm"
+        ],
+        [
+         "골드코스트",
+         "2.4일 · 34.0mm",
+         "29°C / 21°C",
+         "0 / 17",
+         "7월 3주 ~ 8월 1주 · 0.9일 · 11.7mm"
+        ],
+        [
+         "퀸스타운",
+         "1.3일 · 10.6mm",
+         "16°C / 6°C",
+         "13 / 17",
+         "7월 5주 ~ 8월 4주 · 1.0일 · 4.5mm"
+        ],
+        [
+         "웰링턴",
+         "1.6일 · 14.8mm",
+         "19°C / 14°C",
+         "8 / 17",
+         "1월 3주 ~ 2월 1주 · 1.4일 · 14.2mm"
+        ],
+        [
+         "시드니",
+         "2.0일 · 24.2mm",
+         "25°C / 20°C",
+         "1 / 17",
+         "8월 4주 ~ 9월 3주 · 1.3일 · 15.2mm"
+        ],
+        [
+         "멜버른",
+         "1.3일 · 11.1mm",
+         "25°C / 15°C",
+         "15 / 17",
+         "2월 3주 ~ 3월 2주 · 1.0일 · 9.6mm"
+        ],
+        [
+         "케언즈",
+         "3.4일 · 81.8mm",
+         "29°C / 23°C",
+         "0 / 17",
+         "8월 2주 ~ 9월 1주 · 0.9일 · 6.2mm"
+        ]
+       ],
+       "note": "시드니·멜버른·케언스는 참고용으로 함께 실었어요. 이 사이트에 아직 연결된 페이지는 아니에요."
+      }
+     },
+     {
+      "heading": "남반구 여름 주간 고르는 법",
+      "paragraphs": [
+       "12~3월의 ☀️ 아주 맑음 주 수부터 보세요. 시즌 중 얼마나 진짜 맑은지 알려줘요. 그다음 12~3월 평균과 도시의 가장 건조한 구간을 비교하세요. 건조 구간이 시즌 안에 있으면 남반구 여름이 맞는 때예요. 밖(남반구 가을·겨울)에 있으면 여름이 더 습한 반쪽이라 그걸 감안해 일정을 짜야 해요.",
+       "남쪽에서는 일교차도 중요해요. 뉴질랜드 여름 낮은 온화해도 밤은 크게 떨어져요. 1월이라도 얇은 겉옷이 필요해요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "남반구 여름 질문",
+    "faq": [
+     {
+      "q": "12~3월은 호주·뉴질랜드 여행에 좋은 시기인가요?",
+      "a": "여름이자 1년 중 가장 따뜻한 시기지만 고르게 건조하지는 않아요. 브리즈번·골드코스트는 여름비가 몰리고, 열대 케언스는 우기(3.4일·81.8mm)이고, 퀸스타운(17주 중 13주 ☀️ 아주 맑음)과 웰링턴(8주)이 가장 좋아 보여요. 각 도시의 12~3월 행과 건조 구간을 확인하세요."
+     },
+     {
+      "q": "표에서 12~3월에 가장 건조한 도시는 어디인가요?",
+      "a": "일곱 곳 중 멜버른이 주당 1.3일로 가장 적고 퀸스타운(1.3일)이 바로 뒤예요. 웰링턴 1.6일, 퀸즐랜드 도시들과 시드니는 2.0일 안팎, 케언스는 열대 우기로 3.4일이에요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/brisbane",
+      "label": "브리즈번"
+     },
+     {
+      "href": "/ko/city/gold-coast",
+      "label": "골드코스트"
+     },
+     {
+      "href": "/ko/city/queenstown",
+      "label": "퀸스타운"
+     },
+     {
+      "href": "/ko/city/wellington",
+      "label": "웰링턴"
+     }
+    ]
+   }
+  },
+  "2027-long-weekends-rainy-weeks": {
+   "slug": "2027-long-weekends-rainy-weeks",
+   "category": "season",
+   "cities": [
+    "seoul",
+    "tokyo",
+    "osaka",
+    "kyoto",
+    "fukuoka",
+    "sapporo",
+    "taipei",
+    "bangkok",
+    "da-nang",
+    "cebu",
+    "guam"
+   ],
+   "en": {
+    "title": "2027 long weekends and holidays that land on rainy weeks",
+    "dek": "Planned from Seoul: the 2027 Korean public holidays, the weeks they fall in, and which destinations are driest in those exact weeks.",
+    "conclusion": [
+     "**If you are flying out of Seoul, the 2027 Korean public-holiday calendar gives you 12 candidate weeks — and the driest destination changes with the week.**",
+     "Check the holiday week against the 52-week grid before booking: a long weekend in the wrong week can land in the middle of a rainy season, while the same three days in the right city is ☀️ Ideal."
+    ],
+    "intro": [
+     "This guide is written from a Seoul baseline: the departure point is Incheon/Seoul and the calendar is the South Korean public-holiday calendar for 2027, the same holiday file the site's 52-week grid uses. Twelve weeks of 2027 carry a Korean public holiday or long weekend — from New Year's Day in week 1 to Christmas in week 52.",
+     "For each of eleven short- and medium-haul destinations from Seoul — Tokyo, Osaka, Kyoto, Fukuoka, Sapporo, Taipei, Bangkok, Da Nang, Cebu, Guam and Seoul itself — the table picks the best of those twelve weeks and shows its 10-year weekly normal: rainy days, millimetres, daytime high, comfort score and grade."
+    ],
+    "sections": [
+     {
+      "heading": "The 2027 Korean holiday weeks",
+      "paragraphs": [
+       "The Korean calendar clusters in two places: a spring run in May (Labour Day and Children's Day in week 18, Buddha's Birthday in week 19) and the Chuseok harvest holiday in September, which lands in week 37 in 2027. Around those sit the fixed national days — March 1 in week 9, June 6 in week 23, Liberation Day in week 33, and the October holidays in weeks 40 and 41.",
+       "Each week is binned from 1 January the way the site's grid does it (w1 = Jan 1–7), so a holiday that crosses a month boundary is read on the same seven-day cell the city pages show."
+      ],
+      "table": {
+       "title": "2027 South Korean public-holiday weeks",
+       "caption": "The 2027 Korean public holidays binned into the site's 52-week grid (w1 = Jan 1–7). Dates from the KR holiday file the site's 52-week grid uses.",
+       "head": [
+        "Week",
+        "Grid week",
+        "Holiday",
+        "Dates"
+       ],
+       "rows": [
+        [
+         "Jan W1",
+         "w1",
+         "New Year's Day",
+         "Jan 1–7"
+        ],
+        [
+         "Feb W1",
+         "w6",
+         "Lunar New Year",
+         "Feb 5–11"
+        ],
+        [
+         "Feb W4",
+         "w9",
+         "Independence Movement Day",
+         "Feb 26 – Mar 4"
+        ],
+        [
+         "Apr W5",
+         "w18",
+         "May long weekend",
+         "Apr 30 – May 6"
+        ],
+        [
+         "May W1",
+         "w19",
+         "Buddha's Birthday",
+         "May 7–13"
+        ],
+        [
+         "Jun W1",
+         "w23",
+         "Memorial Day",
+         "Jun 4–10"
+        ],
+        [
+         "Jul W3",
+         "w29",
+         "Constitution Day",
+         "Jul 16–22"
+        ],
+        [
+         "Aug W2",
+         "w33",
+         "Liberation Day",
+         "Aug 13–19"
+        ],
+        [
+         "Sep W2",
+         "w37",
+         "Chuseok",
+         "Sep 10–16"
+        ],
+        [
+         "Oct W1",
+         "w40",
+         "National Foundation Day",
+         "Oct 1–7"
+        ],
+        [
+         "Oct W2",
+         "w41",
+         "Hangul Day",
+         "Oct 8–14"
+        ],
+        [
+         "Dec W4",
+         "w52",
+         "Christmas Day",
+         "Dec 24–30"
+        ]
+       ],
+       "note": "Long weekends are where flights and hotels fill fastest; the weekly rows above show which destination is driest in each."
+      }
+     },
+     {
+      "heading": "The best holiday week for each destination",
+      "paragraphs": [
+       "Seoul: the pick is Feb W1 (w6, Lunar New Year) — 0.5 rainy days and 6.7 mm a week at 3°C, comfort 63/100. Its own driest stretch is Jan W4 – Mar W2 (0.8 days), and the wettest single week is Jul W2 at 93.6 mm.",
+       "Tokyo: the pick is Jan W1 (w1, New Year's Day) — 0.7 rainy days and 13.4 mm a week at 10°C, comfort 63/100. Its own driest stretch is Dec W3 – Jan W2 (1.0 days), and the wettest single week is Oct W2 at 53.0 mm.",
+       "Osaka: the pick is Jan W1 (w1, New Year's Day) — 0.8 rainy days and 11.1 mm a week at 8°C, comfort 57/100. Its own driest stretch is Dec W4 – Jan W3 (1.1 days), and the wettest single week is Jun W2 at 43.2 mm.",
+       "Kyoto: the pick is Jan W1 (w1, New Year's Day) — 1.0 rainy days and 11.1 mm a week at 7°C, comfort 55/100. Its own driest stretch is Dec W1 – Jan W2 (1.2 days), and the wettest single week is Jun W2 at 43.2 mm.",
+       "Fukuoka: the pick is Oct W2 (w41, Hangul Day) — 1.5 rainy days and 21.3 mm a week at 24°C, comfort 73/100. Its own driest stretch is Oct W1 – Nov W1 (1.6 days), and the wettest single week is Jul W2 at 67.5 mm.",
+       "Sapporo: the pick is Jun W1 (w23, Memorial Day) — 1.6 rainy days and 13.9 mm a week at 19°C, comfort 60/100. Its own driest stretch is May W3 – Jun W2 (1.7 days), and the wettest single week is Sep W2 at 33.2 mm.",
+       "Taipei: the pick is Oct W1 (w40, National Foundation Day) — 2.4 rainy days and 34.0 mm a week at 28°C, comfort 67/100. Its own driest stretch is Oct W3 – Nov W1 (2.3 days), and the wettest single week is Jun W2 at 62.1 mm.",
+       "Bangkok: the pick is Dec W4 (w52, Christmas Day) — 0.2 rainy days and 3.3 mm a week at 31°C, comfort 93/100. Its own driest stretch is Dec W1–W4 (0.2 days), and the wettest single week is Sep W2 at 78.4 mm.",
+       "Da Nang: the pick is Feb W4 (w9, Independence Movement Day) — 0.7 rainy days and 13.4 mm a week at 26°C, comfort 83/100. Its own driest stretch is Feb W3 – Mar W2 (0.8 days), and the wettest single week is Oct W2 at 209.9 mm.",
+       "Cebu: the pick is Apr W5 (w18, May long weekend) — 1.2 rainy days and 18.6 mm a week at 31°C, comfort 75/100. Its own driest stretch is Apr W2–W5 (1.1 days), and the wettest single week is Jul W2 at 47.6 mm.",
+       "Guam · Tumon: the pick is Feb W4 (w9, Independence Movement Day) — 2.8 rainy days and 20.7 mm a week at 28°C, comfort 65/100. Its own driest stretch is Feb W4 – Mar W3 (2.6 days), and the wettest single week is Aug W2 at 101.3 mm."
+      ],
+      "table": {
+       "title": "The best 2027 Korean long-weekend week for each city",
+       "caption": "For each city, the best week among the 12 weeks that carry a 2027 South Korean public holiday (KR calendar, weeks binned from 1 January like the 52-week grid). Figures are that week's 10-year weekly normals (2026-01 aggregation).",
+       "head": [
+        "City (from Seoul)",
+        "Best 2027 holiday week",
+        "Rainy days/wk",
+        "mm/wk",
+        "High",
+        "Comfort",
+        "Grade"
+       ],
+       "rows": [
+        [
+         "Seoul",
+         "Feb W1 (w6) · Lunar New Year",
+         "0.5",
+         "6.7",
+         "3°C",
+         "63",
+         "🌤️ Mostly clear"
+        ],
+        [
+         "Tokyo",
+         "Jan W1 (w1) · New Year's Day",
+         "0.7",
+         "13.4",
+         "10°C",
+         "63",
+         "☀️ Ideal"
+        ],
+        [
+         "Osaka",
+         "Jan W1 (w1) · New Year's Day",
+         "0.8",
+         "11.1",
+         "8°C",
+         "57",
+         "☀️ Ideal"
+        ],
+        [
+         "Kyoto",
+         "Jan W1 (w1) · New Year's Day",
+         "1.0",
+         "11.1",
+         "7°C",
+         "55",
+         "☀️ Ideal"
+        ],
+        [
+         "Fukuoka",
+         "Oct W2 (w41) · Hangul Day",
+         "1.5",
+         "21.3",
+         "24°C",
+         "73",
+         "☀️ Ideal"
+        ],
+        [
+         "Sapporo",
+         "Jun W1 (w23) · Memorial Day",
+         "1.6",
+         "13.9",
+         "19°C",
+         "60",
+         "🌤️ Mostly clear"
+        ],
+        [
+         "Taipei",
+         "Oct W1 (w40) · National Foundation Day",
+         "2.4",
+         "34.0",
+         "28°C",
+         "67",
+         "🌤️ Mostly clear"
+        ],
+        [
+         "Bangkok",
+         "Dec W4 (w52) · Christmas Day",
+         "0.2",
+         "3.3",
+         "31°C",
+         "93",
+         "☀️ Ideal"
+        ],
+        [
+         "Da Nang",
+         "Feb W4 (w9) · Independence Movement Day",
+         "0.7",
+         "13.4",
+         "26°C",
+         "83",
+         "☀️ Ideal"
+        ],
+        [
+         "Cebu",
+         "Apr W5 (w18) · May long weekend",
+         "1.2",
+         "18.6",
+         "31°C",
+         "75",
+         "☀️ Ideal"
+        ],
+        [
+         "Guam · Tumon",
+         "Feb W4 (w9) · Independence Movement Day",
+         "2.8",
+         "20.7",
+         "28°C",
+         "65",
+         "⛅ Mixed skies"
+        ]
+       ],
+       "note": "Ranked within each city by lowest mean rainy days, then lowest mm, then highest comfort. A rainy day is 1 mm or more."
+      }
+     },
+     {
+      "heading": "How to use the table from Seoul",
+      "paragraphs": [
+       "Pick your holiday week first — that is fixed by the calendar — then read down the 'Best 2027 holiday week' column to see which cities have their pick there. If a city's pick is a different week, its row still tells you the rain for the same dates only on the city page; the table is a map of which option each city is best at, not a promise for another week.",
+       "Two practical cautions. First, long-weekend weeks fill flights and hotels fastest, so the driest week is also the busiest. Second, a week graded 🌧️ Rainy in the table is not a bad holiday — it is a warning to pack for rain or to move the destination, not the dates."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "2027 holiday questions",
+    "faq": [
+     {
+      "q": "Which 2027 Korean holiday week is best for a beach trip from Seoul?",
+      "a": "On the table, Guam's best holiday week is w9 (Feb W4, Independence Movement Day, 2.8 days · 20.7 mm) — modest rather than ideal; Da Nang's is the same w9 (0.7 days · 13.4 mm, ☀️ Ideal); Cebu's is w18 (Apr W5, the May long weekend, 1.2 days · 18.6 mm, ☀️ Ideal); Bangkok's is w52 (Christmas, 0.2 days · 3.3 mm, comfort 93). Match your fixed holiday week to the city whose pick is the same week."
+     },
+     {
+      "q": "Why does the same holiday week suit one city and not another?",
+      "a": "Because the 52-week grid reads each city's rain season separately: a week that is ☀️ Ideal in Bangkok can sit inside monsoon rain in Cebu. The holiday is fixed by the Korean calendar; the weather is fixed by each city's own 10-year weekly normals."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/seoul",
+      "label": "Seoul"
+     },
+     {
+      "href": "/city/tokyo",
+      "label": "Tokyo"
+     },
+     {
+      "href": "/city/osaka",
+      "label": "Osaka"
+     },
+     {
+      "href": "/city/kyoto",
+      "label": "Kyoto"
+     },
+     {
+      "href": "/city/fukuoka",
+      "label": "Fukuoka"
+     },
+     {
+      "href": "/city/sapporo",
+      "label": "Sapporo"
+     },
+     {
+      "href": "/city/taipei",
+      "label": "Taipei"
+     },
+     {
+      "href": "/city/bangkok",
+      "label": "Bangkok"
+     },
+     {
+      "href": "/city/da-nang",
+      "label": "Da Nang"
+     },
+     {
+      "href": "/city/cebu",
+      "label": "Cebu"
+     },
+     {
+      "href": "/city/guam",
+      "label": "Guam · Tumon"
+     }
+    ]
+   },
+   "ko": {
+    "title": "2027 연휴·축제 주간과 겹치는 비 오는 주",
+    "dek": "서울 출발 기준으로 보는 2027년 한국 공휴일, 그 주간, 그리고 바로 그 주에 가장 건조한 여행지.",
+    "conclusion": [
+     "**서울에서 출발한다면 2027년 한국 공휴일 달력은 12개의 후보 주를 만들고, 그 주마다 가장 건조한 여행지는 달라져요.**",
+     "예약 전에 연휴 주와 52주 격자를 맞춰 보세요. 같은 3일 휴일도 어느 주에 어느 도시로 가느냐에 따라 우기 한복판이 될 수도, ☀️ 아주 맑음이 될 수도 있어요."
+    ],
+    "intro": [
+     "이 가이드는 서울을 기준으로 써요. 출발지는 인천·서울이고, 달력은 2027년 대한민국 공휴일 달력이에요. 사이트의 52주 격자가 쓰는 같은 공휴일 파일이에요. 2027년에는 1주차의 새해부터 52주차의 크리스마스까지, 12개 주에 한국 공휴일이나 연휴가 들어 있어요.",
+     "서울에서 가는 단거리·중거리 여행지 11곳(도쿄·오사카·교토·후쿠오카·삿포로·타이베이·방콕·다낭·세부·괌·서울)마다 그 12주 중 가장 좋은 주를 골라 10년 주간 평균(비일수·mm·낮 최고·쾌적도·등급)을 표로 보여줘요."
+    ],
+    "sections": [
+     {
+      "heading": "2027년 한국 공휴일 주간",
+      "paragraphs": [
+       "2027년 한국 달력은 두 곳에 몰려 있어요. 봄에는 5월(18주차 노동절·어린이날, 19주차 부처님 오신 날)이 있고, 가을에는 추석 연휴가 37주차에 들어와요. 그 주변으로 고정 국경일이 있어요. 9주차 3·1절, 23주차 현충일, 33주차 광복절, 40·41주차의 10월 공휴일이에요.",
+       "주차는 사이트 격자처럼 1월 1일부터 7일씩 묶어요(1주차 = 1월 1~7일). 그래서 달을 넘는 공휴일도 도시 페이지가 보여주는 같은 7일 칸에서 읽어요."
+      ],
+      "table": {
+       "title": "2027 한국 공휴일 주간",
+       "caption": "2027년 대한민국 공휴일을 사이트의 52주 격자(1주차 = 1월 1~7일)로 묶은 표예요. 날짜는 52주 격자가 쓰는 한국 공휴일 파일 기준이에요.",
+       "head": [
+        "주간",
+        "격자 주차",
+        "공휴일",
+        "날짜"
+       ],
+       "rows": [
+        [
+         "1월 1주",
+         "1주차",
+         "새해",
+         "1월 1~7일"
+        ],
+        [
+         "2월 1주",
+         "6주차",
+         "설 연휴",
+         "2월 5~11일"
+        ],
+        [
+         "2월 4주",
+         "9주차",
+         "3·1절",
+         "2월 26일 ~ 3월 4일"
+        ],
+        [
+         "4월 5주",
+         "18주차",
+         "5월 황금연휴(노동절·어린이날)",
+         "4월 30일 ~ 5월 6일"
+        ],
+        [
+         "5월 1주",
+         "19주차",
+         "부처님 오신 날",
+         "5월 7~13일"
+        ],
+        [
+         "6월 1주",
+         "23주차",
+         "현충일",
+         "6월 4~10일"
+        ],
+        [
+         "7월 3주",
+         "29주차",
+         "제헌절",
+         "7월 16~22일"
+        ],
+        [
+         "8월 2주",
+         "33주차",
+         "광복절",
+         "8월 13~19일"
+        ],
+        [
+         "9월 2주",
+         "37주차",
+         "추석 연휴",
+         "9월 10~16일"
+        ],
+        [
+         "10월 1주",
+         "40주차",
+         "개천절",
+         "10월 1~7일"
+        ],
+        [
+         "10월 2주",
+         "41주차",
+         "한글날",
+         "10월 8~14일"
+        ],
+        [
+         "12월 4주",
+         "52주차",
+         "크리스마스",
+         "12월 24~30일"
+        ]
+       ],
+       "note": "연휴에는 항공권과 숙소가 가장 빨리 차요. 위 표의 도시별 주간이 어디가 가장 건조한지 보여줘요."
+      }
+     },
+     {
+      "heading": "여행지별 가장 좋은 연휴 주간",
+      "paragraphs": [
+       "서울: 2월 1주(6주차, 설 연휴)가 가장 좋아요. 주당 비 0.5일·6.7mm, 낮 3°C, 쾌적도 63점이에요. 이 도시의 가장 건조한 구간은 1월 4주 ~ 3월 2주(주당 0.8일), 가장 비 많은 한 주는 7월 2주 93.6mm예요.",
+       "도쿄: 1월 1주(1주차, 새해)가 가장 좋아요. 주당 비 0.7일·13.4mm, 낮 10°C, 쾌적도 63점이에요. 이 도시의 가장 건조한 구간은 12월 3주 ~ 1월 2주(주당 1.0일), 가장 비 많은 한 주는 10월 2주 53.0mm예요.",
+       "오사카: 1월 1주(1주차, 새해)가 가장 좋아요. 주당 비 0.8일·11.1mm, 낮 8°C, 쾌적도 57점이에요. 이 도시의 가장 건조한 구간은 12월 4주 ~ 1월 3주(주당 1.1일), 가장 비 많은 한 주는 6월 2주 43.2mm예요.",
+       "교토: 1월 1주(1주차, 새해)가 가장 좋아요. 주당 비 1.0일·11.1mm, 낮 7°C, 쾌적도 55점이에요. 이 도시의 가장 건조한 구간은 12월 1주 ~ 1월 2주(주당 1.2일), 가장 비 많은 한 주는 6월 2주 43.2mm예요.",
+       "후쿠오카: 10월 2주(41주차, 한글날)가 가장 좋아요. 주당 비 1.5일·21.3mm, 낮 24°C, 쾌적도 73점이에요. 이 도시의 가장 건조한 구간은 10월 1주 ~ 11월 1주(주당 1.6일), 가장 비 많은 한 주는 7월 2주 67.5mm예요.",
+       "삿포로: 6월 1주(23주차, 현충일)가 가장 좋아요. 주당 비 1.6일·13.9mm, 낮 19°C, 쾌적도 60점이에요. 이 도시의 가장 건조한 구간은 5월 3주 ~ 6월 2주(주당 1.7일), 가장 비 많은 한 주는 9월 2주 33.2mm예요.",
+       "타이베이: 10월 1주(40주차, 개천절)가 가장 좋아요. 주당 비 2.4일·34.0mm, 낮 28°C, 쾌적도 67점이에요. 이 도시의 가장 건조한 구간은 10월 3주 ~ 11월 1주(주당 2.3일), 가장 비 많은 한 주는 6월 2주 62.1mm예요.",
+       "방콕: 12월 4주(52주차, 크리스마스)가 가장 좋아요. 주당 비 0.2일·3.3mm, 낮 31°C, 쾌적도 93점이에요. 이 도시의 가장 건조한 구간은 12월 1~4주(주당 0.2일), 가장 비 많은 한 주는 9월 2주 78.4mm예요.",
+       "다낭: 2월 4주(9주차, 3·1절)가 가장 좋아요. 주당 비 0.7일·13.4mm, 낮 26°C, 쾌적도 83점이에요. 이 도시의 가장 건조한 구간은 2월 3주 ~ 3월 2주(주당 0.8일), 가장 비 많은 한 주는 10월 2주 209.9mm예요.",
+       "세부: 4월 5주(18주차, 5월 황금연휴(노동절·어린이날))가 가장 좋아요. 주당 비 1.2일·18.6mm, 낮 31°C, 쾌적도 75점이에요. 이 도시의 가장 건조한 구간은 4월 2~5주(주당 1.1일), 가장 비 많은 한 주는 7월 2주 47.6mm예요.",
+       "괌: 2월 4주(9주차, 3·1절)가 가장 좋아요. 주당 비 2.8일·20.7mm, 낮 28°C, 쾌적도 65점이에요. 이 도시의 가장 건조한 구간은 2월 4주 ~ 3월 3주(주당 2.6일), 가장 비 많은 한 주는 8월 2주 101.3mm예요."
+      ],
+      "table": {
+       "title": "2027 한국 연휴 주간 중 도시별 가장 좋은 주",
+       "caption": "2027년 대한민국 공휴일이 들어 있는 12개 주 중 도시별 최적 주를 고른 표예요(한국 달력, 52주 격자처럼 1월 1일부터 7일 단위). 수치는 그 주의 10년 주간 평균(2026-01 집계)이에요.",
+       "head": [
+        "도시(서울 출발 기준)",
+        "2027 연휴 최적 주",
+        "주당 비일수",
+        "주당 mm",
+        "낮 최고",
+        "쾌적도",
+        "등급"
+       ],
+       "rows": [
+        [
+         "서울",
+         "2월 1주(6주차) · 설 연휴",
+         "0.5일",
+         "6.7mm",
+         "3°C",
+         "63점",
+         "🌤️ 대체로 맑음"
+        ],
+        [
+         "도쿄",
+         "1월 1주(1주차) · 새해",
+         "0.7일",
+         "13.4mm",
+         "10°C",
+         "63점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "오사카",
+         "1월 1주(1주차) · 새해",
+         "0.8일",
+         "11.1mm",
+         "8°C",
+         "57점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "교토",
+         "1월 1주(1주차) · 새해",
+         "1.0일",
+         "11.1mm",
+         "7°C",
+         "55점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "후쿠오카",
+         "10월 2주(41주차) · 한글날",
+         "1.5일",
+         "21.3mm",
+         "24°C",
+         "73점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "삿포로",
+         "6월 1주(23주차) · 현충일",
+         "1.6일",
+         "13.9mm",
+         "19°C",
+         "60점",
+         "🌤️ 대체로 맑음"
+        ],
+        [
+         "타이베이",
+         "10월 1주(40주차) · 개천절",
+         "2.4일",
+         "34.0mm",
+         "28°C",
+         "67점",
+         "🌤️ 대체로 맑음"
+        ],
+        [
+         "방콕",
+         "12월 4주(52주차) · 크리스마스",
+         "0.2일",
+         "3.3mm",
+         "31°C",
+         "93점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "다낭",
+         "2월 4주(9주차) · 3·1절",
+         "0.7일",
+         "13.4mm",
+         "26°C",
+         "83점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "세부",
+         "4월 5주(18주차) · 5월 황금연휴(노동절·어린이날)",
+         "1.2일",
+         "18.6mm",
+         "31°C",
+         "75점",
+         "☀️ 아주 맑음"
+        ],
+        [
+         "괌",
+         "2월 4주(9주차) · 3·1절",
+         "2.8일",
+         "20.7mm",
+         "28°C",
+         "65점",
+         "⛅ 맑다 흐렸다"
+        ]
+       ],
+       "note": "도시 안에서 평균 비일수→mm→쾌적도 순으로 골랐어요. 비 오는 날은 하루 1mm 이상."
+      }
+     },
+     {
+      "heading": "서울 기준으로 표 쓰는 법",
+      "paragraphs": [
+       "먼저 내 연휴 주를 고르세요. 달력이 정한 거예요. 그다음 '2027 연휴 최적 주' 열을 내려가며 어느 도시의 최적 주가 그 주인지 보세요. 도시의 최적 주가 다른 주라면, 그 표는 같은 날짜의 비를 말해주지는 않아요. 도시 페이지에서 확인하면 돼요. 이 표는 각 도시가 어느 주에 가장 좋은지 보여주는 지도예요.",
+       "실전 주의 두 가지. 첫째, 연휴 주는 항공권과 숙소가 가장 빨리 차서 가장 건조한 주가 가장 붐비는 주이기도 해요. 둘째, 표에서 🌧️ 비 잦음 등급인 주를 만났다고 나쁜 휴일은 아니에요. 비를 대비하거나 도시를 옮기라는 경고예요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "2027 연휴 질문",
+    "faq": [
+     {
+      "q": "서울에서 가는 2027년 연휴 중 해변 여행에 가장 좋은 때는 언제인가요?",
+      "a": "표를 보면 괌의 최적 연휴 주는 9주차(2월 4주, 3·1절, 2.8일·20.7mm)로 아주 좋기보다는 무난해요. 다낭도 같은 9주차(0.7일·13.4mm, ☀️ 아주 맑음), 세부는 18주차(4월 5주, 5월 연휴, 1.2일·18.6mm, ☀️ 아주 맑음), 방콕은 52주차(크리스마스, 0.2일·3.3mm, 쾌적도 93)예요. 고정된 연휴 주와 도시의 최적 주가 같은지 맞춰 보세요."
+     },
+     {
+      "q": "같은 연휴 주가 어떤 도시에는 맞고 어떤 도시에는 안 맞는 이유는 뭔가요?",
+      "a": "52주 격자가 도시마다 우기를 따로 읽기 때문이에요. 방콕에서 ☀️ 아주 맑음인 주가 세부에서는 몬순 우기 한복판일 수 있어요. 연휴는 한국 달력이 정하고, 날씨는 도시별 10년 주간 평균이 정해요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/seoul",
+      "label": "서울"
+     },
+     {
+      "href": "/ko/city/tokyo",
+      "label": "도쿄"
+     },
+     {
+      "href": "/ko/city/osaka",
+      "label": "오사카"
+     },
+     {
+      "href": "/ko/city/kyoto",
+      "label": "교토"
+     },
+     {
+      "href": "/ko/city/fukuoka",
+      "label": "후쿠오카"
+     },
+     {
+      "href": "/ko/city/sapporo",
+      "label": "삿포로"
+     },
+     {
+      "href": "/ko/city/taipei",
+      "label": "타이베이"
+     },
+     {
+      "href": "/ko/city/bangkok",
+      "label": "방콕"
+     },
+     {
+      "href": "/ko/city/da-nang",
+      "label": "다낭"
+     },
+     {
+      "href": "/ko/city/cebu",
+      "label": "세부"
+     },
+     {
+      "href": "/ko/city/guam",
+      "label": "괌"
+     }
+    ]
+   }
+  },
+  "short-haul-beaches-from-seoul": {
+   "slug": "short-haul-beaches-from-seoul",
+   "category": "rain",
+   "cities": [
+    "guam",
+    "cebu",
+    "phu-quoc",
+    "lombok",
+    "penang"
+   ],
+   "en": {
+    "title": "Short-haul beaches from Seoul: Guam, Saipan, Palau, Boracay, Cebu, Phu Quoc, Lombok, Penang",
+    "dek": "Eight beaches within a short flight of Seoul — and the exact weeks each one is driest on the 52-week grid.",
+    "conclusion": [
+     "**From Seoul, the short-haul beaches split by season: the Pacific islands (Guam, Saipan, Palau), Phu Quoc and Penang peak in the first quarter; Cebu and Boracay in March–April; Lombok in August–September.**",
+     "Guam and Saipan are best in Feb W4 – Mar W3 (⛅ Mixed to 🌤️ Mostly clear), Phu Quoc in Jan W5 – Feb W3 and Penang in Jan W3 – Feb W1 (both ☀️ Ideal). Match the week, not just the beach."
+    ],
+    "intro": [
+     "This guide is built for a trip that starts in Seoul: the departure point is Incheon/Seoul and the question is which short-haul beach is driest in the weeks a Seoul-based traveller can actually take. The numbers are the same 10-year weekly normals every city page uses — a rainy day is 1 mm or more, weeks run from 1 January.",
+     "Eight beaches are compared: Guam, Saipan, Palau–Koror, Boracay, Cebu, Phu Quoc, Lombok and Penang. Guam, Cebu, Phu Quoc, Lombok and Penang are linked city pages; the other three are shown for context. Each row lists the driest four-week window of the year and the single wettest week, which is what makes or breaks a week-long beach trip."
+    ],
+    "sections": [
+     {
+      "heading": "Two rain clocks across the short-haul map",
+      "paragraphs": [
+       "The Pacific islands — Guam, Saipan, Palau — have their dry window in the first quarter of the year: Guam and Saipan Feb W4 – Mar W3, Palau Mar W1–W4, with a long wet summer and autumn (Guam has 36 weeks graded 🌧️ Rainy, Palau all 52). Their best window is only ⛅ Mixed to 🌤️ Mostly clear, not ☀️ Ideal — short-haul does not mean bone dry.",
+       "Southeast Asia's beaches do not share one clock. Phu Quoc (Jan W5 – Feb W3) and Penang (Jan W3 – Feb W1) are best in the first quarter too, both ☀️ Ideal; Boracay and Cebu in March–April; Lombok in Aug W2 – Sep W1, the only ☀️ Ideal window of the eight in late summer. Wet peaks spread through the year: Cebu Jul, Phu Quoc Sep, Lombok Mar, Penang Oct."
+      ]
+     },
+     {
+      "heading": "Eight beaches, week by week",
+      "paragraphs": [
+       "Guam · Tumon is best in its Feb W4 – Mar W3 window: 2.6 rainy days and 17.4 mm a week, 28°C by day and comfort 66/100. The heaviest week of the year is Aug W2 at 101.3 mm, and 36 weeks grade 🌧️ Rainy",
+       "Cebu is best in its Apr W2–W5 window: 1.1 rainy days and 14.9 mm a week, 31°C by day and comfort 77/100. The heaviest week of the year is Jul W2 at 47.6 mm, and 13 weeks grade 🌧️ Rainy",
+       "Phu Quoc is best in its Jan W5 – Feb W3 window: 0.6 rainy days and 3.5 mm a week, 29°C by day and comfort 84/100. The heaviest week of the year is Sep W2 at 65.3 mm, and 28 weeks grade 🌧️ Rainy",
+       "Lombok is best in its Aug W2 – Sep W1 window: 0.3 rainy days and 5.1 mm a week, 30°C by day and comfort 88/100. The heaviest week of the year is Mar W2 at 62.9 mm, and 20 weeks grade 🌧️ Rainy",
+       "Penang is best in its Jan W3 – Feb W1 window: 1.3 rainy days and 19.4 mm a week, 30°C by day and comfort 78/100. The heaviest week of the year is Oct W3 at 76.0 mm, and 19 weeks grade 🌧️ Rainy",
+       "Saipan is best in its Feb W4 – Mar W3 window: 2.1 rainy days and 11.9 mm a week, 28°C by day and comfort 72/100. The heaviest week of the year is Aug W2 at 73.7 mm, and 24 weeks grade 🌧️ Rainy",
+       "Palau · Koror is best in its Mar W1–W4 window: 3.4 rainy days and 47.3 mm a week, 29°C by day and comfort 57/100. The heaviest week of the year is Jun W3 at 95.6 mm, and 52 weeks grade 🌧️ Rainy",
+       "Boracay is best in its Mar W4 – Apr W3 window: 1.3 rainy days and 17.0 mm a week, 29°C by day and comfort 76/100. The heaviest week of the year is Jul W2 at 69.4 mm, and 33 weeks grade 🌧️ Rainy"
+      ],
+      "table": {
+       "title": "Eight short-haul beaches from Seoul on the 52-week grid",
+       "caption": "10-year weekly normals (2026-01 aggregation). The window is each city's driest four consecutive weeks; the wettest week is the single heaviest week of its year. Compare with the dates you can actually fly from Seoul.",
+       "head": [
+        "Beach",
+        "Driest four-week window",
+        "Rainy days/wk",
+        "mm/wk",
+        "High",
+        "Comfort",
+        "Grade",
+        "Wettest week"
+       ],
+       "rows": [
+        [
+         "Guam · Tumon",
+         "Feb W4 – Mar W3",
+         "2.6",
+         "17.4",
+         "28°C",
+         "66",
+         "⛅ Mixed skies",
+         "Aug W2 · 101.3 mm"
+        ],
+        [
+         "Cebu",
+         "Apr W2–W5",
+         "1.1",
+         "14.9",
+         "31°C",
+         "77",
+         "☀️ Ideal",
+         "Jul W2 · 47.6 mm"
+        ],
+        [
+         "Phu Quoc",
+         "Jan W5 – Feb W3",
+         "0.6",
+         "3.5",
+         "29°C",
+         "84",
+         "☀️ Ideal",
+         "Sep W2 · 65.3 mm"
+        ],
+        [
+         "Lombok",
+         "Aug W2 – Sep W1",
+         "0.3",
+         "5.1",
+         "30°C",
+         "88",
+         "☀️ Ideal",
+         "Mar W2 · 62.9 mm"
+        ],
+        [
+         "Penang",
+         "Jan W3 – Feb W1",
+         "1.3",
+         "19.4",
+         "30°C",
+         "78",
+         "☀️ Ideal",
+         "Oct W3 · 76.0 mm"
+        ],
+        [
+         "Saipan",
+         "Feb W4 – Mar W3",
+         "2.1",
+         "11.9",
+         "28°C",
+         "72",
+         "🌤️ Mostly clear",
+         "Aug W2 · 73.7 mm"
+        ],
+        [
+         "Palau · Koror",
+         "Mar W1–W4",
+         "3.4",
+         "47.3",
+         "29°C",
+         "57",
+         "🌧️ Rainy",
+         "Jun W3 · 95.6 mm"
+        ],
+        [
+         "Boracay",
+         "Mar W4 – Apr W3",
+         "1.3",
+         "17.0",
+         "29°C",
+         "76",
+         "☀️ Ideal",
+         "Jul W2 · 69.4 mm"
+        ]
+       ],
+       "note": "Saipan, Palau–Koror and Boracay are shown for context; they are not linked pages on this site yet."
+      }
+     },
+     {
+      "heading": "What to check before booking from Seoul",
+      "paragraphs": [
+       "First, the driest window: four consecutive weeks with the lowest mean rainy days. Second, the wettest single week: that is the risk if your dates are fixed. Third, the grade: ☀️ Ideal needs 1.5 rainy days and 25 mm or less, so a beach whose dry window grades ⛅ Mixed skies is not actually a dry bet even at its best.",
+       "Two of the short-haul beaches have a hidden edge: they stay near-ideal through many weeks rather than a narrow stretch. Others are sharper: a month outside the window can bring 3+ rainy days and 50+ mm a week. The comfort score in the table is a quick read on which kind of destination you are looking at."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Short-haul beach questions",
+    "faq": [
+     {
+      "q": "Which short-haul beach from Seoul is driest early in the year?",
+      "a": "Phu Quoc (Jan W5 – Feb W3: 0.6 days, 3.5 mm, ☀️ Ideal) and Penang (Jan W3 – Feb W1: 1.3 days, 19.4 mm, ☀️ Ideal) top the table. The Pacific islands are also at their best then — Guam and Saipan Feb W4 – Mar W3, Palau Mar W1–W4 — but at 2–3 rainy days a week they grade only ⛅ Mixed or 🌤️ Mostly clear."
+     },
+     {
+      "q": "Which of these beaches is best in August–September?",
+      "a": "Lombok, and effectively only Lombok: its dry window Aug W2 – Sep W1 averages 0.3 rainy days and 5.1 mm (☀️ Ideal, comfort 88). The others are outside their dry windows then — Cebu's is April, Phu Quoc and Penang's January–February, and the Pacific islands' February–March."
+     }
+    ],
+    "relatedTitle": "Cities in this guide",
+    "related": [
+     {
+      "href": "/city/guam",
+      "label": "Guam · Tumon"
+     },
+     {
+      "href": "/city/cebu",
+      "label": "Cebu"
+     },
+     {
+      "href": "/city/phu-quoc",
+      "label": "Phu Quoc"
+     },
+     {
+      "href": "/city/lombok",
+      "label": "Lombok"
+     },
+     {
+      "href": "/city/penang",
+      "label": "Penang"
+     }
+    ]
+   },
+   "ko": {
+    "title": "서울 출발 단거리 해변 8곳 주간 비교",
+    "dek": "서울에서 짧게 날아갈 수 있는 해변 8곳 — 52주 격자에서 어느 주가 가장 건조한지 정리했어요.",
+    "conclusion": [
+     "**서울 출발 단거리 해변은 시기별로 갈려요. 태평양 섬(괌·사이판·팔라우)과 푸꾸옥·페낭은 1분기, 보라카이·세부는 3~4월, 롬복은 8~9월이 정점이에요.**",
+     "괌·사이판은 2월 4주~3월 3주(⛅~🌤️), 푸꾸옥은 1월 5주~2월 3주, 페낭은 1월 3주~2월 1주(둘 다 ☀️ 아주 맑음)가 가장 좋아요. 해변이 아니라 주를 맞추세요."
+    ],
+    "intro": [
+     "이 가이드는 서울에서 출발하는 여행을 기준으로 써요. 출발지는 인천·서울이고, 질문은 서울에서 실제로 갈 수 있는 주에 어느 단거리 해변이 가장 건조한지예요. 숫자는 모든 도시 페이지가 쓰는 같은 10년 주간 평균이고, 비 오는 날은 하루 1mm 이상, 주차는 1월 1일부터예요.",
+     "해변 8곳을 비교해요. 괌·사이판·팔라우(코로르)·보라카이·세부·푸꾸옥·롬복·페낭이에요. 괌·세부·푸꾸옥·롬복·페낭은 연결된 도시 페이지가 있고, 셋은 참고로 실었어요. 각 행에는 1년 중 가장 건조한 4주 창과 가장 비 많은 한 주가 있어요. 일주일 해변 여행을 가르는 숫자예요."
+    ],
+    "sections": [
+     {
+      "heading": "단거리 지도 위의 두 비 시계",
+      "paragraphs": [
+       "태평양 섬(괌·사이판·팔라우)은 연초 1분기에 건조 창이 있어요. 괌·사이판은 2월 4주~3월 3주, 팔라우는 3월 1~4주예요. 여름·가을이 길고 습해서 괌은 🌧️ 비 잦음 주가 36주, 팔라우는 52주 내내예요. 가장 좋은 창도 ☀️ 아주 맑음이 아니라 ⛅~🌤️예요. 가깝다고 뼈까지 마르는 건 아니에요.",
+       "동남아 해변은 시계가 하나가 아니에요. 푸꾸옥(1월 5주~2월 3주)과 페낭(1월 3주~2월 1주)은 1분기가 가장 좋고 둘 다 ☀️ 아주 맑음이에요. 보라카이·세부는 3~4월, 롬복은 8월 2주~9월 1주로 여덟 곳 중 늦여름에 ☀️ 아주 맑음 창이 오는 유일한 곳이에요. 비 절정은 세부 7월, 푸꾸옥 9월, 롬복 3월, 페낭 10월로 흩어져 있어요."
+      ]
+     },
+     {
+      "heading": "해변 8곳, 주 단위로",
+      "paragraphs": [
+       "괌은 2월 4주 ~ 3월 3주 창이 가장 좋아요. 주당 비 2.6일·17.4mm, 낮 28°C, 쾌적도 66점이에요. 1년 중 가장 비 많은 한 주는 8월 2주 101.3mm이고, 🌧️ 비 잦음 주는 36주예요.",
+       "세부은 4월 2~5주 창이 가장 좋아요. 주당 비 1.1일·14.9mm, 낮 31°C, 쾌적도 77점이에요. 1년 중 가장 비 많은 한 주는 7월 2주 47.6mm이고, 🌧️ 비 잦음 주는 13주예요.",
+       "푸꾸옥은 1월 5주 ~ 2월 3주 창이 가장 좋아요. 주당 비 0.6일·3.5mm, 낮 29°C, 쾌적도 84점이에요. 1년 중 가장 비 많은 한 주는 9월 2주 65.3mm이고, 🌧️ 비 잦음 주는 28주예요.",
+       "롬복은 8월 2주 ~ 9월 1주 창이 가장 좋아요. 주당 비 0.3일·5.1mm, 낮 30°C, 쾌적도 88점이에요. 1년 중 가장 비 많은 한 주는 3월 2주 62.9mm이고, 🌧️ 비 잦음 주는 20주예요.",
+       "페낭은 1월 3주 ~ 2월 1주 창이 가장 좋아요. 주당 비 1.3일·19.4mm, 낮 30°C, 쾌적도 78점이에요. 1년 중 가장 비 많은 한 주는 10월 3주 76.0mm이고, 🌧️ 비 잦음 주는 19주예요.",
+       "사이판은 2월 4주 ~ 3월 3주 창이 가장 좋아요. 주당 비 2.1일·11.9mm, 낮 28°C, 쾌적도 72점이에요. 1년 중 가장 비 많은 한 주는 8월 2주 73.7mm이고, 🌧️ 비 잦음 주는 24주예요.",
+       "팔라우은 3월 1~4주 창이 가장 좋아요. 주당 비 3.4일·47.3mm, 낮 29°C, 쾌적도 57점이에요. 1년 중 가장 비 많은 한 주는 6월 3주 95.6mm이고, 🌧️ 비 잦음 주는 52주예요.",
+       "보라카이은 3월 4주 ~ 4월 3주 창이 가장 좋아요. 주당 비 1.3일·17.0mm, 낮 29°C, 쾌적도 76점이에요. 1년 중 가장 비 많은 한 주는 7월 2주 69.4mm이고, 🌧️ 비 잦음 주는 33주예요."
+      ],
+      "table": {
+       "title": "서울 출발 단거리 해변 8곳을 52주 격자로",
+       "caption": "10년 주간 평균(2026-01 집계). 창은 도시별 가장 건조한 4주 연속이고, 가장 비 많은 한 주는 그 해 단일 최다 강수 주예요. 서울에서 실제로 날 수 있는 날짜와 견줘 보세요.",
+       "head": [
+        "해변",
+        "가장 건조한 4주 창",
+        "주당 비일수",
+        "주당 mm",
+        "낮 최고",
+        "쾌적도",
+        "등급",
+        "가장 비 많은 한 주"
+       ],
+       "rows": [
+        [
+         "괌",
+         "2월 4주 ~ 3월 3주",
+         "2.6일",
+         "17.4mm",
+         "28°C",
+         "66점",
+         "⛅ 맑다 흐렸다",
+         "8월 2주 · 101.3mm"
+        ],
+        [
+         "세부",
+         "4월 2~5주",
+         "1.1일",
+         "14.9mm",
+         "31°C",
+         "77점",
+         "☀️ 아주 맑음",
+         "7월 2주 · 47.6mm"
+        ],
+        [
+         "푸꾸옥",
+         "1월 5주 ~ 2월 3주",
+         "0.6일",
+         "3.5mm",
+         "29°C",
+         "84점",
+         "☀️ 아주 맑음",
+         "9월 2주 · 65.3mm"
+        ],
+        [
+         "롬복",
+         "8월 2주 ~ 9월 1주",
+         "0.3일",
+         "5.1mm",
+         "30°C",
+         "88점",
+         "☀️ 아주 맑음",
+         "3월 2주 · 62.9mm"
+        ],
+        [
+         "페낭",
+         "1월 3주 ~ 2월 1주",
+         "1.3일",
+         "19.4mm",
+         "30°C",
+         "78점",
+         "☀️ 아주 맑음",
+         "10월 3주 · 76.0mm"
+        ],
+        [
+         "사이판",
+         "2월 4주 ~ 3월 3주",
+         "2.1일",
+         "11.9mm",
+         "28°C",
+         "72점",
+         "🌤️ 대체로 맑음",
+         "8월 2주 · 73.7mm"
+        ],
+        [
+         "팔라우",
+         "3월 1~4주",
+         "3.4일",
+         "47.3mm",
+         "29°C",
+         "57점",
+         "🌧️ 비 잦음",
+         "6월 3주 · 95.6mm"
+        ],
+        [
+         "보라카이",
+         "3월 4주 ~ 4월 3주",
+         "1.3일",
+         "17.0mm",
+         "29°C",
+         "76점",
+         "☀️ 아주 맑음",
+         "7월 2주 · 69.4mm"
+        ]
+       ],
+       "note": "사이판·팔라우(코로르)·보라카이는 참고용으로 함께 실었어요. 이 사이트에 아직 연결된 페이지는 아니에요."
+      }
+     },
+     {
+      "heading": "서울에서 예약하기 전에 확인할 것",
+      "paragraphs": [
+       "첫째, 가장 건조한 창이에요. 평균 비일수가 가장 적은 4주 연속이요. 둘째, 가장 비 많은 한 주예요. 날짜가 고정이라면 그게 내가 지는 위험이에요. 셋째, 등급이에요. ☀️ 아주 맑음은 주당 비 1.5일·25mm 이하라, 건조 창이 ⛅ 맑다 흐렸다인 해변은 가장 좋은 때도 확실한 건조 베팅이 아니에요.",
+       "숨은 장점이 있는 해변도 있어요. 어떤 곳은 좁은 구간이 아니라 많은 주에서 거의 아주 맑음 상태를 유지해요. 다른 곳은 날카로워요. 창 밖 한 달은 주당 비 3일 이상·50mm 이상이 될 수 있어요. 표의 쾌적도 점수가 어떤 성격의 여행지인지 빠르게 알려줘요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "단거리 해변 질문",
+    "faq": [
+     {
+      "q": "서울에서 가는 단거리 해변 중 이른 시기에 가장 건조한 곳은 어디인가요?",
+      "a": "푸꾸옥(1월 5주~2월 3주: 0.6일·3.5mm, ☀️ 아주 맑음)과 페낭(1월 3주~2월 1주: 1.3일·19.4mm, ☀️ 아주 맑음)이 표의 맨 위예요. 태평양 섬들도 그때가 가장 좋지만(괌·사이판 2월 4주~3월 3주, 팔라우 3월 1~4주) 주당 2~3일로 ⛅~🌤️ 등급이에요."
+     },
+     {
+      "q": "이 해변들 중 8~9월에 가장 좋은 곳은 어디인가요?",
+      "a": "롬복, 사실상 롬복뿐이에요. 건조 창 8월 2주~9월 1주가 주당 0.3일·5.1mm(☀️ 아주 맑음, 쾌적도 88)예요. 다른 곳들은 그때 건조 창 밖이에요. 세부는 4월, 푸꾸옥·페낭은 1~2월, 태평양 섬들은 2~3월이에요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 도시",
+    "related": [
+     {
+      "href": "/ko/city/guam",
+      "label": "괌"
+     },
+     {
+      "href": "/ko/city/cebu",
+      "label": "세부"
+     },
+     {
+      "href": "/ko/city/phu-quoc",
+      "label": "푸꾸옥"
+     },
+     {
+      "href": "/ko/city/lombok",
+      "label": "롬복"
+     },
+     {
+      "href": "/ko/city/penang",
+      "label": "페낭"
+     }
+    ]
+   }
+  },
+  "same-month-opposite-seasons": {
+   "slug": "same-month-opposite-seasons",
+   "category": "season",
+   "cities": [],
+   "en": {
+    "title": "Same month, opposite seasons: north–south city pairs where the drier side flips",
+    "dek": "Of the 16 head-to-head comparisons kept indexed on WhereSunny, 13 flip with the calendar — the drier city changes by month. Read the month, not just the week.",
+    "conclusion": [
+     "**In 13 of the 16 indexed comparisons the drier side takes turns across the months; in the rest one city is drier almost all year.**",
+     "At the week each comparison is filed under, one city wins; in other months the other city can. The table shows the listed week and how the 52 weeks and 12 months split between the two, so you can see which pairs flip."
+    ],
+    "intro": [
+     "A comparison page answers one week. The question it cannot answer is whether the same city would win next month. Most pairs on this site are decided for the whole year, and so are a few of the 16 comparisons kept indexed; but in 13 of those 16, the drier side changes with the calendar. This guide lists all 16 and marks which ones flip.",
+     "The clearest flip crosses the equator (Bora Bora in the south against Malé in the north); most of the others flip because their rainy seasons arrive at different points of the year. The table lists every pair at the week each comparison is filed under, then counts the weeks and months each side is drier. Every pair links to its comparison page."
+    ],
+    "sections": [
+     {
+      "heading": "Why a pair flips",
+      "paragraphs": [
+       "A pair flips when the two cities' wet seasons are out of phase. One city is in the middle of its rainy block while the other is in its dry half; a few weeks later the positions trade. The 52 weeks show this as a see-saw in weekly rainy days — each city leads for a stretch and then hands over.",
+       "Across the sixteen pairs the see-saw is strongest in: Da Nang vs Nha Trang (6–6 months); Bangkok vs Da Nang (6–6 months); Delhi vs Jaipur (5–7 months); El Nido vs Siargao (7–5 months). In each of those pairs, both sides lead in several of the twelve calendar months, so a monthly answer cannot settle the comparison — only the week can."
+      ]
+     },
+     {
+      "heading": "The sixteen pairs, with both counts",
+      "paragraphs": [
+       "The 'Weeks drier' column counts the 52 weeks on which city A has fewer rainy days than city B. The 'Months drier' column does the same over the twelve calendar months, using the weeks that start inside each month. When both columns sit close to level, the pair is genuinely phase-shifted; when one column is a shutout, the listed week is a formality and the same city wins the year."
+      ],
+      "table": {
+       "title": "The 16 protected comparisons, side by side",
+       "caption": "Each pair at the week it is filed under (the drier city's first dry week, `canonicalCompare`), then how often each side is drier across the 52 weeks and across the 12 calendar months. 10-year weekly normals (2026-01 aggregation).",
+       "head": [
+        "Pair",
+        "Listed week",
+        "Drier that week",
+        "Weeks drier (A – B)",
+        "Months drier (A – B)"
+       ],
+       "rows": [
+        [
+         "Seattle vs Vancouver",
+         "Jul W2 (w28)",
+         "Seattle",
+         "48 – 2 (2 ties)",
+         "12 – 0"
+        ],
+        [
+         "Hong Kong vs Taipei",
+         "Dec W4 (w52)",
+         "Hong Kong",
+         "38 – 13 (1 tie)",
+         "9 – 3"
+        ],
+        [
+         "Kathmandu vs Pokhara",
+         "Nov W2 (w46)",
+         "Kathmandu",
+         "50 – 0 (2 ties)",
+         "12 – 0"
+        ],
+        [
+         "Delhi vs Jaipur",
+         "Oct W4 (w43)",
+         "Jaipur",
+         "15 – 23 (14 ties)",
+         "5 – 7"
+        ],
+        [
+         "Kyoto vs Osaka",
+         "Dec W4 (w52)",
+         "Osaka",
+         "18 – 18 (16 ties)",
+         "6 – 4"
+        ],
+        [
+         "Fukuoka vs Osaka",
+         "Dec W4 (w52)",
+         "Osaka",
+         "13 – 35 (4 ties)",
+         "2 – 9"
+        ],
+        [
+         "El Nido vs Siargao",
+         "Feb W3 (w8)",
+         "El Nido",
+         "30 – 21 (1 tie)",
+         "7 – 5"
+        ],
+        [
+         "Bangkok vs Taipei",
+         "Dec W1 (w49)",
+         "Bangkok",
+         "36 – 16",
+         "8 – 4"
+        ],
+        [
+         "Guam · Tumon vs Honolulu",
+         "Jul W4 (w30)",
+         "Honolulu",
+         "0 – 52",
+         "0 – 12"
+        ],
+        [
+         "Cebu vs Phuket",
+         "Jan W5 (w5)",
+         "Phuket",
+         "33 – 18 (1 tie)",
+         "8 – 4"
+        ],
+        [
+         "Belize · San Pedro vs Tulum",
+         "Mar W3 (w12)",
+         "Tulum",
+         "8 – 39 (5 ties)",
+         "2 – 10"
+        ],
+        [
+         "Bora Bora vs Malé",
+         "Jan W5 (w5)",
+         "Malé",
+         "30 – 21 (1 tie)",
+         "7 – 5"
+        ],
+        [
+         "Da Nang vs Nha Trang",
+         "Feb W1 (w6)",
+         "Nha Trang",
+         "24 – 22 (6 ties)",
+         "6 – 6"
+        ],
+        [
+         "Bangkok vs Da Nang",
+         "Dec W1 (w49)",
+         "Bangkok",
+         "25 – 26 (1 tie)",
+         "6 – 6"
+        ],
+        [
+         "Bali · Seminyak vs Phuket",
+         "Jan W5 (w5)",
+         "Phuket",
+         "31 – 21",
+         "7 – 5"
+        ],
+        [
+         "Bangkok vs Chiang Mai",
+         "Dec W1 (w49)",
+         "Bangkok",
+         "10 – 37 (5 ties)",
+         "3 – 9"
+        ]
+       ],
+       "note": "Every pair links to its comparison page: the week column is the address every link and the sitemap use."
+      }
+     },
+     {
+      "heading": "How to read a pair when your dates are open",
+      "paragraphs": [
+       "Start at the listed week — it is the first dry week of the drier city, and the week the comparison page is written around. Then check the two counts: if the city that wins the year also wins the listed week, the choice is easy. If the other city wins more months, look at the month your trip falls in and open the comparison at a week inside it.",
+       "Every comparison page also carries the whole year on one chart: rainy days and daytime high for both cities, with your selected week marked — which is the fastest way to see the see-saw for yourself."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Same-month questions",
+    "faq": [
+     {
+      "q": "Which pairs have opposite seasons?",
+      "a": "The clearest case on the table crosses the equator — Bora Bora (south) against Malé (north) — but most of the sixteen flip for a different reason: their rainy seasons arrive at different points of the year, so the drier side changes with the month even without leaving the hemisphere."
+     },
+     {
+      "q": "How do I pick a week for a pair where the drier side flips?",
+      "a": "Open the pair's comparison page at the listed week first; then use the 'Weeks drier' and 'Months drier' counts on the table to see whether the same city wins your month. If it does not, move the week inside your month and the comparison page re-renders for that week."
+     }
+    ],
+    "relatedTitle": "Comparison pages in this guide",
+    "related": [],
+    "extraLinks": [
+     {
+      "href": "/compare/seattle-vs-vancouver/w28",
+      "label": "Seattle vs Vancouver · Jul W2"
+     },
+     {
+      "href": "/compare/hong-kong-vs-taipei/w52",
+      "label": "Hong Kong vs Taipei · Dec W4"
+     },
+     {
+      "href": "/compare/kathmandu-vs-pokhara/w46",
+      "label": "Kathmandu vs Pokhara · Nov W2"
+     },
+     {
+      "href": "/compare/delhi-vs-jaipur/w43",
+      "label": "Delhi vs Jaipur · Oct W4"
+     },
+     {
+      "href": "/compare/kyoto-vs-osaka/w52",
+      "label": "Kyoto vs Osaka · Dec W4"
+     },
+     {
+      "href": "/compare/fukuoka-vs-osaka/w52",
+      "label": "Fukuoka vs Osaka · Dec W4"
+     },
+     {
+      "href": "/compare/el-nido-vs-siargao/w8",
+      "label": "El Nido vs Siargao · Feb W3"
+     },
+     {
+      "href": "/compare/bangkok-vs-taipei/w49",
+      "label": "Bangkok vs Taipei · Dec W1"
+     },
+     {
+      "href": "/compare/guam-vs-honolulu/w30",
+      "label": "Guam · Tumon vs Honolulu · Jul W4"
+     },
+     {
+      "href": "/compare/cebu-vs-phuket/w5",
+      "label": "Cebu vs Phuket · Jan W5"
+     },
+     {
+      "href": "/compare/san-pedro-belize-vs-tulum/w12",
+      "label": "Belize · San Pedro vs Tulum · Mar W3"
+     },
+     {
+      "href": "/compare/bora-bora-vs-male/w5",
+      "label": "Bora Bora vs Malé · Jan W5"
+     },
+     {
+      "href": "/compare/da-nang-vs-nha-trang/w6",
+      "label": "Da Nang vs Nha Trang · Feb W1"
+     },
+     {
+      "href": "/compare/bangkok-vs-da-nang/w49",
+      "label": "Bangkok vs Da Nang · Dec W1"
+     },
+     {
+      "href": "/compare/bali-seminyak-vs-phuket/w5",
+      "label": "Bali · Seminyak vs Phuket · Jan W5"
+     },
+     {
+      "href": "/compare/bangkok-vs-chiang-mai/w49",
+      "label": "Bangkok vs Chiang Mai · Dec W1"
+     }
+    ]
+   },
+   "ko": {
+    "title": "같은 달, 반대 계절: 유리한 쪽이 뒤집히는 도시 쌍",
+    "dek": "WhereSunny가 색인으로 유지하는 16쌍 중 13쌍은 달력에 따라 더 건조한 도시가 바뀌어요. 주만이 아니라 달을 함께 보세요.",
+    "conclusion": [
+     "**색인된 16쌍 중 13쌍은 달이 바뀌면 더 건조한 쪽이 번갈아 앞서요. 나머지는 한 도시가 거의 1년을 지배해요.**",
+     "각 비교가 등재된 주에는 한 도시가 이기지만, 다른 달에는 다른 도시가 이길 수 있어요. 표에는 등재 주와 함께 52주·12개월이 어떻게 갈리는지 실어 어느 쌍이 뒤집히는지 보여줘요."
+    ],
+    "intro": [
+     "비교 페이지는 한 주에 대한 답이에요. 그 페이지가 답하지 못하는 질문은 다음 달에도 같은 도시가 이기느냐는 거예요. 이 사이트의 대부분 쌍은 1년 내내 결정돼 있고, 색인으로 유지하는 16쌍 중에도 그런 쌍이 몇 있습니다. 하지만 그중 13쌍은 달력에 따라 더 건조한 쪽이 바뀌어요. 이 가이드는 16쌍을 모두 싣고 어느 쌍이 뒤집히는지 표시해요.",
+     "가장 뚜렷한 뒤집힘은 적도를 넘나드는 쌍(남반구 보라보라 vs 북반구 말레)이고, 나머지 대부분은 두 도시의 우기가 1년 중 다른 시점에 와서 뒤집혀요. 표에는 모든 쌍을 등재 주차에 놓고, 각각 몇 주·몇 달을 더 건조하게 보내는지 셌어요. 모든 쌍이 비교 페이지로 연결돼요."
+    ],
+    "sections": [
+     {
+      "heading": "쌍이 뒤집히는 이유",
+      "paragraphs": [
+       "두 도시의 우기가 어긋나 있으면 쌍이 뒤집혀요. 한 도시가 우기 한복판일 때 다른 도시는 건조한 반쪽에 있고, 몇 주 뒤에는 역할이 바뀌어요. 52주 표에서는 주당 비일수가 시소처럼 움직여요. 한 도시가 한동안 앞서다가 다른 도시에 자리를 넘겨줘요.",
+       "16쌍 전체에서 이 시소가 가장 큰 곳은 다낭 vs 나트랑 (6–6개월); 방콕 vs 다낭 (6–6개월); 델리 vs 자이푸르 (5–7개월); 엘니도 vs 시아르가오 (7–5개월)예요. 이 쌍들은 12개 달력 월 중 여러 달에서 양쪽이 번갈아 앞서요. 그래서 달 단위 답으로는 비교가 끝나지 않고, 주만이 답을 정해요."
+      ]
+     },
+     {
+      "heading": "16쌍, 두 가지 수와 함께",
+      "paragraphs": [
+       "'더 건조한 주 수'는 52주 중 도시 A의 비일수가 도시 B보다 적은 주를 센 값이에요. '더 건조한 달 수'는 12개 달력 월에 대해 같은 비교를 한 값으로, 각 달에 시작하는 주들을 써요. 두 열이 비슷하게 균형 잡혀 있으면 위상이 정말 어긋난 쌍이고, 한 열이 한쪽으로 쏠려 있으면 등재 주는 형식이고 같은 도시가 1년을 지배해요."
+      ],
+      "table": {
+       "title": "보호 비교 16쌍을 나란히",
+       "caption": "각 쌍을 등재된 주(건조기가 먼저 시작하는 도시의 dry.a, `canonicalCompare`)에서 비교하고, 52주 전체와 12개 달력 월 중 각각 어느 쪽이 더 건조한지 센 표예요. 10년 주간 평균(2026-01 집계)이에요.",
+       "head": [
+        "쌍",
+        "등재 주차",
+        "그 주 유리한 쪽",
+        "더 건조한 주 수 (A – B)",
+        "더 건조한 달 수 (A – B)"
+       ],
+       "rows": [
+        [
+         "시애틀 vs 밴쿠버",
+         "7월 2주(28주차)",
+         "시애틀",
+         "48 – 2 (동률 2)",
+         "12 – 0"
+        ],
+        [
+         "홍콩 vs 타이베이",
+         "12월 4주(52주차)",
+         "홍콩",
+         "38 – 13 (동률 1)",
+         "9 – 3"
+        ],
+        [
+         "카트만두 vs 포카라",
+         "11월 2주(46주차)",
+         "카트만두",
+         "50 – 0 (동률 2)",
+         "12 – 0"
+        ],
+        [
+         "델리 vs 자이푸르",
+         "10월 4주(43주차)",
+         "자이푸르",
+         "15 – 23 (동률 14)",
+         "5 – 7"
+        ],
+        [
+         "교토 vs 오사카",
+         "12월 4주(52주차)",
+         "오사카",
+         "18 – 18 (동률 16)",
+         "6 – 4"
+        ],
+        [
+         "후쿠오카 vs 오사카",
+         "12월 4주(52주차)",
+         "오사카",
+         "13 – 35 (동률 4)",
+         "2 – 9"
+        ],
+        [
+         "엘니도 vs 시아르가오",
+         "2월 3주(8주차)",
+         "엘니도",
+         "30 – 21 (동률 1)",
+         "7 – 5"
+        ],
+        [
+         "방콕 vs 타이베이",
+         "12월 1주(49주차)",
+         "방콕",
+         "36 – 16",
+         "8 – 4"
+        ],
+        [
+         "괌 vs 호놀룰루",
+         "7월 4주(30주차)",
+         "호놀룰루",
+         "0 – 52",
+         "0 – 12"
+        ],
+        [
+         "세부 vs 푸켓",
+         "1월 5주(5주차)",
+         "푸켓",
+         "33 – 18 (동률 1)",
+         "8 – 4"
+        ],
+        [
+         "벨리즈 산페드로 vs 툴룸",
+         "3월 3주(12주차)",
+         "툴룸",
+         "8 – 39 (동률 5)",
+         "2 – 10"
+        ],
+        [
+         "보라보라 vs 말레",
+         "1월 5주(5주차)",
+         "말레",
+         "30 – 21 (동률 1)",
+         "7 – 5"
+        ],
+        [
+         "다낭 vs 나트랑",
+         "2월 1주(6주차)",
+         "나트랑",
+         "24 – 22 (동률 6)",
+         "6 – 6"
+        ],
+        [
+         "방콕 vs 다낭",
+         "12월 1주(49주차)",
+         "방콕",
+         "25 – 26 (동률 1)",
+         "6 – 6"
+        ],
+        [
+         "발리 스미냑 vs 푸켓",
+         "1월 5주(5주차)",
+         "푸켓",
+         "31 – 21",
+         "7 – 5"
+        ],
+        [
+         "방콕 vs 치앙마이",
+         "12월 1주(49주차)",
+         "방콕",
+         "10 – 37 (동률 5)",
+         "3 – 9"
+        ]
+       ],
+       "note": "모든 쌍은 비교 페이지로 연결돼요. 주차 열이 모든 링크와 사이트맵이 쓰는 주소예요."
+      }
+     },
+     {
+      "heading": "날짜가 자유로울 때 쌍을 읽는 법",
+      "paragraphs": [
+       "등재 주에서 시작하세요. 더 건조한 도시의 첫 건조 주이고, 비교 페이지가 중심으로 쓰는 주예요. 그다음 두 수를 보세요. 1년을 지배하는 도시가 등재 주에서도 이기면 선택은 쉬워요. 다른 도시가 더 많은 달을 이긴다면 여행이 들어가는 달을 보고, 그 달 안의 주로 비교 페이지를 여세요.",
+       "모든 비교 페이지에는 1년 전체가 한 차트에 있어요. 두 도시의 주당 비일수와 낮 최고이고, 선택한 주가 표시돼요. 시소를 직접 보는 가장 빠른 방법이에요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "같은 달 질문",
+    "faq": [
+     {
+      "q": "어느 쌍이 계절이 정반대인가요?",
+      "a": "표에서 가장 뚜렷한 경우는 적도를 넘나드는 보라보라(남반구) vs 말레(북반구)예요. 나머지 16쌍은 이유가 달라요. 우기가 1년 중 다른 시점에 와서 반구를 벗어나지 않아도 더 건조한 쪽이 달에 따라 바뀌어요."
+     },
+     {
+      "q": "유리한 쪽이 뒤집히는 쌍은 주를 어떻게 고르나요?",
+      "a": "먼저 등재 주로 비교 페이지를 여세요. 그다음 표의 '더 건조한 주 수'와 '달 수'를 보고 내 여행 달에도 같은 도시가 이기는지 확인하세요. 아니라면 내 달 안의 주로 옮기면 비교 페이지가 그 주에 맞춰 다시 보여줘요."
+     }
+    ],
+    "relatedTitle": "이 가이드에 나오는 비교 페이지",
+    "related": [],
+    "extraLinks": [
+     {
+      "href": "/ko/compare/seattle-vs-vancouver/w28",
+      "label": "시애틀 vs 밴쿠버 · 7월 2주"
+     },
+     {
+      "href": "/ko/compare/hong-kong-vs-taipei/w52",
+      "label": "홍콩 vs 타이베이 · 12월 4주"
+     },
+     {
+      "href": "/ko/compare/kathmandu-vs-pokhara/w46",
+      "label": "카트만두 vs 포카라 · 11월 2주"
+     },
+     {
+      "href": "/ko/compare/delhi-vs-jaipur/w43",
+      "label": "델리 vs 자이푸르 · 10월 4주"
+     },
+     {
+      "href": "/ko/compare/kyoto-vs-osaka/w52",
+      "label": "교토 vs 오사카 · 12월 4주"
+     },
+     {
+      "href": "/ko/compare/fukuoka-vs-osaka/w52",
+      "label": "후쿠오카 vs 오사카 · 12월 4주"
+     },
+     {
+      "href": "/ko/compare/el-nido-vs-siargao/w8",
+      "label": "엘니도 vs 시아르가오 · 2월 3주"
+     },
+     {
+      "href": "/ko/compare/bangkok-vs-taipei/w49",
+      "label": "방콕 vs 타이베이 · 12월 1주"
+     },
+     {
+      "href": "/ko/compare/guam-vs-honolulu/w30",
+      "label": "괌 vs 호놀룰루 · 7월 4주"
+     },
+     {
+      "href": "/ko/compare/cebu-vs-phuket/w5",
+      "label": "세부 vs 푸켓 · 1월 5주"
+     },
+     {
+      "href": "/ko/compare/san-pedro-belize-vs-tulum/w12",
+      "label": "벨리즈 산페드로 vs 툴룸 · 3월 3주"
+     },
+     {
+      "href": "/ko/compare/bora-bora-vs-male/w5",
+      "label": "보라보라 vs 말레 · 1월 5주"
+     },
+     {
+      "href": "/ko/compare/da-nang-vs-nha-trang/w6",
+      "label": "다낭 vs 나트랑 · 2월 1주"
+     },
+     {
+      "href": "/ko/compare/bangkok-vs-da-nang/w49",
+      "label": "방콕 vs 다낭 · 12월 1주"
+     },
+     {
+      "href": "/ko/compare/bali-seminyak-vs-phuket/w5",
+      "label": "발리 스미냑 vs 푸켓 · 1월 5주"
+     },
+     {
+      "href": "/ko/compare/bangkok-vs-chiang-mai/w49",
+      "label": "방콕 vs 치앙마이 · 12월 1주"
+     }
+    ]
+   }
+  },
+  "how-to-read-wheresunny": {
+   "slug": "how-to-read-wheresunny",
+   "category": "data",
+   "cities": [
+    "denver",
+    "bangkok",
+    "seoul",
+    "tokyo",
+    "paris",
+    "dubai",
+    "tenerife",
+    "taipei"
+   ],
+   "en": {
+    "title": "How to read WhereSunny: NASA POWER 2016–2025, WMO 1991–2020, the 1 mm rule and the 36°C/5°C cut",
+    "dek": "Every number on this site comes from two datasets and one weekly grid. Here is what each one measures — and what it does not.",
+    "conclusion": [
+     "**Every page on WhereSunny reads the same 52-week grid: NASA POWER 2016–2025 for the weekly shape and temperatures, WMO 1991–2020 normals for rain, weeks counted from 1 January.**",
+     "A rainy day is 1 mm or more; the four grades come from rainy days and millimetres together, and a daytime high under 5°C or at 36°C or more pulls a week back from ☀️ Ideal to 🌤️ Mostly clear."
+    ],
+    "intro": [
+     "WhereSunny compares destinations on the same 52 weekly cells, so that a city card, a chart and a sentence like 'best in Oct W2' can never disagree with each other. This page explains where those cells come from, what the words on them mean, and where the data stops being able to answer your question.",
+     "There are two sources. NASA POWER daily data for 2016–2025 gives the week-to-week shape: temperatures, humidity and the pattern of wet days. WMO 1991–2020 Climatological Standard Normals — the official 30-year climate normals submitted by national weather services — set the level of rain: how many rainy days and how many millimetres a year. The two are blended into one 52-week grid per city."
+    ],
+    "sections": [
+     {
+      "heading": "One year, 52 weeks from 1 January",
+      "paragraphs": [
+       "The year is cut into 52 seven-day bins starting 1 January: w1 is Jan 1–7, w26 is Jun 25 – Jul 1, w52 is Dec 24–30. That is deliberate: monthly averages hide turning points that fall inside a month, while the weekly grid shows the exact week the rain starts or stops. Every stretch on the site — the driest run, the wet season — is a run of 4 to 14 consecutive weeks on this grid, and may cross from December into January."
+      ]
+     },
+     {
+      "heading": "What counts as rain",
+      "paragraphs": [
+       "A rainy day is 1 mm or more in 24 hours. That cut keeps a trace of moisture from counting as a wet day, while still catching the light showers a traveller notices. Weekly rainfall is the total millimetres for the same seven days. The two are always read together: three rainy days with 25 mm is a very different week from three rainy days with 70 mm, and the grade requires both axes to clear."
+      ],
+      "table": {
+       "title": "The four grades and the two guards",
+       "caption": "Every week of the 52-week grid gets exactly one grade. Both axes — rainy days and millimetres — must clear the cut.",
+       "head": [
+        "Grade",
+        "Rule",
+        "What it means for a trip"
+       ],
+       "rows": [
+        [
+         "☀️ Ideal",
+         "≤ 1.5 rainy days and ≤ 25 mm a week",
+         "A clear week with little rain; the best a normal week can look"
+        ],
+        [
+         "🌤️ Mostly clear",
+         "≤ 2.5 rainy days and ≤ 50 mm a week, or ☀️ Ideal pulled back by the guard",
+         "Dry enough to plan around, with some rain risk"
+        ],
+        [
+         "⛅ Mixed skies",
+         "Everything between 🌤️ and 🌧️",
+         "Rain is part of the week — check the millimetres"
+        ],
+        [
+         "🌧️ Rainy",
+         "≥ 4.5 rainy days, or ≥ 2 days with days × mm ≥ 90",
+         "A wet week to avoid or plan indoors"
+        ],
+        [
+         "Cold guard",
+         "Daytime high below 5°C",
+         "A dry week below 5°C grades 🌤️ Mostly clear, not ☀️ Ideal"
+        ],
+        [
+         "Heat guard",
+         "Daytime high 36°C or more",
+         "A rainless hot week grades 🌤️ Mostly clear, not ☀️ Ideal"
+        ]
+       ],
+       "note": "A rainy day is 1 mm or more. Comfort score (1–100) = 60% dry probability + 27% temperature near 23.5°C + 13% humidity below 55%."
+      }
+     },
+     {
+      "heading": "The grades and the two temperature guards",
+      "paragraphs": [
+       "☀️ Ideal needs at most 1.5 rainy days and 25 mm in a week. 🌤️ Mostly clear widens the cut to 2.5 days and 50 mm. 🌧️ Rainy starts at 4.5 rainy days, or at 2+ rainy days whose product with the week's millimetres reaches 90. Everything else is ⛅ Mixed skies.",
+       "Two guards sit on top. A week whose daytime high stays under 5°C is dry but not a good trip, and a week at 36°C or more is too hot even when it is rainless; either one pulls an otherwise ☀️ Ideal week back to 🌤️ Mostly clear. That is why the site says 'mostly clear' for a freezing January week in Denver rather than calling it ideal."
+      ]
+     },
+     {
+      "heading": "The comfort score",
+      "paragraphs": [
+       "Each week also gets a comfort score from 1 to 100, built from three parts: 60% dry probability (the share of days in the week that are not rainy), 27% temperature (how close the week's average temperature is to a pleasant 23.5°C), and 13% humidity (full marks at or below 55%, falling away above it). It is a quick way to compare two weeks that look similar on the rain count."
+      ]
+     },
+     {
+      "heading": "What the data cannot tell you",
+      "paragraphs": [
+       "These are 10-year and 30-year averages, not a forecast. A week with 0.5 rainy days a week can still rain on your Tuesday; the normal tells you how likely that is, not whether it will happen. The weekly rain level is anchored to a city's WMO station, which in a few places is 30–150 km away and adjusted regionally — the station name and distance are printed in each city page's data block. Finally, the grid measures weather, not prices, crowds or daylight — check those elsewhere before booking."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "Data and dates",
+     "lines": [
+      "Data aggregated 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 normals.",
+      "A rainy day is 1 mm or more; weeks run from 1 January (w1 = Jan 1–7 … w52 = Dec 24–30), not monthly averages.",
+      "Page reviewed and updated 2026-12 · rebuilt yearly, next 2027-01 · method /data."
+     ]
+    },
+    "faqTitle": "Reading the data: questions",
+    "faq": [
+     {
+      "q": "Where do the numbers on WhereSunny come from?",
+      "a": "From two public sources: NASA POWER daily data for 2016–2025 for the week-to-week shape (temperatures, humidity, the pattern of wet days), and WMO 1991–2020 Climatological Standard Normals for the annual level of rain (rainy days and millimetres). Both are blended into a 52-week grid per city, with the aggregation date and station printed on every city page."
+     },
+     {
+      "q": "Why does a dry week sometimes grade 🌤️ Mostly clear instead of ☀️ Ideal?",
+      "a": "Because of the temperature guards. A week whose daytime high stays under 5°C is dry but not a good trip, and a week at 36°C or more is too hot; either one pulls ☀️ Ideal back to 🌤️ Mostly clear. The rain rule alone would have called both ideal."
+     }
+    ],
+    "relatedTitle": "Cities that show each part of the grid",
+    "related": [
+     {
+      "href": "/city/denver",
+      "label": "Denver"
+     },
+     {
+      "href": "/city/bangkok",
+      "label": "Bangkok"
+     },
+     {
+      "href": "/city/seoul",
+      "label": "Seoul"
+     },
+     {
+      "href": "/city/tokyo",
+      "label": "Tokyo"
+     },
+     {
+      "href": "/city/paris",
+      "label": "Paris"
+     },
+     {
+      "href": "/city/dubai",
+      "label": "Dubai"
+     },
+     {
+      "href": "/city/tenerife",
+      "label": "Tenerife"
+     },
+     {
+      "href": "/city/taipei",
+      "label": "Taipei"
+     }
+    ]
+   },
+   "ko": {
+    "title": "WhereSunny 숫자 읽는 법 — 1mm·36°C·5°C 컷",
+    "dek": "이 사이트의 모든 숫자는 두 데이터와 하나의 주간 격자에서 나와요. 각각이 무엇을 재고 무엇을 재지 못하는지 정리했어요.",
+    "conclusion": [
+     "**WhereSunny의 모든 페이지는 같은 52주 격자를 읽어요. NASA POWER 2016~2025가 주간 모양과 기온을, WMO 1991~2020 평년값이 비의 수준을 정하고, 주차는 1월 1일부터 세요.**",
+     "비 오는 날은 하루 1mm 이상이고, 네 등급은 비일수와 mm를 함께 봐요. 낮 최고가 5°C 아래이거나 36°C 이상이면 ☀️ 아주 맑음에서 🌤️ 대체로 맑음으로 내려가요."
+    ],
+    "intro": [
+     "WhereSunny는 여행지들을 같은 52개 주간 셀로 비교해요. 그래서 도시 카드, 차트, '10월 2주최적' 같은 문장이 서로 어긋날 수 없어요. 이 페이지는 그 셀이 어디서 오는지, 위의 단어들이 무엇을 뜻하는지, 데이터가 답하지 못하는 곳은 어디인지 설명해요.",
+     "출처는 두 가지예요. NASA POWER의 2016~2025 일자료가 주간 모양(기온·습도·비 오는 날의 패턴)을 주고, WMO 1991~2020 기후평년값(각국 기상청이 제출한 공식 30년 평년값)이 비의 수준(연간 비일수·강수량)을 정해요. 둘을 섞어 도시마다 하나의 52주 격자를 만들어요."
+    ],
+    "sections": [
+     {
+      "heading": "한 해, 1월 1일부터 52주",
+      "paragraphs": [
+       "1년을 1월 1일부터 7일씩 52칸으로 잘라요. 1주차는 1월 1~7일, 26주차는 6월 25일~7월 1일, 52주차는 12월 24~30일이에요. 의도한 거예요. 월 평균은 달 안에서 일어나는 변곡점을 숨기지만, 주간 격자는 비가 시작되고 멈추는 정확한 주를 보여줘요. 사이트의 모든 구간(가장 건조한 구간, 우기)은 이 격자의 4~14주 연속이고, 12월에서 1월로 넘어갈 수 있어요."
+      ]
+     },
+     {
+      "heading": "비로 세는 기준",
+      "paragraphs": [
+       "비 오는 날은 24시간 동안 1mm 이상 온 날이에요. 이 기준선은 미세한 수분을 비 오는 날로 세지 않으면서도 여행자가 느끼는 약한 소나기는 잡아요. 주간 강수량은 같은 7일의 mm 합계예요. 둘은 항상 함께 읽어요. 비 오는 날 3일·25mm와 3일·70mm는 전혀 다른 주이고, 등급은 두 축을 모두 통과해야 해요."
+      ],
+      "table": {
+       "title": "네 등급과 두 기준선",
+       "caption": "52주 격자의 모든 주에는 정확히 하나의 등급이 붙어요. 비일수와 mm, 두 축을 모두 통과해야 해요.",
+       "head": [
+        "등급",
+        "규칙",
+        "여행에서 뜻하는 것"
+       ],
+       "rows": [
+        [
+         "☀️ 아주 맑음",
+         "주당 비일수 ≤ 1.5일, 강수량 ≤ 25mm",
+         "비가 적고 맑은 주. 평년 주가 가질 수 있는 가장 좋은 모습"
+        ],
+        [
+         "🌤️ 대체로 맑음",
+         "주당 비일수 ≤ 2.5일, 강수량 ≤ 50mm, 또는 기준선 때문에 내려온 ☀️ 주",
+         "일정을 짜기에 충분히 건조하지만 비 위험은 있음"
+        ],
+        [
+         "⛅ 맑다 흐렸다",
+         "🌤️와 🌧️ 사이 전부",
+         "비가 주간의 일부 — mm를 확인해야 함"
+        ],
+        [
+         "🌧️ 비 잦음",
+         "비일수 ≥ 4.5일, 또는 2일 이상이면서 비일수 × mm ≥ 90",
+         "피하거나 실내 일정을 섞어야 하는 습한 주"
+        ],
+        [
+         "추위 기준선",
+         "낮 최고 5°C 미만",
+         "5°C 아래로 건조한 주는 ☀️가 아니라 🌤️ 대체로 맑음"
+        ],
+        [
+         "더위 기준선",
+         "낮 최고 36°C 이상",
+         "비는 없지만 더운 주도 ☀️가 아니라 🌤️ 대체로 맑음"
+        ]
+       ],
+       "note": "비 오는 날은 하루 1mm 이상이에요. 쾌적도 점수(1~100) = 건조 확률 60% + 23.5°C 근처 기온 27% + 습도 55% 이하 13%."
+      }
+     },
+     {
+      "heading": "등급과 두 기온 기준선",
+      "paragraphs": [
+       "☀️ 아주 맑음은 주당 비일수 1.5일 이하, 강수량 25mm 이하여야 해요. 🌤️ 대체로 맑음은 기준을 2.5일·50mm로 넓혀요. 🌧️ 비 잦음은 비일수 4.5일 이상이거나, 비일수 2일 이상이면서 그 주의 mm와 곱한 값이 90 이상이에요. 나머지는 ⛅ 맑다 흐렸다예요.",
+       "그 위에 기준선 두 개가 있어요. 낮 최고가 5°C 아래로 머무는 주는 건조해도 좋은 여행이 아니고, 36°C 이상인 주는 비가 없어도 너무 더워요. 둘 중 하나면 ☀️ 아주 맑음이던 주도 🌤️ 대체로 맑음으로 내려가요. 덴버의 1월 주가 🌤️ 대체로 맑음으로 보이는 이유예요."
+      ]
+     },
+     {
+      "heading": "쾌적도 점수",
+      "paragraphs": [
+       "모든 주에는 1~100점의 쾌적도 점수도 붙어요. 세 부분으로 만들어요. 건조 확률(그 주에 비가 오지 않는 날의 비율) 60%, 기온(주 평균 기온이 쾌적한 23.5°C에 얼마나 가까운지) 27%, 습도(55% 이하 만점) 13%예요. 비일수가 비슷해 보이는 두 주를 빠르게 비교하는 방법이에요."
+      ]
+     },
+     {
+      "heading": "데이터가 알려주지 못하는 것",
+      "paragraphs": [
+       "10년·30년 평균이지 예보가 아니에요. 주당 비일수 0.5일인 주에도 화요일에 비가 올 수 있어요. 평년값은 그 가능성이 얼마나 되는지 말해줄 뿐, 올지 여부는 말해주지 않아요. 주간 비 수준은 도시의 WMO 관측소에 맞춰져 있는데, 일부는 30~150km 떨어진 곳이고 지역 보정이 들어가요. 관측소 이름과 거리는 각 도시 페이지의 데이터 블록에 있어요. 마지막으로, 이 격자는 날씨를 재지 가격·혼잡·일조시간은 재지 않아요. 그건 예약 전에 따로 확인하세요."
+      ]
+     }
+    ],
+    "dates": {
+     "title": "자료와 시점",
+     "lines": [
+      "데이터 집계 2026-01 · NASA POWER 2016–2025 · WMO 1991–2020 평년값.",
+      "비 오는 날 = 하루 1mm 이상, 1주차 = 1월 1~7일 … 52주차 = 12월 24~30일(월 평균 아님).",
+      "페이지 검토·갱신 2026-12 · 연 1회 갱신, 다음 2027-01 · 방법 /ko/data."
+     ]
+    },
+    "faqTitle": "데이터 읽기 질문",
+    "faq": [
+     {
+      "q": "WhereSunny의 숫자는 어디서 오나요?",
+      "a": "공개 데이터 두 곳이에요. NASA POWER 2016~2025 일자료가 주간 모양(기온·습도·비 오는 날의 패턴)을, WMO 1991~2020 기후평년값이 연간 비의 수준(비일수·mm)을 줘요. 둘을 도시마다 52주 격자로 섞고, 집계일과 관측소를 모든 도시 페이지에 적어요."
+     },
+     {
+      "q": "건조한 주가 ☀️ 아주 맑음이 아니라 🌤️ 대체로 맑음으로 나오는 경우가 있나요?",
+      "a": "기온 기준선 때문이에요. 낮 최고가 5°C 아래로 머무는 주는 건조해도 좋은 여행이 아니고, 36°C 이상인 주는 너무 더워요. 둘 중 하나면 ☀️ 아주 맑음이 🌤️ 대체로 맑음으로 내려가요. 비 규칙만 보면 둘 다 아주 맑음으로 불렸을 거예요."
+     }
+    ],
+    "relatedTitle": "격자의 각 부분을 보여주는 도시",
+    "related": [
+     {
+      "href": "/ko/city/denver",
+      "label": "덴버"
+     },
+     {
+      "href": "/ko/city/bangkok",
+      "label": "방콕"
+     },
+     {
+      "href": "/ko/city/seoul",
+      "label": "서울"
+     },
+     {
+      "href": "/ko/city/tokyo",
+      "label": "도쿄"
+     },
+     {
+      "href": "/ko/city/paris",
+      "label": "파리"
+     },
+     {
+      "href": "/ko/city/dubai",
+      "label": "두바이"
+     },
+     {
+      "href": "/ko/city/tenerife",
+      "label": "테네리페"
+     },
+     {
+      "href": "/ko/city/taipei",
+      "label": "타이베이"
+     }
+    ]
+   }
+  }
+ }
+}

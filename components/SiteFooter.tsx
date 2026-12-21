@@ -33,6 +33,7 @@ export function SiteFooter({
   const s = v3(lang);
   const base = lang === "ko" ? "/ko" : "";
   const links = [
+    { href: `${base}/guides`, label: lang === "ko" ? "가이드" : "Guides" },
     { href: `${base}/about`, label: s.about },
     { href: `${base}/data`, label: s.data },
     { href: `${base}/terms`, label: s.terms },

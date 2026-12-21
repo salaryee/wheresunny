@@ -6,6 +6,7 @@ import { compareSeo } from "@/lib/seo";
 import { ogImage } from "@/lib/metadata";
 import { canonicalCompare, pairAddress } from "@/lib/compare-pairs";
 import { isProtectedComparePair } from "@/lib/seo-allowlist";
+import { CompareDeep } from "@/components/CompareDeep";
 
 export const revalidate = 604800;
 
@@ -73,5 +74,9 @@ export default function Page({ params }: { params: { pair: string; week: string 
   const pair = resolvePair(params.pair);
   if (!pair) notFound();
   const w = resolveWeek(params.week);
-  return <CompareClient a={pair[0]} b={pair[1]} week={w} lang="en" />;
+  // Phase 2: the 16 protected pairs carry their deep body on the canonical week
+  // (the indexed URL) — every other week and pair stays the plain comparison screen.
+  const listed = isProtectedComparePair(params.pair) ? canonicalCompare(params.pair) : null;
+  const deep = listed && listed.week === w ? <CompareDeep pair={listed.address} week={w} lang="en" /> : undefined;
+  return <CompareClient a={pair[0]} b={pair[1]} week={w} lang="en" deep={deep} />;
 }

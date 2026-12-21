@@ -1,4 +1,5 @@
 import type { City, Lang } from "./types";
+import { cityDeep } from "./phase2";
 import { monthIndex } from "./format";
 import { gradeOf } from "./comfort";
 import { dryWindowRain, rainShort } from "./rain";
@@ -128,10 +129,14 @@ export function cityFaq(city: City, lang: Lang): Faq[] {
 
 /** the JSON-LD Google reads — same questions and answers the page shows when opened */
 export function faqJsonLd(city: City, lang: Lang) {
+  // Tier 1 cities carry their own deep FAQ (data/phase2-cities.json) — JSON-LD must
+  // match the questions a reader can open on the page, so the deep set wins.
+  const deep = cityDeep(city.slug, lang);
+  const faqs = deep ? deep.faq.faq : cityFaq(city, lang);
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: cityFaq(city, lang).map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },

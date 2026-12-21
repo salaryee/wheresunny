@@ -58,6 +58,7 @@ export function CityClient({
   origin,
   originSeries,
   crossLinks,
+  deep,
 }: {
   city: City;
   lang: Lang;
@@ -66,6 +67,8 @@ export function CityClient({
   originSeries: Series;
   /** the four sunny neighbours and three comparisons below the FAQ (server-built) */
   crossLinks?: CrossLinks;
+  /** Phase 2 SSR deep body for Tier 1 cities (table, turning points, dates, FAQ, checklist, guides) */
+  deep?: React.ReactNode;
 }) {
   const s = cityCopy(lang);
   const { unit } = useUnit();
@@ -525,7 +528,7 @@ export function CityClient({
           </div>
         </div>
 
-        <CitySummary city={city} lang={lang} months={false} />
+        {deep ?? <CitySummary city={city} lang={lang} months={false} />}
         {crossLinks ? <CityCrossLinks links={crossLinks} city={{ en: city.en, ko: city.ko }} lang={lang} /> : null}
         <SiteFooter lang={lang} wide className="mt-6" />
       </div>

@@ -211,11 +211,14 @@ export function CompareClient({
   b,
   week,
   lang,
+  deep,
 }: {
   a: City;
   b: City;
   week: number;
   lang: Lang;
+  /** Phase 2 SSR deep body for the 16 protected pairs on their canonical week */
+  deep?: React.ReactNode;
 }) {
   const s = t(lang);
   const c = s.compare;
@@ -555,6 +558,8 @@ export function CompareClient({
             {c.insight(nameA, runLabel(dryA.a, dryA.b, lang), nameB, runLabel(dryB.a, dryB.b, lang))}
           </span>
         </p>
+
+        {deep}
 
         <SiteFooter lang={lang} wide className="mt-8" />
       </div>

@@ -63,22 +63,24 @@ const GROUPS: Group[] = [
 
 /* ------------------------------------------------------------------ numbers as words */
 
-function us(c: number): number {
-  return Math.round(c * 1.8 + 32);
-}
+/**
+ * Both languages print the same metric units on the monthly landing pages (Phase 2
+ * "A안", 2026-12-21). The English pages used to mix a fixed °F/in list with one °C
+ * sentence in the filter note; the cleaner fix was to serve the whole page in °C/mm
+ * in every language — the same units as the underlying weekly dataset — and keep the
+ * °C/°F switch off on these addresses. A reader who wants °F flips it on any city page.
+ */
 
-/** 27°C · 81°F */
+/** 27°C — the monthly landing prints °C in both languages */
 export function monthTemp(c: number, lang: Lang): string {
-  return lang === "ko" ? `${Math.round(c)}°C` : `${us(c)}°F`;
+  void lang;
+  return `${Math.round(c)}°C`;
 }
 
-/** 6mm · 0.2 in */
+/** 6mm · 0.2mm — millimetres in both languages */
 export function monthMm(mm: number, lang: Lang): string {
-  if (lang === "ko") return mm < 10 ? `${mm.toFixed(1)}mm` : `${Math.round(mm)}mm`;
-  const inch = mm / 25.4;
-  if (mm <= 0) return "0 in";
-  if (inch < 0.05) return "<0.1 in";
-  return `${inch.toFixed(1)} in`;
+  void lang;
+  return mm < 10 ? `${mm.toFixed(1)}mm` : `${Math.round(mm)}mm`;
 }
 
 /** 0.4일 · 0.4 days — a league table needs the decimal the words drop */
@@ -324,7 +326,7 @@ export function monthSeo(month: number, lang: Lang): { title: string; descriptio
   }
   return {
     title: `Best Places to Visit in ${MONTHS_EN_LONG[month]} for Sunny Weather`,
-    description: `${MONTHS_EN_LONG[month]}'s ${TOP_N} driest of ${CITY_COUNT} destinations: rainy days a week, weekly rainfall in inches and daytime highs in °F, ranked from 10 years of NASA data and WMO 1991–2020 normals.`,
+    description: `${MONTHS_EN_LONG[month]}'s ${TOP_N} driest of ${CITY_COUNT} destinations: rainy days a week, weekly rainfall in millimetres and daytime highs in °C, ranked from 10 years of NASA data and WMO 1991–2020 normals.`,
   };
 }
 
@@ -367,8 +369,8 @@ export function monthCopy(month: number, lang: Lang): MonthCopy {
     facts,
     listTitle: ko ? `비 오는 날이 가장 적은 ${TOP_N}곳` : `The ${TOP_N} driest destinations in ${m}`,
     listNote: ko
-      ? `주당 비 오는 날이 적은 순, 같으면 강수량이 적은 순이에요. 낮 최고 35°C를 넘거나 5°C 아래인 곳은 맑아도 여행하기 좋은 때가 아니라서 뺐어요.`
-      : `Ranked by rainy days a week, then by rainfall; the week beside each city is its clearest one that month. Places whose daytime high stays under 5°C or climbs above 35°C are left out — dry is not the same as a good trip.`,
+      ? `주당 비 오는 날이 적은 순, 같으면 강수량이 적은 순이에요. 낮 최고 35.5°C 이상이거나 5°C 아래인 곳은 맑아도 여행하기 좋은 때가 아니라서 뺐어요.`
+      : `Ranked by rainy days a week, then by rainfall; the week beside each city is its clearest one that month. Places whose daytime high stays under 5°C or reaches 35.5°C are left out — dry is not the same as a good trip.`,
     regionTitle: ko ? `${m}, 권역별로 보면` : `${m} by region`,
     monthsTitle: ko ? "다른 달 보기" : "Other months",
     allDestinations: ko ? `${CITY_COUNT}개 여행지 전체 보기` : `Browse all ${CITY_COUNT} destinations`,
