@@ -12,6 +12,7 @@ import type { VacationTable } from "@/lib/vacation-picks";
 import { HolidayCard } from "./HolidayCard";
 import { HomeSearchOverlay } from "./HomeSearchOverlay";
 import { OriginSheet } from "./OriginSheet";
+import { SectionDivider } from "./SectionDivider";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
@@ -23,13 +24,20 @@ import { useMounted } from "./use-mounted";
  *
  * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
- *   1. header: WhereSunny · search icon (v2: the only two things in the bar; the
- *      departure moved next to `언제 가세요?`, KO/EN · °C/°F moved to the footer)
- *   2. h1 in one line, the promise in one short line under it
+ *   1. header: WhereSunny · search icon (the only two things in the bar; KO/EN ·
+ *      °C/°F moved to the footer)
+ *   2. h1 in one line, the promise in one short line under it, then the hero's
+ *      sentence card — `[서울 ⌄] 에서 [도시 검색 🔍] 떠난다면` / `From [New York ⌄] to
+ *      [Search city ⌄]` (v5, 2026-12-23): the gold departure chip opens the
+ *      OriginSheet (the one place the departure is chosen on the whole page) and the
+ *      gold destination chip opens HomeSearchOverlay; picking a city there goes
+ *      straight to `/city/{slug}?from={departure}`. A 10 px #F2F4F6 divider closes
+ *      the hero block.
  *   3. realtime strip: ✨ 인기 · 1 방콕 · 15명 확인 › (one 40 px row)
  *   4. 세 개의 독립 섹션 (2026-12-23, no tab bar, no `언제 가세요?`):
- *      · 다가오는 연휴 — departure button at the right of its heading, gold-tint
- *        chips, 5 rows (mobile) / 3×2 tiles (PC 6), `더 보기` → 12;
+ *      · 다가오는 연휴 — gold-tint chips, 5 rows (mobile) / 3×2 tiles (PC 6),
+ *        `더 보기` → 12; (its own `서울 출발 ⌄` button was removed — the departure
+ *        lives only in the hero sentence card);
  *      · 연차로 만드는 황금연휴 — `1일 · 4일+` / `2일 · 6일+` / `3일 · 8일+` filter and the
  *        flat accordion list of every golden break (closed; a tap opens its week's cities);
  *      · 몇 월에 떠나세요? — the one-line sentence selector `[1월 ⌄] 에 [3~4일 ⌄] 떠난다면`
@@ -176,18 +184,79 @@ export function HomeClient({
       <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
         <SiteHeader lang={lang} wide onSearch={() => setSearchOpen(true)} />
 
-        {/* 1. one concise question, one short line of promise */}
-        <section className="pt-[16px]">
+        {/* 1. one concise question, one short line of promise, then the destination
+            sentence card — `[서울 ⌄] 에서 [도시 검색 🔍] 떠난다면` (v5, 2026-12-23). The
+            two gold chips keep the exact style of `몇 월에 떠나세요?`'s sentence pills
+            (rounded-full · #FFFBEB · #FDE68A border · #B45309 bold · 40 px). */}
+        <section className="pt-[16px]" data-section="hero">
           <h1 className="m-0 text-t22 font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all]">
             {copy.heroTitleLead}
           </h1>
-          <p className="m-0 mt-[2px] text-t14 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">
+          <p className="m-0 mt-[2px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
             {copy.heroTitleRest}
           </p>
+
+          <div
+            role="group"
+            aria-label={copy.destSentenceAria}
+            data-dest-sentence
+            className="mt-[11px] flex flex-nowrap items-center gap-x-[5px] whitespace-nowrap"
+          >
+            {copy.destSentenceFrom ? (
+              <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
+                {copy.destSentenceFrom}
+              </span>
+            ) : null}
+            <button
+              type="button"
+              data-origin-trigger
+              aria-haspopup="dialog"
+              aria-expanded={originSheet}
+              aria-label={copy.originAria}
+              onClick={() => {
+                setOriginSheet(true);
+                trackGaEvent("origin_sheet_open", { from, lang, source: "hero" });
+              }}
+              className="inline-flex h-[40px] min-w-0 shrink items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[12px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
+            >
+              <span className="min-w-0 truncate whitespace-nowrap tnum">{originName}</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
+              {copy.destSentenceThen}
+            </span>
+            <button
+              type="button"
+              data-dest-search
+              aria-haspopup="dialog"
+              aria-expanded={searchOpen}
+              aria-label={copy.destSearchAria}
+              onClick={() => {
+                setSearchOpen(true);
+                trackGaEvent("dest_search_open", { from, lang, source: "hero" });
+              }}
+              className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[3px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[12px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
+            >
+              <span className="whitespace-nowrap">{copy.destSearchLabel}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                <circle cx="11" cy="11" r="6.5" stroke="#B45309" strokeWidth="2.4" />
+                <path d="M16 16l4.5 4.5" stroke="#B45309" strokeWidth="2.4" strokeLinecap="round" />
+              </svg>
+            </button>
+            {copy.destSentenceTail ? (
+              <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
+                {copy.destSentenceTail}
+              </span>
+            ) : null}
+          </div>
 
           {/* 2. realtime strip — ✨ 인기 · 1 방콕 · 15명 확인 › */}
           <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
         </section>
+
+        <SectionDivider className="mt-[18px]" />
 
         {/* 3. 세 개의 독립 섹션 — 다가오는 연휴 · 연차로 만드는 황금연휴 · 월별 날씨 좋은 곳 */}
         <HolidayCard
@@ -204,7 +273,6 @@ export function HomeClient({
           vacationTable={vacationTable}
           month={month}
           originName={originName}
-          onOriginClick={() => setOriginSheet(true)}
         />
 
         <p className="m-0 mt-[18px] text-t12 font-semibold leading-[1.55] text-[#64748B] [word-break:keep-all]">

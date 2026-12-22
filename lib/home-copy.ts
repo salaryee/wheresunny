@@ -14,6 +14,17 @@ export type HomeCopy = {
   /** what we answer, on the lines below it */
   heroTitleRest: string;
   heroSub: string;
+  /** 맨 위 문장형 카드: `[서울 ⌄] 에서 [도시 검색 🔍] 떠난다면` · `From [New York ⌄] to [Search city 🔍]` */
+  destSentenceAria: string;
+  /** EN only — the word before the departure chip (`From`) */
+  destSentenceFrom: string;
+  /** the word between the departure and destination chips (`에서` · `to`) */
+  destSentenceThen: string;
+  /** KO only — the tail after the destination chip (`떠난다면`) */
+  destSentenceTail: string;
+  /** the gold destination chip's label (`도시 검색` · `Search city`) */
+  destSearchLabel: string;
+  destSearchAria: string;
   searchPlaceholder: string;
   searchHint: string;
   searchEmpty: string;
@@ -103,8 +114,14 @@ export type HomeCopy = {
 
 const KO: HomeCopy = {
   heroTitleLead: "어디로 떠나시나요?",
-  heroTitleRest: "비 안 오는 주간부터 알려드릴게요",
+  heroTitleRest: "비 안 오는 주간부터 바로 알려드릴게요",
   heroSub: "과거 10년 기상 데이터로 1년을 52주로 분석해 여행 중 비 맞을 확률이 가장 낮은 시기를 찾아드려요.",
+  destSentenceAria: "출발지와 목적지 선택",
+  destSentenceFrom: "",
+  destSentenceThen: "에서",
+  destSentenceTail: "떠난다면",
+  destSearchLabel: "도시 검색",
+  destSearchAria: "목적지 도시 검색",
   searchPlaceholder: "도시나 나라 검색 (예: 다낭, 방콕, 발리, 도쿄)",
   searchHint: "도시 이름 일부만 쳐도 바로 찾아드려요",
   searchEmpty: "찾는 도시가 없어요. 다른 이름으로 검색해 보세요.",
@@ -187,9 +204,15 @@ const KO: HomeCopy = {
 };
 
 const EN: HomeCopy = {
-  heroTitleLead: "Pick your destination.",
-  heroTitleRest: "We'll find the driest weeks.",
+  heroTitleLead: "Where are you headed?",
+  heroTitleRest: "We'll find the driest weeks first",
   heroSub: "52-week rainfall analysis from 10 years of NASA data so you book when rain is least likely.",
+  destSentenceAria: "Choose departure and destination",
+  destSentenceFrom: "From",
+  destSentenceThen: "to",
+  destSentenceTail: "",
+  destSearchLabel: "Search city",
+  destSearchAria: "Search destination city",
   searchPlaceholder: "Search a city or country (e.g., Bangkok, Bali, Tokyo)",
   searchHint: "Part of a name is enough",
   searchEmpty: "No destination matches that. Try another name.",
