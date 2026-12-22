@@ -10,10 +10,11 @@ import type { Lang } from "./types";
  * The monthly candidate table behind the "월별" (By month) mode.
  *
  * Server-only: reads the 239-city dataset once per process and keeps, for each of the
- * twelve months and each of the ten regions, the four clearest cities — ranked the way
- * the card ranks them (fewest rainy days per week, then least rain, then the highest
- * comfort score). Four per region leaves slack for the departure city sitting on top
- * of its own region.
+ * twelve months and each of the ten regions, the clearest cities — ranked the way the
+ * card ranks them (fewest rainy days per week, then least rain, then the highest
+ * comfort score). VACATION_TOP is 10 since 2026-12-23: the monthly section shows 5
+ * rows (mobile) / 6 tiles (PC 3×2) by default and expands with `더 보기` to 12, with
+ * slack for the departure city sitting on top of its own region.
  *
  * The candidates are the language's popularity pool, the same one the holiday card
  * draws (lib/holiday-table.ts: KO the well-known-outbound shortlist at fame >= 2.7,
@@ -29,8 +30,8 @@ import type { Lang } from "./types";
 
 const COLD_HI = 5;
 const HOT_HI = 35.5;
-/** per region per month — one more than the three rows shown, for origin exclusion */
-export const VACATION_TOP = 4;
+/** per region per month — enough for the expanded 12 (default 5/6 + `더 보기`), with slack for origin exclusion */
+export const VACATION_TOP = 10;
 
 const CACHE: Partial<Record<Lang, VacationTable>> = {};
 

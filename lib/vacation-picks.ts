@@ -70,11 +70,13 @@ function byVacation(a: VacationCell, b: VacationCell): number {
 }
 
 /**
- * The three clearest places for a month and trip length. The departure city is never
- * offered, and the Korean home keeps its outbound promise (no Korean cities). When a
- * region cannot fill three places under the temperature guard, the next longer trip's
- * reach is searched rather than papering over the gap; if even that leaves a row short,
- * the month's whole-dataset safety bucket (comfort first) fills it.
+ * The clearest places for a month and trip length, up to `limit` (default 12: the
+ * section shows 5/6 by default and 12 after `더 보기`). The departure city is never
+ * offered, and the Korean home keeps its outbound promise (no Korean cities). The
+ * tier's own reach always comes first — 3~4일 stays short-haul even when it returns
+ * fewer than the limit; the next longer trip's reach is searched only when the tier
+ * cannot fill the three-place minimum under the temperature guard, and if even that
+ * leaves the list short, the month's whole-dataset safety bucket (comfort first) fills it.
  */
 export function pickVacationCities(
   table: VacationTable,
@@ -83,7 +85,9 @@ export function pickVacationCities(
   cityIndex: CityIndexEntry[],
   lang: Lang,
   originSlug: string,
-  originRegion: string
+  originRegion: string,
+  /** how many cities to return — 5/6 by default in the section, 12 after `더 보기` */
+  limit = 12
 ): VacationPick[] {
   const buckets = table[month];
   if (!buckets) return [];
@@ -93,7 +97,7 @@ export function pickVacationCities(
   const picks: VacationPick[] = [];
   const take = (cells: VacationCell[]) => {
     for (const cell of cells) {
-      if (picks.length >= 3) break;
+      if (picks.length >= limit) break;
       if (seen.has(cell[0])) continue;
       seen.add(cell[0]);
       const c = cityIndex[cell[0]];
@@ -109,8 +113,12 @@ export function pickVacationCities(
       });
     }
   };
-  for (const step of WIDEN[tier]) {
-    if (picks.length >= 3) break;
+  for (let s = 0; s < WIDEN[tier].length; s += 1) {
+    if (picks.length >= limit) break;
+    // a wider reach only papers over a shortfall below the three-place minimum; the
+    // chosen tier's own reach is the promise (3~4일 = short-haul only)
+    if (s > 0 && picks.length >= 3) break;
+    const step = WIDEN[tier][s];
     const regions = new Set(vacationRegions(step, lang, originRegion));
     const cells: VacationCell[] = [];
     HOLIDAY_REGIONS.forEach((r, i) => {

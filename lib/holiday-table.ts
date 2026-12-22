@@ -8,11 +8,11 @@ import type { Lang } from "./types";
  * The weekly candidate table behind the holiday card.
  *
  * Server-only: it reads the 239-city dataset once per process and keeps, for each of
- * the 52 weeks and each of the ten regions, the three clearest cities — ranked the
- * way the card ranks them (fewest rainy days, then least rain, then the highest
- * comfort score). Three per region is enough because the card only ever shows two
- * short-haul and one long-haul row: even when the departure city itself sits on top
- * of its region, a second and third are there to take its place.
+ * the 52 weeks and each of the ten regions, the clearest cities — ranked the way the
+ * card ranks them (fewest rainy days, then least rain, then the highest comfort
+ * score). The table keeps HOLIDAY_TOP (10) per region since 2026-12-23: the card's
+ * standalone sections show 5 rows (mobile) / 6 tiles (PC 3×2) by default and expand
+ * with `더 보기` to 12, so a region has to carry more than the old three rows.
  *
  * Candidates come from the language's popularity pool, not from all 239 cities
  * (2026-12-23). Ranking by weather alone over the whole catalogue kept returning the
@@ -25,7 +25,7 @@ import type { Lang } from "./types";
  *     and no filter at all for a weather-ranked card;
  *   · en — the 52 Tier 1 city overviews (`TIER1_CITY_SLUGS`).
  *
- * When the pool cannot fill a region's three under the temperature guard, the week
+ * When the pool cannot fill a region's list under the temperature guard, the week
  * still carries a whole-dataset safety bucket (HOLIDAY_FALLBACK_INDEX, the clearest of
  * all 239 by comfort) so a row is never empty; the picker only reads it then and never
  * falls back to the same region's low-demand cities.

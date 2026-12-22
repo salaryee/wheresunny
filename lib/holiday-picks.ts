@@ -59,8 +59,15 @@ export const HOLIDAY_REGIONS = [
   "south-asia",
 ] as const;
 
-/** how many candidates each region keeps per week — a little slack for origin exclusion */
-export const HOLIDAY_TOP = 3;
+/**
+ * how many candidates each region keeps per week. Was 3 (two near + one long-haul row);
+ * the standalone `다가오는 연휴` / `연차로 만드는 황금연휴` sections (2026-12-23) show
+ * 5 rows on mobile and a 3×2 grid on PC, and expand with `더 보기` to 12, so each
+ * region now keeps 10: a near region (KO east-asia 8 · southeast-asia 7; EN
+ * north-america + caribbean + latin-america 14) is deep enough to fill the expanded list
+ * while the whole-dataset safety bucket still covers any gap under the temperature guard.
+ */
+export const HOLIDAY_TOP = 10;
 
 /**
  * Index of the whole-dataset safety bucket every week carries after the ten regions.
@@ -169,9 +176,10 @@ function byWeather(a: HolidayCell, b: HolidayCell): number {
 }
 
 /**
- * The three rows for one holiday week, best weather first. A short break (3–4 days)
- * stays short-haul: three near places. A 5+ day break takes two near places and one
- * long-haul place. Empty until the table carries that week.
+ * The rows for one holiday week, best weather first, up to `limit` (default 12: the
+ * card's default 5/6 plus `더 보기`). A short break (3–4 days) stays short-haul: near
+ * places only. A 5+ day break keeps the two-near-to-one-long-haul mix at any length
+ * (3 → 2+1, 6 → 4+2, 12 → 8+4). Empty until the table carries that week.
  *
  * The buckets are already the language's popularity pool (lib/holiday-table.ts: KO the
  * well-known-outbound shortlist, EN the 52 Tier 1 cities), so a row is always a place
@@ -186,7 +194,9 @@ export function pickHolidayCities(
   lang: Lang,
   originSlug: string,
   originRegion: string,
-  days?: number
+  days?: number,
+  /** how many cities to return — the card shows 5/6 by default and 12 after `더 보기` */
+  limit = 12
 ): HolidayPick[] {
   const buckets = table[week];
   if (!buckets) return [];
@@ -235,17 +245,21 @@ export function pickHolidayCities(
     return segment === "far" ? safety.filter((cell) => !near.has(cityRegion(cell))) : safety;
   };
 
-  // a short break cannot justify a long flight: three near places
+  // a short break cannot justify a long flight: near places only, up to the limit
   if (days !== undefined && days <= 4) {
-    const got = take(collect(true), 3, "near");
-    if (got < 3) take(safetyCells("near"), 3 - got, "near");
+    const got = take(collect(true), limit, "near");
+    if (got < limit) take(safetyCells("near"), limit - got, "near");
     return rows;
   }
-  const nearGot = take(collect(true), 2, "near");
-  if (nearGot < 2) take(safetyCells("near"), 2 - nearGot, "near");
-  const farGot = take(collect(false), 1, "far");
-  if (farGot < 1) take(safetyCells("far"), 1, "far");
-  if (rows.length < 3) take(safetyCells("far"), 3 - rows.length, "far");
+  // 5+ days keeps the same 2 near : 1 long-haul mix at any length
+  // (limit 3 → 2+1, limit 6 → 4+2, limit 12 → 8+4)
+  const nearWant = Math.ceil((limit * 2) / 3);
+  const farWant = limit - nearWant;
+  const nearGot = take(collect(true), nearWant, "near");
+  if (nearGot < nearWant) take(safetyCells("near"), nearWant - nearGot, "near");
+  const farGot = take(collect(false), farWant + (nearWant - nearGot), "far");
+  if (farGot < farWant) take(safetyCells("far"), farWant - farGot, "far");
+  if (rows.length < limit) take(safetyCells("far"), limit - rows.length, "far");
   return rows;
 }
 

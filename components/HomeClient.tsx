@@ -33,9 +33,12 @@ import { useMounted } from "./use-mounted";
  *      departure moved next to `언제 가세요?`, KO/EN · °C/°F moved to the footer)
  *   2. h1 in one line, the promise in one short line under it
  *   3. realtime strip: ✨ 인기 · 1 방콕 · 15명 확인 › (one 40 px row)
- *   4. 언제 가세요? — the departure button sits at the right of this heading row;
- *      underline tabs 연휴 | 황금연휴 | 월별, gold-tint chips, borderless ranking
- *      rows (no green capsules, no black pills)
+ *   4. 세 개의 독립 섹션 (2026-12-23, no tab bar, no `언제 가세요?`):
+ *      · 다가오는 연휴 — departure button at the right of its heading, gold-tint
+ *        chips, 5 rows (mobile) / 3×2 tiles (PC 6), `더 보기` → 12;
+ *      · 연차로 만드는 황금연휴 — `1일 쓰면 · 2일 쓰면 · 3일 쓰면` + break chips;
+ *      · 월별 날씨 좋은 곳 — `3~4일 · 5~6일 · 7일+` + 6×2 month grid;
+ *      each separated by the 10 px #F2F4F6 band, each with its own `더 보기` toggle.
  *   5. 1년 날씨 타이밍 — underline region tabs, 6 borderless destination rows with
  *      12 bars each, then a full-width 더 보기 row
  *   6. 월별 전체 순위 보기 — 1~12월 plain text links (the monthly landing pages'
@@ -198,7 +201,7 @@ export function HomeClient({
           <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
         </section>
 
-        {/* 3. 언제 가세요? — underline tabs + gold chips + borderless ranking rows */}
+        {/* 3. 세 개의 독립 섹션 — 다가오는 연휴 · 연차로 만드는 황금연휴 · 월별 날씨 좋은 곳 */}
         <HolidayCard
           lang={lang}
           copy={copy}

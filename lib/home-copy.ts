@@ -24,13 +24,13 @@ export type HomeCopy = {
   bestTime: string;
   originPrefix: string;
   originAria: string;
-  /** the unified card under the hero: 제목 */
-  holidayTitle: string;
-  /** the card's 1st-tier intent tabs: 연휴 · 황금연휴 · 월별 */
-  modeAria: string;
-  modeHoliday: string;
-  modePto: string;
-  modeLength: string;
+  /** the three standalone sections' headings (2026-12-23: no tabs, no `언제 가세요?`) */
+  sectionHolidayTitle: string;
+  sectionPtoTitle: string;
+  sectionMonthTitle: string;
+  /** each section's footer toggle: 5/6 by default → 12 */
+  showMore: string;
+  showLess: string;
   /** 연휴 mode: 순수 연휴 칩 줄 */
   holidayChoose: string;
   holidayRain: (rain: number) => string;
@@ -99,11 +99,11 @@ const KO: HomeCopy = {
   bestTime: "최적기",
   originPrefix: "출발",
   originAria: "출발지 선택",
-  holidayTitle: "언제 가세요?",
-  modeAria: "일정 기준 선택",
-  modeHoliday: "연휴",
-  modePto: "황금연휴",
-  modeLength: "월별",
+  sectionHolidayTitle: "다가오는 연휴",
+  sectionPtoTitle: "연차로 만드는 황금연휴",
+  sectionMonthTitle: "월별 날씨 좋은 곳",
+  showMore: "더 보기",
+  showLess: "접기",
   holidayChoose: "연휴 선택",
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
@@ -172,11 +172,11 @@ const EN: HomeCopy = {
   bestTime: "Best time",
   originPrefix: "From",
   originAria: "Choose departure city",
-  holidayTitle: "When are you going?",
-  modeAria: "Choose how to pick",
-  modeHoliday: "Holidays",
-  modePto: "Long breaks",
-  modeLength: "By month",
+  sectionHolidayTitle: "Upcoming holidays",
+  sectionPtoTitle: "Long breaks with PTO",
+  sectionMonthTitle: "Best weather by month",
+  showMore: "Show more",
+  showLess: "Show less",
   holidayChoose: "Choose a holiday",
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayHigh: (deg) => `${deg}°`,
