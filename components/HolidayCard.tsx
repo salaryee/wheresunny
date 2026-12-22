@@ -53,10 +53,12 @@ import { useHolidayFile } from "./useHolidays";
  *      row: bold `추석 · 6일 휴가`, grey `9/13 하루 쓰면 · 9/11(토)~9/16(목)`, right `6일 ⌄`.
  *      Tapping a row opens its week's recommended cities beneath it (5 rows mobile /
  *      3×2 tiles PC, `더 보기` → 12); only one row is open at a time.
- *   3. 몇 월에 떠나세요? (`data-section="month"`) — `3~4일 · 5~6일 · 7일+`, a 6×2 month
- *      grid, then two contrasting blocks for the chosen month: `✓ 지금 가기 좋아요`
- *      (the 3 clearest picks, 6 after `더 보기`) and `⚠ 이 달은 비 잦아요` (up to two
- *      rainy-season traps with the clearer month to go instead).
+ *   3. 몇 월에 떠나세요? (`data-section="month"`) — one sentence-shaped selector
+ *      `[1월 ⌄] 에 [3~4일 ⌄] 떠난다면` / `[Jan ⌄] for [3–4 days ⌄]` whose two gold pills
+ *      open bottom sheets (a 4×3 month grid / three large trip-length rows), then two
+ *      contrasting blocks for the chosen month: `✓ 지금 가기 좋아요` (the 3 clearest
+ *      picks, 6 after `더 보기`) and `⚠ 이 달은 비 잦아요` (up to two rainy-season
+ *      traps with the clearer month to go instead).
  *
  * Each section is its own white block separated by the 10 px #F2F4F6 SectionDivider,
  * and each one shows:
@@ -135,6 +137,10 @@ export function HolidayCard({
   const [lenTier, setLenTier] = useState<VacationTier>("short");
   const [lenMonth, setLenMonth] = useState<number>(month);
   const [expVac, setExpVac] = useState(false);
+  // the one-line sentence's two bottom sheets: month grid and trip length
+  const [monthSheetOpen, setMonthSheetOpen] = useState(false);
+  const [tierSheetOpen, setTierSheetOpen] = useState(false);
+  const activeTier = copy.vacationTiers.find((x) => x.id === lenTier) ?? copy.vacationTiers[0];
 
   const [seriesBySlug, setSeriesBySlug] = useState<Record<string, Series>>({
     [initialOrigin.slug]: initialOrigin.series,
@@ -586,59 +592,57 @@ export function HolidayCard({
           {copy.sectionMonthSub}
         </p>
 
-        <div role="group" aria-label={copy.vacationChooseLength} className="mt-[9px] flex flex-wrap items-center gap-[4px]">
-          {VACATION_TIERS.map((id) => {
-            const t = copy.vacationTiers.find((x) => x.id === id) ?? copy.vacationTiers[0];
-            const on = id === lenTier;
-            return (
-              <button
-                key={id}
-                type="button"
-                data-duration={id}
-                aria-pressed={on}
-                title={t.hint}
-                onClick={() => {
-                  setLenTier(id);
-                  setExpVac(false);
-                  trackGaEvent("vacation_duration_click", { duration: id, month: lenMonth + 1, lang });
-                }}
-                className={`relative inline-flex h-[34px] items-center justify-center rounded-chip border px-[11px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] ${
-                  on
-                    ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
-                    : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
-                }`}
-              >
-                <span className="whitespace-nowrap">{t.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 6×2 month grid — 34 px visual, ::after extends each cell to a 40 px tap target */}
-        <div role="group" aria-label={copy.vacationChooseMonth} className="mt-[5px] grid grid-cols-6 gap-x-[4px] gap-y-[8px]">
-          {Array.from({ length: 12 }, (_, m) => {
-            const on = m === lenMonth;
-            return (
-              <button
-                key={m}
-                type="button"
-                data-month={m + 1}
-                aria-pressed={on}
-                onClick={() => {
-                  setLenMonth(m);
-                  setExpVac(false);
-                  trackGaEvent("month_chip_click", { month: m + 1, lang });
-                }}
-                className={`relative inline-flex h-[34px] items-center justify-center rounded-chip border text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:inset-y-[-3px] after:content-[''] ${
-                  on
-                    ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
-                    : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
-                }`}
-              >
-                {monthName(m, lang)}
-              </button>
-            );
-          })}
+        {/* 한 줄 문장형 선택 — `[ 1월 ⌄ ] 에 [ 3~4일 ⌄ ] 떠난다면` · `[ Jan ⌄ ] for [ 3–4 days ⌄ ]`.
+            Each chip is a gold-tint pill that opens its own bottom sheet (month grid /
+            trip length), so the old 3 + 12 pill buttons collapse to one readable sentence. */}
+        <div
+          role="group"
+          aria-label={copy.vacationChoose}
+          data-month-sentence
+          className="mt-[11px] flex flex-wrap items-center gap-x-[5px] gap-y-[6px]"
+        >
+          <button
+            type="button"
+            data-month-trigger
+            aria-haspopup="dialog"
+            aria-expanded={monthSheetOpen}
+            title={copy.vacationChooseMonth}
+            onClick={() => {
+              setMonthSheetOpen(true);
+              trackGaEvent("month_sheet_open", { month: lenMonth + 1, lang });
+            }}
+            className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
+          >
+            <span className="whitespace-nowrap tnum">{monthName(lenMonth, lang)}</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <span className="text-t16 font-bold leading-none text-[#0F1728] [word-break:keep-all]">
+            {copy.vacationSentenceAfterMonth}
+          </span>
+          <button
+            type="button"
+            data-duration-trigger
+            aria-haspopup="dialog"
+            aria-expanded={tierSheetOpen}
+            title={activeTier.hint}
+            onClick={() => {
+              setTierSheetOpen(true);
+              trackGaEvent("duration_sheet_open", { duration: lenTier, month: lenMonth + 1, lang });
+            }}
+            className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
+          >
+            <span className="whitespace-nowrap tnum">{activeTier.label}</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          {copy.vacationSentenceTail ? (
+            <span className="text-t16 font-bold leading-none text-[#0F1728] [word-break:keep-all]">
+              {copy.vacationSentenceTail}
+            </span>
+          ) : null}
         </div>
 
         <h3 className="m-0 mt-[12px] flex items-center text-[13px] font-extrabold leading-none text-[#047857]">
@@ -725,6 +729,33 @@ export function HolidayCard({
             leave_days: 0,
             lang,
           });
+        }}
+      />
+
+      <MonthSheet
+        open={monthSheetOpen}
+        onClose={() => setMonthSheetOpen(false)}
+        copy={copy}
+        lang={lang}
+        month={lenMonth}
+        onPick={(m) => {
+          setLenMonth(m);
+          setExpVac(false);
+          setMonthSheetOpen(false);
+          trackGaEvent("month_chip_click", { month: m + 1, lang });
+        }}
+      />
+
+      <TierSheet
+        open={tierSheetOpen}
+        onClose={() => setTierSheetOpen(false)}
+        copy={copy}
+        tier={lenTier}
+        onPick={(id) => {
+          setLenTier(id);
+          setExpVac(false);
+          setTierSheetOpen(false);
+          trackGaEvent("vacation_duration_click", { duration: id, month: lenMonth + 1, lang });
         }}
       />
     </>
@@ -1133,6 +1164,132 @@ function HolidaySheet({
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="#0F1728"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="shrink-0"
+                  >
+                    <path d="M4.6 12.4l4.6 4.6L19.4 6.8" />
+                  </svg>
+                ) : (
+                  <ArrowRight size={12} className="shrink-0 text-[#475569]" />
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Sheet>
+  );
+}
+
+/**
+ * `1월 ⌄` — the month bottom sheet behind the sentence's first chip.
+ *
+ * A clean 4×3 grid of the twelve months. A tap selects the month, closes the sheet,
+ * and the sentence and both blocks below re-rank for that month at once.
+ */
+function MonthSheet({
+  open,
+  onClose,
+  copy,
+  lang,
+  month,
+  onPick,
+}: {
+  open: boolean;
+  onClose: () => void;
+  copy: HomeCopy;
+  lang: Lang;
+  month: number;
+  onPick: (m: number) => void;
+}) {
+  return (
+    <Sheet open={open} onClose={onClose} title={copy.monthSheetTitle} subtitle={copy.monthSheetSub}>
+      <div role="group" aria-label={copy.vacationChooseMonth} className="grid grid-cols-4 gap-[8px] pb-[2px]">
+        {Array.from({ length: 12 }, (_, m) => {
+          const on = m === month;
+          return (
+            <button
+              key={m}
+              type="button"
+              data-month-option={m + 1}
+              aria-pressed={on}
+              onClick={() => onPick(m)}
+              className={`inline-flex h-[48px] items-center justify-center rounded-control border text-t16 leading-none transition-colors tnum ${
+                on
+                  ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
+                  : "border-transparent bg-[#F2F4F6] font-bold text-[#334155] hover:bg-[#E5E8EB] active:bg-[#E5E8EB]"
+              }`}
+            >
+              {monthName(m, lang)}
+            </button>
+          );
+        })}
+      </div>
+    </Sheet>
+  );
+}
+
+/**
+ * `3~4일 ⌄` — the trip-length bottom sheet behind the sentence's second chip.
+ *
+ * Three large selectable rows: `3~4일 (단거리 추천)` · `5~6일 (근·중거리)` ·
+ * `7일+ (장거리 포함)` with the existing hint line. A tap selects, closes, and the
+ * sentence and picks update immediately.
+ */
+function TierSheet({
+  open,
+  onClose,
+  copy,
+  tier,
+  onPick,
+}: {
+  open: boolean;
+  onClose: () => void;
+  copy: HomeCopy;
+  tier: VacationTier;
+  onPick: (id: VacationTier) => void;
+}) {
+  return (
+    <Sheet open={open} onClose={onClose} title={copy.tierSheetTitle} subtitle={copy.tierSheetSub}>
+      <ul aria-label={copy.vacationChooseLength} className="m-0 list-none p-0">
+        {VACATION_TIERS.map((id) => {
+          const t = copy.vacationTiers.find((x) => x.id === id) ?? copy.vacationTiers[0];
+          const on = id === tier;
+          return (
+            <li key={id} className="border-b border-line-soft last:border-b-0">
+              <button
+                type="button"
+                data-duration-option={id}
+                aria-pressed={on}
+                title={t.hint}
+                onClick={() => onPick(id)}
+                className={`flex w-full items-center justify-between gap-3 rounded-control px-[10px] py-[12px] text-left transition-colors ${
+                  on ? "bg-[#FFFBEB]" : "hover:bg-[#F2F4F6] active:bg-[#F2F4F6]"
+                }`}
+              >
+                <span className="min-w-0">
+                  <span className="flex min-w-0 flex-wrap items-baseline gap-x-[4px]">
+                    <span className="text-t16 font-extrabold leading-[1.3] text-[#0F1728]">
+                      {t.label}
+                    </span>
+                    <span className={`text-t14 font-bold leading-[1.3] ${on ? "text-[#B45309]" : "text-[#64748B]"}`}>
+                      ({t.desc})
+                    </span>
+                  </span>
+                  <span className="mt-[2px] block text-t12 font-semibold leading-[1.35] text-[#475569]">
+                    {t.hint}
+                  </span>
+                </span>
+                {on ? (
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#B45309"
                     strokeWidth="2.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"

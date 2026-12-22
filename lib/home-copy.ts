@@ -79,7 +79,18 @@ export type HomeCopy = {
   /** 월별 mode: 기간 칩 · 달 선택 · 추천 행 */
   vacationChooseLength: string;
   vacationChooseMonth: string;
-  vacationTiers: { id: "short" | "mid" | "long"; label: string; hint: string }[];
+  /** 한 줄 문장형 선택: `[1월 ⌄] 에 [3~4일 ⌄] 떠난다면` · `[Jan ⌄] for [3–4 days ⌄]` */
+  vacationChoose: string;
+  vacationSentenceAfterMonth: string;
+  vacationSentenceTail: string;
+  /** 달 선택 바텀시트 */
+  monthSheetTitle: string;
+  monthSheetSub: string;
+  /** 기간 선택 바텀시트 */
+  tierSheetTitle: string;
+  tierSheetSub: string;
+  /** label + desc: `3~4일 (단거리 추천)` */
+  vacationTiers: { id: "short" | "mid" | "long"; label: string; desc: string; hint: string }[];
   vacationComfort: (score: number) => string;
   /** 하단 월별 전체 순위 보기 링크 칩 줄 */
   monthRankTitle: string;
@@ -114,7 +125,7 @@ const KO: HomeCopy = {
   sectionHolidayTitle: "다가오는 연휴",
   sectionPtoTitle: "연차로 만드는 황금연휴",
   sectionMonthTitle: "몇 월에 떠나세요?",
-  sectionMonthSub: "가는 달의 추천 도시와 우기 함정을 바로 보여드려요",
+  sectionMonthSub: "추천 도시와 우기 함정을 바로 보여드려요",
   monthWarnGood: "✓ 지금 가기 좋아요",
   monthWarnBad: "⚠ 이 달은 비 잦아요",
   monthWarnLine: (rain, bestMonth) => `주당 비 ${rain.toFixed(1)}일 · 대신 ${bestMonth} 추천`,
@@ -154,10 +165,17 @@ const KO: HomeCopy = {
   seeDetail: "52주 상세 보기",
   vacationChooseLength: "휴가 기간 선택",
   vacationChooseMonth: "휴가 달 선택",
+  vacationChoose: "떠나는 달과 기간 선택",
+  vacationSentenceAfterMonth: "에",
+  vacationSentenceTail: "떠난다면",
+  monthSheetTitle: "떠나는 달",
+  monthSheetSub: "고르신 달의 추천과 우기 주의를 바로 보여드려요",
+  tierSheetTitle: "여행 기간",
+  tierSheetSub: "기간에 맞는 거리까지 골라드려요",
   vacationTiers: [
-    { id: "short", label: "3~4일", hint: "가까운 동아시아·동남아로 가볍게 좋아요" },
-    { id: "mid", label: "5~6일", hint: "오세아니아·중동까지 여유 있게 좋아요" },
-    { id: "long", label: "7일+", hint: "멀리 유럽·미주까지 떠나기 좋아요" },
+    { id: "short", label: "3~4일", desc: "단거리 추천", hint: "가까운 동아시아·동남아로 가볍게 좋아요" },
+    { id: "mid", label: "5~6일", desc: "근·중거리", hint: "오세아니아·중동까지 여유 있게 좋아요" },
+    { id: "long", label: "7일+", desc: "장거리 포함", hint: "멀리 유럽·미주까지 떠나기 좋아요" },
   ],
   vacationComfort: (score) => `쾌적도 ${score}점`,
   monthRankTitle: "월별 비 덜 오는 도시 보기",
@@ -192,7 +210,7 @@ const EN: HomeCopy = {
   sectionHolidayTitle: "Upcoming holidays",
   sectionPtoTitle: "Long breaks with PTO",
   sectionMonthTitle: "Which month are you traveling?",
-  sectionMonthSub: "Dry picks and rainy-season traps for your month",
+  sectionMonthSub: "Dry picks and rainy-season traps",
   monthWarnGood: "✓ Good to go",
   monthWarnBad: "⚠ Too rainy this month",
   monthWarnLine: (rain, bestMonth) => `${rain.toFixed(1)} rainy days/wk · Try ${bestMonth}`,
@@ -239,10 +257,17 @@ const EN: HomeCopy = {
   seeDetail: "See all 52 weeks",
   vacationChooseLength: "Choose trip length",
   vacationChooseMonth: "Choose a month",
+  vacationChoose: "Choose month and trip length",
+  vacationSentenceAfterMonth: "for",
+  vacationSentenceTail: "",
+  monthSheetTitle: "Which month?",
+  monthSheetSub: "Pick a month to see its dry picks and rainy-season traps",
+  tierSheetTitle: "Trip length",
+  tierSheetSub: "We match the reach to your days",
   vacationTiers: [
-    { id: "short", label: "3–4 days", hint: "Easy short trips nearby" },
-    { id: "mid", label: "5–6 days", hint: "Medium-haul spots open up" },
-    { id: "long", label: "7+ days", hint: "Anywhere, long-haul included" },
+    { id: "short", label: "3–4 days", desc: "Short trips", hint: "Easy short trips nearby" },
+    { id: "mid", label: "5–6 days", desc: "Medium-haul", hint: "Medium-haul spots open up" },
+    { id: "long", label: "7+ days", desc: "Long-haul included", hint: "Anywhere, long-haul included" },
   ],
   vacationComfort: (score) => `Comfort ${score}`,
   monthRankTitle: "Driest cities by month",
