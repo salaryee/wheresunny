@@ -12,9 +12,11 @@ import { placeOf } from "@/lib/labels";
 import { monthName } from "@/lib/timing-words";
 import type { Lang } from "@/lib/types";
 import type { VacationTable } from "@/lib/vacation-picks";
-import { HeroSearch } from "./HeroSearch";
+import { ArrowRight } from "./ArrowRight";
 import { HolidayCard } from "./HolidayCard";
+import { HomeSearchOverlay } from "./HomeSearchOverlay";
 import { OriginSheet } from "./OriginSheet";
+import { SectionDivider } from "./SectionDivider";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { BAR, TimingCard } from "./TimingCard";
@@ -24,43 +26,35 @@ import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
 
 /**
- * The home screen, rebuilt around the question a reader actually arrives with:
- * "when should I go, and where?" — in that order.
+ * The home screen — toss-flat (2026-12-22).
  *
- *   1. header: brand, the departure city, the language
- *   2. hero: the promise in one line, then a box that answers on the first keystroke
- *      (the whole city index rides with the page; no request, no spinner)
- *   3. the unified 3-mode card: 연휴 · 연차로 최대 · 기간 선택 — the reader's own days
- *      off, or the leave they can add, or a trip length, and the clearest places for
- *      each (components/HolidayCard.tsx)
- *   4. the timing feed: five regional tabs of twelve-bar cards, each opening the city
- *      screen on the very week it just recommended
- *   5. the month rank row — 1~12월 links to the monthly pages (SEO internal links kept
- *      after the vacation board moved up into the card's 기간 선택 tab)
- *   6. the guides strip, the data note, then the footer
+ * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
- * Every number on the page was computed on the server from the same 52 weekly cells the
- * city screen draws, so a card and the page it opens can never disagree.
+ *   1. header: WhereSunny · search icon · departure · KO/EN (one line, no boxes)
+ *   2. h1 in one line, the promise in one short line under it
+ *   3. realtime strip: ✨ 인기 · 1 방콕 · 15명 확인 › (one 40 px row)
+ *   4. 언제 가세요? — underline tabs 연휴 | 연차 활용 | 기간별, gold-tint chips,
+ *      borderless ranking rows (no green capsules, no black pills)
+ *   5. 1년 날씨 타이밍 — underline region tabs, 6 borderless destination rows with
+ *      12 bars each, then a full-width 더 보기 row
+ *   6. 월별 전체 순위 보기 — 1~12월 plain text links (the monthly landing pages'
+ *      internal links stay)
+ *   7. guides as three plain rows, one-line data notice, minimal footer
+ *
+ * Everything cut here was AdSense length-padding: the two-line promo headline, the
+ * always-open search box, the eight city pill chips, the nested grey/white cards.
+ * Every number is still computed on the server from the same 52 weekly cells.
  */
 
 type TrendingSeed = { slug: string; rank: number; views: number; showCount: boolean };
 type TrendingApi = { ok: boolean; items?: TrendingSeed[] };
 
-/**
- * The ticker's rows arrive from the server render, and the same list is asked for once
- * more from /api/trending — the endpoint the CDN holds for five minutes — so the row
- * ends up saying what the counter says now rather than what it said when the page was
- * last built. Names come from the city index the page already carries, so the late row
- * is worded exactly like the rendered one.
- */
 function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>): TickerItem[] {
   return rows.flatMap((t) => {
     const c = bySlug.get(t.slug);
     if (!c) return [];
     const ko = placeOf(c, "ko");
     const en = placeOf(c, "en");
-    // the ticker reads "국가 도시 · 최근 N명", where a city-state's qualifier would
-    // come out as "도시국가 싱가포르" — the line wants a place, not the label rule
     const bare = QUALIFIER_CC.has(c.cc);
     return [
       {
@@ -81,12 +75,6 @@ function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>
 /** places whose country column is a qualifier beside the name, not a country (see lib/labels) */
 const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
 
-/**
- * The month rank row is the light replacement for the old vacation board: after the
- * card's 기간 선택 tab took the duration + month picker to the first screen, all that
- * stays down here is the 1~12월 link chips to the monthly landing pages, so the flow
- * reads 주요 여행지 1년 날씨 타이밍 → 월별 전체 순위 → 함께 읽으면 좋은 글.
- */
 export function HomeClient({
   lang,
   month,
@@ -102,13 +90,13 @@ export function HomeClient({
   /** next month in Korea, 0–11 — where the monthly board starts */
   month: number;
   tabs: TimingTab[];
-  /** month × region → the clearest cities (Content B: 휴가 기간별 가장 맑은 곳) */
+  /** month × region → the clearest cities (기간별 tab) */
   vacationTable: VacationTable;
   cityIndex: CityIndexEntry[];
   /** the cities opened most recently, each with its real count */
   trending: TrendingSeed[];
   initialFrom: string;
-  /** Phase 2 GuidesStrip rendered on the server, dropped in above the data note */
+  /** Phase 2 GuidesStrip rendered on the server, dropped in near the foot */
   guidesStrip?: React.ReactNode;
   /** the holiday card's first render: chips, weekly candidate table and the default departure */
   holiday: HolidaySeed;
@@ -122,6 +110,7 @@ export function HomeClient({
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const [from, setFrom] = useState(initialFrom);
   const [originSheet, setOriginSheet] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [tabId, setTabId] = useState(tabs[0]?.id ?? "popular");
   const picked = useRef(false);
 
@@ -133,9 +122,7 @@ export function HomeClient({
 
   // The server row is drawn at once, then a fresher one replaces it: a prerendered
   // home can be minutes old, and a rank with a count beside it is only worth reading
-  // if both are the ones the counter has now. When the answer words the row exactly as
-  // the render already did, it is dropped here — no state change, no re-render, and the
-  // row the server drew stays put instead of fading into a copy of itself.
+  // if both are the ones the counter has now.
   useEffect(() => {
     let live = true;
     fetch("/api/trending")
@@ -152,13 +139,10 @@ export function HomeClient({
     };
   }, [bySlug, renderedTicker]);
 
-  // empty only while the request is in flight, or when it failed and the server row is
-  // all there is
   const tickerItems = lateTicker.length > 0 ? lateTicker : renderedTicker;
 
   // The departure is never remembered. A new window or a reload asks the network where
-  // the reader is and starts from that city (Vercel's IP city, else their country's
-  // usual hub); the old "ws-from" key from earlier visits is cleared once here.
+  // the reader is and starts from that city; the old "ws-from" key is cleared once here.
   useEffect(() => {
     try {
       localStorage.removeItem("ws-from");
@@ -196,11 +180,12 @@ export function HomeClient({
 
   return (
     <div className="home-bg min-h-screen">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
         <SiteHeader
           lang={lang}
           wide
           segmented
+          onSearch={() => setSearchOpen(true)}
           origin={{
             name: originName,
             prefix: copy.originPrefix,
@@ -209,28 +194,20 @@ export function HomeClient({
           }}
         />
 
-        <section className="pt-3 lg:pt-8">
-          <div className="mx-auto w-full max-w-2xl text-center">
-            {/* the sentence break is deliberate: "비 안 / 오는" from a balanced wrap
-                reads as a typo, so the question gets its own line */}
-            <h1 className="m-0 text-hero font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all]">
-              <span className="block">{copy.heroTitleLead}</span>
-              <span className="block">{copy.heroTitleRest}</span>
-            </h1>
-            <p className="m-0 mt-[7px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all] [text-wrap:balance]">
-              {copy.heroSub}
-            </p>
+        {/* 1. one concise question, one short line of promise */}
+        <section className="pt-[16px]">
+          <h1 className="m-0 text-t22 font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all]">
+            {copy.heroTitleLead}
+          </h1>
+          <p className="m-0 mt-[2px] text-t14 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">
+            {copy.heroTitleRest}
+          </p>
 
-            <div className="mt-[12px] text-left">
-              <HeroSearch lang={lang} copy={copy} cityIndex={cityIndex} base={base} from={from} />
-            </div>
-
-            {/* the ten cities readers opened most recently; a tap opens that city */}
-            <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
-          </div>
+          {/* 2. realtime strip — ✨ 인기 · 1 방콕 · 15명 확인 › */}
+          <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
         </section>
 
-        {/* 내 일정에 딱 맞는 가장 맑은 곳 — unified 3-mode card: 연휴 · 연차로 최대 · 기간 선택 */}
+        {/* 3. 언제 가세요? — underline tabs + gold chips + borderless ranking rows */}
         <HolidayCard
           lang={lang}
           copy={copy}
@@ -246,17 +223,15 @@ export function HomeClient({
           month={month}
         />
 
-        {/* the whole year lives on the city screen; here is the shape of it */}
-        {/* 20 px (was 26): the ticker and holiday pills took 12 px more for 40 px+ taps, and
-            the timing heading still opens inside the 360×800 first screen in both languages */}
-        <section className="mt-[20px] lg:mt-[34px]">
-          {/* the subtitle and the legend said the same thing twice: one line now — */}
-          {/* the three colours, what a bar is, and that a tap opens the clearest week */}
+        <SectionDivider className="mt-[22px]" />
+
+        {/* 4. 1년 날씨 타이밍 — underline region tabs, 12-bar rows, full-width 더 보기 */}
+        <section className="pt-[18px]">
           <div className="flex items-center justify-between gap-3">
             <h2 className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
               {copy.timingTitle}
             </h2>
-            <UnitToggle />
+            <UnitToggle inline />
           </div>
 
           <div className="mt-[7px] flex items-center gap-x-[9px] whitespace-nowrap text-t12 font-semibold leading-none text-[#475569]">
@@ -269,9 +244,9 @@ export function HomeClient({
             <span className="min-w-0 truncate text-[#64748B]">{copy.legendNote}</span>
           </div>
 
-          {/* the tabs stay reachable while the cards scroll past them */}
-          <div className="sticky top-14 z-20 -mx-4 mt-[12px] bg-[#F9FAFB]/95 px-4 py-[8px] backdrop-blur-sm sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-            <div className="no-scrollbar flex gap-[6px] overflow-x-auto lg:justify-center">
+          {/* the tabs stay reachable while the rows scroll past them */}
+          <div className="sticky top-14 z-20 -mx-4 mt-[10px] bg-white/95 px-4 backdrop-blur-sm sm:-mx-6 sm:px-6">
+            <div className="no-scrollbar flex gap-[2px] overflow-x-auto border-b border-[#E5E8EB]">
               {tabs.map((t) => {
                 const on = t.id === tab?.id;
                 return (
@@ -283,10 +258,10 @@ export function HomeClient({
                       trackGaEvent("region_tab_click", { tab: t.id, lang });
                     }}
                     aria-pressed={on}
-                    className={`inline-flex h-[44px] shrink-0 items-center rounded-control border px-[14px] text-t14 font-bold leading-none transition-colors ${
+                    className={`-mb-px inline-flex h-[44px] shrink-0 items-center border-b-2 px-[8px] text-t14 leading-none transition-colors ${
                       on
-                        ? "border-[#0F1728] bg-[#0F1728] text-white"
-                        : "border-[#E5E8EB] bg-white text-[#334155] hover:border-[#CBD5E1]"
+                        ? "border-[#0F1728] font-extrabold text-[#0F1728]"
+                        : "border-transparent font-bold text-[#64748B] hover:text-[#0F1728]"
                     }`}
                   >
                     {t.label}
@@ -296,46 +271,38 @@ export function HomeClient({
             </div>
           </div>
 
-          <div className="mt-[14px] grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 lg:gap-5">
-            {tab?.cards.map((c) => (
-              <TimingCard key={c.slug} card={c} lang={lang} copy={copy} base={base} from={from} mounted={mounted} tab={tab.id} />
+          <div className="mt-[2px]">
+            {tab?.cards.map((c, i) => (
+              <TimingCard key={c.slug} card={c} rank={i + 1} lang={lang} copy={copy} base={base} from={from} mounted={mounted} tab={tab.id} />
             ))}
           </div>
 
           <Link
             href={`${base}/destinations`}
-            className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-control border border-[#E5E8EB] bg-white text-t16 font-bold text-[#334155] no-underline transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+            className="mt-[4px] flex h-[46px] w-full items-center justify-center gap-[3px] border-t border-[#F2F4F6] text-t14 font-bold text-[#475569] no-underline transition-colors hover:text-[#0F1728]"
           >
             {copy.places(cityIndex.length)}
+            <ArrowRight size={12} className="shrink-0" />
           </Link>
         </section>
 
-        {/* 월별 전체 순위 보기 — the light link row that replaced the vacation board.
-            The duration + month picker now lives in the card's 기간 선택 tab; the
-            monthly landing pages (/ko/month/N · /best-time/{month}) keep their
-            internal links here, between the timing feed and the guides strip. */}
-        <section aria-labelledby="month-rank-title" className="mt-[28px] lg:mt-[38px]">
+        <SectionDivider className="mt-[18px]" />
+
+        {/* 5. 월별 전체 순위 보기 — 1~12월 plain links to the monthly landing pages */}
+        <section aria-labelledby="month-rank-title" className="pt-[18px]">
           <h2
             id="month-rank-title"
-            className="m-0 flex items-start gap-[7px] text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
+            className="m-0 text-t16 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
           >
-            {/* a calendar drawn in ink instead of the 🗓 emoji, which some systems print as a box */}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mt-[4px] shrink-0 text-[#475569] sm:mt-[5px]">
-              <rect x="3.5" y="5.5" width="17" height="15" rx="2.6" stroke="currentColor" strokeWidth="2" />
-              <path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            <span className="min-w-0">{copy.monthRankTitle}</span>
+            {copy.monthRankTitle}
           </h2>
-          <p className="m-0 mt-[6px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">
-            {copy.monthRankSub}
-          </p>
-          <div className="mt-[10px] flex flex-wrap items-center gap-[6px]">
+          <div className="mt-[4px] grid grid-cols-6">
             {Array.from({ length: 12 }, (_, m) => (
               <Link
                 key={m}
                 href={monthPath(lang, m)}
                 onClick={() => trackGaEvent("vacation_month_open", { month: m + 1, lang, source: "month_row" })}
-                className="inline-flex h-[40px] items-center justify-center rounded-chip border border-[#E5E8EB] bg-white px-[10px] text-t14 font-bold leading-none text-[#334155] no-underline transition-colors tnum hover:border-[#CBD5E1] hover:text-[#0F1728]"
+                className="flex h-[40px] items-center justify-center text-t14 font-bold text-[#334155] no-underline transition-colors tnum hover:text-[#0F1728] active:bg-[#F2F4F6]"
               >
                 {monthName(m, lang)}
               </Link>
@@ -343,18 +310,14 @@ export function HomeClient({
           </div>
         </section>
 
-
-        {/* guides: close to the end of the page, beside the data note they explain */}
+        {/* 6. guides close to the foot, then one-line data notice and the footer */}
         {guidesStrip}
 
-        {/* what the numbers are, and what they are not */}
-        <section className="mt-[34px] lg:mt-[44px]">
-          <p className="mx-auto m-0 max-w-[760px] rounded-card border border-[#E5E8EB] bg-white px-4 py-4 text-t12 font-semibold leading-[1.65] text-[#475569] [word-break:keep-all]">
-            {copy.trust}
-          </p>
-        </section>
+        <p className="m-0 mt-[18px] text-t12 font-semibold leading-[1.55] text-[#64748B] [word-break:keep-all]">
+          {copy.trustShort}
+        </p>
 
-        <SiteFooter lang={lang} wide note={false} className="mt-[22px]" />
+        <SiteFooter lang={lang} wide note={false} className="mt-[12px]" />
       </div>
 
       <OriginSheet
@@ -363,6 +326,16 @@ export function HomeClient({
         lang={lang}
         value={from}
         onPick={chooseOrigin}
+      />
+
+      <HomeSearchOverlay
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        lang={lang}
+        copy={copy}
+        cityIndex={cityIndex}
+        base={base}
+        from={from}
       />
     </div>
   );

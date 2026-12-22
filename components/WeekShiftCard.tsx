@@ -155,7 +155,7 @@ export function WeekShiftCard({
     : null;
   // one neutral status tone for every season state — colour is reserved for the page's
   // single highlighted conclusion block and the small sunny badge
-  const seasonClass = "bg-[#F2F4F6] text-[#334155]";
+  const seasonClass = "text-[#5A6678]";
 
   const moveText =
     bestMove && bestMove.rainDiff <= -0.2
@@ -177,15 +177,15 @@ export function WeekShiftCard({
   return (
     <section
       aria-label={s.shiftTitle}
-      className="rounded-card border border-line bg-white px-[14px] pb-[13px] pt-[12px] shadow-card sm:px-4"
+      className="pt-[16px]"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="m-0 min-w-0 text-t16 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
+        <h2 className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
           {s.shiftTitle}
         </h2>
         {seasonText ? (
           <span
-            className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-[8px] py-[3px] text-t12 font-extrabold ${seasonClass}`}
+            className={`inline-flex shrink-0 items-center whitespace-nowrap text-t12 font-extrabold ${seasonClass}`}
           >
             {seasonText}
           </span>
@@ -195,7 +195,7 @@ export function WeekShiftCard({
         {s.shiftSub}
       </p>
 
-      <div className="mt-[7px] overflow-hidden rounded-control border border-line-soft">
+      <div className="mt-[8px] divide-y divide-[#F2F4F6]">
         {rows.map((r) => {
           const active = r.off === 0;
           const diffShown = !active && Math.abs(r.rainDiff) >= 0.05;
@@ -208,16 +208,16 @@ export function WeekShiftCard({
               }}
               aria-pressed={active}
               aria-label={active ? undefined : s.shiftAria(`${s.shiftOffset(r.off)} · ${weekShort(r.w, lang, r.year)}`)}
-              className={`block w-full border-b border-line-soft px-[10px] py-[3px] text-left last:border-b-0 ${
-                active ? "bg-[#F2F4F6]" : "bg-white"
+              className={`block w-full px-[8px] py-[7px] text-left ${
+                active ? "rounded-[8px] bg-[#F2F4F6]" : "bg-white"
               }`}
             >
               <span className="flex items-center justify-between gap-2">
                 <span className="flex min-w-0 items-center gap-[5px]">
                   <span
-                    className={`inline-flex h-[20px] shrink-0 items-center whitespace-nowrap rounded-full px-[7px] text-t12 font-extrabold ${
-                      active ? "bg-[#0F1728] text-white" : "bg-[#F2F4F6] text-[#334155]"
-                    }`}
+                    className={`inline-flex h-[20px] shrink-0 items-center whitespace-nowrap text-t12 leading-none ${
+                      ko ? "w-[42px]" : "w-[68px]"
+                    } ${active ? "font-extrabold text-[#0F1728]" : "font-bold text-[#5A6678]"}`}
                   >
                     {s.shiftOffset(r.off)}
                   </span>
@@ -246,7 +246,7 @@ export function WeekShiftCard({
                       {" "}({rainDeltaText(r.rainDiff, lang)})
                     </b>
                   ) : null}
-                  <span className="text-[#64748B]"> · {Math.round(r.mm)}mm</span>
+                  <span className="text-[#5A6678]"> · {Math.round(r.mm)}mm</span>
                 </span>
                 <span className="shrink-0">
                   {ko ? "낮" : "High"} {toUnit(r.tmax, unit)}° · {ko ? "밤" : "Low"} {toUnit(r.tmin, unit)}°
@@ -256,13 +256,13 @@ export function WeekShiftCard({
               {r.originHol || r.destHol ? (
                 <span className="mt-[2px] flex flex-wrap items-center gap-[4px]">
                   {r.originHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-full bg-[#FFFBEB] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#B45309]">
+                    <span className="inline-flex max-w-full items-center gap-[3px] text-t12 font-bold leading-[1.25] text-[#B45309]">
                       {originCode ? <CountryFlag cc={originCode} className="shrink-0 text-t12 leading-none" /> : null}
                       <span className="min-w-0 [word-break:keep-all]">{r.originHol.name}</span>
                     </span>
                   ) : null}
                   {r.destHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-full bg-[#F2F4F6] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#475569]">
+                    <span className="inline-flex max-w-full items-center gap-[3px] text-t12 font-bold leading-[1.25] text-[#475569]">
                       <CountryFlag cc={destCode} className="shrink-0 text-t12 leading-none" />
                       <span className="min-w-0 [word-break:keep-all]">
                         {s.shiftLocal} · {r.destHol.name}
@@ -276,7 +276,7 @@ export function WeekShiftCard({
         })}
       </div>
 
-      <p className="mb-0 mt-[7px] flex items-start gap-[5px] rounded-control border border-[#FDE68A] bg-[#FFFBEB] px-[10px] py-[6px] text-t12 font-bold leading-[1.4] text-[#B45309] [word-break:keep-all]">
+      <p className="mb-0 mt-[8px] flex items-start gap-[5px] text-t12 font-bold leading-[1.4] text-[#B45309] [word-break:keep-all]">
         <svg
           width="14"
           height="14"

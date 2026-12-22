@@ -6,7 +6,7 @@ const config: Config = {
     extend: {
       colors: {
         /* one canvas, one card, one border line (2026-12-22 unified tokens) */
-        bg: "#F9FAFB",
+        bg: "#FFFFFF",
         card: "#FFFFFF",
         ink: "#0F1728",
         ink2: "#334155",

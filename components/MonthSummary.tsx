@@ -9,12 +9,14 @@ import type { CityTexts } from "@/lib/city-copy";
 import type { City, Lang, Unit } from "@/lib/types";
 
 /**
- * The year cut into twelve months, under the week chart.
+ * The year cut into twelve months — toss-flat (2026-12-22).
  *
- * Each month is the average of the weeks that start inside it — the same cells the
- * chart draws — so the summary can never disagree with the bar above it. The month
- * that holds the selected week is ringed, which is how a reader who picked week 8
- * finds February in the year at a glance.
+ * Under the `월별 요약` underline tab: a borderless list of twelve rows
+ * (`1월 · ☀️ 아주 맑음` left, `주당 비 N일` + `낮 22° / 밤 25°` right), the month that
+ * holds the selected week on a light #F2F4F6 fill. No bordered cards.
+ *
+ * `compact` drops the section's own heading and keeps one summary line, because the
+ * underline tab above already names the section.
  */
 export function MonthSummary({
   city,
@@ -23,6 +25,7 @@ export function MonthSummary({
   week,
   year,
   texts,
+  compact = false,
 }: {
   city: City;
   lang: Lang;
@@ -30,46 +33,47 @@ export function MonthSummary({
   week: number;
   year: number;
   texts: CityTexts;
+  compact?: boolean;
 }) {
   const months = monthLines(city, lang);
   const picked = monthIndex(week, year);
 
   return (
     <section aria-label={texts.monthsTitle}>
-      <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{texts.monthsTitle}</h2>
-      <p className="mb-0 mt-[5px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">
+      {compact ? null : (
+        <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{texts.monthsTitle}</h2>
+      )}
+      <p className={`m-0 ${compact ? "" : "mt-[5px] "}text-t12 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]`}>
         {yearSummary(city, lang)}
       </p>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="m-0 mt-[4px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0">
         {months.map((m) => {
           const on = m.m - 1 === picked;
           return (
-            <div
+            <li
               key={m.m}
-              className={`rounded-control border px-[11px] py-[10px] ${
-                on ? "border-[#0F1728] bg-white ring-1 ring-[#0F1728]/10" : "border-line bg-white"
-              }`}
+              className={`flex items-center gap-[8px] px-[6px] py-[7px] ${on ? "rounded-[8px] bg-[#F2F4F6]" : ""}`}
             >
-              <div className="flex items-center justify-between gap-1">
-                <b className="text-t14 font-extrabold leading-none text-[#0F1728]">
-                  {lang === "ko" ? MONTHS_KO[m.m - 1] : MONTHS_EN[m.m - 1]}
-                </b>
-                <WeatherGlyph tone={m.tone} size={16} />
-              </div>
-              <p className="mb-[3px] mt-[5px] truncate text-t12 font-semibold leading-none text-[#475569]">{m.label}</p>
-              <p className="m-0 text-t14 font-bold leading-[1.3] text-[#0F1728]">
-                {rainValue(m.rain, lang)}
-              </p>
-              <p className="m-0 mt-[1px] text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">
-                {lang === "ko" ? "낮" : "High"} {toUnit(m.tmax, unit)}° / {lang === "ko" ? "밤" : "Low"} {toUnit(m.tmin, unit)}°
-              </p>
-            </div>
+              <b className="w-[32px] shrink-0 text-t14 font-extrabold leading-none text-[#0F1728]">
+                {lang === "ko" ? MONTHS_KO[m.m - 1] : MONTHS_EN[m.m - 1]}
+              </b>
+              <WeatherGlyph tone={m.tone} size={16} />
+              <span className="min-w-0 flex-1 truncate text-t12 font-semibold leading-none text-[#475569]">{m.label}</span>
+              <span className="shrink-0 text-right">
+                <span className="block whitespace-nowrap text-t12 font-extrabold leading-[1.25] text-[#0F1728] tnum">
+                  {rainValue(m.rain, lang)}
+                </span>
+                <span className="block whitespace-nowrap text-t12 font-semibold leading-[1.25] text-[#5A6678] tnum">
+                  {lang === "ko" ? "낮" : "High"} {toUnit(m.tmax, unit)}° / {lang === "ko" ? "밤" : "Low"} {toUnit(m.tmin, unit)}°
+                </span>
+              </span>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      <p className="mb-0 mt-[10px] text-t12 font-medium leading-[1.5] text-[#64748B] [word-break:keep-all]">
+      <p className="mb-0 mt-[8px] text-t12 font-medium leading-[1.5] text-[#5A6678] [word-break:keep-all]">
         {texts.chartNote}
       </p>
     </section>

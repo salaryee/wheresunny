@@ -25,6 +25,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CityConclusionCard } from "./CityConclusionCard";
 import { CityCrossLinks } from "./CityCrossLinks";
+import { SectionDivider } from "./SectionDivider";
 import type { CityCrossLinks as CrossLinks, SameWeekRegion } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
 import { UnitToggle } from "./Toggles";
@@ -37,23 +38,23 @@ import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
 type OriginState = { meta: CityMetaLite; series: Series };
 
 /**
- * One city screen, two columns.
+ * One city screen — toss-flat (2026-12-22).
  *
- *   left  — the city, the 3-second answer, the ±1–2-week shift card (TOP 1: own
- *           holidays and peak season folded in), the three timing cards, the
- *           52-week chart, then the year cut into months
- *   right — the selected week, stuck to the screen while the year scrolls past:
- *           its real dates, rain, temperatures (with the departure city's rain and
- *           heat-index delta), the reader's own holidays, what to pack, and the
- *           line to send a friend
+ * Same data and the same 52 weekly cells as before, in one white column (#FFFFFF,
+ * max 680 px) where a 10 px #F2F4F6 band alone separates the sections:
  *
- * Below both columns: the key-numbers table, guides, folded data/date line and the
- * same-week region alternatives with the comparisons (TOP 2, `CityCrossLinks`).
+ *   1. header row — back · flag + city name (26 px) · °C/°F · compare icon
+ *   2. 3초 결론 — no yellow box; a 3 px #F59E0B left bar, heavy ink sentence, two plain
+ *      figures, and the comparisons as a quiet line of text links
+ *   3. 1~2주 옮기면 달라지는 것 — borderless rows, the current week on #F2F4F6,
+ *      `비 -0.8일` in green text
+ *   4. 언제 가면 좋을까요? — underline tabs (가장 맑은 주간 | 맑고 한산한 주간 | 비 잦은 우기)
+ *   5. 52주 차트 / 월별 요약 — underline tabs over the 52-week chart or the twelve rows
+ *   6. 선택한 주간 — flat panel: plain stats, outfit, share/copy on soft gold
+ *   7. deep body (key numbers, guides, dates), same-week alternatives, footer
  *
- * The week lives in `?w=`, so a link can name it and the chart, the cards and the
- * panel always agree. `/city/x` (no week) opens the same week the home card
- * recommends — the driest run's first week, from `lib/timing` — so a reader never
- * lands on one week from the home feed and another from the card.
+ * Every black pill and every nested bordered card is gone; every interactive value
+ * (week, departure, unit) still works exactly as before.
  */
 export function CityClient({
   city,
@@ -293,7 +294,7 @@ export function CityClient({
 
   return (
     <div className="home-bg min-h-screen">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
         <SiteHeader
           lang={lang}
           wide
@@ -310,245 +311,154 @@ export function CityClient({
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-control bg-[#0F1728] px-4 py-2 text-t12 font-semibold text-white shadow-card"
+            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-chip bg-[#0F1728] px-4 py-2 text-t12 font-semibold text-white shadow-card"
           >
             {toast}
           </div>
         ) : null}
 
-        <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-7 lg:mt-5 lg:grid-cols-12 lg:gap-y-8">
-          {/* ---------------------------------------------------------------- 1. the city */}
-          <div className="lg:col-span-7 lg:row-start-1">
-            <div className="flex items-start gap-2">
-              <Link
-                href={base || "/"}
-                aria-label={lang === "ko" ? "뒤로" : "Back"}
-                className="mt-[6px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#334155]"
+        <div className="mt-[4px]">
+          {/* ------------------------------------------------------------ 1. the city */}
+          <div className="flex items-center gap-[2px]">
+            <Link
+              href={base || "/"}
+              aria-label={lang === "ko" ? "뒤로" : "Back"}
+              className="-ml-[10px] grid h-[44px] w-[40px] shrink-0 place-items-center text-[#0F1728]"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+
+            <h1 className="m-0 flex min-w-0 flex-1 items-center gap-[6px] text-hero font-extrabold leading-none tracking-[-0.04em] text-[#0F1728]">
+              <CountryFlag cc={city.cc} className="shrink-0 text-t22 leading-none" />
+              <span className="min-w-0 truncate [word-break:keep-all]">{place.name}</span>
+              {place.country ? (
+                <span className="hidden shrink-0 text-t14 font-bold leading-none text-[#64748B] sm:inline">· {place.country}</span>
+              ) : null}
+            </h1>
+
+            <div className="flex shrink-0 items-center gap-[2px]">
+              <UnitToggle inline />
+              <button
+                type="button"
+                onClick={() => {
+                  trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "header_compare" });
+                  setPicker(true);
+                }}
+                aria-label={s.compareAria}
+                className="grid h-[40px] w-[40px] shrink-0 place-items-center text-[#334155]"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 8h11M4 8l3.2-3.2M4 8l3.2 3.2M20 16H9M20 16l-3.2-3.2M20 16l-3.2 3.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </Link>
-
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                  <div className="min-w-0">
-                    <h1 className="m-0 flex min-w-0 items-center gap-x-2 text-hero font-extrabold text-[#0F1728]">
-                      <CountryFlag cc={city.cc} className="shrink-0 text-t22 leading-none" />
-                      <span className="min-w-0 shrink-0 [word-break:keep-all]">{place.name}</span>
-                      {place.country ? (
-                        <span className="min-w-0 text-t16 font-bold leading-none text-[#64748B]">
-                          · {place.country}
-                        </span>
-                      ) : null}
-                    </h1>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-[10px] self-end sm:self-auto">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "header_compare" });
-                        setPicker(true);
-                      }}
-                      aria-label={s.compareAria}
-                      className="inline-flex h-[36px] items-center gap-[5px] rounded-full border border-[#E5E8EB] bg-white px-[12px] text-t14 font-semibold text-[#334155]"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M4 8h11M4 8l3.2-3.2M4 8l3.2 3.2M20 16H9M20 16l-3.2-3.2M20 16l-3.2 3.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      <span className="whitespace-nowrap">{s.compare}</span>
-                    </button>
-                    <UnitToggle inline />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* the three-second answer, directly under the name */}
-            <CityConclusionCard
-              city={city}
-              lang={lang}
-              onCompare={() => setPicker(true)}
-              compares={crossLinks?.compares}
-              base={base}
-              week={week}
-            />
-
-            {/* TOP 1 — ±1–2 weeks around the selected week, own holidays, peak season */}
-            <div className="mt-3">
-              <WeekShiftCard
-                city={city}
-                week={week}
-                year={year}
-                lang={lang}
-                unit={unit}
-                texts={s}
-                originHoliday={originHoliday}
-                originCode={originCode}
-                destHoliday={destHoliday}
-                destCode={city.cc}
-                onPick={(w, off) => changeWeek(w, "shift_row", { offset: off })}
-              />
+              </button>
             </div>
           </div>
 
-          {/* ------------------------------------------------------- 2. the three timings */}
-          <div className="lg:col-span-7 lg:row-start-2">
-            <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{s.timingTitle}</h2>
-            <p className="mb-0 mt-[4px] text-t14 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">
-              {s.timingSub}
-            </p>
-
-            <div className="mt-3 grid grid-cols-3 gap-[7px] sm:gap-3">
-              {[
-                {
-                  key: "sunny" as const,
-                  tone: "ideal" as const,
-                  title: s.cardSunny,
-                  a: timing.dry.a,
-                  b: timing.dry.b,
-                  rain: timing.dry.rain,
-                  hi: timing.dry.hi,
-                },
-                {
-                  key: "quiet" as const,
-                  tone: "clear" as const,
-                  title: s.cardQuiet,
-                  a: plan.alt.a,
-                  b: plan.alt.b,
-                  rain: plan.alt.rain,
-                  hi: plan.alt.tmax,
-                },
-                {
-                  key: "wet" as const,
-                  tone: "wet" as const,
-                  title: s.cardWet,
-                  a: plan.wet.a,
-                  b: plan.wet.b,
-                  rain: plan.wet.rain,
-                  hi: plan.wet.tmax,
-                },
-              ].map((card) => {
-                const on = inRun(week, card.a, card.b);
-                return (
-                  <button
-                    key={card.key}
-                    type="button"
-                    onClick={() => changeWeek(card.a, "timing_card", { card: card.key })}
-                    aria-pressed={on}
-                    className={`flex h-full flex-col rounded-control border px-[10px] py-[10px] text-left transition-colors sm:px-[12px] ${
-                      on
-                        ? "border-[#0F1728] bg-white ring-2 ring-[#0F1728]"
-                        : "border-line bg-white hover:border-[#CBD5E1]"
-                    }`}
-                  >
-                    <span className="flex min-w-0 items-start gap-[5px]">
-                      {card.key === "quiet" ? (
-                        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" className="mt-[1px] shrink-0">
-                          <path
-                            d="M5 19c0-6.5 5-11.5 13-12-1 8-6 12-11 12H5Z"
-                            stroke="#027A48"
-                            strokeWidth="1.9"
-                            strokeLinejoin="round"
-                          />
-                          <path d="M6 20c1.5-4.5 4-7.5 8-9.5" stroke="#027A48" strokeWidth="1.9" strokeLinecap="round" />
-                        </svg>
-                      ) : (
-                        <span className="mt-[0px] shrink-0">
-                          <WeatherGlyph tone={card.tone} size={17} />
-                        </span>
-                      )}
-                      <b className="min-h-[30px] min-w-0 text-t14 font-extrabold leading-[1.25] text-[#0F1728] [word-break:keep-all]">
-                        {card.title}
-                      </b>
-                    </span>
-                    <span className="mt-[6px] block min-h-[30px] text-t14 font-bold leading-[1.25] text-[#334155] tnum sm:min-h-[15px]">
-                      {runLabel(card.a, card.b, lang)}
-                    </span>
-                    <span className="mt-[2px] block text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">
-                      {rainValue(card.rain, lang)}
-                    </span>
-                    <span className="block text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">
-                      {lang === "ko" ? "낮" : "High"} {toUnit(card.hi, unit)}°
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* ---------------------------------------------------------------- 3. the year */}
-          <div className="lg:col-span-7 lg:row-start-3">
-            <div className="rounded-card border border-line bg-white px-4 pb-4 pt-4 shadow-card lg:px-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{s.chartTitle}</h2>
-                <span className="text-t12 font-bold text-[#64748B]">{s.decade}</span>
-              </div>
-              <p className="mb-0 mt-[4px] text-t14 font-semibold leading-[1.45] text-[#475569]">
-                {s.chartSub}
-              </p>
-              <div className="mt-3">
-                <WeekChart
-                  city={city}
-                  lang={lang}
-                  week={week}
-                  year={year}
-                  unit={unit}
-                  onPick={(w) => changeWeek(w)}
-                  onCommit={(w, via, fromWeek) =>
-                    trackGaEvent("week_chart_click", { city: city.slug, week_from: fromWeek, week_to: w, lang, via })
-                  }
-                  holidayWeeks={holidayWeeksOfYear(holidayFile, year)}
-                  holidayLabel={holidayLabel}
-                  texts={s}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* ------------------------------------------------------- 4. the selected week */}
-          <div className="lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1">
-            <div className="lg:sticky lg:top-20">
-              <WeekPanel
-                city={city}
-                lang={lang}
-                week={week}
-                year={year}
-                unit={unit}
-                originName={originName}
-                originSeries={originState.series}
-                holidayFile={holidayFile}
-                holidayCountry={originCode}
-                native={native}
-                texts={s}
-                shareText={share().text}
-                onShare={onShare}
-                onCopy={onCopy}
-              />
-            </div>
-          </div>
-
-          {/* ------------------------------------------------------------ 5. the months */}
-          <div className="lg:col-span-7 lg:row-start-4">
-            <MonthSummary city={city} lang={lang} unit={unit} week={week} year={year} texts={s} />
-          </div>
+          {/* 2. the three-second answer, directly under the name — flat, amber left bar */}
+          <CityConclusionCard
+            city={city}
+            lang={lang}
+            onCompare={() => setPicker(true)}
+            compares={crossLinks?.compares}
+            base={base}
+            week={week}
+          />
         </div>
 
+        <SectionDivider className="mt-[16px]" />
+
+        {/* 3. ±1–2 weeks around the selected week — flat rows, current week on #F2F4F6 */}
+        <WeekShiftCard
+          city={city}
+          week={week}
+          year={year}
+          lang={lang}
+          unit={unit}
+          texts={s}
+          originHoliday={originHoliday}
+          originCode={originCode}
+          destHoliday={destHoliday}
+          destCode={city.cc}
+          onPick={(w, off) => changeWeek(w, "shift_row", { offset: off })}
+        />
+
+        <SectionDivider className="mt-[16px]" />
+
+        {/* 4. the three timings — underline tabs that select that run's first week */}
+        <TimingTabs
+          lang={lang}
+          week={week}
+          unit={unit}
+          timing={timing}
+          plan={plan}
+          texts={s}
+          onPick={(w, key) => changeWeek(w, "timing_card", { card: key })}
+        />
+
+        <SectionDivider className="mt-[16px]" />
+
+        {/* 5. 52-week chart / monthly summary — underline tabs over the same white */}
+        <ChartTabs
+          city={city}
+          lang={lang}
+          week={week}
+          year={year}
+          unit={unit}
+          texts={s}
+          onPick={(w) => changeWeek(w)}
+          onCommit={(w, via, fromWeek) =>
+            trackGaEvent("week_chart_click", { city: city.slug, week_from: fromWeek, week_to: w, lang, via })
+          }
+          holidayWeeks={holidayWeeksOfYear(holidayFile, year)}
+          holidayLabel={holidayLabel}
+          months={
+            <MonthSummary city={city} lang={lang} unit={unit} week={week} year={year} texts={s} compact />
+          }
+        />
+
+        <SectionDivider className="mt-[16px]" />
+
+        {/* 6. the selected week — flat panel */}
+        <WeekPanel
+          city={city}
+          lang={lang}
+          week={week}
+          year={year}
+          unit={unit}
+          originName={originName}
+          originSeries={originState.series}
+          holidayFile={holidayFile}
+          holidayCountry={originCode}
+          native={native}
+          texts={s}
+          shareText={share().text}
+          onShare={onShare}
+          onCopy={onCopy}
+        />
+
+        <SectionDivider className="mt-[18px]" />
+
         {deep}
+
         {crossLinks ? (
-          <CityCrossLinks
-            links={crossLinks}
-            sameWeek={sameWeek}
-            city={{ slug: city.slug, en: city.en, ko: city.ko }}
-            lang={lang}
-            week={week}
-            year={year}
-            unit={unit}
-            originSlug={originState.meta.slug}
-            curRain={k.rain}
-            curTmax={k.tmax}
-          />
+          <div className="pt-[2px]">
+            <CityCrossLinks
+              links={crossLinks}
+              sameWeek={sameWeek}
+              city={{ slug: city.slug, en: city.en, ko: city.ko }}
+              lang={lang}
+              week={week}
+              year={year}
+              unit={unit}
+              originSlug={originState.meta.slug}
+              curRain={k.rain}
+              curTmax={k.tmax}
+            />
+          </div>
         ) : null}
+
         <SiteFooter lang={lang} wide className="mt-6" />
       </div>
 
@@ -575,7 +485,187 @@ export function CityClient({
   );
 }
 
-/* --------------------------------------------------------- the week, in the aside */
+/* ------------------------------------------------- 4. the three timings as underline tabs */
+
+function TimingTabs({
+  lang,
+  week,
+  unit,
+  timing,
+  plan,
+  texts: s,
+  onPick,
+}: {
+  lang: Lang;
+  week: number;
+  unit: "c" | "f";
+  timing: ReturnType<typeof timingOf>;
+  plan: ReturnType<typeof bestPlan>;
+  texts: ReturnType<typeof cityCopy>;
+  onPick: (w: number, key: string) => void;
+}) {
+  const ko = lang === "ko";
+  const cards = [
+    {
+      key: "sunny" as const,
+      tone: "ideal" as const,
+      title: s.cardSunny,
+      a: timing.dry.a,
+      b: timing.dry.b,
+      rain: timing.dry.rain,
+      hi: timing.dry.hi,
+    },
+    {
+      key: "quiet" as const,
+      tone: "clear" as const,
+      title: s.cardQuiet,
+      a: plan.alt.a,
+      b: plan.alt.b,
+      rain: plan.alt.rain,
+      hi: plan.alt.tmax,
+    },
+    {
+      key: "wet" as const,
+      tone: "wet" as const,
+      title: s.cardWet,
+      a: plan.wet.a,
+      b: plan.wet.b,
+      rain: plan.wet.rain,
+      hi: plan.wet.tmax,
+    },
+  ];
+  // the tab whose run holds the selected week; if the week sits in none of the three,
+  // the clearest run is shown (the tab still selects its first week when tapped)
+  const current = cards.find((c) => inRun(week, c.a, c.b)) ?? cards[0];
+
+  return (
+    <section aria-label={s.timingTitle} className="pt-[16px]">
+      <h2 className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728]">{s.timingTitle}</h2>
+      <div role="group" aria-label={s.timingTitle} className="mt-[6px] flex w-full border-b border-[#E5E8EB]">
+        {cards.map((card) => {
+          const on = card.key === current.key;
+          return (
+            <button
+              key={card.key}
+              type="button"
+              onClick={() => onPick(card.a, card.key)}
+              aria-pressed={on}
+              className={`-mb-px inline-flex h-[42px] flex-1 items-center justify-center gap-[3px] border-b-2 px-[2px] text-t14 leading-none transition-colors ${
+                on
+                  ? "border-[#0F1728] font-extrabold text-[#0F1728]"
+                  : "border-transparent font-bold text-[#64748B] hover:text-[#0F1728]"
+              }`}
+            >
+              {card.key === "quiet" ? (
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" className="shrink-0">
+                  <path d="M5 19c0-6.5 5-11.5 13-12-1 8-6 12-11 12H5Z" stroke={on ? "#0F1728" : "#64748B"} strokeWidth="1.9" strokeLinejoin="round" />
+                  <path d="M6 20c1.5-4.5 4-7.5 8-9.5" stroke={on ? "#0F1728" : "#64748B"} strokeWidth="1.9" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <span className="shrink-0">
+                  <WeatherGlyph tone={card.tone} size={14} />
+                </span>
+              )}
+              <span className="whitespace-nowrap">{card.title}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-[12px] flex items-baseline justify-between gap-3">
+        <b className="min-w-0 text-t16 font-extrabold leading-[1.3] text-[#0F1728] tnum [word-break:keep-all]">
+          {runLabel(current.a, current.b, lang)}
+        </b>
+        <span className="shrink-0 whitespace-nowrap text-t12 font-semibold leading-none text-[#475569] tnum">
+          {rainValue(current.rain, lang)} · {ko ? "낮" : "High"} {toUnit(current.hi, unit)}°
+        </span>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------------------------- 5. 52-week chart / monthly summary tabs */
+
+function ChartTabs({
+  city,
+  lang,
+  week,
+  year,
+  unit,
+  texts: s,
+  onPick,
+  onCommit,
+  holidayWeeks,
+  holidayLabel,
+  months,
+}: {
+  city: City;
+  lang: Lang;
+  week: number;
+  year: number;
+  unit: "c" | "f";
+  texts: ReturnType<typeof cityCopy>;
+  onPick: (w: number) => void;
+  onCommit: (w: number, via: "pointer" | "keyboard", fromWeek: number) => void;
+  holidayWeeks: Set<number>;
+  holidayLabel: string;
+  months: React.ReactNode;
+}) {
+  const ko = lang === "ko";
+  const [view, setView] = useState<"chart" | "months">("chart");
+  const tabs: { id: "chart" | "months"; label: string }[] = [
+    { id: "chart", label: ko ? "52주 차트" : "52-week chart" },
+    { id: "months", label: ko ? "월별 요약" : "Monthly" },
+  ];
+  return (
+    <section aria-label={ko ? "52주 차트와 월별 요약" : "52-week chart and monthly summary"} className="pt-[16px]">
+      <div role="group" aria-label={ko ? "차트 보기" : "Chart view"} className="flex w-full border-b border-[#E5E8EB]">
+        {tabs.map((t) => {
+          const on = view === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setView(t.id)}
+              aria-pressed={on}
+              className={`-mb-px inline-flex h-[42px] flex-1 items-center justify-center border-b-2 text-t14 leading-none transition-colors ${
+                on
+                  ? "border-[#0F1728] font-extrabold text-[#0F1728]"
+                  : "border-transparent font-bold text-[#64748B] hover:text-[#0F1728]"
+              }`}
+            >
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {view === "chart" ? (
+        <div className="mt-[12px]">
+          <p className="mb-0 mt-0 text-t12 font-semibold leading-[1.45] text-[#475569]">{s.chartSub}</p>
+          <div className="mt-[8px]">
+            <WeekChart
+              city={city}
+              lang={lang}
+              week={week}
+              year={year}
+              unit={unit}
+              onPick={onPick}
+              onCommit={onCommit}
+              holidayWeeks={holidayWeeks}
+              holidayLabel={holidayLabel}
+              texts={s}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="mt-[12px]">{months}</div>
+      )}
+    </section>
+  );
+}
+
+/* --------------------------------------------------------- the week, in the panel */
 
 function PanelRow({
   label,
@@ -589,9 +679,9 @@ function PanelRow({
   badge?: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="px-[4px] text-center">
       <span className="block text-t12 font-semibold leading-[1.25] text-[#475569]">{label}</span>
-      <b className="mt-[5px] block text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]">
+      <b className="mt-[4px] block text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]">
         {value}
       </b>
       {badge ? <span className="mt-[3px] block">{badge}</span> : null}
@@ -646,8 +736,7 @@ function WeekPanel({
         ? s.colder(originName, -delta)
         : s.similar(originName);
   const deltaTone = "text-[#64748B]";
-  // 3칸 카드 한 칸(390px에서 94.7px)에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가
-  // 두 자릿수면 억지로 한 줄에 밀어넣으면 옆 칸을 집고 넘어가므로 그때만 줄바꿈을 허용한다
+  // 3칸 카드 한 칸에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가 두 자릿수면 줄바꿈 허용
   const deltaInline = originName.length <= 3 && Math.abs(delta) <= 9;
   // departure delta for the 1-line label: rainy days and NOAA heat index (T + RH)
   const originRain = originSeries.rain[week - 1];
@@ -660,80 +749,70 @@ function WeekPanel({
   return (
     <section
       aria-label={`${weekTitle(week, lang, year)} ${lang === "ko" ? "날씨" : "weather"}`}
-      className="rounded-card border border-line bg-white p-[16px] shadow-card lg:p-5"
+      className="pt-[16px]"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-t12 font-extrabold uppercase text-[#B45309]">{s.panelTag}</span>
-        <span className="rounded-chip bg-[#F2F4F6] px-[8px] py-[3px] text-t12 font-bold text-[#475569]">{s.decade}</span>
+        <span className="text-t12 font-bold text-[#64748B]">{s.decade}</span>
       </div>
 
       <h2 className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.2] text-[#0F1728]">
         {weekTitle(week, lang, year)}
       </h2>
-      <p className="mb-0 mt-[4px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
+      <p className="mb-0 mt-[3px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
         {weekDates(week, lang, year)}
       </p>
 
-      <div className="mt-[10px] flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="inline-flex items-center gap-[5px] rounded-chip bg-[#F2F4F6] px-[9px] py-[4px] text-t12 font-bold text-[#334155]">
-          <WeatherGlyph tone={band.tone} size={13} />
+      <div className="mt-[8px] flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="inline-flex items-center gap-[5px] text-t14 font-bold leading-none text-[#0F1728]">
+          <WeatherGlyph tone={band.tone} size={16} />
           {lang === "ko" ? band.ko : band.en}
         </span>
       </div>
 
-      <div className="mt-[11px] grid grid-cols-3 rounded-control border border-[#E5E8EB] bg-white px-0.5 py-[12px]">
-        <div className="relative px-[6px] text-center">
-          <PanelRow
-            label={s.rainFreq}
-            value={rainValue(k.rain, lang)}
-            sub={s.avgMm(Math.round(k.mm))}
-          />
-        </div>
-        <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E5E8EB]">
-          <PanelRow
-            label={s.tempRange}
-            value={
-              <>
-                <span className="whitespace-nowrap">
-                  {lang === "ko" ? "낮 " : ""}
-                  {toUnit(k.tmax, unit)}° /
-                </span>{" "}
-                <span className="whitespace-nowrap">
-                  {lang === "ko" ? "밤 " : ""}
-                  {toUnit(k.tmin, unit)}°
-                </span>
-              </>
-            }
-            badge={
-              chilly ? (
-                <span className="inline-flex items-center gap-[3px] rounded-chip bg-[#F2F4F6] px-[6px] py-[2px] text-t12 font-bold text-[#334155]">
-                  <WeatherGlyph tone="cold" size={12} />
-                  {s.chilly}
-                </span>
-              ) : null
-            }
-            sub={
-              <span
-                className={`block text-t12 [word-break:keep-all] ${
-                  deltaInline ? "min-[340px]:whitespace-nowrap" : ""
-                } ${deltaTone}`}
-              >
-                {deltaSentence}
+      <div className="mt-[10px] grid grid-cols-3 divide-x divide-[#E5E8EB] border-y border-[#F2F4F6] py-[12px]">
+        <PanelRow label={s.rainFreq} value={rainValue(k.rain, lang)} sub={s.avgMm(Math.round(k.mm))} />
+        <PanelRow
+          label={s.tempRange}
+          value={
+            <>
+              <span className="whitespace-nowrap">
+                {lang === "ko" ? "낮 " : ""}
+                {toUnit(k.tmax, unit)}° /
+              </span>{" "}
+              <span className="whitespace-nowrap">
+                {lang === "ko" ? "밤 " : ""}
+                {toUnit(k.tmin, unit)}°
               </span>
-            }
-          />
-        </div>
-        <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E5E8EB]">
-          <PanelRow
-            label={s.comfort}
-            value={
-              <>
-                {s.scoreOf(k.score)}
-                <span className="ml-[2px] whitespace-nowrap text-t12 font-bold text-[#64748B]">{s.scoreMax}</span>
-              </>
-            }
-          />
-        </div>
+            </>
+          }
+          badge={
+            chilly ? (
+              <span className="inline-flex items-center gap-[3px] text-t12 font-bold text-[#334155]">
+                <WeatherGlyph tone="cold" size={12} />
+                {s.chilly}
+              </span>
+            ) : null
+          }
+          sub={
+            <span
+              className={`block text-t12 [word-break:keep-all] ${
+                deltaInline ? "min-[340px]:whitespace-nowrap" : ""
+              } ${deltaTone}`}
+            >
+              {deltaSentence}
+            </span>
+          }
+        />
+        <PanelRow
+          label={s.comfort}
+          value={
+            <>
+              {s.scoreOf(k.score)}
+              <span className="ml-[2px] whitespace-nowrap text-t12 font-bold text-[#64748B]">{s.scoreMax}</span>
+            </>
+          }
+        />
       </div>
 
       <p className="mb-0 mt-[8px] text-center text-t12 font-semibold leading-[1.4] text-[#475569] tnum [word-break:keep-all]">
@@ -743,8 +822,8 @@ function WeekPanel({
       </p>
 
       {holiday ? (
-        <div className="mt-[10px] flex items-start gap-[9px] rounded-control border border-[#E5E8EB] bg-white px-[12px] py-[10px]">
-          <CountryFlag cc={holidayCountry ?? ""} className="mt-[1px] shrink-0 text-t16 leading-none" />
+        <div className="mt-[12px] flex items-start gap-[8px] border-t border-[#F2F4F6] pt-[12px]">
+          <CountryFlag cc={holidayCountry ?? ""} className="mt-[2px] shrink-0 text-t16 leading-none" />
           <span className="min-w-0">
             <b className="block text-t14 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">{holiday.title}</b>
             <span className="mt-[2px] block text-t12 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">{holiday.sub}</span>
@@ -752,7 +831,7 @@ function WeekPanel({
         </div>
       ) : null}
 
-      <div className="mt-[10px] rounded-control border border-[#E5E8EB] bg-white px-[12px] py-[10px]">
+      <div className="mt-[12px] border-t border-[#F2F4F6] pt-[12px]">
         <div className="flex items-baseline gap-[8px]">
           <span className="shrink-0 text-t12 font-extrabold leading-[1.3] text-[#475569]">{s.outfit}</span>
           <span className="min-w-0 text-t14 font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]">
@@ -760,23 +839,21 @@ function WeekPanel({
           </span>
         </div>
         {tips.length ? (
-          <div className="mt-[7px] flex flex-wrap items-center gap-[5px]">
-            <span className="text-t12 font-extrabold leading-none text-[#475569]">{s.pack}</span>
-            {tips.map((t) => (
-              <span key={t} className="rounded-chip bg-[#F2F4F6] px-[7px] py-[3px] text-t12 font-bold leading-none text-[#334155]">
-                {t}
-              </span>
-            ))}
+          <div className="mt-[5px] flex items-baseline gap-[8px]">
+            <span className="shrink-0 text-t12 font-extrabold leading-[1.3] text-[#475569]">{s.pack}</span>
+            <span className="min-w-0 text-t12 font-bold leading-[1.45] text-[#334155] [word-break:keep-all]">
+              {tips.join(" · ")}
+            </span>
           </div>
         ) : null}
       </div>
 
-      <div className="mt-[10px] rounded-control border border-[#E5E8EB] bg-white px-[12px] py-[11px]">
+      <div className="mt-[12px] border-t border-[#F2F4F6] pt-[12px]">
         <div className="flex flex-col items-start gap-[1px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
           <b className="shrink-0 text-t16 font-extrabold text-[#0F1728] [word-break:keep-all]">{s.shareTitle}</b>
           <span className="text-t12 font-semibold text-[#64748B]">{s.shareSub}</span>
         </div>
-        <p className="m-0 mt-[7px] rounded-control border border-[#E5E8EB] bg-white px-[9px] py-[7px] text-t14 font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
+        <p className="m-0 mt-[7px] rounded-chip bg-[#F7F8FA] px-[10px] py-[8px] text-t14 font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
           {shareText}
         </p>
         <div className="mt-[8px] flex gap-[6px]">
@@ -784,7 +861,7 @@ function WeekPanel({
             <button
               type="button"
               onClick={onShare}
-              className="inline-flex h-[36px] flex-1 items-center justify-center gap-[5px] rounded-control bg-[#0F1728] text-t14 font-bold text-white"
+              className="inline-flex h-[40px] flex-1 items-center justify-center gap-[5px] rounded-chip border border-[#FDE68A] bg-[#FFFBEB] text-t14 font-extrabold text-[#B45309]"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -795,8 +872,10 @@ function WeekPanel({
           <button
             type="button"
             onClick={onCopy}
-            className={`inline-flex h-[36px] flex-1 items-center justify-center gap-[5px] rounded-control text-t14 font-bold ${
-              native ? "border border-[#E5E8EB] bg-white text-[#334155]" : "bg-[#0F1728] text-white"
+            className={`inline-flex h-[40px] flex-1 items-center justify-center gap-[5px] rounded-chip text-t14 font-extrabold ${
+              native
+                ? "border border-transparent bg-[#F2F4F6] text-[#334155]"
+                : "border border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
             }`}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">

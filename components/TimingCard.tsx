@@ -15,15 +15,13 @@ import { useUnit } from "./UnitProvider";
 /**
  * One destination's year, on the home feed.
  *
- * The twelve bars are the whole point: a reader who already picked a destination sees,
- * in one glance, which months are green and which are blue, then reads the two runs
- * underneath. The bars are coloured on the two axes the site grades on — how often it
- * rains *and* how much falls — so a month of three downpours (Singapore in November)
- * is blue even though it only rains on three days a week.
+ * toss-flat (2026-12-22): a borderless Toss-securities style list row —
+ * `순위 · 국기 · 도시` on the left, the `가장 맑음` status as plain green text (no
+ * green capsule), then the twelve bars and the two run lines. Rows are separated by a
+ * hairline (#F2F4F6); there is no card border, shadow or radius.
  *
- * Temperature never leaves the card: a dry December in Tokyo is dry and 10°, and a
- * reader must not read "가장 맑음" as "go now". Mobile shows the dry run's high and low,
- * desktop adds every month's pair on hover.
+ * The twelve bars are still the whole point: i bar = 1 month, coloured on the two
+ * axes the site grades on — how often it rains *and* how much falls.
  */
 
 /** 맑음 · 보통 · 비 잦음 — the three levels home-types' `tone` encodes */
@@ -35,6 +33,7 @@ export const BAR: Record<0 | 1 | 2, string> = {
 
 export function TimingCard({
   card,
+  rank = 1,
   lang,
   copy,
   base,
@@ -43,6 +42,8 @@ export function TimingCard({
   tab,
 }: {
   card: Card;
+  /** 1-based position in the feed tab — the tabular rank at the left of the row */
+  rank?: number;
   lang: Lang;
   copy: HomeCopy;
   base: string;
@@ -57,7 +58,7 @@ export function TimingCard({
   const span = monthSpan(card.dry.a, card.dry.b, lang);
   // a dry run that sits in winter says so before the reader books it
   const cold = card.dry.hi < 12;
-  // a year with no green month (London, Paris) has no "sunniest" to point at: the badge
+  // a year with no green month (London, Paris) has no "sunniest" to point at: the row
   // then names the one thing the bars do say — that it rains least there.
   const hasSunnyMonth = card.months.some((m) => m.tone === 0);
   const href = mounted
@@ -77,99 +78,96 @@ export function TimingCard({
           source: "home_feed",
         })
       }
-      className="group flex flex-col rounded-card border border-[#E5E8EB] bg-white p-4 no-underline shadow-card transition-colors hover:border-[#CBD5E1]"
+      className="group block border-b border-[#F2F4F6] py-[14px] no-underline last:border-b-0 active:bg-[#FAFBFC]"
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="m-0 flex min-w-0 items-center gap-[5px]">
-            <CountryFlag cc={card.cc} className="shrink-0 text-t16 leading-none" />
-            <span className="truncate text-t16 font-extrabold leading-[1.2] text-[#0F1728]">
-              {card.name}
-            </span>
-          </p>
-          {card.country ? (
-            <p className="m-0 mt-[2px] truncate text-t12 font-semibold leading-[1.3] text-[#64748B]">
-              {card.country}
-            </p>
-          ) : null}
-        </div>
-        <span
-          className={`inline-flex shrink-0 items-center gap-[3px] rounded-chip px-[8px] py-[4px] text-t12 font-bold leading-none ${
-            hasSunnyMonth ? "bg-[#ECFDF3] text-[#027A48]" : "bg-[#F2F4F6] text-[#475569]"
-          }`}
-        >
-          {hasSunnyMonth ? <WeatherGlyph tone="ideal" size={12} /> : null}
-          <span className="whitespace-nowrap">{hasSunnyMonth ? copy.dryBadge(span) : copy.leastRainBadge(span)}</span>
+      <div className="flex items-start gap-[7px]">
+        <span className="mt-[3px] w-[14px] shrink-0 text-center text-t14 font-extrabold leading-none text-[#0F1728] tnum">
+          {rank}
         </span>
-      </div>
-
-      {/* twelve months, one bar each — colour carries rain days and volume together */}
-      <div className="mt-[13px] flex items-center gap-[2px]" aria-hidden="true">
-        {card.months.map((m) => (
-          <div key={m.m} className="group/seg relative flex flex-1 items-center py-[8px]">
-            <span className={`block h-[6px] w-full rounded-full ${BAR[m.tone]}`} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <p className="m-0 flex min-w-0 items-center gap-[5px]">
+                <CountryFlag cc={card.cc} className="shrink-0 text-t16 leading-none" />
+                <span className="truncate text-t16 font-extrabold leading-[1.2] text-[#0F1728]">{card.name}</span>
+              </p>
+              {card.country ? (
+                <p className="m-0 mt-[1px] truncate pl-[21px] text-t12 font-semibold leading-[1.25] text-[#64748B]">{card.country}</p>
+              ) : null}
+            </div>
             <span
-              className={`pointer-events-none absolute bottom-full z-30 mb-[1px] hidden whitespace-nowrap rounded-chip bg-[#0F1728] px-[8px] py-[6px] text-t12 font-semibold leading-none text-white shadow-card lg:block lg:opacity-0 lg:transition-opacity lg:duration-100 lg:group-hover/seg:opacity-100 ${
-                m.m <= 1 ? "left-0" : m.m >= 10 ? "right-0" : "left-1/2 -translate-x-1/2"
+              className={`inline-flex shrink-0 items-center gap-[3px] whitespace-nowrap text-t12 font-bold leading-none ${
+                hasSunnyMonth ? "text-[#027A48]" : "text-[#475569]"
               }`}
             >
-              {monthName(m.m, lang)} · {rainDaysText(m.rain, lang)} · {ko ? "낮" : "High"} {tempValue(m.hi, unit)}° /{" "}
-              {ko ? "밤" : "Low"} {tempValue(m.lo, unit)}°
+              {hasSunnyMonth ? <WeatherGlyph tone="ideal" size={12} /> : null}
+              <span>{hasSunnyMonth ? copy.dryBadge(span) : copy.leastRainBadge(span)}</span>
             </span>
           </div>
-        ))}
-      </div>
-      <div className="-mt-[3px] flex justify-between text-t12 font-semibold leading-none text-[#64748B]">
-        <span>{monthName(0, lang)}</span>
-        <span>{monthName(11, lang)}</span>
-      </div>
 
-      <div className="mt-[11px] flex flex-col gap-[5px]">
-        <div className="flex items-baseline gap-[6px]">
-          <span className="shrink-0 text-t12 font-bold leading-none text-[#027A48]">
-            {copy.dry}
-          </span>
-          <span className="min-w-0 flex-1 truncate text-t14 font-extrabold leading-none text-[#0F1728] tnum">
-            {runLabel(card.dry.a, card.dry.b, lang)}
-          </span>
-          <span className="shrink-0 text-t12 font-semibold leading-none text-[#475569] tnum">
-            {rainDaysText(card.dry.rain, lang)}
-          </span>
-        </div>
-        <div className="flex items-baseline gap-[6px]">
-          {card.even ? (
-            <span className="min-w-0 truncate text-t12 font-semibold leading-none text-[#475569]">
-              {copy.even(rainBandText(card.minRain, card.maxRain, lang))}
-            </span>
-          ) : (
-            <>
-              <span className="shrink-0 text-t12 font-bold leading-none text-[#475569]">
-                {copy.wet}
-              </span>
+          {/* twelve months, one bar each — colour carries rain days and volume together */}
+          <div className="mt-[10px] flex items-center gap-[2px]" aria-hidden="true">
+            {card.months.map((m) => (
+              <div key={m.m} className="group/seg relative flex flex-1 items-center py-[8px]">
+                <span className={`block h-[6px] w-full rounded-full ${BAR[m.tone]}`} />
+                <span
+                  className={`pointer-events-none absolute bottom-full z-30 mb-[1px] hidden whitespace-nowrap rounded-chip bg-[#0F1728] px-[8px] py-[6px] text-t12 font-semibold leading-none text-white shadow-card lg:block lg:opacity-0 lg:transition-opacity lg:duration-100 lg:group-hover/seg:opacity-100 ${
+                    m.m <= 1 ? "left-0" : m.m >= 10 ? "right-0" : "left-1/2 -translate-x-1/2"
+                  }`}
+                >
+                  {monthName(m.m, lang)} · {rainDaysText(m.rain, lang)} · {ko ? "낮" : "High"} {tempValue(m.hi, unit)}° /{" "}
+                  {ko ? "밤" : "Low"} {tempValue(m.lo, unit)}°
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="-mt-[3px] flex justify-between text-t12 font-semibold leading-none text-[#64748B]">
+            <span>{monthName(0, lang)}</span>
+            <span>{monthName(11, lang)}</span>
+          </div>
+
+          <div className="mt-[10px] flex flex-col gap-[4px]">
+            <div className="flex items-baseline gap-[6px]">
+              <span className="w-[52px] shrink-0 text-t12 font-bold leading-none text-[#027A48]">{copy.dry}</span>
               <span className="min-w-0 flex-1 truncate text-t14 font-extrabold leading-none text-[#0F1728] tnum">
-                {runLabel(card.wet.a, card.wet.b, lang)}
+                {runLabel(card.dry.a, card.dry.b, lang)}
               </span>
               <span className="shrink-0 text-t12 font-semibold leading-none text-[#475569] tnum">
-                {wetBand}
+                {rainDaysText(card.dry.rain, lang)}
               </span>
-            </>
-          )}
-        </div>
-      </div>
+            </div>
+            <div className="flex items-baseline gap-[6px]">
+              {card.even ? (
+                <span className="min-w-0 truncate text-t12 font-semibold leading-none text-[#475569]">
+                  {copy.even(rainBandText(card.minRain, card.maxRain, lang))}
+                </span>
+              ) : (
+                <>
+                  <span className="w-[52px] shrink-0 text-t12 font-bold leading-none text-[#475569]">{copy.wet}</span>
+                  <span className="min-w-0 flex-1 truncate text-t14 font-extrabold leading-none text-[#0F1728] tnum">
+                    {runLabel(card.wet.a, card.wet.b, lang)}
+                  </span>
+                  <span className="shrink-0 text-t12 font-semibold leading-none text-[#475569] tnum">{wetBand}</span>
+                </>
+              )}
+            </div>
+          </div>
 
-      <div className="mt-[11px] flex items-center justify-between gap-2 border-t border-[#E5E8EB] pt-[9px]">
-        <span
-          className={`inline-flex items-center gap-[4px] text-t12 font-bold leading-none tnum ${
-            cold ? "text-[#475569]" : "text-[#334155]"
-          }`}
-        >
-          {cold ? <WeatherGlyph tone="cold" size={13} /> : null}
-          {ko ? "낮" : "High"} {tempValue(card.dry.hi, unit)}° / {ko ? "밤" : "Low"} {tempValue(card.dry.lo, unit)}°
-        </span>
-        <span className="inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] transition-colors tnum group-hover:text-[#0F1728]">
-          {copy.seeDetail}
-          <ArrowRight size={11} className="shrink-0" />
-        </span>
+          <div className="mt-[9px] flex items-center justify-between gap-2">
+            <span
+              className={`inline-flex items-center gap-[4px] text-t12 font-bold leading-none tnum ${
+                cold ? "text-[#475569]" : "text-[#334155]"
+              }`}
+            >
+              {cold ? <WeatherGlyph tone="cold" size={13} /> : null}
+              {ko ? "낮" : "High"} {tempValue(card.dry.hi, unit)}° / {ko ? "밤" : "Low"} {tempValue(card.dry.lo, unit)}°
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] transition-colors tnum group-hover:text-[#0F1728]">
+              {copy.seeDetail}
+              <ArrowRight size={11} className="shrink-0" />
+            </span>
+          </div>
+        </div>
       </div>
     </Link>
   );

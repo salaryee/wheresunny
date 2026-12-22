@@ -21,11 +21,11 @@ import type { CityIndexEntry, TimingCard, TimingTab, TimingWindow } from "./home
  * each region tab is the same pool narrowed, so a card is always a place people book.
  */
 const TABS: { id: string; ko: string; en: string; regions: string[] | null }[] = [
-  { id: "popular", ko: "인기 목적지", en: "Popular", regions: null },
-  { id: "seasia", ko: "동남아", en: "Southeast Asia", regions: ["southeast-asia"] },
-  { id: "eastasia", ko: "일본·중화권", en: "East Asia", regions: ["east-asia"] },
+  { id: "popular", ko: "인기", en: "Popular", regions: null },
+  { id: "seasia", ko: "동남아", en: "SE Asia", regions: ["southeast-asia"] },
+  { id: "eastasia", ko: "일본", en: "Japan", regions: ["east-asia"] },
   { id: "europe", ko: "유럽", en: "Europe", regions: ["europe"] },
-  { id: "americas", ko: "미주·대양주", en: "Americas & Oceania", regions: ["north-america", "latin-america", "caribbean", "oceania"] },
+  { id: "americas", ko: "미주", en: "Americas", regions: ["north-america", "latin-america", "caribbean", "oceania"] },
 ];
 
 /** six cards per tab: two rows at `lg:grid-cols-3`, and a scroll a phone can finish */

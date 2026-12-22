@@ -88,11 +88,11 @@ function tempPair(hi: string, lo: string): string {
 function KeyNumberCards({ rows, lang }: { rows: string[][]; lang: Lang }) {
   const ko = lang === "ko";
   return (
-    <ul className="m-0 grid list-none grid-cols-1 gap-[6px] p-0 sm:hidden">
+    <ul className="m-0 grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:hidden">
       {rows.map((r, i) => {
         const [label, weeks, rain, mm, hi, lo, comfort, grade] = r;
         return (
-          <li key={i} className="rounded-control border border-[#E5E8EB] bg-white px-[6px] py-[7px]">
+          <li key={i} className="px-[2px] py-[8px]">
             <p
               className="m-0 font-extrabold leading-[1.35] text-[#0F1728] tnum text-t12"
             >
@@ -126,11 +126,11 @@ function CompareNumberCards({ head, rows, lang }: { head: string[]; rows: string
   const [, nameA, nameB] = head;
   const ko = lang === "ko";
   return (
-    <ul className="m-0 grid list-none grid-cols-1 gap-[6px] p-0 sm:hidden">
+    <ul className="m-0 grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:hidden">
       {rows.map((r, i) => {
         const [label, va, vb] = r;
         return (
-          <li key={i} className="rounded-control border border-[#E5E8EB] bg-white px-[10px] py-[7px]">
+          <li key={i} className="px-[2px] py-[8px]">
             <p
               className="m-0 font-extrabold leading-[1.35] text-[#0F1728] [word-break:keep-all] text-t14"
             >
@@ -178,11 +178,7 @@ export function TableBlock({
   const anyCards = cards || cmpCards;
   return (
     <div className="mt-4 max-w-[65ch] sm:max-w-none">
-      <div
-        className={`rounded-card border border-line bg-white pb-3 pt-3 shadow-card sm:px-4 sm:pb-4 sm:pt-4 ${
-          anyCards ? "px-2.5" : "px-3"
-        }`}
-      >
+      <div className={`pb-1 pt-1 ${anyCards ? "px-0.5" : "px-0"}`}>
         <p className="m-0 mb-2 max-w-[65ch] text-t14 font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
           {table.title ? <span className="block text-t14 font-extrabold text-[#0F1728]">{table.title}</span> : null}
           {table.caption}
@@ -197,7 +193,7 @@ export function TableBlock({
                   <th
                     key={i}
                     scope="col"
-                    className={`border-b border-line py-2 pr-2 text-left text-t12 font-extrabold text-[#475569] ${
+                    className={`border-b border-[#E5E8EB] py-2 pr-2 text-left text-t12 font-extrabold text-[#475569] ${
                       anyCards ? "whitespace-nowrap" : "uppercase"
                     }`}
                   >
@@ -243,7 +239,7 @@ export function TableBlock({
 export function DatesDetails({ dates, lang }: { dates: { title: string; lines: string[] }; lang: Lang }) {
   const ko = lang === "ko";
   return (
-    <details className="group mt-6 max-w-[65ch] rounded-control border border-line bg-white px-3.5">
+    <details className="group mt-6 max-w-[65ch] border-y border-[#F2F4F6] px-1">
       <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-[10px] text-t14 font-bold leading-[1.45] text-[#475569] [word-break:keep-all] [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           {ko ? `${dates.title} · 2026-01 집계` : `${dates.title} · 2026-01 data`}
@@ -275,7 +271,7 @@ export function DatesDetails({ dates, lang }: { dates: { title: string; lines: s
 
 export function DatesBlock({ dates, lang }: { dates: { title: string; lines: string[] }; lang: Lang }) {
   return (
-    <div className="mt-6 max-w-[65ch] rounded-control border border-line bg-white px-3.5 py-3">
+    <div className="mt-6 max-w-[65ch] border-y border-[#F2F4F6] px-1 py-3">
       <h3 className="m-0 text-t12 font-extrabold uppercase text-[#475569]">{dates.title}</h3>
       {dates.lines.map((l, i) => (
         <p
@@ -303,7 +299,7 @@ export function FaqList({
   return (
     <div className="mt-7 max-w-[65ch]">
       <SectionHeading>{title}</SectionHeading>
-      <div className="mt-3 overflow-hidden rounded-control border border-line bg-white">
+      <div className="mt-3 overflow-hidden border-y border-[#F2F4F6]">
         {faq.map((f, i) => (
           <details
             key={i}

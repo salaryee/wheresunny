@@ -7,19 +7,13 @@ import { trackGaEvent } from "@/lib/ga";
 import type { Lang } from "@/lib/types";
 
 /**
- * The line under the search box: the ten destinations readers opened most in the
- * last seven days, one at a time, rising from below every three seconds.
+ * The one-line strip under the home title: the destinations readers opened most in
+ * the last seven days, one at a time, rising from below every three seconds.
  *
- * It is not a second search box: no card, no border — a bare 40 px row on the page
- * background (a full-size tap target), with a small rank chip at the left and a `›` at the right so it reads
- * as something to tap. The three parts sit together in the middle rather than spread to
- * the edges: a row whose chip is at one end and its city at the other makes the eye
- * travel the whole width to read one line. At 360–390 px a long sentence fills the width
- * and the tail is cut with an ellipsis rather than wrapped; a second line would push the
- * board down.
- *
- * Every city with even one view appears, with its number; when nothing has been opened
- * yet the row is not drawn at all, so the search box is never followed by an empty strip.
+ * toss-flat (2026-12-22): a single 40 px light strip (`#F7F8FA`, radius 10) — a gold
+ * sparkle + 인기 label on the left, then `1 🇹🇭 방콕 · 15명 확인 ›` on the right. No
+ * black rank pills, no borders: the rank is a tabular number, the city is bold ink and
+ * the count is muted. The animation and the 180 ms server-refresh swap are unchanged.
  */
 
 export type TickerItem = {
@@ -65,13 +59,6 @@ export function TrendingTicker({
   const [paused, setPaused] = useState(false);
   const count = items.length;
 
-  /*
-   * The row on screen came from the server render; the home screen asks /api/trending
-   * once and may come back with a fresher count. When it does, the old row fades out
-   * under the new one for 180 ms instead of the number changing under the reader's eye.
-   * Only opacity moves, both rows are absolutely placed in a fixed-height box, so
-   * nothing is laid out again and the board below never shifts (CLS 0).
-   */
   const sig = tickerSignature(items);
   const sigRef = useRef(sig);
   const listRef = useRef(items);
@@ -107,10 +94,11 @@ export function TrendingTicker({
   const current = items[cur] ?? items[0];
 
   const label = lang === "ko" ? "최근 가장 많이 찾은 여행지" : "Most-viewed destinations recently";
+  const tag = lang === "ko" ? "인기" : "Trending";
 
   return (
     <div
-      className="relative mt-[6px] h-[40px] min-h-[40px] w-full overflow-hidden"
+      className="mt-[14px] flex h-[40px] w-full items-center gap-[8px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[12px] pr-[8px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -118,22 +106,33 @@ export function TrendingTicker({
       aria-label={label}
       role="group"
     >
-      {swap && swap.from[cur % swap.from.length] ? (
-        <Row
-          key={`swap-out-${sig}`}
-          item={swap.from[cur % swap.from.length]}
-          lang={lang}
-          base={base}
-          from={from}
-          mounted={mounted}
-          className="ticker-swap-out"
-          outgoing
-        />
-      ) : null}
-      {slide.prev !== null && slide.prev !== cur ? (
-        <Row key={`out-${slide.prev}`} item={items[slide.prev]} lang={lang} base={base} from={from} mounted={mounted} className="ticker-out" outgoing />
-      ) : null}
-      <Row key={`in-${cur}`} item={current} lang={lang} base={base} from={from} mounted={mounted} className={swap ? "ticker-swap-in" : "ticker-in"} />
+      <span className="inline-flex shrink-0 items-center gap-[3px] text-t12 font-extrabold leading-none text-[#0F1728]">
+        {/* the sparkle is drawn, not the ✨ emoji: some systems print emoji as a box */}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true" className="shrink-0">
+          <path d="M12 1.8l1.9 6.6 6.6 1.9-6.6 1.9L12 18.8l-1.9-6.6L3.5 10.3l6.6-1.9z" />
+          <path d="M19.4 15.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" opacity=".75" />
+        </svg>
+        {tag}
+      </span>
+      <span aria-hidden="true" className="h-[12px] w-px shrink-0 bg-[#DDE2E8]" />
+      <div className="relative h-full min-w-0 flex-1 overflow-hidden">
+        {swap && swap.from[cur % swap.from.length] ? (
+          <Row
+            key={`swap-out-${sig}`}
+            item={swap.from[cur % swap.from.length]}
+            lang={lang}
+            base={base}
+            from={from}
+            mounted={mounted}
+            className="ticker-swap-out"
+            outgoing
+          />
+        ) : null}
+        {slide.prev !== null && slide.prev !== cur ? (
+          <Row key={`out-${slide.prev}`} item={items[slide.prev]} lang={lang} base={base} from={from} mounted={mounted} className="ticker-out" outgoing />
+        ) : null}
+        <Row key={`in-${cur}`} item={current} lang={lang} base={base} from={from} mounted={mounted} className={swap ? "ticker-swap-in" : "ticker-in"} />
+      </div>
     </div>
   );
 }
@@ -158,12 +157,9 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  // every seat has at least one view, so the sentence always carries the number
   const tail = lang === "ko" ? `최근 ${views}명이 확인했어요` : `${views} checked recently`;
   const hasCountry = Boolean(country) && country !== city;
-  // only the top seat gets the flame (drawn, not the 🔥 emoji, which some systems print as a box)
-  const top = lang === "ko" && item.rank === 1;
-  const rankText = lang === "ko" ? `${item.rank}위` : `#${item.rank}`;
+  const top = item.rank === 1;
   return (
     <Link
       href={mounted && from ? `${base}/city/${item.slug}?from=${from}` : `${base}/city/${item.slug}`}
@@ -180,28 +176,19 @@ function Row({
                 lang,
               })
       }
-      className={`absolute inset-0 flex items-center justify-center gap-[6px] no-underline ${className ?? ""}`}
+      className={`absolute inset-0 flex items-center gap-[5px] no-underline ${className ?? ""}`}
     >
-      <span
-        className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-chip px-[5px] py-[2px] text-t12 font-extrabold leading-none tnum ${
-          item.rank <= 3 ? "bg-[#0F1728] text-white" : "bg-[#F2F4F6] text-[#475569]"
-        }`}
-      >
-        {top ? (
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="mr-[2px] shrink-0">
-            <path d="M12.6 2.2c.5 3-1.3 4.4-2.6 6-1 1.2-1.8 2.5-1.8 4.1a5.8 5.8 0 0 0 11.6 0c0-2.4-1.2-4.3-2.7-5.7-.3 1.2-.9 2-1.8 2.5.4-2.6-.4-5.2-2.7-6.9z" />
-          </svg>
-        ) : null}
-        {rankText}
+      <span className={`shrink-0 text-t14 font-extrabold leading-none tnum ${top ? "text-[#B45309]" : "text-[#0F1728]"}`}>
+        {item.rank}
       </span>
-      <span className="min-w-0 truncate whitespace-nowrap text-t12 font-semibold leading-[1.2] text-[#334155]">
-        <CountryFlag cc={item.cc} className="mr-[3px] text-t12" />
-        {hasCountry && lang === "ko" ? <span className="font-semibold text-[#64748B]">{`${country} `}</span> : null}
+      <CountryFlag cc={item.cc} className="shrink-0 text-t14" />
+      <span className="min-w-0 flex-1 truncate whitespace-nowrap text-t12 leading-[1.2]">
+        {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
         <span className="font-extrabold text-[#0F1728]">{city}</span>
-        {hasCountry && lang === "en" ? <span className="font-semibold text-[#64748B]">{`, ${country}`}</span> : null}
+        {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
         <span className="font-medium text-[#475569]">{` · ${tail}`}</span>
       </span>
-      <svg className="shrink-0 text-[#A3ADBB]" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg className="shrink-0 text-[#5A6678]" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </Link>

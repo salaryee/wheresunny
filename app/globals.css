@@ -27,7 +27,7 @@
    *            chips/primary buttons; one green pair (#027A48 / #ECFDF3) for
    *            small status badges
    */
-  --bg: #f9fafb;
+  --bg: #ffffff;
   --card: #ffffff;
   --ink: #0f1728;
   --ink2: #334155;
@@ -71,7 +71,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: #ffffff;
   color: var(--ink);
   font-family: "InterVar", "PretendardVar", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
   font-size: var(--fs-14);
@@ -95,11 +95,11 @@ html[lang="ko"] body {
   font-variant-numeric: tabular-nums;
 }
 
-/* one flat canvas for every page — the old ambient sky/sun wash is gone, so the
-   white cards with their 1px border carry the page on home and city alike */
+/* toss-flat: one pure white canvas on home and city (#FFFFFF) — sections are
+   separated by a 10px #F2F4F6 band, not by grey backgrounds or nested cards */
 .page-bg,
 .home-bg {
-  background-color: var(--bg);
+  background-color: #ffffff;
 }
 
 @layer components {

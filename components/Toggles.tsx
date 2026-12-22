@@ -13,47 +13,30 @@ import type { Lang } from "@/lib/types";
  * it is two plain words with a slash between them, and the chosen one alone is dark.
  * Every other screen keeps the filled pill this component always drew.
  */
-export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
+export function UnitToggle(_props: { inline?: boolean } = {}) {
+  // toss-flat: plain text °C / °F with no track or pill — the chosen unit is bold ink,
+  // the other stays muted; a 40 px-tall hit area sits on each word.
   const { unit, setUnit } = useUnit();
-  if (inline) {
-    return (
-      <div className="flex items-center text-t12 leading-none" role="group" aria-label="Temperature unit">
-        {(["c", "f"] as const).map((u, i) => (
-          <span key={u} className="flex items-center">
-            {i > 0 ? (
-              <span aria-hidden="true" className="px-[2px] text-t12 text-[#94A3B8]">
-                /
-              </span>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => setUnit(u)}
-              aria-pressed={unit === u}
-              className={`relative min-h-[32px] px-[2px] transition-colors after:absolute after:left-0 after:right-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
-                unit === u ? "font-[700] text-ink" : "font-[600] text-[#64748B]"
-              }`}
-            >
-              °{u.toUpperCase()}
-            </button>
-          </span>
-        ))}
-      </div>
-    );
-  }
   return (
-    <div className="flex items-center rounded-control bg-[#F2F4F6] p-[2px]" role="group" aria-label="Temperature unit">
-      {(["c", "f"] as const).map((u) => (
-        <button
-          key={u}
-          type="button"
-          onClick={() => setUnit(u)}
-          aria-pressed={unit === u}
-          className={`min-h-[40px] min-w-[36px] rounded-chip px-[6px] text-t12 font-[650] leading-none transition-colors ${
-            unit === u ? "bg-white text-ink" : "text-[#475569]"
-          }`}
-        >
-          °{u.toUpperCase()}
-        </button>
+    <div className="flex items-center text-t12 leading-none" role="group" aria-label="Temperature unit">
+      {(["c", "f"] as const).map((u, i) => (
+        <span key={u} className="flex items-center">
+          {i > 0 ? (
+            <span aria-hidden="true" className="px-[2px] text-t12 text-[#64748B]">
+              /
+            </span>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setUnit(u)}
+            aria-pressed={unit === u}
+            className={`relative inline-flex min-h-[32px] items-center px-[2px] text-t12 transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
+              unit === u ? "font-extrabold text-ink" : "font-bold text-[#64748B]"
+            }`}
+          >
+            °{u.toUpperCase()}
+          </button>
+        </span>
       ))}
     </div>
   );
@@ -114,28 +97,40 @@ export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?
   };
 
   if (segmented) {
+    // toss-flat: KO / EN as plain text (active bold ink with a 2px underline, the
+    // other muted) — no grey track, no pill.
     return (
       <div
-        className="flex items-center rounded-control bg-[#F2F4F6] p-[2px]"
+        className="flex items-center text-t12 leading-none"
         role="group"
         aria-label={lang === "ko" ? "언어" : "Language"}
       >
-        {(["ko", "en"] as const).map((l) => {
+        {(["ko", "en"] as const).map((l, i) => {
           const on = lang === l;
           const target = l === "ko" ? koPath : enPath;
           return (
-            <a
-              key={l}
-              href={target}
-              hrefLang={l}
-              aria-current={on ? "page" : undefined}
-              onClick={(e) => go(e, target, l)}
-              className={`relative inline-flex h-[30px] min-w-[34px] items-center justify-center rounded-chip px-[8px] text-t12 font-[750] leading-none no-underline transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
-                on ? "bg-white text-ink" : "text-[#475569]"
-              }`}
-            >
-              {l.toUpperCase()}
-            </a>
+            <span key={l} className="flex items-center">
+              {i > 0 ? (
+                <span aria-hidden="true" className="px-[1px] text-[#64748B]">
+                  /
+                </span>
+              ) : null}
+              <a
+                href={target}
+                hrefLang={l}
+                aria-current={on ? "page" : undefined}
+                onClick={(e) => go(e, target, l)}
+                className={`relative inline-flex h-[40px] min-w-[24px] items-center justify-center px-[4px] text-t12 leading-none no-underline transition-colors ${
+                  on ? "font-extrabold text-ink" : "font-bold text-[#64748B]"
+                } ${
+                  on
+                    ? "after:absolute after:bottom-[7px] after:left-[4px] after:right-[4px] after:h-[2px] after:rounded-full after:bg-[#0F1728] after:content-['']"
+                    : ""
+                }`}
+              >
+                {l.toUpperCase()}
+              </a>
+            </span>
           );
         })}
       </div>

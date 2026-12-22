@@ -78,7 +78,7 @@ export function gradeRank(rain: number, mm: number, tmax?: number): 0 | 1 | 2 | 
 /** tailwind text colour for a grade (4.5:1+ on white) */
 export function gradeToneClass(rain: number, mm: number, tmax?: number): string {
   const tone = gradeOf(rain, mm, tmax).tone;
-  if (tone === "ideal") return "text-[#A86000]";
+  if (tone === "ideal") return "text-[#9E5A00]";
   if (tone === "clear") return "text-[#0C7C58]";
   if (tone === "wet") return "text-[#3F6C93]";
   return "text-[#5A6678]";

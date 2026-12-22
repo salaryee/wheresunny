@@ -48,7 +48,7 @@ export function Sheet({
           <button
             type="button"
             onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-full border border-line bg-white text-ink2"
+            className="grid h-8 w-8 place-items-center text-ink2"
             aria-label="Close"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">

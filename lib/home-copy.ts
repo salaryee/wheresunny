@@ -73,6 +73,8 @@ export type HomeCopy = {
   monthRankTitle: string;
   monthRankSub: string;
   trust: string;
+  /** toss-flat 한 줄 고지 (출처만 담은 12px 한 줄) */
+  trustShort: string;
   places: (n: number) => string;
 };
 
@@ -97,7 +99,7 @@ const KO: HomeCopy = {
   bestTime: "최적기",
   originPrefix: "출발",
   originAria: "출발지 선택",
-  holidayTitle: "언제 가세요? 비 덜 오는 곳부터 볼게요",
+  holidayTitle: "언제 가세요?",
   modeAria: "일정 기준 선택",
   modeHoliday: "연휴",
   modePto: "연차 활용",
@@ -122,7 +124,7 @@ const KO: HomeCopy = {
   ptoOptions: ["1일 쓰면", "2일 쓰면", "3일 쓰면"],
   ptoBreakAria: "황금연휴 선택",
   ptoEmpty: "이 나라 공휴일에는 연차를 더할 연휴가 아직 없어요",
-  timingTitle: "주요 여행지 1년 날씨 타이밍",
+  timingTitle: "1년 날씨 타이밍",
   legend: ["맑음", "보통", "비 잦음"],
   legendNote: "칸 하나가 한 달 · 누르면 가장 맑은 주간",
   dry: "추천 주간",
@@ -145,6 +147,7 @@ const KO: HomeCopy = {
   monthRankSub: "1월부터 12월까지, 달마다 비가 덜 오는 도시 순위예요",
   trust:
     "WhereSunny는 100% 기상 예보가 아닌, NASA POWER 최근 10년(2016–2025) 일별 강수 데이터와 WMO 30년 기후 평년값(1991–2020)을 기반으로 비 맞을 확률이 낮은 주간을 안내합니다.",
+  trustShort: "NASA POWER 최근 10년(2016–2025) 평년값 기반 · 예보가 아닌 참고용 확률이에요",
   places: (n) => `${n}개 도시 전체 보기`,
 };
 
@@ -169,7 +172,7 @@ const EN: HomeCopy = {
   bestTime: "Best time",
   originPrefix: "From",
   originAria: "Choose departure city",
-  holidayTitle: "Go where it's sunny on your days off",
+  holidayTitle: "When are you going?",
   modeAria: "Choose how to pick",
   modeHoliday: "Holidays",
   modePto: "Add days off",
@@ -201,7 +204,7 @@ const EN: HomeCopy = {
   ptoOptions: ["+1 day", "+2 days", "+3 days"],
   ptoBreakAria: "Choose a break",
   ptoEmpty: "No public-holiday breaks to extend for this country yet",
-  timingTitle: "Annual Dry-Season Timing by Destination",
+  timingTitle: "Weather timing across the year",
   legend: ["Dry", "Mixed", "Rainy"],
   legendNote: "1 bar = 1 month · tap a city",
   dry: "Driest",
@@ -224,6 +227,7 @@ const EN: HomeCopy = {
   monthRankSub: "The driest cities for every month, January to December",
   trust:
     "WhereSunny is a historical probability guide—not a guaranteed forecast—powered by 10 years of daily NASA POWER data (2016–2025) and 30-year WMO climate normals (1991–2020).",
+  trustShort: "10 years of NASA POWER normals (2016–2025) — a guide, not a forecast",
   places: (n) => `Browse all ${n} cities`,
 };
 

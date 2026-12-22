@@ -1,37 +1,28 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import type { City, Lang } from "@/lib/types";
 import { cityConclusion, conclusionBadges } from "@/lib/conclusion";
 import { cityCopy } from "@/lib/city-copy";
 import type { CompareLink } from "@/lib/cross-links";
 import { withJosa } from "@/lib/v3";
 import { trackGaEvent } from "@/lib/ga";
+import { placeOf } from "@/lib/labels";
 import { ArrowRight } from "./ArrowRight";
 import { TrackLink } from "./TrackLink";
 import { useUnit } from "./UnitProvider";
 import { WeatherGlyph } from "./WeatherGlyph";
 
 /**
- * The three-second answer, directly under the city name.
+ * The three-second answer, directly under the city name — toss-flat (2026-12-22).
  *
- * Everything on it is computed in this render, from the city's own 52 measured weeks —
- * no `useEffect`, no client-side fetch — because the sentence is the page's reason to
- * exist for a reader arriving from a search result, and it has to be in the HTML the
- * server sends, not added after paint.
+ * No rounded yellow box any more: a plain white block with a thin 3 px #F59E0B bar
+ * on the left, the conclusion in heavy ink type, the turning line, the two measured
+ * figures as plain text (no bordered capsules) and the comparisons as one quiet line
+ * of text links — `방콕과 비교 · 푸켓과 비교 · 다낭과 비교` plus the picker trigger.
  *
- * The two badges are the numbers behind the sentence: how often it rains a week in that
- * window, and how warm the afternoons are. The server prints the language's own unit
- * (°F on the English page, °C on the Korean one) and the reader's toggle takes over
- * once the page has mounted, so the first paint never disagrees with the HTML.
- *
- * Under the badges sits the page's second question. A reader who has just read "go in
- * November" usually has one more: "than where?" — so the comparison is one tap away
- * here, at the moment the answer lands, instead of only in the header. The chips are
- * the comparisons this city already has a page for (`lib/cross-links`): a real
- * `/compare/{pair}/w{week}` every time, never a pair the site would 404 on, and only
- * the ones that actually name this city — a chip that says "vs Phuket" has to open
- * this city against Phuket, not two other places.
+ * Everything is computed in this render from the city's own 52 measured weeks, so the
+ * sentence is in the server HTML, not added after paint.
  */
 export function CityConclusionCard({
   city,
@@ -49,7 +40,7 @@ export function CityConclusionCard({
   compares?: CompareLink[];
   /** `/ko` on the Korean screen: every chip is a plain path, like the rest of the site */
   base?: string;
-  /** the week selected on the screen — comparison chips open that same week */
+  /** the week selected on the screen — comparison links open that same week */
   week: number;
 }) {
   const s = cityCopy(lang);
@@ -62,9 +53,9 @@ export function CityConclusionCard({
 
   const conclusion = useMemo(() => cityConclusion(city, lang), [city, lang]);
   // the server HTML and the hydration render print the same unit (°C on both
-  // languages, matching the monthly table and the timeline); the reader's °F
-  // toggle / US geo default takes over once the page has mounted
+  // languages); the reader's °F toggle takes over once the page has mounted
   const badges = conclusionBadges(conclusion, mounted ? unit : "c", lang);
+  const place = placeOf(city, lang);
 
   /** the other side of each comparison that names this city, at most three */
   const chips = useMemo(() => {
@@ -80,23 +71,25 @@ export function CityConclusionCard({
   }, [compares, city.slug, lang]);
 
   return (
-    <section
-      aria-label={s.conclusionTag}
-      className="mt-[14px] rounded-card border border-[#FDE68A] bg-[#FFFBEB] px-[14px] py-[13px] shadow-card sm:px-4"
-    >
-      <span className="block text-t12 font-extrabold uppercase text-[#B45309]">{s.conclusionTag}</span>
-      <p className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.32] text-[#0F1728] [word-break:keep-all] [text-wrap:balance]">
+    <section aria-label={s.conclusionTag} className="mt-[14px] border-l-[3px] border-[#F59E0B] pl-[12px]">
+      <span className="block text-t12 font-extrabold leading-none text-[#B45309]">
+        {place.country ? `${place.country} · ` : ""}
+        {s.conclusionTag}
+      </span>
+      <p className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all] [text-wrap:balance]">
         {conclusion.headline}
       </p>
       <p className="m-0 mt-[4px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">
         {conclusion.turning}
       </p>
-      <div className="mt-[9px] flex flex-wrap gap-[5px]">
-        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
+
+      {/* the two measured figures as plain text — no capsule, no border */}
+      <div className="mt-[8px] flex flex-wrap items-center gap-x-[14px] gap-y-[2px] text-t12 font-bold leading-none text-[#334155] tnum">
+        <span className="inline-flex items-center gap-[4px]">
           <WeatherGlyph tone="wet" size={13} />
           {badges.rain}
         </span>
-        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
+        <span className="inline-flex items-center gap-[4px]">
           <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" className="shrink-0">
             <path
               d="M12.2 11.4V4.5a2.2 2.2 0 1 0-4.4 0v6.9a3.8 3.8 0 1 0 4.4 0Z"
@@ -112,35 +105,40 @@ export function CityConclusionCard({
         </span>
       </div>
 
-      {onCompare ? (
-        <div className="mt-[11px] border-t border-[#FDE68A] pt-[9px]">
-          <button
-            type="button"
-            onClick={() => {
-              trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "conclusion_cta" });
-              onCompare?.();
-            }}
-            className="inline-flex min-h-[32px] items-center gap-[3px] text-t16 font-bold text-[#B45309]"
-          >
-            {s.compareCta}
-            <ArrowRight size={12} className="shrink-0" />
-          </button>
-          {chips.length ? (
-            <div className="mt-[6px] -mb-[1px] flex flex-wrap items-center gap-[5px]">
-              {chips.map(({ link, other }) => (
-                <TrackLink
-                  key={link.pair}
-                  href={`${base}/compare/${link.pair}/w${week}`}
-                  event="compare_click"
-                  params={{ city: city.slug, target: link.pair, week, lang, source: "conclusion_chip" }}
-                  className="relative inline-flex items-center whitespace-nowrap rounded-full border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-[650] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
-                >
-                  {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
-                </TrackLink>
-              ))}
-            </div>
-          ) : null}
+      {/* 방콕과 비교 · 푸켓과 비교 · 다낭과 비교 — one quiet line of text links */}
+      {chips.length ? (
+        <div className="mt-[6px] flex flex-wrap items-center gap-x-[6px] gap-y-[2px] text-t12 font-bold leading-[1.4]">
+          {chips.map(({ link, other }, i) => (
+            <Fragment key={link.pair}>
+              {i > 0 ? (
+                <span aria-hidden="true" className="text-[#64748B]">
+                  ·
+                </span>
+              ) : null}
+              <TrackLink
+                href={`${base}/compare/${link.pair}/w${week}`}
+                event="compare_click"
+                params={{ city: city.slug, target: link.pair, week, lang, source: "conclusion_chip" }}
+                className="relative inline-flex min-h-[28px] items-center whitespace-nowrap text-[#B45309] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
+              >
+                {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
+              </TrackLink>
+            </Fragment>
+          ))}
         </div>
+      ) : null}
+      {onCompare ? (
+        <button
+          type="button"
+          onClick={() => {
+            trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "conclusion_cta" });
+            onCompare?.();
+          }}
+          className="relative mt-[2px] inline-flex min-h-[32px] items-center gap-[3px] text-t12 font-bold leading-[1.4] text-[#475569] after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] hover:text-[#0F1728]"
+        >
+          {s.compareCta}
+          <ArrowRight size={11} className="shrink-0" />
+        </button>
       ) : null}
     </section>
   );
