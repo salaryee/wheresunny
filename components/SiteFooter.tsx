@@ -1,4 +1,5 @@
 import { v3 } from "@/lib/v3";
+import { monthPath } from "@/lib/month-links";
 import type { Lang } from "@/lib/types";
 import { FooterSettings } from "./FooterSettings";
 
@@ -68,7 +69,27 @@ export function SiteFooter({
           </a>
         ))}
       </nav>
-      <div className="mt-[8px] flex justify-center">
+      <div className="mt-[8px] flex flex-wrap items-center justify-center gap-x-[2px] text-t12 font-bold leading-none text-[#475569]">
+        {/* keep the monthly landing pages and the guides hub linked from every page
+            (the home's old bottom sections were removed 2026-12-23; SEO internal links stay) */}
+        <a
+          href={monthPath(lang, 0)}
+          className="inline-flex h-[40px] items-center rounded-chip px-[6px] font-bold text-[#475569] no-underline transition-colors hover:text-[#0F1728] active:bg-[#F2F4F6]"
+        >
+          {lang === "ko" ? "월별 날씨" : "Monthly weather"}
+        </a>
+        <span aria-hidden="true" className="text-[#CBD5E1]">
+          ·
+        </span>
+        <a
+          href={`${base}/guides`}
+          className="inline-flex h-[40px] items-center rounded-chip px-[6px] font-bold text-[#475569] no-underline transition-colors hover:text-[#0F1728] active:bg-[#F2F4F6]"
+        >
+          {lang === "ko" ? "여행 가이드" : "Travel guides"}
+        </a>
+        <span aria-hidden="true" className="text-[#CBD5E1]">
+          ·
+        </span>
         <FooterSettings lang={lang} />
       </div>
     </footer>

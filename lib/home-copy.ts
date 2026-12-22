@@ -48,9 +48,15 @@ export type HomeCopy = {
   holidaySheetMax: (days: number, leaveDays: number) => string;
   /** 황금연휴 mode: 연차 일수 칩 · 황금연휴 선택 줄 · 안내 */
   ptoChoose: string;
+  /** the one-line leave-budget filter: `1일 · 4일+` · `+1d · 4d+` */
   ptoOptions: string[];
   ptoBreakAria: string;
   ptoEmpty: string;
+  /** one accordion row: left bold title `추석 · 6일 휴가`, right day count `6일` */
+  ptoRowTitle: (breakName: string, days: number) => string;
+  ptoRowDays: (days: number) => string;
+  /** nothing meets the budget's minimum (US +2d → no 6+ day break) */
+  ptoEmptyFor: (leaveDays: number, minDays: number) => string;
   timingTitle: string;
   legend: string[];
   legendNote: string;
@@ -121,9 +127,12 @@ const KO: HomeCopy = {
   holidaySheetBase: (days) => `${days}일 연휴`,
   holidaySheetMax: (days, leaveDays) => (leaveDays ? `최대 ${days}일(연차 ${leaveDays}일)` : `최대 ${days}일`),
   ptoChoose: "연차 일수 선택",
-  ptoOptions: ["1일 쓰면", "2일 쓰면", "3일 쓰면"],
-  ptoBreakAria: "황금연휴 선택",
+  ptoOptions: ["1일 · 4일+", "2일 · 6일+", "3일 · 8일+"],
+  ptoBreakAria: "황금연휴 목록",
   ptoEmpty: "이 나라 공휴일에는 연차를 더할 연휴가 아직 없어요",
+  ptoRowTitle: (breakName, days) => `${breakName} · ${days}일 휴가`,
+  ptoRowDays: (days) => `${days}일`,
+  ptoEmptyFor: (leaveDays, minDays) => `연차 ${leaveDays}일로 ${minDays}일 이상 쉬는 연휴가 없어요. 다른 연차를 골라보세요.`,
   timingTitle: "1년 날씨 타이밍",
   legend: ["맑음", "보통", "비 잦음"],
   legendNote: "칸 하나가 한 달 · 누르면 가장 맑은 주간",
@@ -201,9 +210,12 @@ const EN: HomeCopy = {
   holidaySheetMax: (days, leaveDays) =>
     leaveDays ? `up to ${days} days (+${leaveDays} ${leaveDays === 1 ? "day" : "days"} off)` : `up to ${days} days`,
   ptoChoose: "Choose days off",
-  ptoOptions: ["+1 day", "+2 days", "+3 days"],
-  ptoBreakAria: "Choose a break",
+  ptoOptions: ["+1d · 4d+", "+2d · 6d+", "+3d · 8d+"],
+  ptoBreakAria: "Golden breaks",
   ptoEmpty: "No public-holiday breaks to extend for this country yet",
+  ptoRowTitle: (breakName, days) => `${breakName} · ${days}-day break`,
+  ptoRowDays: (days) => `${days}d`,
+  ptoEmptyFor: (leaveDays, minDays) => `No ${minDays}+ day breaks with ${leaveDays} ${leaveDays === 1 ? "day" : "days"} off. Try another option.`,
   timingTitle: "Weather timing across the year",
   legend: ["Dry", "Mixed", "Rainy"],
   legendNote: "1 bar = 1 month · tap a city",

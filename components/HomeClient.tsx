@@ -1,25 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getGeo } from "@/lib/geo-client";
 import { trackGaEvent } from "@/lib/ga";
 import { homeCopy } from "@/lib/home-copy";
 import type { HolidaySeed } from "@/lib/holiday-seed";
-import type { CityIndexEntry, TimingTab } from "@/lib/home-types";
-import { monthPath } from "@/lib/month-links";
+import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
-import { monthName } from "@/lib/timing-words";
 import type { Lang } from "@/lib/types";
 import type { VacationTable } from "@/lib/vacation-picks";
-import { ArrowRight } from "./ArrowRight";
 import { HolidayCard } from "./HolidayCard";
 import { HomeSearchOverlay } from "./HomeSearchOverlay";
 import { OriginSheet } from "./OriginSheet";
-import { SectionDivider } from "./SectionDivider";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
-import { BAR, TimingCard } from "./TimingCard";
 import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
 import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
@@ -36,15 +30,14 @@ import { useMounted } from "./use-mounted";
  *   4. 세 개의 독립 섹션 (2026-12-23, no tab bar, no `언제 가세요?`):
  *      · 다가오는 연휴 — departure button at the right of its heading, gold-tint
  *        chips, 5 rows (mobile) / 3×2 tiles (PC 6), `더 보기` → 12;
- *      · 연차로 만드는 황금연휴 — `1일 쓰면 · 2일 쓰면 · 3일 쓰면` + break chips;
+ *      · 연차로 만드는 황금연휴 — `1일 · 4일+` / `2일 · 6일+` / `3일 · 8일+` filter and the
+ *        flat accordion list of every golden break (closed; a tap opens its week's cities);
  *      · 월별 날씨 좋은 곳 — `3~4일 · 5~6일 · 7일+` + 6×2 month grid;
  *      each separated by the 10 px #F2F4F6 band, each with its own `더 보기` toggle.
- *   5. 1년 날씨 타이밍 — underline region tabs, 6 borderless destination rows with
- *      12 bars each, then a full-width 더 보기 row
- *   6. 월별 전체 순위 보기 — 1~12월 plain text links (the monthly landing pages'
- *      internal links stay)
- *   7. guides as three plain rows, one-line data notice, minimal footer with the
- *      `🌐 한국어 · °C` row
+ *   5. one-line data notice, then the minimal footer with `월별 날씨 · 여행 가이드`
+ *      text links beside the `🌐 한국어 · °C` row (the monthly landing pages and the
+ *      guides hub keep their internal links there — the old `1년 날씨 타이밍`,
+ *      `월별 비 덜 오는 도시` list and `함께 읽으면 좋은 글` sections were cut, 2026-12-23).
  *
  * Everything cut here was AdSense length-padding: the two-line promo headline, the
  * always-open search box, the eight city pill chips, the nested grey/white cards.
@@ -83,26 +76,21 @@ const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
 export function HomeClient({
   lang,
   month,
-  tabs,
   vacationTable,
   cityIndex,
   trending,
   initialFrom,
-  guidesStrip,
   holiday,
 }: {
   lang: Lang;
   /** next month in Korea, 0–11 — where the monthly board starts */
   month: number;
-  tabs: TimingTab[];
   /** month × region → the clearest cities (월별 tab) */
   vacationTable: VacationTable;
   cityIndex: CityIndexEntry[];
   /** the cities opened most recently, each with its real count */
   trending: TrendingSeed[];
   initialFrom: string;
-  /** Phase 2 GuidesStrip rendered on the server, dropped in near the foot */
-  guidesStrip?: React.ReactNode;
   /** the holiday card's first render: chips, weekly candidate table and the default departure */
   holiday: HolidaySeed;
 }) {
@@ -116,11 +104,9 @@ export function HomeClient({
   const [from, setFrom] = useState(initialFrom);
   const [originSheet, setOriginSheet] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [tabId, setTabId] = useState(tabs[0]?.id ?? "popular");
   const picked = useRef(false);
 
   const originName = bySlug.has(from) ? placeOf(bySlug.get(from)!, lang).name : from;
-  const tab = tabs.find((t) => t.id === tabId) ?? tabs[0];
 
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
   const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
@@ -218,98 +204,6 @@ export function HomeClient({
           originName={originName}
           onOriginClick={() => setOriginSheet(true)}
         />
-
-        <SectionDivider className="mt-[22px]" />
-
-        {/* 4. 1년 날씨 타이밍 — underline region tabs, 12-bar rows, full-width 더 보기 */}
-        <section className="pt-[18px]">
-          <h2 className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
-            {copy.timingTitle}
-          </h2>
-
-          <div className="mt-[7px] flex items-center gap-x-[9px] whitespace-nowrap text-t12 font-semibold leading-none text-[#475569]">
-            {copy.legend.map((label, i) => (
-              <span key={label} className="inline-flex shrink-0 items-center gap-[4px]">
-                <i className={`block h-[6px] w-[14px] rounded-full ${BAR[i as 0 | 1 | 2]}`} />
-                {label}
-              </span>
-            ))}
-            <span className="min-w-0 truncate text-[#64748B]">{copy.legendNote}</span>
-          </div>
-
-          {/* the tabs stay reachable while the rows scroll past them */}
-          <div className="sticky top-14 z-20 -mx-4 mt-[10px] bg-white/95 px-4 backdrop-blur-sm sm:-mx-6 sm:px-6">
-            {/* v2: 6 px side padding and no gap between tabs so all five EN tabs
-                (Popular · SE Asia · Japan · Europe · Americas) fit inside 360 px
-                without clipping Americas; the trailing spacer keeps air on the right
-                if a longer label ever has to scroll. */}
-            <div className="no-scrollbar flex overflow-x-auto border-b border-[#E5E8EB]">
-              {tabs.map((t) => {
-                const on = t.id === tab?.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => {
-                      setTabId(t.id);
-                      trackGaEvent("region_tab_click", { tab: t.id, lang });
-                    }}
-                    aria-pressed={on}
-                    className={`-mb-px inline-flex h-[44px] shrink-0 items-center border-b-2 px-[6px] text-t14 leading-none transition-colors ${
-                      on
-                        ? "border-[#0F1728] font-extrabold text-[#0F1728]"
-                        : "border-transparent font-bold text-[#64748B] hover:text-[#0F1728]"
-                    }`}
-                  >
-                    {t.label}
-                  </button>
-                );
-              })}
-              <span aria-hidden="true" className="w-[4px] shrink-0" />
-            </div>
-          </div>
-
-          <div className="mt-[2px]">
-            {tab?.cards.map((c, i) => (
-              <TimingCard key={c.slug} card={c} rank={i + 1} lang={lang} copy={copy} base={base} from={from} mounted={mounted} tab={tab.id} />
-            ))}
-          </div>
-
-          <Link
-            href={`${base}/destinations`}
-            className="mt-[4px] flex h-[46px] w-full items-center justify-center gap-[3px] border-t border-[#F2F4F6] text-t14 font-bold text-[#475569] no-underline transition-colors hover:text-[#0F1728]"
-          >
-            {copy.places(cityIndex.length)}
-            <ArrowRight size={12} className="shrink-0" />
-          </Link>
-        </section>
-
-        <SectionDivider className="mt-[18px]" />
-
-        {/* 5. 월별 전체 순위 보기 — 1~12월 plain links to the monthly landing pages */}
-        <section aria-labelledby="month-rank-title" className="pt-[18px]">
-          <h2
-            id="month-rank-title"
-            className="m-0 text-t16 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
-          >
-            {copy.monthRankTitle}
-          </h2>
-          <div className="mt-[4px] grid grid-cols-6">
-            {Array.from({ length: 12 }, (_, m) => (
-              <Link
-                key={m}
-                href={monthPath(lang, m)}
-                onClick={() => trackGaEvent("vacation_month_open", { month: m + 1, lang, source: "month_row" })}
-                className="flex h-[40px] items-center justify-center text-t14 font-bold text-[#334155] no-underline transition-colors tnum hover:text-[#0F1728] active:bg-[#F2F4F6]"
-              >
-                {monthName(m, lang)}
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* 6. guides close to the foot, then one-line data notice and the footer */}
-        {guidesStrip}
 
         <p className="m-0 mt-[18px] text-t12 font-semibold leading-[1.55] text-[#64748B] [word-break:keep-all]">
           {copy.trustShort}

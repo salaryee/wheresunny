@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { GuidesStrip } from "@/components/GuidesStrip";
 import { cityIndex, homeData } from "@/lib/home-data";
 import { holidaySeed } from "@/lib/holiday-seed";
 import { vacationTable } from "@/lib/vacation-table";
@@ -55,12 +54,10 @@ export default async function Page() {
       <HomeClient
         lang="ko"
         month={home.month}
-        tabs={home.tabs}
         vacationTable={vacationTable("ko")}
         cityIndex={cityIndex()}
         trending={trending}
         initialFrom={from}
-        guidesStrip={<GuidesStrip lang="ko" />}
         holiday={holiday}
       />
       {/* 영문 홈과 같은 Organization + WebSite @graph를 /ko에도 낸다 — 한국어 페이지가

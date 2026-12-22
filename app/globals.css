@@ -193,6 +193,22 @@ html[lang="ko"] body {
   animation: fade-in 140ms ease-out;
 }
 
+/* the golden-break accordion panel opens softly under its row (2026-12-23) */
+@keyframes accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.accordion-panel {
+  animation: accordion-open 180ms ease-out;
+}
+
 /* the home ticker: the next city rises from below, the last one carries on upward */
 @keyframes ticker-in {
   from {
@@ -293,7 +309,8 @@ html[lang="ko"] body {
   .ticker-out,
   .ticker-swap-in,
   .ticker-swap-out,
-  .sun-rays {
+  .sun-rays,
+  .accordion-panel {
     animation: none;
   }
 }

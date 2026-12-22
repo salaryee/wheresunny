@@ -8,7 +8,7 @@ import {
   holidayChipsFromFile,
   holidayChipsSignature,
   pickHolidayCities,
-  ptoBreaks,
+  ptoBreakList,
   pureHolidayBreaks,
   type HolidayBreak,
   type HolidayChip,
@@ -46,9 +46,12 @@ import { useHolidayFile } from "./useHolidays";
  *      chips 크리스마스 · 새해 · 설 연휴 · 전체 (a bottom sheet with every break in the
  *      next 12 months), with the departure button (`서울 출발 ⌄` / `from New York ⌄`)
  *      on the right of the heading.
- *   2. 연차로 만드는 황금연휴 (`data-section="pto"`) — `1일 쓰면 · 2일 쓰면 · 3일 쓰면`
- *      and the year's longest golden breaks as a one-line selection row (`추석 6일` ·
- *      `5월 5일` · `부처님오신날 4일`).
+ *   2. 연차로 만드는 황금연휴 (`data-section="pto"`) — one line of leave-budget chips
+ *      (`1일 · 4일+` · `2일 · 6일+` · `3일 · 8일+`) and every golden break that budget
+ *      buys as a toss-securities style flat accordion list — closed on entry. Each
+ *      row: bold `추석 · 6일 휴가`, grey `9/13 하루 쓰면 · 9/11(토)~9/16(목)`, right `6일 ⌄`.
+ *      Tapping a row opens its week's recommended cities beneath it (5 rows mobile /
+ *      3×2 tiles PC, `더 보기` → 12); only one row is open at a time.
  *   3. 월별 날씨 좋은 곳 (`data-section="month"`) — `3~4일 · 5~6일 · 7일+`, a 6×2 month
  *      grid, the month's clearest cities and the link to the month's full ranking.
  *
@@ -118,9 +121,9 @@ export function HolidayCard({
   const [pickedKey, setPickedKey] = useState<string>(initialChips[0]?.key ?? "");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [expHoliday, setExpHoliday] = useState(false);
-  // section 2 — 연차로 만드는 황금연휴
+  // section 2 — 연차로 만드는 황금연휴 (flat accordion: every golden break, the tapped one opens)
   const [ptoDays, setPtoDays] = useState<1 | 2 | 3>(1);
-  const [pickedBreak, setPickedBreak] = useState<string>("");
+  const [openPtoKey, setOpenPtoKey] = useState<string>("");
   const [expPto, setExpPto] = useState(false);
   // section 3 — 월별 날씨 좋은 곳
   const [lenTier, setLenTier] = useState<VacationTier>("short");
@@ -187,9 +190,9 @@ export function HolidayCard({
 
   const activePure = pureBreaks.find((b) => b.key === pickedKey) ?? pureBreaks[0] ?? null;
 
-  /** section 2: the year's top golden breaks for the chosen leave budget (one-line chips at 360 px) */
-  const ptoList = useMemo(() => ptoBreaks(allChips, ptoDays, lang), [allChips, ptoDays, lang]);
-  const activePto = ptoList.find((b) => b.key === pickedBreak) ?? ptoList[0] ?? null;
+  /** section 2: every golden break the chosen leave budget buys, in calendar order */
+  const ptoList = useMemo(() => ptoBreakList(allChips, ptoDays, lang), [allChips, ptoDays, lang]);
+  const openPto = ptoList.find((b) => b.key === openPtoKey) ?? null;
 
   /** section 3: the clearest places for the chosen month and trip length (up to 12) */
   const vacPicks = useMemo(
@@ -198,7 +201,7 @@ export function HolidayCard({
   );
 
   const pureWeek = activePure?.chip.week ?? 0;
-  const ptoWeek = activePto?.chip.week ?? 0;
+  const ptoWeek = openPto?.chip.week ?? 0;
   const missingWeek = [pureWeek, ptoWeek].find((w) => w > 0 && !activeTable[w]) ?? 0;
 
   useEffect(() => {
@@ -234,7 +237,7 @@ export function HolidayCard({
   );
   const ptoPicks = useMemo(
     () =>
-      ptoWeek && originCity && activeTable[ptoWeek]
+      ptoWeek && originCity && openPto && activeTable[ptoWeek]
         ? pickHolidayCities(
             activeTable,
             ptoWeek,
@@ -242,13 +245,29 @@ export function HolidayCard({
             lang,
             from,
             originRegion,
-            activePto?.option?.days,
+            openPto.option?.days,
             SECTION_LIMIT
           )
         : [],
-    [ptoWeek, activePto, activeTable, cityIndex, lang, from, originRegion, originCity]
+    [ptoWeek, openPto, activeTable, cityIndex, lang, from, originRegion, originCity]
   );
   const originSeries = seriesBySlug[from] ?? null;
+
+  const togglePto = (b: HolidayBreak) => {
+    const willOpen = openPtoKey !== b.key;
+    setOpenPtoKey(willOpen ? b.key : "");
+    setExpPto(false);
+    if (willOpen) {
+      trackGaEvent("pto_break_click", {
+        pto: ptoDays,
+        break: b.chip.key,
+        week: b.chip.week,
+        days: b.days,
+        leave_days: b.leaveDays,
+        lang,
+      });
+    }
+  };
 
   return (
     <>
@@ -398,7 +417,8 @@ export function HolidayCard({
           {copy.sectionPtoTitle}
         </h2>
 
-        <div role="group" aria-label={copy.ptoChoose} className="mt-[7px] flex flex-wrap items-center gap-[4px]">
+        {/* one line at 360 px: 1일 · 4일+ / 2일 · 6일+ / 3일 · 8일+ */}
+        <div role="group" aria-label={copy.ptoChoose} className="mt-[7px] flex items-center gap-[4px]">
           {([1, 2, 3] as const).map((n) => {
             const on = ptoDays === n;
             return (
@@ -409,11 +429,11 @@ export function HolidayCard({
                 aria-pressed={on}
                 onClick={() => {
                   setPtoDays(n);
-                  setPickedBreak("");
+                  setOpenPtoKey("");
                   setExpPto(false);
                   trackGaEvent("pto_chip_click", { pto: n, lang });
                 }}
-                className={`relative inline-flex h-[36px] items-center justify-center rounded-chip border px-[11px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[2px] after:content-[''] ${
+                className={`relative inline-flex h-[36px] shrink-0 items-center justify-center whitespace-nowrap rounded-chip border px-[10px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:inset-y-[-2px] after:content-[''] ${
                   on
                     ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
                     : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
@@ -426,90 +446,107 @@ export function HolidayCard({
         </div>
 
         {ptoList.length ? (
-          <>
-            <div role="group" aria-label={copy.ptoBreakAria} className="mt-[8px] flex flex-wrap items-center gap-[4px]">
-              {ptoList.map((b) => {
-                const on = b.key === activePto?.key;
-                return (
+          <ul aria-label={copy.ptoBreakAria} data-pto-list className="m-0 mt-[4px] list-none p-0">
+            {ptoList.map((b) => {
+              const open = b.key === openPto?.key;
+              const panelId = `pto-panel-${b.chip.key}`;
+              return (
+                <li
+                  key={b.key}
+                  data-pto-break={b.chip.key}
+                  data-leave-days={b.leaveDays}
+                  data-days={b.days}
+                  data-week={b.chip.week}
+                  data-open={open ? "true" : "false"}
+                  className="border-b border-[#F2F4F6] last:border-b-0"
+                >
                   <button
-                    key={b.key}
                     type="button"
-                    data-pto-break={b.chip.key}
-                    data-leave-days={b.leaveDays}
-                    data-days={b.days}
-                    aria-pressed={on}
-                    title={b.detail}
-                    onClick={() => {
-                      setPickedBreak(b.key);
-                      setExpPto(false);
-                      trackGaEvent("pto_break_click", {
-                        pto: ptoDays,
-                        break: b.chip.key,
-                        week: b.chip.week,
-                        days: b.days,
-                        leave_days: b.leaveDays,
-                        lang,
-                      });
-                    }}
-                    className={`relative inline-flex h-[34px] max-w-full shrink-0 items-center justify-center gap-[4px] rounded-chip border px-[9px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] ${
-                      on
-                        ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
-                        : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
-                    }`}
+                    data-pto-row={b.key}
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    title={b.option?.detail ?? b.detail}
+                    onClick={() => togglePto(b)}
+                    className="flex w-full items-center justify-between gap-[8px] py-[11px] text-left transition-colors active:bg-[#F2F4F6]"
                   >
-                    <span className="whitespace-nowrap">{b.label}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-t14 font-extrabold leading-[1.3] text-[#0F1728]">
+                        {copy.ptoRowTitle(b.breakName, b.days)}
+                      </span>
+                      <span className="mt-[3px] block truncate text-t12 font-semibold leading-[1.35] text-[#475569] tnum">
+                        {b.detail}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-[3px]">
+                      <span className="whitespace-nowrap text-t14 font-extrabold leading-none text-[#0F1728] tnum">
+                        {copy.ptoRowDays(b.days)}
+                      </span>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                        className={`shrink-0 text-[#64748B] transition-transform ${open ? "rotate-180" : ""}`}
+                      >
+                        <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
                   </button>
-                );
-              })}
-            </div>
 
-            {/* the one highlighted conclusion block of each holiday section */}
-            <p className="m-0 mt-[10px] text-t12 font-bold leading-[1.4] text-[#B45309] tnum [word-break:keep-all]">
-              {activePto?.detail}
-            </p>
-
-            <PlaceList
-              picks={ptoPicks}
-              expanded={expPto}
-              week={ptoWeek}
-              cityIndex={cityIndex}
-              lang={lang}
-              unit={unit}
-              copy={copy}
-              base={base}
-              from={from}
-              mounted={mounted}
-              originSeries={originSeries}
-              originName={originName}
-              track={(p) => ({
-                city_slug: p.slug,
-                week: activePto?.chip.week,
-                holiday: activePto?.chip.key,
-                option: activePto?.option?.key,
-                days: activePto?.days,
-                leave_days: activePto?.leaveDays,
-                pto: ptoDays,
-                mode: "pto",
-                from,
-                segment: p.segment,
-                lang,
-              })}
-            />
-            {ptoPicks.length > 6 ? (
-              <MoreButton
-                section="pto"
-                open={expPto}
-                copy={copy}
-                onToggle={() => {
-                  setExpPto((v) => !v);
-                  trackGaEvent("section_more_click", { section: "pto", open: !expPto, lang });
-                }}
-              />
-            ) : null}
-          </>
+                  {open ? (
+                    <div id={panelId} data-pto-panel={b.chip.key} className="accordion-panel pb-[8px]">
+                      <PlaceList
+                        picks={ptoPicks}
+                        expanded={expPto}
+                        week={ptoWeek}
+                        cityIndex={cityIndex}
+                        lang={lang}
+                        unit={unit}
+                        copy={copy}
+                        base={base}
+                        from={from}
+                        mounted={mounted}
+                        originSeries={originSeries}
+                        originName={originName}
+                        skeletons={ptoWeek > 0 && !activeTable[ptoWeek] ? 1 : 6}
+                        track={(p) => ({
+                          city_slug: p.slug,
+                          week: b.chip.week,
+                          holiday: b.chip.key,
+                          option: b.option?.key,
+                          days: b.days,
+                          leave_days: b.leaveDays,
+                          pto: ptoDays,
+                          mode: "pto",
+                          from,
+                          segment: p.segment,
+                          lang,
+                        })}
+                      />
+                      {ptoPicks.length > 6 ? (
+                        <MoreButton
+                          section="pto"
+                          open={expPto}
+                          copy={copy}
+                          onToggle={() => {
+                            setExpPto((v) => !v);
+                            trackGaEvent("section_more_click", { section: "pto", open: !expPto, lang });
+                          }}
+                        />
+                      ) : null}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <p className="m-0 mt-[8px] text-t12 font-semibold leading-[1.4] text-[#475569] [word-break:keep-all]">
-            {copy.ptoEmpty}
+          <p
+            data-pto-empty
+            className="m-0 mt-[10px] text-t12 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]"
+          >
+            {copy.ptoEmptyFor(ptoDays, ptoDays === 1 ? 4 : ptoDays === 2 ? 6 : 8)}
           </p>
         )}
       </section>
@@ -717,6 +754,7 @@ function PlaceList({
   originSeries,
   originName,
   track,
+  skeletons = 6,
 }: {
   picks: HolidayPick[];
   expanded: boolean;
@@ -731,15 +769,18 @@ function PlaceList({
   originSeries: Series | null;
   originName: string;
   track: (p: HolidayPick) => Record<string, string | number | boolean | undefined>;
+  /** placeholder rows while a week's table is not here yet (1 line for a late week fetch) */
+  skeletons?: number;
 }) {
-  const skeletons = [0, 1, 2, 3, 4, 5];
+  const skeletonRows = Array.from({ length: skeletons }, (_, i) => i);
   return (
     <ul className="m-0 mt-[2px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:mt-[10px] sm:grid-cols-3 sm:gap-[8px] sm:divide-y-0">
       {picks.length === 0
-        ? skeletons.map((i) => (
+        ? skeletonRows.map((i) => (
             <li
               key={i}
               aria-hidden="true"
+              data-skeleton
               className={`h-[52px] border-b border-[#F2F4F6] sm:h-[98px] sm:rounded-control sm:border-b-0 sm:bg-[#F7F8FA] ${itemClass(i, expanded, 6)}`}
             />
           ))

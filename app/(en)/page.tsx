@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
-import { GuidesStrip } from "@/components/GuidesStrip";
 import { cityIndex, homeData } from "@/lib/home-data";
 import { holidaySeed } from "@/lib/holiday-seed";
 import { vacationTable } from "@/lib/vacation-table";
@@ -55,12 +54,10 @@ export default async function Page() {
       <HomeClient
         lang="en"
         month={home.month}
-        tabs={home.tabs}
         vacationTable={vacationTable("en")}
         cityIndex={cityIndex()}
         trending={trending}
         initialFrom={from}
-        guidesStrip={<GuidesStrip lang="en" />}
         holiday={holiday}
       />
       {/* Organization + WebSite in one @graph: the brand name, the mark and the

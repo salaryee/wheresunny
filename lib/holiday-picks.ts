@@ -790,6 +790,94 @@ export function ptoBreaks(chips: HolidayChip[], ptoDays: number, lang: Lang): Ho
   });
 }
 
+/* ------------------------------------------------ 황금연휴 풀리스트 (2026-12-23) */
+
+/** the fewest days off each leave budget has to buy: 1일→4일+, 2일→6일+, 3일→8일+ */
+const PTO_MIN_DAYS: Record<number, number> = { 1: 4, 2: 6, 3: 8 };
+
+const WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+const WEEKDAY_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** `9/13(일)~9/18(금)` · `Sep 13 (Sun)–18 (Fri)` — both ends with their real weekday */
+function spanWithWeekday(startIso: string, endIso: string, lang: Lang): string {
+  const s = dayNum(startIso);
+  const e = dayNum(endIso);
+  const sd = new Date(s * DAY_MS);
+  const ed = new Date(e * DAY_MS);
+  const sm = sd.getUTCMonth() + 1;
+  const em = ed.getUTCMonth() + 1;
+  if (lang === "ko") {
+    return `${sm}/${sd.getUTCDate()}(${WEEKDAY_KO[weekdayOf(s)]})~${em}/${ed.getUTCDate()}(${WEEKDAY_KO[weekdayOf(e)]})`;
+  }
+  const tail =
+    sm === em
+      ? `${ed.getUTCDate()} (${WEEKDAY_EN[weekdayOf(e)]})`
+      : `${MONTHS_EN[em - 1]} ${ed.getUTCDate()} (${WEEKDAY_EN[weekdayOf(e)]})`;
+  return `${MONTHS_EN[sm - 1]} ${sd.getUTCDate()} (${WEEKDAY_EN[weekdayOf(s)]})–${tail}`;
+}
+
+/**
+ * The `연차로 만드는 황금연휴` full list (2026-12-23) — every break the chosen leave
+ * budget turns into a golden holiday, in calendar order (earliest start first).
+ *
+ *   ptoDays 1 → leave 1 day, days >= 4   (`1일 · 4일+`)
+ *   ptoDays 2 → leave 1–2 days, days >= 6 (`2일 · 6일+`)
+ *   ptoDays 3 → leave 1–3 days, days >= 8 (`3일 · 8일+`)
+ *
+ * Inside one break (chip) the longest qualifying option is kept; a tie goes to the
+ * option costing fewer leave days. Unlike `ptoBreaks` (the old top-3 one-line chip
+ * row, kept for compatibility), nothing is sliced away and no natural break is added:
+ * the list is every golden break the rule finds, or none (the section shows its empty
+ * line then). `detail` is the row's grey sub line — `9/13 하루 쓰면 · 9/11(토)~9/16(목)`
+ * (EN: `Take Sep 13 off · Sep 11 (Sat)–16 (Thu)`).
+ */
+export function ptoBreakList(chips: HolidayChip[], ptoDays: number, lang: Lang): HolidayBreak[] {
+  const budget = ptoDays <= 1 ? 1 : ptoDays === 2 ? 2 : 3;
+  const minDays = PTO_MIN_DAYS[budget];
+  type Row = { chip: HolidayChip; option: HolidayOption; breakName: string; days: number; leaveDays: number; start: string };
+  const rows: Row[] = [];
+  for (const chip of chips) {
+    const opts = chip.options ?? [];
+    let best: HolidayOption | null = null;
+    for (const o of opts) {
+      if (o.leaveDays < 1 || o.leaveDays > budget) continue;
+      if (o.days < minDays) continue;
+      if (!best || o.days > best.days || (o.days === best.days && o.leaveDays < best.leaveDays)) best = o;
+    }
+    if (!best) continue;
+    rows.push({
+      chip,
+      option: best,
+      breakName: chip.breakName ?? chip.label,
+      days: best.days,
+      leaveDays: best.leaveDays,
+      start: best.start,
+    });
+  }
+  // calendar order: the list reads down the year ahead
+  rows.sort((a, b) => a.start.localeCompare(b.start) || b.days - a.days || a.leaveDays - b.leaveDays || a.chip.key.localeCompare(b.chip.key));
+
+  return rows.map((r) => {
+    const leave = leaveList(r.option.leaveDates.map(dayNum), lang);
+    const range = spanWithWeekday(r.option.start, r.option.end, lang);
+    const detail =
+      lang === "ko"
+        ? `${leave} ${r.leaveDays === 1 ? "하루" : `${r.leaveDays}일`} 쓰면 · ${range}`
+        : `Take ${leave} off · ${range}`;
+    return {
+      key: `${r.chip.key}@${r.option.key}`,
+      chip: r.chip,
+      option: r.option,
+      breakName: r.breakName,
+      label: lang === "ko" ? `${r.breakName} ${r.days}일` : `${r.breakName} ${r.days}d`,
+      detail,
+      days: r.days,
+      leaveDays: r.leaveDays,
+      start: r.start,
+    };
+  });
+}
+
 /* ------------------------------------------------ one-line chip row at 360 px */
 
 /** the 360 px card's inner width — the home column's px-4 on both sides */

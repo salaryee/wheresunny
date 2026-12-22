@@ -1,7 +1,7 @@
 import krJson from "@/public/data/holidays/KR.json";
 import usJson from "@/public/data/holidays/US.json";
 import { CITIES } from "./data";
-import { holidayChipsFromFile, ptoBreaks, type HolidayChip, type HolidayTable } from "./holiday-picks";
+import { holidayChipsFromFile, ptoBreakList, type HolidayChip, type HolidayTable } from "./holiday-picks";
 import { holidayTableFor } from "./holiday-table";
 import type { HolidayFile } from "./holidays";
 import { defaultOrigin, seriesOf } from "./origin";
@@ -15,12 +15,12 @@ import type { Lang, Series } from "./types";
  *  · allChips — every real break in the next 12 months (KR: Christmas through
  *    Hangul Day, 11 breaks) — the `전체 연휴` bottom sheet lists them all;
  *  · table — only the weeks the first render needs, so the home HTML stays lean:
- *    the three chips above plus the top `연차로 만드는 황금연휴` break for 1·2·3
- *    leave days (the three sections are on screen at once since 2026-12-23, so the
- *    PTO section's default list is rendered on the server too). Any other week (a
- *    sheet pick, or another country the reader's geo resolves to) fetches the full
- *    table for the same language from /api/holiday-picks?lang= (CDN-cached) the first
- *    time it needs a week that is missing;
+ *    the three chips above plus every `연차로 만드는 황금연휴` week the 1·2·3-day
+ *    budgets can open (the full list is collapsed by default, so a row's week must
+ *    already be in the seed for the first tap to show cities at once). Any other
+ *    week (another country the reader's geo resolves to) fetches the full table for
+ *    the same language from /api/holiday-picks?lang= (CDN-cached) the first time it
+ *    needs a week that is missing;
  *  · origin — the default departure's 52-week series, so the first screen already
  *    prints the feels-like delta; another departure is fetched from /api/series/:slug.
  */
@@ -39,7 +39,7 @@ export function holidaySeed(lang: Lang, now: Date = new Date()): HolidaySeed {
   const chips = allChips.slice(0, 3);
   const weeks = new Set<number>(chips.map((c) => c.week));
   for (const n of [1, 2, 3]) {
-    for (const b of ptoBreaks(allChips, n, lang)) weeks.add(b.chip.week);
+    for (const b of ptoBreakList(allChips, n, lang)) weeks.add(b.chip.week);
   }
   const table = holidayTableFor([...weeks], lang);
   return { chips, allChips, table, origin: { slug, series: seriesOf(originCity) } };
