@@ -48,7 +48,7 @@ export function SiteHeader({
         <Link
           href={guidesHref}
           aria-current={guidesActive ? "page" : undefined}
-          className={`hidden h-[32px] shrink-0 items-center rounded-full border px-[11px] text-[12.5px] font-bold tracking-[-0.02em] no-underline shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:inline-flex ${
+          className={`hidden h-[32px] shrink-0 items-center rounded-control border px-[11px] text-t12 font-bold no-underline sm:inline-flex ${
             guidesActive
               ? "border-[#0F1728] bg-[#0F1728] text-white"
               : "border-line bg-white text-[#334155]"
@@ -61,16 +61,16 @@ export function SiteHeader({
             type="button"
             onClick={origin.onClick}
             aria-label={origin.ariaLabel}
-            className="inline-flex h-[40px] max-w-[146px] min-w-0 items-center gap-[3px] rounded-full border border-line bg-white pl-[8px] pr-[6px] text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:gap-[4px] sm:pl-[9px] sm:pr-[8px]"
+            className="inline-flex h-[40px] max-w-[146px] min-w-0 items-center gap-[3px] rounded-control border border-line bg-white pl-[8px] pr-[6px] text-t12 font-bold text-[#334155] sm:gap-[4px] sm:pl-[9px] sm:pr-[8px]"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
               <path
                 d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21Z"
-                stroke="#5A6678"
+                stroke="#64748B"
                 strokeWidth="1.9"
                 strokeLinejoin="round"
               />
-              <circle cx="12" cy="10.4" r="2.3" stroke="#5A6678" strokeWidth="1.9" />
+              <circle cx="12" cy="10.4" r="2.3" stroke="#64748B" strokeWidth="1.9" />
             </svg>
             {/* English drops "From: " below sm: at 360 px the header's right group has
                 110 px for this button and "From: New York" needs 93 px of text alone, so
@@ -87,7 +87,7 @@ export function SiteHeader({
               )}
             </span>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#5A6678" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         ) : showUnit ? (

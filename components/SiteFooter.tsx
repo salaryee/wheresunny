@@ -44,7 +44,7 @@ export function SiteFooter({
     <footer className={`mt-6 text-center ${className}`}>
       {note ? (
         <p
-          className={`mx-auto m-0 text-[12.5px] font-semibold leading-[1.6] tracking-[-0.012em] text-[#475569] [word-break:keep-all] [text-wrap:balance] ${
+          className={`mx-auto m-0 text-t12 font-semibold leading-[1.6] text-[#475569] [word-break:keep-all] [text-wrap:balance] ${
             wide ? "max-w-[520px]" : "max-w-[340px]"
           }`}
         >
@@ -53,7 +53,7 @@ export function SiteFooter({
       ) : null}
       <nav
         aria-label={lang === "ko" ? "안내 페이지" : "Site pages"}
-        className={`flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] font-semibold leading-[1.6] ${
+        className={`flex flex-wrap justify-center gap-x-3 gap-y-1 text-t12 font-semibold leading-[1.6] ${
           note ? "mt-2" : ""
         }`}
       >

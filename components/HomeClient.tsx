@@ -213,11 +213,11 @@ export function HomeClient({
           <div className="mx-auto w-full max-w-2xl text-center">
             {/* the sentence break is deliberate: "비 안 / 오는" from a balanced wrap
                 reads as a typo, so the question gets its own line */}
-            <h1 className="m-0 text-[26px] font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] sm:text-[30px] lg:text-[34px]">
+            <h1 className="m-0 text-t28 font-extrabold leading-[1.22] text-[#0F1728] [word-break:keep-all]">
               <span className="block">{copy.heroTitleLead}</span>
               <span className="block">{copy.heroTitleRest}</span>
             </h1>
-            <p className="m-0 mt-[7px] text-[13.5px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all] [text-wrap:balance] sm:text-[14.5px]">
+            <p className="m-0 mt-[7px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all] [text-wrap:balance]">
               {copy.heroSub}
             </p>
 
@@ -253,13 +253,13 @@ export function HomeClient({
           {/* the subtitle and the legend said the same thing twice: one line now — */}
           {/* the three colours, what a bar is, and that a tap opens the clearest week */}
           <div className="flex items-center justify-between gap-3">
-            <h2 className="m-0 min-w-0 text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]">
+            <h2 className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
               {copy.timingTitle}
             </h2>
             <UnitToggle />
           </div>
 
-          <div className="mt-[7px] flex items-center gap-x-[9px] whitespace-nowrap text-[11px] font-semibold leading-none tracking-[-0.015em] text-[#475569]">
+          <div className="mt-[7px] flex items-center gap-x-[9px] whitespace-nowrap text-t12 font-semibold leading-none text-[#475569]">
             {copy.legend.map((label, i) => (
               <span key={label} className="inline-flex shrink-0 items-center gap-[4px]">
                 <i className={`block h-[6px] w-[14px] rounded-full ${BAR[i as 0 | 1 | 2]}`} />
@@ -283,9 +283,9 @@ export function HomeClient({
                       trackGaEvent("region_tab_click", { tab: t.id, lang });
                     }}
                     aria-pressed={on}
-                    className={`inline-flex h-[44px] shrink-0 items-center rounded-full border px-[14px] text-[13px] font-bold leading-none tracking-[-0.02em] transition-colors ${
+                    className={`inline-flex h-[44px] shrink-0 items-center rounded-control border px-[14px] text-t14 font-bold leading-none transition-colors ${
                       on
-                        ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
+                        ? "border-[#0F1728] bg-[#0F1728] text-white"
                         : "border-[#E5E8EB] bg-white text-[#334155] hover:border-[#CBD5E1]"
                     }`}
                   >
@@ -304,7 +304,7 @@ export function HomeClient({
 
           <Link
             href={`${base}/destinations`}
-            className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-[14px] border border-[#E5E8EB] bg-white text-[13.5px] font-bold tracking-[-0.02em] text-[#334155] no-underline transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+            className="mt-[14px] flex h-[48px] w-full items-center justify-center rounded-control border border-[#E5E8EB] bg-white text-t16 font-bold text-[#334155] no-underline transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
           >
             {copy.places(cityIndex.length)}
           </Link>
@@ -317,16 +317,16 @@ export function HomeClient({
         <section aria-labelledby="month-rank-title" className="mt-[28px] lg:mt-[38px]">
           <h2
             id="month-rank-title"
-            className="m-0 flex items-start gap-[7px] text-[19px] font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[21px]"
+            className="m-0 flex items-start gap-[7px] text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
           >
             {/* a calendar drawn in ink instead of the 🗓 emoji, which some systems print as a box */}
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mt-[4px] shrink-0 text-[#A85B00] sm:mt-[5px]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mt-[4px] shrink-0 text-[#475569] sm:mt-[5px]">
               <rect x="3.5" y="5.5" width="17" height="15" rx="2.6" stroke="currentColor" strokeWidth="2" />
               <path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <span className="min-w-0">{copy.monthRankTitle}</span>
           </h2>
-          <p className="m-0 mt-[6px] text-[12.5px] font-semibold leading-[1.5] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[13px]">
+          <p className="m-0 mt-[6px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">
             {copy.monthRankSub}
           </p>
           <div className="mt-[10px] flex flex-wrap items-center gap-[6px]">
@@ -335,7 +335,7 @@ export function HomeClient({
                 key={m}
                 href={monthPath(lang, m)}
                 onClick={() => trackGaEvent("vacation_month_open", { month: m + 1, lang, source: "month_row" })}
-                className="inline-flex h-[40px] items-center justify-center rounded-full border border-[#E5E8EB] bg-white px-[10px] text-[13px] font-bold leading-none tracking-[-0.02em] text-[#334155] no-underline transition-colors tnum hover:border-[#CBD5E1] hover:text-[#0F1728]"
+                className="inline-flex h-[40px] items-center justify-center rounded-chip border border-[#E5E8EB] bg-white px-[10px] text-t14 font-bold leading-none text-[#334155] no-underline transition-colors tnum hover:border-[#CBD5E1] hover:text-[#0F1728]"
               >
                 {monthName(m, lang)}
               </Link>
@@ -349,7 +349,7 @@ export function HomeClient({
 
         {/* what the numbers are, and what they are not */}
         <section className="mt-[34px] lg:mt-[44px]">
-          <p className="mx-auto m-0 max-w-[760px] rounded-2xl border border-[#E5E8EB] bg-white px-4 py-4 text-[11.5px] font-semibold leading-[1.65] tracking-[-0.01em] text-[#475569] [word-break:keep-all] sm:text-[12px]">
+          <p className="mx-auto m-0 max-w-[760px] rounded-card border border-[#E5E8EB] bg-white px-4 py-4 text-t12 font-semibold leading-[1.65] text-[#475569] [word-break:keep-all]">
             {copy.trust}
           </p>
         </section>

@@ -74,12 +74,12 @@ export function CityCrossLinks({
   return (
     <div className="mt-3 space-y-3">
       {alts.length ? (
-        <section className="overflow-hidden rounded-[18px] border border-line bg-white px-4 pb-3 pt-3.5">
-          <h2 className="m-0 text-[14px] font-extrabold leading-[1.35] tracking-[-0.025em] text-[#0F1728] [word-break:keep-all]">
+        <section className="overflow-hidden rounded-card border border-line bg-white px-4 pb-3 pt-3.5">
+          <h2 className="m-0 text-t16 font-extrabold leading-[1.35] text-[#0F1728] [word-break:keep-all]">
             {s.altTitle(weekShort(week, lang, year))}
           </h2>
           {rank > 0 && total > 1 ? (
-            <p className="mb-0 mt-[3px] text-[12px] font-bold leading-[1.4] tracking-[-0.01em] text-[#1D4ED8] tnum [word-break:keep-all]">
+            <p className="mb-0 mt-[3px] text-t12 font-bold leading-[1.4] text-[#1D4ED8] tnum [word-break:keep-all]">
               {s.altRank(ko ? region.ko : region.en, rank, total, pct)}
             </p>
           ) : null}
@@ -106,15 +106,15 @@ export function CityCrossLinks({
                     className="flex min-h-[46px] flex-col justify-center gap-[1px] py-[8px] no-underline"
                   >
                     <span className="flex min-w-0 items-baseline justify-between gap-2">
-                      <span className="min-w-0 truncate text-[13px] font-extrabold tracking-[-0.02em] text-[#0F1728]">
+                      <span className="min-w-0 truncate text-t14 font-extrabold text-[#0F1728]">
                         {ko ? a.ko : a.en}
                       </span>
-                      <span className="shrink-0 whitespace-nowrap text-[11.5px] font-semibold text-[#5A6678] tnum">
+                      <span className="shrink-0 whitespace-nowrap text-t12 font-semibold text-[#64748B] tnum">
                         {ko ? "비" : "Rain"} {a.rain.toFixed(1)}
                         {ko ? "일" : " d"} · {ko ? "낮" : "High"} {Math.round(unit === "c" ? a.tmax : a.tmax * 1.8 + 32)}°
                       </span>
                     </span>
-                    <span className="block text-[11.5px] font-bold leading-[1.35] tracking-[-0.01em] text-[#334155] tnum [word-break:keep-all]">
+                    <span className="block text-t12 font-bold leading-[1.35] text-[#334155] tnum [word-break:keep-all]">
                       {rainTxt} · {tempTxt}
                     </span>
                   </TrackLink>
@@ -122,18 +122,18 @@ export function CityCrossLinks({
               );
             })}
           </ul>
-          <p className="mb-0 mt-2 text-[11.5px] font-medium leading-[1.4] text-[#5A6678] [word-break:keep-all]">
+          <p className="mb-0 mt-2 text-t12 font-medium leading-[1.4] text-[#64748B] [word-break:keep-all]">
             {s.altNote}
           </p>
         </section>
       ) : null}
 
       {links.compares.length ? (
-        <section className="overflow-hidden rounded-[18px] border border-line bg-white px-4 pb-1 pt-3.5">
-          <h2 className="m-0 text-[13px] font-bold leading-[1.4] tracking-[-0.015em] text-[#334155]">
+        <section className="overflow-hidden rounded-card border border-line bg-white px-4 pb-1 pt-3.5">
+          <h2 className="m-0 text-t16 font-extrabold leading-[1.4] text-[#0F1728]">
             {ko ? `${name} 인기 날씨 비교` : `Popular weather comparisons`}
           </h2>
-          <p className="mb-1 mt-[3px] text-[12px] font-semibold leading-[1.4] text-[#5A6678] [word-break:keep-all]">
+          <p className="mb-1 mt-[3px] text-t12 font-semibold leading-[1.4] text-[#64748B] [word-break:keep-all]">
             {s.compareSubWeek(weekShort(week, lang, year))}
           </p>
           <ul className="m-0 list-none border-t border-line-soft p-0">
@@ -150,10 +150,10 @@ export function CityCrossLinks({
                     params={{ city: city.slug, target: c.pair, week, lang, source: "compare_list" }}
                     className="flex min-h-[40px] items-center justify-between gap-3 py-2 no-underline"
                   >
-                    <span className="min-w-0 text-[12.5px] font-bold leading-[1.35] tracking-[-0.015em] text-[#334155]">
-                      {a} <span className="font-semibold text-[#5A6678]">vs</span> {b}
+                    <span className="min-w-0 text-t14 font-bold leading-[1.35] text-[#334155]">
+                      {a} <span className="font-semibold text-[#64748B]">vs</span> {b}
                     </span>
-                    <span className="shrink-0 whitespace-nowrap text-[12px] font-semibold text-[#5A6678]">
+                    <span className="shrink-0 whitespace-nowrap text-t12 font-semibold text-[#64748B]">
                       {dry ? (ko ? `${dry} 더 맑음` : `${dry} drier`) : ko ? "비슷" : "similar"}
                     </span>
                   </TrackLink>

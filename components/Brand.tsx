@@ -14,7 +14,7 @@ export function Brand({ lang }: { lang: "en" | "ko" }) {
   return (
     <a href={lang === "ko" ? "/ko" : "/"} className="flex items-center gap-[7px] text-ink no-underline">
       <SunLogo />
-      <span className="text-[16.5px] font-[780] tracking-[-0.035em]">
+      <span className="text-t16 font-[780]">
         Where<em className="not-italic text-[#A85B00]">Sunny</em>
       </span>
     </a>

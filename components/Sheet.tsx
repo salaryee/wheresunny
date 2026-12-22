@@ -37,13 +37,13 @@ export function Sheet({
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="backdrop-fade absolute inset-0 cursor-default bg-[#0B1220]/35 backdrop-blur-[1px]"
+        className="backdrop-fade absolute inset-0 cursor-default bg-[#0F1728]/35 backdrop-blur-[1px]"
       />
-      <div className="sheet-panel relative flex max-h-[86vh] w-full max-w-screen flex-col rounded-t-[22px] bg-white shadow-sheet">
+      <div className="sheet-panel relative flex max-h-[86vh] w-full max-w-screen flex-col rounded-t-card bg-white shadow-sheet">
         <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-4">
           <div>
-            <h2 className="text-[17px] font-[740] tracking-[-0.03em]">{title}</h2>
-            {subtitle ? <p className="mt-[3px] text-[12px] font-medium text-muted">{subtitle}</p> : null}
+            <h2 className="text-t18 font-[740]">{title}</h2>
+            {subtitle ? <p className="mt-[3px] text-t12 font-medium text-muted">{subtitle}</p> : null}
           </div>
           <button
             type="button"

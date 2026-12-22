@@ -37,7 +37,7 @@ export function BodyParagraphs({ paragraphs, lang }: { paragraphs: string[]; lan
       {paragraphs.map((p, i) => (
         <p
           key={i}
-          className={`m-0 mt-3 max-w-[65ch] text-[15.5px] font-medium leading-[1.75] tracking-[-0.012em] text-[#334155] tnum sm:text-[16.5px] ${
+          className={`m-0 mt-3 max-w-[65ch] text-t16 font-medium leading-[1.75] text-[#334155] tnum ${
             lang === "ko" ? "[word-break:keep-all]" : ""
           }`}
         >
@@ -50,9 +50,9 @@ export function BodyParagraphs({ paragraphs, lang }: { paragraphs: string[]; lan
 
 export function SectionHeading({ children, level = 2 }: { children: ReactNode; level?: 2 | 3 }) {
   const Tag = level === 2 ? "h2" : "h3";
-  const size = level === 2 ? "text-[19px] sm:text-[21px]" : "text-[16px] sm:text-[17px]";
+  const size = level === 2 ? "text-t18" : "text-t16";
   return (
-    <Tag className={`m-0 ${size} font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all]`}>
+    <Tag className={`m-0 ${size} font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]`}>
       {children}
     </Tag>
   );
@@ -92,18 +92,14 @@ function KeyNumberCards({ rows, lang }: { rows: string[][]; lang: Lang }) {
       {rows.map((r, i) => {
         const [label, weeks, rain, mm, hi, lo, comfort, grade] = r;
         return (
-          <li key={i} className="rounded-[12px] bg-[#F8FAFC] px-[6px] py-[7px]">
+          <li key={i} className="rounded-control border border-[#E5E8EB] bg-white px-[6px] py-[7px]">
             <p
-              className={`m-0 whitespace-nowrap font-extrabold leading-[1.35] tracking-[-0.02em] text-[#0F1728] tnum ${
-                ko ? "text-[12.5px]" : "text-[11.5px]"
-              }`}
+              className="m-0 font-extrabold leading-[1.35] text-[#0F1728] tnum text-t12"
             >
               {label} · {ko ? koWeeks(weeks) : weeks}
             </p>
             <p
-              className={`m-0 mt-[1px] whitespace-nowrap font-semibold leading-[1.35] tracking-[-0.03em] text-[#475569] tnum ${
-                ko ? "text-[11.5px]" : "text-[11px]"
-              }`}
+              className="m-0 mt-[1px] font-semibold leading-[1.35] text-[#475569] tnum text-t12"
             >
               {ko
                 ? `비 ${rain} · ${mm}mm · ${tempPair(hi, lo)} · ${comfort} · ${grade}`
@@ -134,18 +130,14 @@ function CompareNumberCards({ head, rows, lang }: { head: string[]; rows: string
       {rows.map((r, i) => {
         const [label, va, vb] = r;
         return (
-          <li key={i} className="rounded-[12px] bg-[#F8FAFC] px-[10px] py-[7px]">
+          <li key={i} className="rounded-control border border-[#E5E8EB] bg-white px-[10px] py-[7px]">
             <p
-              className={`m-0 font-extrabold leading-[1.35] tracking-[-0.02em] text-[#0F1728] [word-break:keep-all] ${
-                ko ? "text-[12.5px]" : "text-[12px]"
-              }`}
+              className="m-0 font-extrabold leading-[1.35] text-[#0F1728] [word-break:keep-all] text-t14"
             >
               {label}
             </p>
             <p
-              className={`m-0 mt-[2px] flex flex-wrap items-baseline gap-x-[10px] gap-y-[1px] font-semibold leading-[1.4] tracking-[-0.02em] text-[#334155] tnum [word-break:keep-all] ${
-                ko ? "text-[12px]" : "text-[11.5px]"
-              }`}
+              className="m-0 mt-[2px] flex flex-wrap items-baseline gap-x-[10px] gap-y-[1px] font-semibold leading-[1.4] text-[#334155] tnum [word-break:keep-all] text-t12"
             >
               <span className="inline-flex min-w-0 items-start gap-[4px]">
                 <i aria-hidden="true" className="mt-[6px] h-[6px] w-[6px] shrink-0 rounded-full" style={{ background: CMP_A }} />
@@ -187,12 +179,12 @@ export function TableBlock({
   return (
     <div className="mt-4 max-w-[65ch] sm:max-w-none">
       <div
-        className={`rounded-[18px] border border-line bg-white pb-3 pt-3 shadow-[0_1px_2px_rgba(15,23,40,.04)] sm:px-4 sm:pb-4 sm:pt-4 ${
+        className={`rounded-card border border-line bg-white pb-3 pt-3 shadow-card sm:px-4 sm:pb-4 sm:pt-4 ${
           anyCards ? "px-2.5" : "px-3"
         }`}
       >
-        <p className="m-0 mb-2 max-w-[65ch] text-[12.5px] font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
-          {table.title ? <span className="block text-[13.5px] font-extrabold text-[#0F1728]">{table.title}</span> : null}
+        <p className="m-0 mb-2 max-w-[65ch] text-t14 font-semibold leading-[1.55] text-[#475569] [word-break:keep-all]">
+          {table.title ? <span className="block text-t14 font-extrabold text-[#0F1728]">{table.title}</span> : null}
           {table.caption}
         </p>
         {cards ? <KeyNumberCards rows={table.rows} lang={lang} /> : null}
@@ -205,7 +197,7 @@ export function TableBlock({
                   <th
                     key={i}
                     scope="col"
-                    className={`border-b border-line py-2 pr-2 text-left text-[12px] font-extrabold tracking-[-0.01em] text-[#475569] ${
+                    className={`border-b border-line py-2 pr-2 text-left text-t12 font-extrabold text-[#475569] ${
                       anyCards ? "whitespace-nowrap" : "uppercase"
                     }`}
                   >
@@ -220,7 +212,7 @@ export function TableBlock({
                   {row.map((cell, ci) => (
                     <td
                       key={ci}
-                      className={`py-2 pr-2 align-top text-[13.5px] leading-[1.5] tnum sm:text-[14px] ${
+                      className={`py-2 pr-2 align-top text-t14 leading-[1.5] tnum sm:text-t14 ${
                         ci === 0
                           ? "font-bold text-[#0F1728] [word-break:keep-all]"
                           : "font-medium text-[#334155]"
@@ -235,7 +227,7 @@ export function TableBlock({
           </table>
         </div>
         {table.note ? (
-          <p className="m-0 mt-2.5 max-w-[65ch] text-[12px] font-medium leading-[1.55] text-[#64748B] [word-break:keep-all]">
+          <p className="m-0 mt-2.5 max-w-[65ch] text-t12 font-medium leading-[1.55] text-[#64748B] [word-break:keep-all]">
             {table.note}
           </p>
         ) : null}
@@ -251,8 +243,8 @@ export function TableBlock({
 export function DatesDetails({ dates, lang }: { dates: { title: string; lines: string[] }; lang: Lang }) {
   const ko = lang === "ko";
   return (
-    <details className="group mt-6 max-w-[65ch] rounded-[14px] border border-line-soft bg-[#F8FAFC] px-3.5">
-      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-[10px] text-[12.5px] font-bold leading-[1.45] tracking-[-0.01em] text-[#475569] [word-break:keep-all] [&::-webkit-details-marker]:hidden">
+    <details className="group mt-6 max-w-[65ch] rounded-control border border-line bg-white px-3.5">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-[10px] text-t14 font-bold leading-[1.45] text-[#475569] [word-break:keep-all] [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           {ko ? `${dates.title} · 2026-01 집계` : `${dates.title} · 2026-01 data`}
         </span>
@@ -262,7 +254,7 @@ export function DatesDetails({ dates, lang }: { dates: { title: string; lines: s
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
-          className="shrink-0 text-[#5A6678] transition-transform group-open:rotate-180"
+          className="shrink-0 text-[#64748B] transition-transform group-open:rotate-180"
         >
           <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -271,7 +263,7 @@ export function DatesDetails({ dates, lang }: { dates: { title: string; lines: s
         {dates.lines.map((l, i) => (
           <p
             key={i}
-            className={`m-0 mt-1.5 text-[12.5px] font-medium leading-[1.6] text-[#475569] tnum ${ko ? "[word-break:keep-all]" : ""}`}
+            className={`m-0 mt-1.5 text-t12 font-medium leading-[1.6] text-[#475569] tnum ${ko ? "[word-break:keep-all]" : ""}`}
           >
             {l}
           </p>
@@ -283,12 +275,12 @@ export function DatesDetails({ dates, lang }: { dates: { title: string; lines: s
 
 export function DatesBlock({ dates, lang }: { dates: { title: string; lines: string[] }; lang: Lang }) {
   return (
-    <div className="mt-6 max-w-[65ch] rounded-[14px] border border-line-soft bg-[#F8FAFC] px-3.5 py-3">
-      <h3 className="m-0 text-[12.5px] font-extrabold uppercase tracking-[0.02em] text-[#475569]">{dates.title}</h3>
+    <div className="mt-6 max-w-[65ch] rounded-control border border-line bg-white px-3.5 py-3">
+      <h3 className="m-0 text-t12 font-extrabold uppercase text-[#475569]">{dates.title}</h3>
       {dates.lines.map((l, i) => (
         <p
           key={i}
-          className={`m-0 mt-1.5 text-[12.5px] font-medium leading-[1.6] text-[#475569] tnum ${lang === "ko" ? "[word-break:keep-all]" : ""}`}
+          className={`m-0 mt-1.5 text-t12 font-medium leading-[1.6] text-[#475569] tnum ${lang === "ko" ? "[word-break:keep-all]" : ""}`}
         >
           {l}
         </p>
@@ -311,14 +303,14 @@ export function FaqList({
   return (
     <div className="mt-7 max-w-[65ch]">
       <SectionHeading>{title}</SectionHeading>
-      <div className="mt-3 overflow-hidden rounded-[16px] border border-line bg-white">
+      <div className="mt-3 overflow-hidden rounded-control border border-line bg-white">
         {faq.map((f, i) => (
           <details
             key={i}
             open={open}
             className="group border-b border-line-soft px-4 last:border-b-0"
           >
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-3 text-[14px] font-bold leading-[1.5] tracking-[-0.015em] text-[#0F1728] [word-break:keep-all] [&::-webkit-details-marker]:hidden sm:text-[15px]">
+            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 py-3 text-t16 font-bold leading-[1.5] text-[#0F1728] [word-break:keep-all] [&::-webkit-details-marker]:hidden">
               <span className="min-w-0">{f.q}</span>
               <svg
                 width="12"
@@ -326,13 +318,13 @@ export function FaqList({
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
-                className="shrink-0 text-[#5A6678] transition-transform group-open:rotate-180"
+                className="shrink-0 text-[#64748B] transition-transform group-open:rotate-180"
               >
                 <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </summary>
             <p
-              className={`m-0 max-w-[65ch] pb-3.5 text-[14.5px] font-medium leading-[1.75] tracking-[-0.01em] text-[#334155] tnum sm:text-[15.5px] ${
+              className={`m-0 max-w-[65ch] pb-3.5 text-t14 font-medium leading-[1.75] text-[#334155] tnum ${
                 lang === "ko" ? "[word-break:keep-all]" : ""
               }`}
             >

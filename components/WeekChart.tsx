@@ -132,23 +132,23 @@ export function WeekChart({
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {texts.legend.map((l) => (
-            <span key={l.tone} className="inline-flex items-center gap-[5px] text-[11.5px] font-semibold text-[#475569]">
+            <span key={l.tone} className="inline-flex items-center gap-[5px] text-t12 font-semibold text-[#475569]">
               <i
                 aria-hidden="true"
-                className="inline-block h-[9px] w-[9px] rounded-[2px]"
+                className="inline-block h-[9px] w-[9px] rounded-full"
                 style={{ backgroundColor: BAR[l.tone === "dry" ? 0 : l.tone === "mid" ? 1 : 2] }}
               />
               {l.label}
             </span>
           ))}
           {holidayWeeks.size > 0 ? (
-            <span className="inline-flex items-center gap-[5px] text-[11.5px] font-semibold text-[#475569]">
+            <span className="inline-flex items-center gap-[5px] text-t12 font-semibold text-[#475569]">
               <i aria-hidden="true" className="inline-block h-[6px] w-[6px] rounded-full bg-[#EF4444]" />
               {holidayLabel || texts.holidayLegend}
             </span>
           ) : null}
         </div>
-        <div className="flex items-center gap-x-3 text-[11.5px] font-semibold text-[#475569]">
+        <div className="flex items-center gap-x-3 text-t12 font-semibold text-[#475569]">
           <span className="inline-flex items-center gap-[5px]">
             <i aria-hidden="true" className="inline-block h-[2px] w-[12px] rounded-full" style={{ backgroundColor: HIGH }} />
             {texts.lineHigh}
@@ -226,7 +226,7 @@ export function WeekChart({
             <div className="relative mt-[3px] h-[58px]">
               <div
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 rounded-[3px] bg-[#0F1728]/[0.06]"
+                className="absolute top-0 bottom-0 rounded-chip bg-[#0F1728]/[0.06]"
                 style={{ left: `${xFor(week) - 100 / 52 / 2}%`, width: `${100 / 52}%` }}
               />
               <svg viewBox="0 0 52 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -236,16 +236,16 @@ export function WeekChart({
             </div>
 
             {/* one bar per week: height is rainy days, colour is the two-axis grade */}
-            <div className="relative mt-[6px] flex h-[76px] items-end border-b border-[#E6EBF2]">
+            <div className="relative mt-[6px] flex h-[76px] items-end border-b border-[#E5E8EB]">
               <div
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 rounded-[3px] bg-[#0F1728]/[0.06]"
+                className="absolute top-0 bottom-0 rounded-chip bg-[#0F1728]/[0.06]"
                 style={{ left: `${xFor(week) - 100 / 52 / 2}%`, width: `${100 / 52}%` }}
               />
               {weeks.map((k, i) => (
                 <div key={k.w} className="flex h-full flex-1 items-end justify-center">
                   <span
-                    className="block w-[70%] rounded-[2px]"
+                    className="block w-[70%] rounded-chip"
                     style={{ height: `${Math.max(6, Math.min(100, (k.rain / 7) * 100))}%`, backgroundColor: BAR[tones[i]] }}
                   />
                 </div>
@@ -256,7 +256,7 @@ export function WeekChart({
               {ticks.map((t) => (
                 <span
                   key={t.m}
-                  className="absolute top-0 whitespace-nowrap text-[9.5px] font-semibold leading-none tracking-[-0.02em] text-[#5A6678] sm:text-[10px]"
+                  className="absolute top-0 whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B]"
                   style={{ left: `${t.x}%`, transform: `translateX(${t.shift}%)` }}
                 >
                   {lang === "ko" ? MONTHS_KO[t.m] : MONTHS_EN[t.m]}
@@ -266,10 +266,10 @@ export function WeekChart({
 
             {hover ? (
               <div
-                className="pointer-events-none absolute top-[2px] z-20 -translate-x-1/2 whitespace-nowrap rounded-[10px] bg-[#0F1728] px-[10px] py-[8px] text-[11px] font-semibold leading-[1.5] text-white shadow-[0_10px_24px_-12px_rgba(15,23,40,.7)]"
+                className="pointer-events-none absolute top-[2px] z-20 -translate-x-1/2 whitespace-nowrap rounded-chip bg-[#0F1728] px-[10px] py-[8px] text-t12 font-semibold leading-[1.5] text-white shadow-card"
                 style={{ left: `${Math.min(88, Math.max(12, hover.x))}%` }}
               >
-                <b className="block text-[11.5px] font-extrabold">
+                <b className="block text-t12 font-extrabold">
                   {weekShort(shown, lang, year)} · {weekDatesShort(shown, lang, year)}
                 </b>
                 <span className="block text-white/85">
@@ -286,7 +286,7 @@ export function WeekChart({
       </div>
 
       {/* the selected week, in words — the phone's only readout of the tap */}
-      <p className="mb-0 mt-[10px] border-t border-line-soft pt-[9px] text-[12px] font-semibold leading-[1.5] text-[#334155] tnum">
+      <p className="mb-0 mt-[10px] border-t border-line-soft pt-[9px] text-t12 font-semibold leading-[1.5] text-[#334155] tnum">
         <span className="flex items-start gap-[6px]">
           <i aria-hidden="true" className="mt-[5px] inline-block h-[6px] w-[6px] shrink-0 rounded-full bg-[#0F1728]" />
           <span className="min-w-0">

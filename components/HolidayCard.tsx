@@ -57,8 +57,8 @@ import { useHolidayFile } from "./useHolidays";
  *     vacation-picks engine the board used (`pickVacationCities`) and a footer link
  *     to the month's full ranking (`/ko/month/N` · `/best-time/{month}`).
  *
- * The three intent tabs are a Toss segmented track (`bg-[#F2F4F6]`, white pill, amber
- * dot `#E59400`); the in-tab chips keep the dark active fill `#0F1728`. Every option
+ * The three intent tabs are a Toss segmented track (`bg-[#F2F4F6]`, white pill, accent
+ * dot `#1D4ED8`); the in-tab chips keep the dark active fill `#0F1728`. Every option
  * re-ranks in place from the tables the page already carries — no request except one
  * lazy `/api/holiday-picks` fetch for a week outside the seed. The card is built to
  * end inside 360×800 on all three tabs with `scrollWidth === 360`.
@@ -236,11 +236,11 @@ export function HolidayCard({
     <>
       <section
         aria-labelledby="holiday-picks"
-        className="mx-auto mt-[8px] w-full max-w-2xl rounded-[18px] border border-[#F2D9A8] bg-[linear-gradient(180deg,#FFF9EC_0%,#FFFFFF_72%)] p-[12px] text-left shadow-[0_1px_2px_rgba(168,91,0,.07)] sm:mt-[14px] sm:p-[14px]"
+        className="mx-auto mt-[8px] w-full max-w-2xl rounded-card border border-[#E5E8EB] bg-white p-[12px] text-left shadow-card sm:mt-[14px] sm:p-[14px]"
       >
         <h2
           id="holiday-picks"
-          className="m-0 text-[15.5px] font-extrabold leading-[1.3] tracking-[-0.035em] text-[#0F1728] [word-break:keep-all] sm:text-[17px]"
+          className="m-0 text-t16 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
         >
           {copy.holidayTitle}
         </h2>
@@ -249,7 +249,7 @@ export function HolidayCard({
         <div
           role="group"
           aria-label={copy.modeAria}
-          className="mt-[7px] flex w-full items-center gap-[2px] rounded-[12px] bg-[#F2F4F6] p-[3px]"
+          className="mt-[7px] flex w-full items-center gap-[2px] rounded-control bg-[#F2F4F6] p-[3px]"
         >
           {modes.map((m) => {
             const on = mode === m.id;
@@ -263,13 +263,13 @@ export function HolidayCard({
                   setMode(m.id);
                   trackGaEvent("home_mode_tab", { mode: m.id, lang });
                 }}
-                className={`relative inline-flex h-[34px] flex-1 items-center justify-center gap-[4px] rounded-[9px] text-[12.5px] leading-none tracking-[-0.02em] transition-all after:absolute after:inset-0 after:content-[''] ${
+                className={`relative inline-flex h-[34px] flex-1 items-center justify-center gap-[4px] rounded-chip text-t14 leading-none transition-all after:absolute after:inset-0 after:content-[''] ${
                   on
-                    ? "bg-white font-extrabold text-[#0F1728] shadow-[0_1px_2px_rgba(15,23,40,.10)]"
+                    ? "bg-white font-extrabold text-[#0F1728]"
                     : "bg-transparent font-bold text-[#475569] hover:text-[#0F1728]"
                 }`}
               >
-                {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#E59400]" /> : null}
+                {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#1D4ED8]" /> : null}
                 <span className="whitespace-nowrap">{m.label}</span>
               </button>
             );
@@ -295,10 +295,10 @@ export function HolidayCard({
                       setPickedKey(c.key);
                       trackGaEvent("holiday_chip_click", { holiday: c.key, week: c.week, days: b.days, lang });
                     }}
-                    className={`inline-flex h-[42px] max-w-full shrink-0 items-center justify-center rounded-full border px-[9px] text-[11.5px] leading-none tracking-[-0.02em] transition-colors tnum ${
+                    className={`inline-flex h-[42px] max-w-full shrink-0 items-center justify-center rounded-chip border px-[9px] text-t12 leading-none transition-colors tnum ${
                       on
-                        ? "border-[#0F1728] bg-[#0F1728] text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
-                        : "border-[#EDD9B5] bg-white text-[#334155] hover:border-[#D9B878]"
+                        ? "border-[#0F1728] bg-[#0F1728] text-white"
+                        : "border-[#E5E8EB] bg-white text-[#334155] hover:border-[#CBD5E1]"
                     }`}
                   >
                     <span className="whitespace-nowrap font-extrabold">{c.short ?? c.label}</span>
@@ -319,16 +319,17 @@ export function HolidayCard({
                     lang,
                   });
                 }}
-                className="inline-flex h-[42px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#EDD9B5] bg-white px-[9px] text-[11.5px] font-bold leading-none tracking-[-0.02em] text-[#334155] transition-colors hover:border-[#D9B878]"
+                className="inline-flex h-[42px] shrink-0 items-center justify-center gap-[2px] rounded-chip border border-[#E5E8EB] bg-white px-[9px] text-t12 font-bold leading-none text-[#334155] transition-colors hover:border-[#CBD5E1]"
               >
                 <span className="whitespace-nowrap">{copy.holidayAll}</span>
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#5A6678" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             </div>
 
-            <p className="m-0 mt-[5px] text-[11px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#475569] tnum [word-break:keep-all]">
+            {/* the one highlighted conclusion block of the home screen */}
+            <p className="m-0 mt-[8px] rounded-control bg-[#EFF6FF] px-[10px] py-[6px] text-t12 font-bold leading-[1.3] text-[#1D4ED8] tnum [word-break:keep-all]">
               {activePure?.detail}
             </p>
 
@@ -376,10 +377,10 @@ export function HolidayCard({
                       setPickedBreak("");
                       trackGaEvent("pto_chip_click", { pto: n, lang });
                     }}
-                    className={`relative inline-flex h-[34px] items-center justify-center rounded-full border px-[11px] text-[12px] leading-none tracking-[-0.02em] transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] ${
+                    className={`relative inline-flex h-[34px] items-center justify-center rounded-chip border px-[11px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] ${
                       on
-                        ? "border-[#0F1728] bg-[#0F1728] font-extrabold text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
-                        : "border-[#EDD9B5] bg-white font-bold text-[#334155] hover:border-[#D9B878]"
+                        ? "border-[#0F1728] bg-[#0F1728] font-extrabold text-white"
+                        : "border-[#E5E8EB] bg-white font-bold text-[#334155] hover:border-[#CBD5E1]"
                     }`}
                   >
                     <span className="whitespace-nowrap">{copy.ptoOptions[n - 1]}</span>
@@ -393,7 +394,7 @@ export function HolidayCard({
                 <div
                   role="group"
                   aria-label={copy.ptoBreakAria}
-                  className="mt-[6px] inline-flex max-w-full flex-wrap items-center gap-[2px] rounded-[17px] bg-[#F2F4F6] p-[2px]"
+                  className="mt-[6px] inline-flex max-w-full flex-wrap items-center gap-[2px] rounded-control bg-[#F2F4F6] p-[2px]"
                 >
                   {ptoList.map((b) => {
                     const on = b.key === activePto?.key;
@@ -417,20 +418,21 @@ export function HolidayCard({
                             lang,
                           });
                         }}
-                        className={`relative inline-flex h-[30px] max-w-full shrink-0 items-center justify-center gap-[4px] rounded-full px-[8px] text-[11px] leading-none tracking-[-0.02em] transition-all tnum after:absolute after:inset-x-0 after:-inset-y-[5px] after:content-[''] ${
+                        className={`relative inline-flex h-[30px] max-w-full shrink-0 items-center justify-center gap-[4px] rounded-chip px-[8px] text-t12 leading-none transition-all tnum after:absolute after:inset-x-0 after:-inset-y-[5px] after:content-[''] ${
                           on
-                            ? "bg-white font-extrabold text-[#0F1728] shadow-[0_1px_2px_rgba(15,23,40,.10)]"
+                            ? "bg-white font-extrabold text-[#0F1728]"
                             : "bg-transparent font-semibold text-[#475569] hover:text-[#0F1728]"
                         }`}
                       >
-                        {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#E59400]" /> : null}
+                        {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#1D4ED8]" /> : null}
                         <span className="whitespace-nowrap">{b.label}</span>
                       </button>
                     );
                   })}
                 </div>
 
-                <p className="m-0 mt-[5px] text-[11px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#475569] tnum [word-break:keep-all]">
+                {/* the one highlighted conclusion block of the home screen */}
+                <p className="m-0 mt-[8px] rounded-control bg-[#EFF6FF] px-[10px] py-[6px] text-t12 font-bold leading-[1.3] text-[#1D4ED8] tnum [word-break:keep-all]">
                   {activePto?.detail}
                 </p>
 
@@ -462,7 +464,7 @@ export function HolidayCard({
                 />
               </>
             ) : (
-              <p className="m-0 mt-[8px] text-[11.5px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#475569] [word-break:keep-all]">
+              <p className="m-0 mt-[8px] text-t12 font-semibold leading-[1.4] text-[#475569] [word-break:keep-all]">
                 {copy.ptoEmpty}
               </p>
             )}
@@ -487,10 +489,10 @@ export function HolidayCard({
                       setLenTier(id);
                       trackGaEvent("vacation_duration_click", { duration: id, month: lenMonth + 1, lang });
                     }}
-                    className={`relative inline-flex h-[32px] items-center justify-center rounded-full border px-[11px] text-[12px] leading-none tracking-[-0.02em] transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[4px] after:content-[''] ${
+                    className={`relative inline-flex h-[32px] items-center justify-center rounded-chip border px-[11px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[4px] after:content-[''] ${
                       on
-                        ? "border-[#0F1728] bg-[#0F1728] font-extrabold text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
-                        : "border-[#EDD9B5] bg-white font-bold text-[#334155] hover:border-[#D9B878]"
+                        ? "border-[#0F1728] bg-[#0F1728] font-extrabold text-white"
+                        : "border-[#E5E8EB] bg-white font-bold text-[#334155] hover:border-[#CBD5E1]"
                     }`}
                   >
                     <span className="whitespace-nowrap">{t.label}</span>
@@ -517,10 +519,10 @@ export function HolidayCard({
                       setLenMonth(m);
                       trackGaEvent("month_chip_click", { month: m + 1, lang });
                     }}
-                    className={`relative inline-flex h-[32px] items-center justify-center rounded-[10px] border text-[11.5px] leading-none tracking-[-0.02em] transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[4px] after:content-[''] ${
+                    className={`relative inline-flex h-[32px] items-center justify-center rounded-chip border text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:-inset-y-[4px] after:content-[''] ${
                       on
-                        ? "border-[#0F1728] bg-[#0F1728] font-extrabold text-white shadow-[0_2px_8px_rgba(15,23,40,.16)]"
-                        : "border-[#EADFC8] bg-white font-bold text-[#334155] hover:border-[#D9B878]"
+                        ? "border-[#0F1728] bg-[#0F1728] font-extrabold text-white"
+                        : "border-[#E5E8EB] bg-white font-bold text-[#334155] hover:border-[#CBD5E1]"
                     }`}
                   >
                     {monthName(m, lang)}
@@ -557,7 +559,7 @@ export function HolidayCard({
               onClick={() =>
                 trackGaEvent("vacation_month_open", { month: lenMonth + 1, duration: lenTier, lang, source: "card" })
               }
-              className="relative mt-[5px] flex h-[34px] w-full items-center justify-center gap-[4px] rounded-[11px] border border-[#E5E8EB] bg-white text-[12.5px] font-bold tracking-[-0.02em] text-[#334155] no-underline transition-colors after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] hover:border-[#CBD5E1] hover:text-[#0F1728]"
+              className="relative mt-[5px] flex h-[34px] w-full items-center justify-center gap-[4px] rounded-control border border-[#E5E8EB] bg-white text-t14 font-bold text-[#334155] no-underline transition-colors after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-[''] hover:border-[#CBD5E1] hover:text-[#0F1728]"
             >
               {copy.vacationOpen(monthName(lenMonth, lang))}
               <ArrowRight size={12} className="shrink-0 text-[#475569]" />
@@ -616,12 +618,11 @@ function PlaceList({
   originName: string;
   track: (p: HolidayPick) => Record<string, string | number | boolean | undefined>;
 }) {
-  const ko = lang === "ko";
   return (
     <ul className="m-0 mt-[5px] grid list-none grid-cols-1 gap-[4px] p-0">
       {picks.length === 0
         ? [0, 1, 2].map((i) => (
-            <li key={i} aria-hidden="true" className="h-[43px] rounded-[12px] border border-[#F3E2C4] bg-white/70" />
+            <li key={i} aria-hidden="true" className="h-[43px] rounded-control border border-[#E5E8EB] bg-white" />
           ))
         : null}
       {picks.map((p) => {
@@ -640,16 +641,16 @@ function PlaceList({
             <Link
               href={href}
               onClick={() => trackGaEvent("holiday_city_click", track(p))}
-              className="flex items-center gap-[8px] rounded-[12px] border border-[#F3E2C4] bg-white px-[10px] py-[5px] no-underline transition-colors hover:border-[#E0BF83]"
+              className="flex items-center gap-[8px] rounded-control border border-[#E5E8EB] bg-white px-[10px] py-[5px] no-underline transition-colors hover:border-[#CBD5E1]"
             >
               <span className="flex min-w-0 flex-1 items-center gap-[6px]">
-                <CountryFlag cc={c.cc} className="shrink-0 text-[17px] leading-none" />
+                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
                 <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
+                  <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
                     {name}
                   </span>
                   {country ? (
-                    <span className="mt-[1px] block truncate text-[11px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#475569]">
+                    <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
                       {country}
                     </span>
                   ) : null}
@@ -658,18 +659,18 @@ function PlaceList({
               <span className="shrink-0 text-right">
                 <span className="flex items-center justify-end gap-[5px]">
                   <span
-                    className={`whitespace-nowrap font-extrabold leading-none tracking-[-0.01em] text-[#0F1728] tnum ${
-                      ko ? "text-[11.5px]" : "text-[11px] min-[390px]:text-[11.5px]"
+                    className={`whitespace-nowrap font-extrabold leading-none text-[#0F1728] tnum ${
+                      "text-t12"
                     }`}
                   >
                     {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.tmax, unit))}
                   </span>
-                  <span className="inline-flex shrink-0 items-center rounded-[6px] bg-[#ECFDF3] px-[5px] py-[2px] text-[10px] font-bold leading-none tracking-[-0.01em] text-[#027A48]">
+                  <span className="inline-flex shrink-0 items-center rounded-chip bg-[#ECFDF3] px-[5px] py-[2px] text-t12 font-bold leading-none text-[#027A48]">
                     {copy.holidaySunny}
                   </span>
                 </span>
                 {delta ? (
-                  <span className="mt-[2px] block whitespace-nowrap text-[10.5px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#475569] tnum">
+                  <span className="mt-[2px] block whitespace-nowrap text-t12 font-semibold leading-[1.25] text-[#475569] tnum">
                     {delta}
                   </span>
                 ) : null}
@@ -712,7 +713,7 @@ function VacationList({
     <ol aria-label={head} className="m-0 mt-[4px] grid list-none grid-cols-1 gap-[4px] p-0">
       {picks.length === 0
         ? [0, 1, 2].map((i) => (
-            <li key={i} aria-hidden="true" className="h-[41px] rounded-[12px] border border-[#F3E2C4] bg-white/70" />
+            <li key={i} aria-hidden="true" className="h-[41px] rounded-control border border-[#E5E8EB] bg-white" />
           ))
         : null}
       {picks.map((p) => {
@@ -725,16 +726,16 @@ function VacationList({
             <Link
               href={href}
               onClick={() => onTrack(p)}
-              className="flex items-center gap-[8px] rounded-[12px] border border-[#F3E2C4] bg-white px-[10px] py-[3px] no-underline transition-colors hover:border-[#E0BF83]"
+              className="flex items-center gap-[8px] rounded-control border border-[#E5E8EB] bg-white px-[10px] py-[3px] no-underline transition-colors hover:border-[#CBD5E1]"
             >
               <span className="flex min-w-0 flex-1 items-center gap-[6px]">
-                <CountryFlag cc={c.cc} className="shrink-0 text-[17px] leading-none" />
+                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
                 <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
+                  <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
                     {name}
                   </span>
                   {country ? (
-                    <span className="mt-[1px] block truncate text-[11px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#475569]">
+                    <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
                       {country}
                     </span>
                   ) : null}
@@ -742,14 +743,14 @@ function VacationList({
               </span>
               <span className="shrink-0 text-right">
                 <span className="flex items-center justify-end gap-[5px]">
-                  <span className="whitespace-nowrap text-[11.5px] font-extrabold leading-none tracking-[-0.01em] text-[#0F1728] tnum">
+                  <span className="whitespace-nowrap text-t12 font-extrabold leading-none text-[#0F1728] tnum">
                     {copy.vacationComfort(p.comfort)}
                   </span>
-                  <span className="inline-flex shrink-0 items-center rounded-[6px] bg-[#ECFDF3] px-[5px] py-[2px] text-[10px] font-bold leading-none tracking-[-0.01em] text-[#027A48]">
+                  <span className="inline-flex shrink-0 items-center rounded-chip bg-[#ECFDF3] px-[5px] py-[2px] text-t12 font-bold leading-none text-[#027A48]">
                     {copy.holidaySunny}
                   </span>
                 </span>
-                <span className="mt-[2px] block whitespace-nowrap text-[10.5px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#475569] tnum">
+                <span className="mt-[2px] block whitespace-nowrap text-t12 font-semibold leading-[1.25] text-[#475569] tnum">
                   {rainDaysText(p.rain, lang)} · {ko ? "낮" : "High"} {tempValue(p.hi, unit)}°
                 </span>
               </span>
@@ -797,7 +798,7 @@ function HolidaySheet({
           const span = b.option?.span ?? c.weekText;
           const on = c.key === pickedKey;
           return (
-            <li key={c.key} className="border-b border-[#EFF3F8] last:border-b-0">
+            <li key={c.key} className="border-b border-line-soft last:border-b-0">
               <button
                 type="button"
                 data-holiday={c.key}
@@ -805,18 +806,18 @@ function HolidaySheet({
                 aria-pressed={on}
                 title={b.detail}
                 onClick={() => onPick(b)}
-                className={`flex w-full items-center justify-between gap-3 rounded-[12px] px-2 py-[8px] text-left transition-colors ${
-                  on ? "bg-[#FFF6E3]" : "hover:bg-[#F7F9FC]"
+                className={`flex w-full items-center justify-between gap-3 rounded-control px-2 py-[8px] text-left transition-colors ${
+                  on ? "bg-[#F2F4F6]" : "hover:bg-[#F2F4F6]"
                 }`}
               >
                 <span className="min-w-0">
                   <span className="flex min-w-0 items-center gap-[6px]">
-                    <span className="truncate text-[14.5px] font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728]">
+                    <span className="truncate text-t14 font-extrabold leading-[1.3] text-[#0F1728]">
                       {c.label}
                     </span>
-                    {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#E59400]" /> : null}
+                    {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#1D4ED8]" /> : null}
                   </span>
-                  <span className="mt-[2px] block text-[12px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#475569] tnum">
+                  <span className="mt-[2px] block text-t12 font-semibold leading-[1.3] text-[#475569] tnum">
                     {b.option
                       ? `${span} · ${copy.holidaySheetBase(b.days)}${hasMax && widest ? ` · ${copy.holidaySheetMax(widest.days, widest.leaveDays)}` : ""}`
                       : span}

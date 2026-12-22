@@ -310,7 +310,7 @@ export function CityClient({
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full bg-[#0F1728] px-4 py-2 text-[12.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(15,23,40,.6)]"
+            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-control bg-[#0F1728] px-4 py-2 text-t12 font-semibold text-white shadow-card"
           >
             {toast}
           </div>
@@ -323,7 +323,7 @@ export function CityClient({
               <Link
                 href={base || "/"}
                 aria-label={lang === "ko" ? "뒤로" : "Back"}
-                className="mt-[6px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.05)]"
+                className="mt-[6px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#334155]"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -333,11 +333,11 @@ export function CityClient({
               <div className="min-w-0 flex-1">
                 <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <h1 className="m-0 flex min-w-0 items-center gap-x-2 text-[26px] font-extrabold leading-[1.15] tracking-[-0.05em] text-[#0F1728] sm:text-[30px]">
-                      <CountryFlag cc={city.cc} className="shrink-0 text-[22px] leading-none sm:text-[24px]" />
+                    <h1 className="m-0 flex min-w-0 items-center gap-x-2 text-t28 font-extrabold leading-[1.15] text-[#0F1728]">
+                      <CountryFlag cc={city.cc} className="shrink-0 text-t22 leading-none" />
                       <span className="min-w-0 shrink-0 [word-break:keep-all]">{place.name}</span>
                       {place.country ? (
-                        <span className="min-w-0 text-[15px] font-bold leading-none tracking-[-0.03em] text-[#5A6678] sm:text-[16px]">
+                        <span className="min-w-0 text-t16 font-bold leading-none text-[#64748B]">
                           · {place.country}
                         </span>
                       ) : null}
@@ -351,7 +351,7 @@ export function CityClient({
                         setPicker(true);
                       }}
                       aria-label={s.compareAria}
-                      className="inline-flex h-[36px] items-center gap-[5px] rounded-full bg-[#EFF6FF] px-[11px] text-[12.5px] font-semibold tracking-[-0.02em] text-[#1D4ED8]"
+                      className="inline-flex h-[36px] items-center gap-[5px] rounded-control border border-[#E5E8EB] bg-white px-[11px] text-t14 font-semibold text-[#334155]"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 8h11M4 8l3.2-3.2M4 8l3.2 3.2M20 16H9M20 16l-3.2-3.2M20 16l-3.2 3.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -394,8 +394,8 @@ export function CityClient({
 
           {/* ------------------------------------------------------- 2. the three timings */}
           <div className="lg:col-span-7 lg:row-start-2">
-            <h2 className="m-0 text-[18px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{s.timingTitle}</h2>
-            <p className="mb-0 mt-[4px] text-[12.5px] font-semibold leading-[1.45] tracking-[-0.012em] text-[#475569] [word-break:keep-all]">
+            <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{s.timingTitle}</h2>
+            <p className="mb-0 mt-[4px] text-t14 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">
               {s.timingSub}
             </p>
 
@@ -436,10 +436,10 @@ export function CityClient({
                     type="button"
                     onClick={() => changeWeek(card.a, "timing_card", { card: card.key })}
                     aria-pressed={on}
-                    className={`flex h-full flex-col rounded-[15px] border px-[10px] py-[10px] text-left transition-colors sm:px-[12px] ${
+                    className={`flex h-full flex-col rounded-control border px-[10px] py-[10px] text-left transition-colors sm:px-[12px] ${
                       on
                         ? "border-[#0F1728] bg-white ring-2 ring-[#0F1728]"
-                        : "border-line bg-white hover:border-[#D7DEE8]"
+                        : "border-line bg-white hover:border-[#CBD5E1]"
                     }`}
                   >
                     <span className="flex min-w-0 items-start gap-[5px]">
@@ -447,28 +447,28 @@ export function CityClient({
                         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" className="mt-[1px] shrink-0">
                           <path
                             d="M5 19c0-6.5 5-11.5 13-12-1 8-6 12-11 12H5Z"
-                            stroke="#0C7C58"
+                            stroke="#027A48"
                             strokeWidth="1.9"
                             strokeLinejoin="round"
                           />
-                          <path d="M6 20c1.5-4.5 4-7.5 8-9.5" stroke="#0C7C58" strokeWidth="1.9" strokeLinecap="round" />
+                          <path d="M6 20c1.5-4.5 4-7.5 8-9.5" stroke="#027A48" strokeWidth="1.9" strokeLinecap="round" />
                         </svg>
                       ) : (
                         <span className="mt-[0px] shrink-0">
                           <WeatherGlyph tone={card.tone} size={17} />
                         </span>
                       )}
-                      <b className="min-h-[30px] min-w-0 text-[12.5px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
+                      <b className="min-h-[30px] min-w-0 text-t14 font-extrabold leading-[1.25] text-[#0F1728] [word-break:keep-all]">
                         {card.title}
                       </b>
                     </span>
-                    <span className="mt-[6px] block min-h-[30px] text-[12px] font-bold leading-[1.25] tracking-[-0.02em] text-[#334155] tnum sm:min-h-[15px]">
+                    <span className="mt-[6px] block min-h-[30px] text-t14 font-bold leading-[1.25] text-[#334155] tnum sm:min-h-[15px]">
                       {runLabel(card.a, card.b, lang)}
                     </span>
-                    <span className="mt-[2px] block text-[11.5px] font-semibold leading-[1.3] text-[#5A6678] tnum">
+                    <span className="mt-[2px] block text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">
                       {rainValue(card.rain, lang)}
                     </span>
-                    <span className="block text-[11.5px] font-semibold leading-[1.3] text-[#5A6678] tnum">
+                    <span className="block text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">
                       {lang === "ko" ? "낮" : "High"} {toUnit(card.hi, unit)}°
                     </span>
                   </button>
@@ -479,12 +479,12 @@ export function CityClient({
 
           {/* ---------------------------------------------------------------- 3. the year */}
           <div className="lg:col-span-7 lg:row-start-3">
-            <div className="rounded-[20px] border border-line bg-white px-4 pb-4 pt-4 shadow-[0_1px_2px_rgba(15,23,40,.04)] lg:px-5">
+            <div className="rounded-card border border-line bg-white px-4 pb-4 pt-4 shadow-card lg:px-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                <h2 className="m-0 text-[18px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{s.chartTitle}</h2>
-                <span className="text-[11.5px] font-bold tracking-[-0.01em] text-[#5A6678]">{s.decade}</span>
+                <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{s.chartTitle}</h2>
+                <span className="text-t12 font-bold text-[#64748B]">{s.decade}</span>
               </div>
-              <p className="mb-0 mt-[4px] text-[12.5px] font-semibold leading-[1.45] tracking-[-0.012em] text-[#475569]">
+              <p className="mb-0 mt-[4px] text-t14 font-semibold leading-[1.45] text-[#475569]">
                 {s.chartSub}
               </p>
               <div className="mt-3">
@@ -590,12 +590,12 @@ function PanelRow({
 }) {
   return (
     <div>
-      <span className="block text-[11.5px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#475569]">{label}</span>
-      <b className="mt-[5px] block text-[14px] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#0F1728] tnum [word-break:keep-all] min-[390px]:text-[14.5px] sm:text-[16.5px] sm:tracking-[-0.04em]">
+      <span className="block text-t12 font-semibold leading-[1.25] text-[#475569]">{label}</span>
+      <b className="mt-[5px] block text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]">
         {value}
       </b>
       {badge ? <span className="mt-[3px] block">{badge}</span> : null}
-      {sub ? <span className="mt-[3px] block text-[11px] font-semibold leading-[1.3] text-[#5A6678] tnum">{sub}</span> : null}
+      {sub ? <span className="mt-[3px] block text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">{sub}</span> : null}
     </div>
   );
 }
@@ -645,7 +645,7 @@ function WeekPanel({
       : delta <= -3
         ? s.colder(originName, -delta)
         : s.similar(originName);
-  const deltaTone = delta >= 3 ? "text-[#B45309]" : delta <= -3 ? "text-[#2C5F94]" : "text-[#5A6678]";
+  const deltaTone = "text-[#64748B]";
   // 3칸 카드 한 칸(390px에서 94.7px)에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가
   // 두 자릿수면 억지로 한 줄에 밀어넣으면 옆 칸을 집고 넘어가므로 그때만 줄바꿈을 허용한다
   const deltaInline = originName.length <= 3 && Math.abs(delta) <= 9;
@@ -660,28 +660,28 @@ function WeekPanel({
   return (
     <section
       aria-label={`${weekTitle(week, lang, year)} ${lang === "ko" ? "날씨" : "weather"}`}
-      className="rounded-[22px] border border-line bg-white p-[16px] shadow-[0_2px_6px_rgba(15,23,40,.05),0_22px_44px_-32px_rgba(15,23,40,.42)] lg:p-5"
+      className="rounded-card border border-line bg-white p-[16px] shadow-card lg:p-5"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.05em] text-[#A85B00]">{s.panelTag}</span>
-        <span className="rounded-full bg-[#F4F6FA] px-[8px] py-[3px] text-[11.5px] font-bold tracking-[-0.01em] text-[#5A6678]">{s.decade}</span>
+        <span className="text-t12 font-extrabold uppercase text-[#1D4ED8]">{s.panelTag}</span>
+        <span className="rounded-chip bg-[#F2F4F6] px-[8px] py-[3px] text-t12 font-bold text-[#475569]">{s.decade}</span>
       </div>
 
-      <h2 className="m-0 mt-[5px] text-[22px] font-extrabold leading-[1.2] tracking-[-0.045em] text-[#0F1728]">
+      <h2 className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.2] text-[#0F1728]">
         {weekTitle(week, lang, year)}
       </h2>
-      <p className="mb-0 mt-[4px] text-[12.5px] font-semibold leading-[1.4] tracking-[-0.012em] text-[#475569] tnum">
+      <p className="mb-0 mt-[4px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
         {weekDates(week, lang, year)}
       </p>
 
       <div className="mt-[10px] flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="inline-flex items-center gap-[5px] rounded-full bg-[#F4F6FA] px-[9px] py-[4px] text-[11.5px] font-bold tracking-[-0.015em] text-[#334155]">
+        <span className="inline-flex items-center gap-[5px] rounded-chip bg-[#F2F4F6] px-[9px] py-[4px] text-t12 font-bold text-[#334155]">
           <WeatherGlyph tone={band.tone} size={13} />
           {lang === "ko" ? band.ko : band.en}
         </span>
       </div>
 
-      <div className="mt-[11px] grid grid-cols-3 rounded-[16px] bg-[#F6F8FC] px-0.5 py-[12px]">
+      <div className="mt-[11px] grid grid-cols-3 rounded-control border border-[#E5E8EB] bg-white px-0.5 py-[12px]">
         <div className="relative px-[6px] text-center">
           <PanelRow
             label={s.rainFreq}
@@ -689,7 +689,7 @@ function WeekPanel({
             sub={s.avgMm(Math.round(k.mm))}
           />
         </div>
-        <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
+        <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E5E8EB]">
           <PanelRow
             label={s.tempRange}
             value={
@@ -706,7 +706,7 @@ function WeekPanel({
             }
             badge={
               chilly ? (
-                <span className="inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[2px] text-[11.5px] font-bold text-[#2C5F94]">
+                <span className="inline-flex items-center gap-[3px] rounded-chip bg-[#F2F4F6] px-[6px] py-[2px] text-t12 font-bold text-[#334155]">
                   <WeatherGlyph tone="cold" size={12} />
                   {s.chilly}
                 </span>
@@ -714,7 +714,7 @@ function WeekPanel({
             }
             sub={
               <span
-                className={`block text-[10px] tracking-[-0.03em] [word-break:keep-all] min-[390px]:text-[10.5px] sm:text-[11px] ${
+                className={`block text-t12 [word-break:keep-all] ${
                   deltaInline ? "min-[340px]:whitespace-nowrap" : ""
                 } ${deltaTone}`}
               >
@@ -723,47 +723,47 @@ function WeekPanel({
             }
           />
         </div>
-        <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E3E9F1]">
+        <div className="relative px-[6px] text-center before:absolute before:inset-y-1 before:left-0 before:w-px before:bg-[#E5E8EB]">
           <PanelRow
             label={s.comfort}
             value={
               <>
                 {s.scoreOf(k.score)}
-                <span className="ml-[2px] whitespace-nowrap text-[11.5px] font-bold text-[#5A6678]">{s.scoreMax}</span>
+                <span className="ml-[2px] whitespace-nowrap text-t12 font-bold text-[#64748B]">{s.scoreMax}</span>
               </>
             }
           />
         </div>
       </div>
 
-      <p className="mb-0 mt-[8px] text-center text-[11px] font-semibold leading-[1.4] tracking-[-0.01em] text-[#475569] tnum [word-break:keep-all]">
+      <p className="mb-0 mt-[8px] text-center text-t12 font-semibold leading-[1.4] text-[#475569] tnum [word-break:keep-all]">
         {lang === "ko"
           ? `출발지 ${originName} 대비 · 비일수 ${signedText(rainDelta, 1)}일 · 체감 ${signedText(hiDelta, 0)}°`
           : `vs ${originName} · rainy days ${signedText(rainDelta, 1)} · feels ${signedText(hiDelta, 0)}°`}
       </p>
 
       {holiday ? (
-        <div className="mt-[10px] flex items-start gap-[9px] rounded-[14px] border border-[#F2D9A8] bg-[#FFF8EA] px-[12px] py-[10px]">
-          <CountryFlag cc={holidayCountry ?? ""} className="mt-[1px] shrink-0 text-[15px] leading-none" />
+        <div className="mt-[10px] flex items-start gap-[9px] rounded-control border border-[#E5E8EB] bg-white px-[12px] py-[10px]">
+          <CountryFlag cc={holidayCountry ?? ""} className="mt-[1px] shrink-0 text-t16 leading-none" />
           <span className="min-w-0">
-            <b className="block text-[13px] font-extrabold leading-[1.3] tracking-[-0.025em] text-[#7A4700] [word-break:keep-all]">{holiday.title}</b>
-            <span className="mt-[2px] block text-[11.5px] font-semibold leading-[1.45] text-[#8A6413] [word-break:keep-all]">{holiday.sub}</span>
+            <b className="block text-t14 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">{holiday.title}</b>
+            <span className="mt-[2px] block text-t12 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">{holiday.sub}</span>
           </span>
         </div>
       ) : null}
 
-      <div className="mt-[10px] rounded-[14px] border border-[#FBE5BE] bg-[#FFF7E8] px-[12px] py-[10px]">
+      <div className="mt-[10px] rounded-control border border-[#E5E8EB] bg-white px-[12px] py-[10px]">
         <div className="flex items-baseline gap-[8px]">
-          <span className="shrink-0 text-[11.5px] font-extrabold leading-[1.3] text-[#A85B00]">{s.outfit}</span>
-          <span className="min-w-0 text-[13.5px] font-bold leading-[1.35] tracking-[-0.025em] text-[#2B2317] [word-break:keep-all]">
+          <span className="shrink-0 text-t12 font-extrabold leading-[1.3] text-[#475569]">{s.outfit}</span>
+          <span className="min-w-0 text-t14 font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]">
             {lang === "ko" ? outfit.ko : outfit.en}
           </span>
         </div>
         {tips.length ? (
           <div className="mt-[7px] flex flex-wrap items-center gap-[5px]">
-            <span className="text-[11px] font-extrabold leading-none text-[#A85B00]">{s.pack}</span>
+            <span className="text-t12 font-extrabold leading-none text-[#475569]">{s.pack}</span>
             {tips.map((t) => (
-              <span key={t} className="rounded-full bg-white/80 px-[7px] py-[3px] text-[11px] font-bold leading-none text-[#5B4327]">
+              <span key={t} className="rounded-chip bg-[#F2F4F6] px-[7px] py-[3px] text-t12 font-bold leading-none text-[#334155]">
                 {t}
               </span>
             ))}
@@ -771,12 +771,12 @@ function WeekPanel({
         ) : null}
       </div>
 
-      <div className="mt-[10px] rounded-[16px] border border-[#D8E5F5] bg-[#F4F8FE] px-[12px] py-[11px]">
+      <div className="mt-[10px] rounded-control border border-[#E5E8EB] bg-white px-[12px] py-[11px]">
         <div className="flex flex-col items-start gap-[1px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-          <b className="shrink-0 text-[13.5px] font-extrabold tracking-[-0.025em] text-[#0F1728] [word-break:keep-all]">{s.shareTitle}</b>
-          <span className="text-[11.5px] font-semibold text-[#5A6678]">{s.shareSub}</span>
+          <b className="shrink-0 text-t16 font-extrabold text-[#0F1728] [word-break:keep-all]">{s.shareTitle}</b>
+          <span className="text-t12 font-semibold text-[#64748B]">{s.shareSub}</span>
         </div>
-        <p className="m-0 mt-[7px] rounded-[10px] bg-white/80 px-[9px] py-[7px] text-[11.5px] font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
+        <p className="m-0 mt-[7px] rounded-control border border-[#E5E8EB] bg-white px-[9px] py-[7px] text-t14 font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
           {shareText}
         </p>
         <div className="mt-[8px] flex gap-[6px]">
@@ -784,7 +784,7 @@ function WeekPanel({
             <button
               type="button"
               onClick={onShare}
-              className="inline-flex h-[36px] flex-1 items-center justify-center gap-[5px] rounded-[11px] bg-[#0F1728] text-[12.5px] font-bold tracking-[-0.01em] text-white"
+              className="inline-flex h-[36px] flex-1 items-center justify-center gap-[5px] rounded-control bg-[#0F1728] text-t14 font-bold text-white"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -795,8 +795,8 @@ function WeekPanel({
           <button
             type="button"
             onClick={onCopy}
-            className={`inline-flex h-[36px] flex-1 items-center justify-center gap-[5px] rounded-[11px] text-[12.5px] font-bold tracking-[-0.01em] ${
-              native ? "border border-[#C9D8EA] bg-white text-[#334155]" : "bg-[#0F1728] text-white"
+            className={`inline-flex h-[36px] flex-1 items-center justify-center gap-[5px] rounded-control text-t14 font-bold ${
+              native ? "border border-[#E5E8EB] bg-white text-[#334155]" : "bg-[#0F1728] text-white"
             }`}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -808,7 +808,7 @@ function WeekPanel({
         </div>
       </div>
 
-      <p className="mb-0 mt-[9px] text-[11.5px] font-medium leading-[1.4] text-[#5A6678] [word-break:keep-all]">{s.panelNote}</p>
+      <p className="mb-0 mt-[9px] text-t12 font-medium leading-[1.4] text-[#64748B] [word-break:keep-all]">{s.panelNote}</p>
     </section>
   );
 }

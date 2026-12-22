@@ -17,11 +17,11 @@ export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
   const { unit, setUnit } = useUnit();
   if (inline) {
     return (
-      <div className="flex items-center text-[12px] leading-none" role="group" aria-label="Temperature unit">
+      <div className="flex items-center text-t12 leading-none" role="group" aria-label="Temperature unit">
         {(["c", "f"] as const).map((u, i) => (
           <span key={u} className="flex items-center">
             {i > 0 ? (
-              <span aria-hidden="true" className="px-[2px] text-[11px] text-[#94A3B8]">
+              <span aria-hidden="true" className="px-[2px] text-t12 text-[#94A3B8]">
                 /
               </span>
             ) : null}
@@ -29,7 +29,7 @@ export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
               type="button"
               onClick={() => setUnit(u)}
               aria-pressed={unit === u}
-              className={`relative min-h-[32px] px-[2px] tracking-[-0.01em] transition-colors after:absolute after:left-0 after:right-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
+              className={`relative min-h-[32px] px-[2px] transition-colors after:absolute after:left-0 after:right-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
                 unit === u ? "font-[700] text-ink" : "font-[600] text-[#64748B]"
               }`}
             >
@@ -41,15 +41,15 @@ export function UnitToggle({ inline = false }: { inline?: boolean } = {}) {
     );
   }
   return (
-    <div className="flex items-center rounded-full bg-[#EDF1F7] p-[2px]" role="group" aria-label="Temperature unit">
+    <div className="flex items-center rounded-control bg-[#F2F4F6] p-[2px]" role="group" aria-label="Temperature unit">
       {(["c", "f"] as const).map((u) => (
         <button
           key={u}
           type="button"
           onClick={() => setUnit(u)}
           aria-pressed={unit === u}
-          className={`min-h-[40px] min-w-[36px] rounded-full px-[6px] text-[12px] font-[650] leading-none tracking-[-0.01em] transition-colors ${
-            unit === u ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
+          className={`min-h-[40px] min-w-[36px] rounded-chip px-[6px] text-t12 font-[650] leading-none transition-colors ${
+            unit === u ? "bg-white text-ink" : "text-[#475569]"
           }`}
         >
           °{u.toUpperCase()}
@@ -116,7 +116,7 @@ export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?
   if (segmented) {
     return (
       <div
-        className="flex items-center rounded-full bg-[#EDF1F7] p-[2px]"
+        className="flex items-center rounded-control bg-[#F2F4F6] p-[2px]"
         role="group"
         aria-label={lang === "ko" ? "언어" : "Language"}
       >
@@ -130,8 +130,8 @@ export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?
               hrefLang={l}
               aria-current={on ? "page" : undefined}
               onClick={(e) => go(e, target, l)}
-              className={`relative inline-flex h-[30px] min-w-[34px] items-center justify-center rounded-full px-[8px] text-[11.5px] font-[750] leading-none tracking-[-0.01em] no-underline transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
-                on ? "bg-white text-ink shadow-[0_1px_2px_rgba(13,26,45,.12)]" : "text-[#475569]"
+              className={`relative inline-flex h-[30px] min-w-[34px] items-center justify-center rounded-chip px-[8px] text-t12 font-[750] leading-none no-underline transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] ${
+                on ? "bg-white text-ink" : "text-[#475569]"
               }`}
             >
               {l.toUpperCase()}
@@ -148,7 +148,7 @@ export function LangToggle({ lang, segmented = false }: { lang: Lang; segmented?
       href={target}
       hrefLang={isKo ? "en" : "ko"}
       onClick={(e) => go(e, target, isKo ? "en" : "ko")}
-      className="flex items-center gap-[3px] text-[12.5px] font-[650] tracking-[-0.01em] text-ink2"
+      className="flex items-center gap-[3px] text-t12 font-[650] text-ink2"
     >
       {lang === "ko" ? "EN" : "KO"}
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="opacity-55" aria-hidden="true">

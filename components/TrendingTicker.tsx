@@ -183,8 +183,8 @@ function Row({
       className={`absolute inset-0 flex items-center justify-center gap-[6px] no-underline ${className ?? ""}`}
     >
       <span
-        className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[6px] px-[5px] py-[2px] text-[11px] font-extrabold leading-none tracking-[-0.02em] tnum ${
-          item.rank <= 3 ? "bg-[#FFF1D9] text-[#A85B00]" : "bg-[#F1F4F9] text-[#5A6678]"
+        className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-chip px-[5px] py-[2px] text-t12 font-extrabold leading-none tnum ${
+          item.rank <= 3 ? "bg-[#0F1728] text-white" : "bg-[#F2F4F6] text-[#475569]"
         }`}
       >
         {top ? (
@@ -194,11 +194,11 @@ function Row({
         ) : null}
         {rankText}
       </span>
-      <span className="min-w-0 truncate whitespace-nowrap text-[12.5px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#334155]">
-        <CountryFlag cc={item.cc} className="mr-[3px] text-[12px]" />
-        {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
+      <span className="min-w-0 truncate whitespace-nowrap text-t12 font-semibold leading-[1.2] text-[#334155]">
+        <CountryFlag cc={item.cc} className="mr-[3px] text-t12" />
+        {hasCountry && lang === "ko" ? <span className="font-semibold text-[#64748B]">{`${country} `}</span> : null}
         <span className="font-extrabold text-[#0F1728]">{city}</span>
-        {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
+        {hasCountry && lang === "en" ? <span className="font-semibold text-[#64748B]">{`, ${country}`}</span> : null}
         <span className="font-medium text-[#475569]">{` · ${tail}`}</span>
       </span>
       <svg className="shrink-0 text-[#A3ADBB]" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">

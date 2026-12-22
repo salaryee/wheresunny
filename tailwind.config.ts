@@ -5,31 +5,46 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#F7F9FC",
+        /* one canvas, one card, one border line (2026-12-22 unified tokens) */
+        bg: "#F9FAFB",
         card: "#FFFFFF",
-        ink: "#0B1220",
-        ink2: "#2A3646",
-        muted: "#64748B",
+        ink: "#0F1728",
+        ink2: "#334155",
+        muted: "#475569",
         muted2: "#64748B",
-        line: "#E8EDF4",
-        "line-soft": "#EFF3F8",
-        sky: "#0A66D6",
-        "sky-soft": "#EAF2FE",
+        line: "#E5E8EB",
+        "line-soft": "#EEF1F4",
+        /* one accent (blue) + one status pair (green) */
+        sky: "#1D4ED8",
+        "sky-soft": "#EFF6FF",
+        good: "#027A48",
+        "good-soft": "#ECFDF3",
+        /* legacy semantic keys kept for older screens, pointed at the same set */
         amber: "#F5A524",
-        "amber-deep": "#A86000",
-        "amber-soft": "#FFF6E3",
-        "amber-line": "#FBE4B7",
+        "amber-deep": "#A85B00",
+        "amber-soft": "#F1F5F9",
+        "amber-line": "#E5E8EB",
         rain: "#6E9BC7",
-        "rain-soft": "#E9F0F7",
-        good: "#0C7C58",
+        "rain-soft": "#F2F4F6",
       },
       fontFamily: {
         sans: ["InterVar", "PretendardVar", "system-ui", "-apple-system", "sans-serif"],
       },
-      borderRadius: { card: "20px" },
+      /* Unified type scale — exactly six steps: 12 · 14 · 16 · 18 · 22 · 28 */
+      fontSize: {
+        t12: ["12px", { lineHeight: "1.4" }],
+        t14: ["14px", { lineHeight: "1.45" }],
+        t16: ["16px", { lineHeight: "1.35" }],
+        t18: ["18px", { lineHeight: "1.3" }],
+        t22: ["22px", { lineHeight: "1.2" }],
+        t28: ["28px", { lineHeight: "1.2" }],
+      },
+      /* Unified radius scale — exactly three steps: 10 · 14 · 18 */
+      borderRadius: { chip: "10px", control: "14px", card: "18px" },
       boxShadow: {
-        card: "0 1px 2px rgba(13,26,45,.05), 0 12px 28px -18px rgba(13,26,45,.22)",
-        sheet: "0 -12px 40px -12px rgba(13,26,45,.28)",
+        /* shadow minimised: cards are carried by the 1px border, not a drop shadow */
+        card: "0 1px 2px rgba(15,23,40,.04)",
+        sheet: "0 -12px 40px -12px rgba(15,23,40,.22)",
       },
       maxWidth: { screen: "440px" },
     },

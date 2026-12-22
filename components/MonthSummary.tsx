@@ -36,8 +36,8 @@ export function MonthSummary({
 
   return (
     <section aria-label={texts.monthsTitle}>
-      <h2 className="m-0 text-[18px] font-extrabold tracking-[-0.038em] text-[#0F1728]">{texts.monthsTitle}</h2>
-      <p className="mb-0 mt-[5px] text-[13px] font-semibold leading-[1.5] tracking-[-0.015em] text-[#475569] [word-break:keep-all]">
+      <h2 className="m-0 text-t18 font-extrabold text-[#0F1728]">{texts.monthsTitle}</h2>
+      <p className="mb-0 mt-[5px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">
         {yearSummary(city, lang)}
       </p>
 
@@ -47,21 +47,21 @@ export function MonthSummary({
           return (
             <div
               key={m.m}
-              className={`rounded-[14px] border px-[11px] py-[10px] ${
+              className={`rounded-control border px-[11px] py-[10px] ${
                 on ? "border-[#0F1728] bg-white ring-1 ring-[#0F1728]/10" : "border-line bg-white"
               }`}
             >
               <div className="flex items-center justify-between gap-1">
-                <b className="text-[13px] font-extrabold leading-none tracking-[-0.03em] text-[#0F1728]">
+                <b className="text-t14 font-extrabold leading-none text-[#0F1728]">
                   {lang === "ko" ? MONTHS_KO[m.m - 1] : MONTHS_EN[m.m - 1]}
                 </b>
                 <WeatherGlyph tone={m.tone} size={16} />
               </div>
-              <p className="mb-[3px] mt-[5px] truncate text-[11.5px] font-semibold leading-none text-[#475569]">{m.label}</p>
-              <p className="m-0 text-[12.5px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0F1728]">
+              <p className="mb-[3px] mt-[5px] truncate text-t12 font-semibold leading-none text-[#475569]">{m.label}</p>
+              <p className="m-0 text-t14 font-bold leading-[1.3] text-[#0F1728]">
                 {rainValue(m.rain, lang)}
               </p>
-              <p className="m-0 mt-[1px] text-[11.5px] font-semibold leading-[1.3] text-[#5A6678] tnum">
+              <p className="m-0 mt-[1px] text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">
                 {lang === "ko" ? "낮" : "High"} {toUnit(m.tmax, unit)}° / {lang === "ko" ? "밤" : "Low"} {toUnit(m.tmin, unit)}°
               </p>
             </div>
@@ -69,7 +69,7 @@ export function MonthSummary({
         })}
       </div>
 
-      <p className="mb-0 mt-[10px] text-[11.5px] font-medium leading-[1.5] text-[#5A6678] [word-break:keep-all]">
+      <p className="mb-0 mt-[10px] text-t12 font-medium leading-[1.5] text-[#64748B] [word-break:keep-all]">
         {texts.chartNote}
       </p>
     </section>

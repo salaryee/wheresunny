@@ -147,23 +147,23 @@ export function HeroSearch({
         onMouseEnter={() => setActive(i)}
         onClick={() => pick(r.c.slug, "search")}
         className={`flex w-full items-center gap-2 px-3 py-[12px] text-left ${
-          i === active ? "bg-[#F2F6FC]" : "bg-white"
+          i === active ? "bg-[#F2F4F6]" : "bg-white"
         }`}
       >
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 items-center gap-[5px]">
-            <CountryFlag cc={r.c.cc} className="shrink-0 text-[14px] leading-none" />
-            <span className="truncate text-[15px] font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728]">
+            <CountryFlag cc={r.c.cc} className="shrink-0 text-t14 leading-none" />
+            <span className="truncate text-t16 font-extrabold leading-[1.25] text-[#0F1728]">
               {name}
             </span>
             {country ? (
-              <span className="min-w-0 truncate text-[12.5px] font-semibold tracking-[-0.01em] text-[#526071]">
+              <span className="min-w-0 truncate text-t12 font-semibold text-[#64748B]">
                 · {country}
               </span>
             ) : null}
           </span>
         </span>
-        <span className="inline-flex shrink-0 items-center gap-[3px] rounded-full bg-[#ECFDF5] px-[7px] py-[3px] text-[11.5px] font-bold leading-none tracking-[-0.01em] text-[#047857]">
+        <span className="inline-flex shrink-0 items-center gap-[3px] rounded-chip bg-[#ECFDF3] px-[7px] py-[3px] text-t12 font-bold leading-none text-[#027A48]">
           <WeatherGlyph tone="ideal" size={11} />
           <span className="whitespace-nowrap">
             {copy.bestTime}: {runLabel(r.c.dryA, r.c.dryB, lang)}
@@ -178,10 +178,10 @@ export function HeroSearch({
   return (
     <div ref={boxRef} className="relative mx-auto w-full max-w-2xl">
       <div
-        className={`flex h-[52px] items-center gap-[9px] rounded-[15px] border bg-white px-[13px] transition-shadow ${
+        className={`flex h-[52px] items-center gap-[9px] rounded-control border bg-white px-[13px] transition-shadow ${
           showList
             ? "border-[#0F1728] shadow-[0_0_0_3px_rgba(15,23,40,.06)]"
-            : "border-[#E5E8EB] shadow-[0_1px_2px_rgba(15,23,40,.04)] hover:border-[#CBD5E1]"
+            : "border-[#E5E8EB] shadow-card hover:border-[#CBD5E1]"
         }`}
       >
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
@@ -206,7 +206,7 @@ export function HeroSearch({
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent text-[16px] font-semibold leading-[22px] tracking-[-0.015em] text-[#0F1728] outline-none placeholder:font-medium placeholder:text-[#64748B]"
+          className="min-w-0 flex-1 bg-transparent text-t16 font-semibold leading-[22px] text-[#0F1728] outline-none placeholder:font-medium placeholder:text-[#64748B]"
         />
         {q ? (
           <button
@@ -216,14 +216,14 @@ export function HeroSearch({
               setQ("");
               inputRef.current?.focus();
             }}
-            className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-[#E9EEF5] text-[#475569]"
+            className="grid h-[22px] w-[22px] shrink-0 place-items-center rounded-full bg-[#F2F4F6] text-[#475569]"
           >
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
         ) : (
-          <kbd className="hidden shrink-0 rounded-[6px] border border-[#E5E8EB] px-[6px] py-[2px] text-[11px] font-bold leading-none text-[#64748B] md:block">
+          <kbd className="hidden shrink-0 rounded-chip border border-[#E5E8EB] px-[6px] py-[2px] text-t12 font-bold leading-none text-[#64748B] md:block">
             /
           </kbd>
         )}
@@ -233,17 +233,17 @@ export function HeroSearch({
         <div
           id="ws-hero-results"
           role="listbox"
-          className="absolute left-0 right-0 top-[58px] z-40 max-h-[62vh] overflow-y-auto rounded-2xl border border-[#E5E8EB] bg-white py-1 shadow-[0_18px_44px_-22px_rgba(15,23,40,.34)]"
+          className="absolute left-0 right-0 top-[58px] z-40 max-h-[62vh] overflow-y-auto rounded-card border border-[#E5E8EB] bg-white py-1 shadow-card"
         >
           {results.length === 0 ? (
-            <p className="m-0 px-4 py-6 text-center text-[13px] font-semibold text-[#64748B]">{copy.searchEmpty}</p>
+            <p className="m-0 px-4 py-6 text-center text-t14 font-semibold text-[#64748B]">{copy.searchEmpty}</p>
           ) : (
             results.map(row)
           )}
         </div>
       ) : null}
 
-      <p className="mt-[6px] text-center text-[11.5px] font-semibold tracking-[-0.01em] text-[#64748B]">{copy.searchHint}</p>
+      <p className="mt-[6px] text-center text-t12 font-semibold text-[#64748B]">{copy.searchHint}</p>
 
       <div className="mt-[8px] flex flex-wrap items-center justify-center gap-[6px]">
         {copy.chips.map((chip) => (
@@ -251,7 +251,7 @@ export function HeroSearch({
             key={chip.slug}
             type="button"
             onClick={() => pick(chip.slug, "chip")}
-            className="h-[40px] rounded-full border border-[#E5E8EB] bg-white px-[15px] text-[13.5px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.03)] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+            className="h-[40px] rounded-chip border border-[#E5E8EB] bg-white px-[12px] text-t14 font-bold text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
           >
             {chip.label}
           </button>
