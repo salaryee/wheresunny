@@ -92,11 +92,11 @@ export function CityConclusionCard({
         {conclusion.turning}
       </p>
       <div className="mt-[9px] flex flex-wrap gap-[5px]">
-        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
+        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
           <WeatherGlyph tone="wet" size={13} />
           {badges.rain}
         </span>
-        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
+        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
           <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" className="shrink-0">
             <path
               d="M12.2 11.4V4.5a2.2 2.2 0 1 0-4.4 0v6.9a3.8 3.8 0 1 0 4.4 0Z"
@@ -133,7 +133,7 @@ export function CityConclusionCard({
                   href={`${base}/compare/${link.pair}/w${week}`}
                   event="compare_click"
                   params={{ city: city.slug, target: link.pair, week, lang, source: "conclusion_chip" }}
-                  className="relative inline-flex items-center whitespace-nowrap rounded-chip border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-[650] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
+                  className="relative inline-flex items-center whitespace-nowrap rounded-full border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-[650] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
                 >
                   {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
                 </TrackLink>

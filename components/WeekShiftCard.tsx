@@ -185,7 +185,7 @@ export function WeekShiftCard({
         </h2>
         {seasonText ? (
           <span
-            className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-chip px-[8px] py-[3px] text-t12 font-extrabold ${seasonClass}`}
+            className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-[8px] py-[3px] text-t12 font-extrabold ${seasonClass}`}
           >
             {seasonText}
           </span>
@@ -215,7 +215,7 @@ export function WeekShiftCard({
               <span className="flex items-center justify-between gap-2">
                 <span className="flex min-w-0 items-center gap-[5px]">
                   <span
-                    className={`inline-flex h-[20px] shrink-0 items-center whitespace-nowrap rounded-chip px-[6px] text-t12 font-extrabold ${
+                    className={`inline-flex h-[20px] shrink-0 items-center whitespace-nowrap rounded-full px-[7px] text-t12 font-extrabold ${
                       active ? "bg-[#0F1728] text-white" : "bg-[#F2F4F6] text-[#334155]"
                     }`}
                   >
@@ -256,13 +256,13 @@ export function WeekShiftCard({
               {r.originHol || r.destHol ? (
                 <span className="mt-[2px] flex flex-wrap items-center gap-[4px]">
                   {r.originHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-chip bg-[#FFFBEB] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#B45309]">
+                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-full bg-[#FFFBEB] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#B45309]">
                       {originCode ? <CountryFlag cc={originCode} className="shrink-0 text-t12 leading-none" /> : null}
                       <span className="min-w-0 [word-break:keep-all]">{r.originHol.name}</span>
                     </span>
                   ) : null}
                   {r.destHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-chip bg-[#F2F4F6] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#475569]">
+                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-full bg-[#F2F4F6] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#475569]">
                       <CountryFlag cc={destCode} className="shrink-0 text-t12 leading-none" />
                       <span className="min-w-0 [word-break:keep-all]">
                         {s.shiftLocal} · {r.destHol.name}

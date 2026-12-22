@@ -333,7 +333,7 @@ export function CityClient({
               <div className="min-w-0 flex-1">
                 <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <div className="min-w-0">
-                    <h1 className="m-0 flex min-w-0 items-center gap-x-2 text-t28 font-extrabold leading-[1.15] text-[#0F1728]">
+                    <h1 className="m-0 flex min-w-0 items-center gap-x-2 text-hero font-extrabold text-[#0F1728]">
                       <CountryFlag cc={city.cc} className="shrink-0 text-t22 leading-none" />
                       <span className="min-w-0 shrink-0 [word-break:keep-all]">{place.name}</span>
                       {place.country ? (
@@ -351,7 +351,7 @@ export function CityClient({
                         setPicker(true);
                       }}
                       aria-label={s.compareAria}
-                      className="inline-flex h-[36px] items-center gap-[5px] rounded-control border border-[#E5E8EB] bg-white px-[11px] text-t14 font-semibold text-[#334155]"
+                      className="inline-flex h-[36px] items-center gap-[5px] rounded-full border border-[#E5E8EB] bg-white px-[12px] text-t14 font-semibold text-[#334155]"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M4 8h11M4 8l3.2-3.2M4 8l3.2 3.2M20 16H9M20 16l-3.2-3.2M20 16l-3.2 3.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
