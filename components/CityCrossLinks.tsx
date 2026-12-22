@@ -79,7 +79,7 @@ export function CityCrossLinks({
             {s.altTitle(weekShort(week, lang, year))}
           </h2>
           {rank > 0 && total > 1 ? (
-            <p className="mb-0 mt-[3px] text-t12 font-bold leading-[1.4] text-[#1D4ED8] tnum [word-break:keep-all]">
+            <p className="mb-0 mt-[3px] text-t12 font-bold leading-[1.4] text-[#B45309] tnum [word-break:keep-all]">
               {s.altRank(ko ? region.ko : region.en, rank, total, pct)}
             </p>
           ) : null}

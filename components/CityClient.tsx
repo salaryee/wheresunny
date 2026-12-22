@@ -663,7 +663,7 @@ function WeekPanel({
       className="rounded-card border border-line bg-white p-[16px] shadow-card lg:p-5"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-t12 font-extrabold uppercase text-[#1D4ED8]">{s.panelTag}</span>
+        <span className="text-t12 font-extrabold uppercase text-[#B45309]">{s.panelTag}</span>
         <span className="rounded-chip bg-[#F2F4F6] px-[8px] py-[3px] text-t12 font-bold text-[#475569]">{s.decade}</span>
       </div>
 

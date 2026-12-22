@@ -82,9 +82,9 @@ export function CityConclusionCard({
   return (
     <section
       aria-label={s.conclusionTag}
-      className="mt-[14px] rounded-card border border-[#D7E3F4] bg-[#EFF6FF] px-[14px] py-[13px] shadow-card sm:px-4"
+      className="mt-[14px] rounded-card border border-[#FDE68A] bg-[#FFFBEB] px-[14px] py-[13px] shadow-card sm:px-4"
     >
-      <span className="block text-t12 font-extrabold uppercase text-[#1D4ED8]">{s.conclusionTag}</span>
+      <span className="block text-t12 font-extrabold uppercase text-[#B45309]">{s.conclusionTag}</span>
       <p className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.32] text-[#0F1728] [word-break:keep-all] [text-wrap:balance]">
         {conclusion.headline}
       </p>
@@ -92,11 +92,11 @@ export function CityConclusionCard({
         {conclusion.turning}
       </p>
       <div className="mt-[9px] flex flex-wrap gap-[5px]">
-        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border border-[#D7E3F4] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
+        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
           <WeatherGlyph tone="wet" size={13} />
           {badges.rain}
         </span>
-        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border border-[#D7E3F4] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
+        <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-bold text-[#334155] tnum">
           <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" className="shrink-0">
             <path
               d="M12.2 11.4V4.5a2.2 2.2 0 1 0-4.4 0v6.9a3.8 3.8 0 1 0 4.4 0Z"
@@ -113,14 +113,14 @@ export function CityConclusionCard({
       </div>
 
       {onCompare ? (
-        <div className="mt-[11px] border-t border-[#D7E3F4] pt-[9px]">
+        <div className="mt-[11px] border-t border-[#FDE68A] pt-[9px]">
           <button
             type="button"
             onClick={() => {
               trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "conclusion_cta" });
               onCompare?.();
             }}
-            className="inline-flex min-h-[32px] items-center gap-[3px] text-t16 font-bold text-[#1D4ED8]"
+            className="inline-flex min-h-[32px] items-center gap-[3px] text-t16 font-bold text-[#B45309]"
           >
             {s.compareCta}
             <ArrowRight size={12} className="shrink-0" />
@@ -133,7 +133,7 @@ export function CityConclusionCard({
                   href={`${base}/compare/${link.pair}/w${week}`}
                   event="compare_click"
                   params={{ city: city.slug, target: link.pair, week, lang, source: "conclusion_chip" }}
-                  className="relative inline-flex items-center whitespace-nowrap rounded-chip border border-[#D7E3F4] bg-white px-[9px] py-[4px] text-t12 font-[650] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
+                  className="relative inline-flex items-center whitespace-nowrap rounded-chip border border-[#FDE68A] bg-white px-[9px] py-[4px] text-t12 font-[650] text-[#334155] no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-['']"
                 >
                   {lang === "ko" ? s.compareChip(withJosa(other, "과", "와")) : s.compareChip(other)}
                 </TrackLink>

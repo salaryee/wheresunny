@@ -251,7 +251,7 @@ export function HeroSearch({
             key={chip.slug}
             type="button"
             onClick={() => pick(chip.slug, "chip")}
-            className="h-[40px] rounded-chip border border-[#E5E8EB] bg-white px-[12px] text-t14 font-bold text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
+            className="h-[40px] rounded-full border border-[#E5E8EB] bg-white px-[12px] text-t14 font-bold text-[#334155] transition-colors hover:border-[#CBD5E1] hover:text-[#0F1728]"
           >
             {chip.label}
           </button>

@@ -45,7 +45,7 @@ export function GuidesHub({ lang }: { lang: Lang }) {
                 <span className="mt-1.5 text-[13.5px] font-medium leading-[1.6] tracking-[-0.01em] text-[#475569] [word-break:keep-all]">
                   {g.dek}
                 </span>
-                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-bold text-[#1D4ED8]">
+                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-bold text-[#B45309]">
                   {ko ? "가이드 읽기" : "Read the guide"}
                   <ArrowRight size={11} className="shrink-0" />
                 </span>

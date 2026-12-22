@@ -213,7 +213,7 @@ export function HomeClient({
           <div className="mx-auto w-full max-w-2xl text-center">
             {/* the sentence break is deliberate: "비 안 / 오는" from a balanced wrap
                 reads as a typo, so the question gets its own line */}
-            <h1 className="m-0 text-t28 font-extrabold leading-[1.22] text-[#0F1728] [word-break:keep-all]">
+            <h1 className="m-0 text-hero font-extrabold leading-[1.22] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all]">
               <span className="block">{copy.heroTitleLead}</span>
               <span className="block">{copy.heroTitleRest}</span>
             </h1>

@@ -112,7 +112,7 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
           <p className="m-0 mt-8">
             <Link
               href={hub}
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-bold text-[#1D4ED8] no-underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-bold text-[#B45309] no-underline"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M15 5.5 8.5 12 15 18.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />

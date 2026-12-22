@@ -21,8 +21,11 @@
    *   card     white + 1px #E5E8EB border, shadow minimised
    *   type     six steps only: 12 · 14 · 16 · 18 · 22 · 28 (see tailwind.config.ts)
    *   radius   three steps only: 10 (chip) · 14 (control) · 18 (card)
-   *   accent   one blue (#1D4ED8 / #EFF6FF) for the page's single highlight,
-   *            one green pair (#027A48 / #ECFDF3) for small status badges
+   *   accent   one signature: charcoal ink + line gold amber — deep amber type
+   *            (#B45309) on a sunlit tint (#FFFBEB) with a line-gold border
+   *            (#FDE68A), gold dot (#F59E0B), ink fill (#0F1728) for active
+   *            chips/primary buttons; one green pair (#027A48 / #ECFDF3) for
+   *            small status badges
    */
   --bg: #f9fafb;
   --card: #ffffff;
@@ -32,24 +35,26 @@
   --muted2: #64748b;
   --line: #e5e8eb;
   --line-soft: #eef1f4;
-  --accent: #1d4ed8;
-  --accent-soft: #eff6ff;
-  --accent-line: #d7e3f4;
+  --accent: #b45309;
+  --accent-soft: #fffbeb;
+  --accent-line: #fde68a;
+  --gold: #f59e0b;
   --good: #027a48;
   --good-soft: #ecfdf3;
   /* brand mark only (the sun + "Sunny" wordmark) */
   --amber: #f5a524;
   --amber-deep: #a85b00;
   --rain: #6e9bc7;
-  --sky: #1d4ed8;
+  --sky: #b45309;
 
-  /* type scale — kept here as well so plain CSS can read the same six steps */
+  /* type scale — kept here as well so plain CSS can read the same steps */
   --fs-12: 12px;
   --fs-14: 14px;
   --fs-16: 16px;
   --fs-18: 18px;
   --fs-22: 22px;
   --fs-28: 28px;
+  --fs-hero: 26px;
   /* letter-spacing by language: Latin -0.02em, Hangul -0.03em */
   --ls-latin: -0.02em;
   --ls-hangul: -0.03em;

@@ -256,7 +256,7 @@ export function WeekShiftCard({
               {r.originHol || r.destHol ? (
                 <span className="mt-[2px] flex flex-wrap items-center gap-[4px]">
                   {r.originHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-chip bg-[#EFF6FF] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#1D4ED8]">
+                    <span className="inline-flex max-w-full items-center gap-[3px] rounded-chip bg-[#FFFBEB] px-[6px] py-[1px] text-t12 font-bold leading-[1.25] text-[#B45309]">
                       {originCode ? <CountryFlag cc={originCode} className="shrink-0 text-t12 leading-none" /> : null}
                       <span className="min-w-0 [word-break:keep-all]">{r.originHol.name}</span>
                     </span>
@@ -276,7 +276,7 @@ export function WeekShiftCard({
         })}
       </div>
 
-      <p className="mb-0 mt-[7px] flex items-start gap-[5px] rounded-control border border-[#E5E8EB] bg-white px-[10px] py-[6px] text-t12 font-bold leading-[1.4] text-[#334155] [word-break:keep-all]">
+      <p className="mb-0 mt-[7px] flex items-start gap-[5px] rounded-control border border-[#FDE68A] bg-[#FFFBEB] px-[10px] py-[6px] text-t12 font-bold leading-[1.4] text-[#B45309] [word-break:keep-all]">
         <svg
           width="14"
           height="14"

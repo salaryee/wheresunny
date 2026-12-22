@@ -14,12 +14,19 @@ const config: Config = {
         muted2: "#64748B",
         line: "#E5E8EB",
         "line-soft": "#EEF1F4",
-        /* one accent (blue) + one status pair (green) */
-        sky: "#1D4ED8",
-        "sky-soft": "#EFF6FF",
+        /* signature accent (v2): charcoal ink + line-gold amber — deep amber text on a
+           sunlit tint, gold for the active dot, #0F1728 for primary buttons/active chips */
+        accent: "#B45309",
+        "accent-soft": "#FFFBEB",
+        "accent-line": "#FDE68A",
+        gold: "#F59E0B",
+        /* one status pair (green) */
         good: "#027A48",
         "good-soft": "#ECFDF3",
-        /* legacy semantic keys kept for older screens, pointed at the same set */
+        /* legacy key kept for older screens, pointed at the same accent */
+        sky: "#B45309",
+        "sky-soft": "#FFFBEB",
+        /* legacy semantic keys kept for older screens */
         amber: "#F5A524",
         "amber-deep": "#A85B00",
         "amber-soft": "#F1F5F9",
@@ -30,8 +37,10 @@ const config: Config = {
       fontFamily: {
         sans: ["InterVar", "PretendardVar", "system-ui", "-apple-system", "sans-serif"],
       },
-      /* Unified type scale — exactly six steps: 12 · 14 · 16 · 18 · 22 · 28 */
+      /* Unified type scale — 12 · 14 · 16 · 18 · 22 · 28, plus the home hero H1 at 26
+         (26px keeps the two-line KO/EN home title at 360px; tightly tracked -0.045em) */
       fontSize: {
+        hero: ["26px", { lineHeight: "1.22" }],
         t12: ["12px", { lineHeight: "1.4" }],
         t14: ["14px", { lineHeight: "1.45" }],
         t16: ["16px", { lineHeight: "1.35" }],

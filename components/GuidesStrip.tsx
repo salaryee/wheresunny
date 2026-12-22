@@ -20,7 +20,7 @@ export function GuidesStrip({ lang }: { lang: Lang }) {
         <h2 id="guides-strip" className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
           {ko ? "함께 읽으면 좋은 글" : "Helpful guides"}
         </h2>
-        <Link href={hub} className="inline-flex shrink-0 items-center gap-1 text-t12 font-bold text-[#1D4ED8] no-underline">
+        <Link href={hub} className="inline-flex shrink-0 items-center gap-1 text-t12 font-bold text-[#B45309] no-underline">
           {ko ? "전체 12편" : "All 12 guides"}
           <ArrowRight size={11} className="shrink-0" />
         </Link>

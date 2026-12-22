@@ -58,7 +58,7 @@ import { useHolidayFile } from "./useHolidays";
  *     to the month's full ranking (`/ko/month/N` · `/best-time/{month}`).
  *
  * The three intent tabs are a Toss segmented track (`bg-[#F2F4F6]`, white pill, accent
- * dot `#1D4ED8`); the in-tab chips keep the dark active fill `#0F1728`. Every option
+ * dot `#F59E0B`); the in-tab chips keep the dark active fill `#0F1728`. Every option
  * re-ranks in place from the tables the page already carries — no request except one
  * lazy `/api/holiday-picks` fetch for a week outside the seed. The card is built to
  * end inside 360×800 on all three tabs with `scrollWidth === 360`.
@@ -269,7 +269,7 @@ export function HolidayCard({
                     : "bg-transparent font-bold text-[#475569] hover:text-[#0F1728]"
                 }`}
               >
-                {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#1D4ED8]" /> : null}
+                {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#F59E0B]" /> : null}
                 <span className="whitespace-nowrap">{m.label}</span>
               </button>
             );
@@ -295,7 +295,7 @@ export function HolidayCard({
                       setPickedKey(c.key);
                       trackGaEvent("holiday_chip_click", { holiday: c.key, week: c.week, days: b.days, lang });
                     }}
-                    className={`inline-flex h-[42px] max-w-full shrink-0 items-center justify-center rounded-chip border px-[9px] text-t12 leading-none transition-colors tnum ${
+                    className={`inline-flex h-[42px] max-w-full shrink-0 items-center justify-center rounded-full border px-[9px] text-t12 leading-none transition-colors tnum ${
                       on
                         ? "border-[#0F1728] bg-[#0F1728] text-white"
                         : "border-[#E5E8EB] bg-white text-[#334155] hover:border-[#CBD5E1]"
@@ -319,7 +319,7 @@ export function HolidayCard({
                     lang,
                   });
                 }}
-                className="inline-flex h-[42px] shrink-0 items-center justify-center gap-[2px] rounded-chip border border-[#E5E8EB] bg-white px-[9px] text-t12 font-bold leading-none text-[#334155] transition-colors hover:border-[#CBD5E1]"
+                className="inline-flex h-[42px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#E5E8EB] bg-white px-[9px] text-t12 font-bold leading-none text-[#334155] transition-colors hover:border-[#CBD5E1]"
               >
                 <span className="whitespace-nowrap">{copy.holidayAll}</span>
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
@@ -329,7 +329,7 @@ export function HolidayCard({
             </div>
 
             {/* the one highlighted conclusion block of the home screen */}
-            <p className="m-0 mt-[8px] rounded-control bg-[#EFF6FF] px-[10px] py-[6px] text-t12 font-bold leading-[1.3] text-[#1D4ED8] tnum [word-break:keep-all]">
+            <p className="m-0 mt-[8px] rounded-control border border-[#FDE68A] bg-[#FFFBEB] px-[10px] py-[6px] text-t12 font-bold leading-[1.3] text-[#B45309] tnum [word-break:keep-all]">
               {activePure?.detail}
             </p>
 
@@ -424,7 +424,7 @@ export function HolidayCard({
                             : "bg-transparent font-semibold text-[#475569] hover:text-[#0F1728]"
                         }`}
                       >
-                        {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#1D4ED8]" /> : null}
+                        {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#F59E0B]" /> : null}
                         <span className="whitespace-nowrap">{b.label}</span>
                       </button>
                     );
@@ -432,7 +432,7 @@ export function HolidayCard({
                 </div>
 
                 {/* the one highlighted conclusion block of the home screen */}
-                <p className="m-0 mt-[8px] rounded-control bg-[#EFF6FF] px-[10px] py-[6px] text-t12 font-bold leading-[1.3] text-[#1D4ED8] tnum [word-break:keep-all]">
+                <p className="m-0 mt-[8px] rounded-control border border-[#FDE68A] bg-[#FFFBEB] px-[10px] py-[6px] text-t12 font-bold leading-[1.3] text-[#B45309] tnum [word-break:keep-all]">
                   {activePto?.detail}
                 </p>
 
@@ -815,7 +815,7 @@ function HolidaySheet({
                     <span className="truncate text-t14 font-extrabold leading-[1.3] text-[#0F1728]">
                       {c.label}
                     </span>
-                    {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#1D4ED8]" /> : null}
+                    {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#F59E0B]" /> : null}
                   </span>
                   <span className="mt-[2px] block text-t12 font-semibold leading-[1.3] text-[#475569] tnum">
                     {b.option
