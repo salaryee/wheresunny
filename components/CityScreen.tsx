@@ -2,6 +2,7 @@ import { CityClient } from "./CityClient";
 import { CityDeep } from "./CityDeep";
 import { hasCityDeep } from "@/lib/phase2";
 import { getCity } from "@/lib/data";
+import { cityIndex } from "@/lib/home-data";
 import { cityCrossLinks, sameWeekRegion } from "@/lib/cross-links";
 import { defaultOrigin, seriesOf } from "@/lib/origin";
 import { timingOf } from "@/lib/timing";
@@ -42,6 +43,7 @@ export function CityScreen({ city, lang, week }: { city: City; lang: Lang; week?
       crossLinks={cityCrossLinks(city)}
       sameWeek={sameWeekRegion(city)}
       deep={hasCityDeep(city.slug) ? <CityDeep slug={city.slug} lang={lang} /> : undefined}
+      cityIndex={cityIndex()}
     />
   );
 }

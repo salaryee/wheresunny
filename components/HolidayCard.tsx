@@ -85,6 +85,8 @@ export function HolidayCard({
   initialOrigin,
   vacationTable,
   month,
+  originName,
+  onOriginClick,
 }: {
   lang: Lang;
   copy: HomeCopy;
@@ -102,6 +104,10 @@ export function HolidayCard({
   vacationTable: VacationTable;
   /** next month in Korea, 0–11 — where the month grid opens */
   month: number;
+  /** the chosen departure city's name, shown in the button beside `언제 가세요?` */
+  originName: string;
+  /** opens the OriginSheet — the departure lives on this heading row, not the top bar */
+  onOriginClick: () => void;
 }) {
   const ko = lang === "ko";
   const { unit } = useUnit();
@@ -129,7 +135,6 @@ export function HolidayCard({
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const originCity = bySlug.get(from);
-  const originName = originCity ? placeOf(originCity, lang).name : from;
   const originRegion = originCity?.region ?? "";
   const originCc = originCity?.cc ?? null;
 
@@ -238,12 +243,42 @@ export function HolidayCard({
         aria-labelledby="holiday-picks"
         className="mt-[18px] w-full text-left"
       >
-        <h2
-          id="holiday-picks"
-          className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
-        >
-          {copy.holidayTitle}
-        </h2>
+        <div className="flex items-center justify-between gap-[8px]">
+          <h2
+            id="holiday-picks"
+            className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
+          >
+            {copy.holidayTitle}
+          </h2>
+          {/* v2: the departure city reads `서울 출발 ⌄` / `from New York ⌄` at the
+              right of this heading — the one place the trip is calculated from, so
+              it sits next to the question it answers. Truncates rather than pushing
+              the heading at 360 px. */}
+          <button
+            type="button"
+            data-origin-trigger
+            aria-haspopup="dialog"
+            aria-label={copy.originAria}
+            onClick={onOriginClick}
+            className="relative inline-flex h-[32px] max-w-[150px] min-w-0 shrink-0 items-center gap-[2px] rounded-chip bg-[#F2F4F6] pl-[7px] pr-[5px] text-t12 font-bold leading-none text-[#334155] transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] active:bg-[#E5E8EB]"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <path
+                d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21Z"
+                stroke="#64748B"
+                strokeWidth="1.9"
+                strokeLinejoin="round"
+              />
+              <circle cx="12" cy="10.4" r="2.3" stroke="#64748B" strokeWidth="1.9" />
+            </svg>
+            <span className="min-w-0 truncate whitespace-nowrap">
+              {lang === "ko" ? `${originName} 출발` : `from ${originName}`}
+            </span>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
 
         {/* 1st-tier intent tabs — toss-flat underline tabs (no track, no pill) */}
         <div

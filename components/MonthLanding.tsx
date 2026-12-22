@@ -58,8 +58,9 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
         {/* the figures here are fixed to the address (°C/mm in both languages), so a
-            °C/°F switch would move nothing on the page; it is left off rather than left dead */}
-        <SiteHeader lang={lang} wide segmented showUnit={false} />
+            °C/°F switch would move nothing on the page; it is left off rather than left dead.
+            v2: language and unit live in the footer row (components/FooterSettings). */}
+        <SiteHeader lang={lang} wide />
 
         <div className="pt-4 lg:pt-6">
           <p className="m-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#64748B]">

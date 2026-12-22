@@ -28,7 +28,7 @@ export function DocPage({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-4xl px-4 pb-14 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} wide segmented />
+        <SiteHeader lang={lang} wide />
         <main className="pt-5 sm:pt-7">
           <h1 className="m-0 text-[27px] font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-[32px]">
             {title}

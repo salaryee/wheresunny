@@ -11,9 +11,17 @@ import type { Lang } from "@/lib/types";
  * the last seven days, one at a time, rising from below every three seconds.
  *
  * toss-flat (2026-12-22): a single 40 px light strip (`#F7F8FA`, radius 10) — a gold
- * sparkle + 인기 label on the left, then `1 🇹🇭 방콕 · 15명 확인 ›` on the right. No
- * black rank pills, no borders: the rank is a tabular number, the city is bold ink and
- * the count is muted. The animation and the 180 ms server-refresh swap are unchanged.
+ * sparkle + 인기 / Hot label on the left, then `1 🇹🇭 방콕 · 최근 15명이 확인했어요 ›`
+ * on the right. No black rank pills, no borders: the rank is a tabular number, the city
+ * is bold ink and the count is muted. The animation and the 180 ms server-refresh swap
+ * are unchanged.
+ *
+ * v2 (2026-12-22): in English the ticker says `Hot` (the label sits in a 360 px row
+ * next to the city, country and count) and the count is the short `15 checked` instead
+ * of `15 checked recently`; the city/country is the part that truncates while
+ * `· 15 checked` stays whole — before, the row showed `15 check...`. With the shorter
+ * label and tighter gaps `Bangkok, Thailand` and even `Bali · Seminyak, Indonesia` fit
+ * at 360 px with no ellipsis.
  */
 
 export type TickerItem = {
@@ -94,11 +102,11 @@ export function TrendingTicker({
   const current = items[cur] ?? items[0];
 
   const label = lang === "ko" ? "최근 가장 많이 찾은 여행지" : "Most-viewed destinations recently";
-  const tag = lang === "ko" ? "인기" : "Trending";
+  const tag = lang === "ko" ? "인기" : "Hot";
 
   return (
     <div
-      className="mt-[14px] flex h-[40px] w-full items-center gap-[8px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[12px] pr-[8px]"
+      className="mt-[14px] flex h-[40px] w-full items-center gap-[5px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[10px] pr-[4px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -157,7 +165,7 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  const tail = lang === "ko" ? `최근 ${views}명이 확인했어요` : `${views} checked recently`;
+  const tail = lang === "ko" ? `최근 ${views}명이 확인했어요` : `${views} checked`;
   const hasCountry = Boolean(country) && country !== city;
   const top = item.rank === 1;
   return (
@@ -176,17 +184,20 @@ function Row({
                 lang,
               })
       }
-      className={`absolute inset-0 flex items-center gap-[5px] no-underline ${className ?? ""}`}
+      className={`absolute inset-0 flex items-center gap-[3px] no-underline ${className ?? ""}`}
     >
       <span className={`shrink-0 text-t14 font-extrabold leading-none tnum ${top ? "text-[#B45309]" : "text-[#0F1728]"}`}>
         {item.rank}
       </span>
       <CountryFlag cc={item.cc} className="shrink-0 text-t14" />
-      <span className="min-w-0 flex-1 truncate whitespace-nowrap text-t12 leading-[1.2]">
-        {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
-        <span className="font-extrabold text-[#0F1728]">{city}</span>
-        {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
-        <span className="font-medium text-[#475569]">{` · ${tail}`}</span>
+      {/* v2: the place is the part that truncates; the count stays whole */}
+      <span className="flex min-w-0 flex-1 items-baseline gap-[3px] whitespace-nowrap text-t12 leading-[1.2]">
+        <span className="min-w-0 truncate">
+          {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
+          <span className="font-extrabold text-[#0F1728]">{city}</span>
+          {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
+        </span>
+        <span className="shrink-0 font-medium text-[#475569]">{`· ${tail}`}</span>
       </span>
       <svg className="shrink-0 text-[#5A6678]" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />

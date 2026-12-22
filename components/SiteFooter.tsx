@@ -1,5 +1,6 @@
 import { v3 } from "@/lib/v3";
 import type { Lang } from "@/lib/types";
+import { FooterSettings } from "./FooterSettings";
 
 /**
  * One footer on every screen (home, city, explorer, compare): what the product can
@@ -18,6 +19,10 @@ import type { Lang } from "@/lib/types";
  *
  * `wide` matches the home's `max-w-6xl` column; `note={false}` is for the home, which
  * carries the data note as its own card above and would otherwise say it twice.
+ *
+ * toss-flat v2 (2026-12-22): the language and temperature controls moved out of the
+ * header down to here — one quiet row under the links (`🌐 한국어 · °C` / `English · °C`)
+ * that opens the locale/unit sheet (components/FooterSettings).
  */
 export function SiteFooter({
   lang,
@@ -63,6 +68,9 @@ export function SiteFooter({
           </a>
         ))}
       </nav>
+      <div className="mt-[8px] flex justify-center">
+        <FooterSettings lang={lang} />
+      </div>
     </footer>
   );
 }

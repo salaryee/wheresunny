@@ -19,7 +19,6 @@ import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { WeekSheet } from "./WeekSheet";
 import { CityPicker } from "./CityPicker";
-import { UnitToggle } from "./Toggles";
 import { useUnit } from "./UnitProvider";
 import { canNativeShare, shareLink } from "./share";
 import { readFromParam } from "./visit";
@@ -356,7 +355,7 @@ export function CompareClient({
   return (
     <div className="page-bg min-h-screen">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
-        <SiteHeader lang={lang} wide segmented showUnit={false} />
+        <SiteHeader lang={lang} wide />
 
         <div className="pt-4 sm:pt-5">
           <Link
@@ -377,7 +376,7 @@ export function CompareClient({
           </p>
         </div>
 
-        {/* the controls: two city selectors, the swap, the week, the unit */}
+        {/* the controls: two city selectors, the swap, the week (unit lives in the footer) */}
         <div className="mt-[12px] grid grid-cols-[1fr_auto_1fr] items-center gap-[6px] sm:gap-2">
           {cityButton("a")}
           <button
@@ -407,7 +406,6 @@ export function CompareClient({
               <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#8A97A8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <UnitToggle />
         </div>
 
         <section className="mt-[14px] rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 py-3.5">

@@ -20,6 +20,9 @@ import { useGeo, useHolidayFile } from "./useHolidays";
 import { countryEn, countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
+import { HomeSearchOverlay } from "./HomeSearchOverlay";
+import { homeCopy } from "@/lib/home-copy";
+import type { CityIndexEntry } from "@/lib/home-types";
 import { trackCityView } from "@/lib/view-track";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -28,7 +31,6 @@ import { CityCrossLinks } from "./CityCrossLinks";
 import { SectionDivider } from "./SectionDivider";
 import type { CityCrossLinks as CrossLinks, SameWeekRegion } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
-import { UnitToggle } from "./Toggles";
 import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
 import { canNativeShare, copyToClipboard, shareLink } from "./share";
@@ -43,7 +45,10 @@ type OriginState = { meta: CityMetaLite; series: Series };
  * Same data and the same 52 weekly cells as before, in one white column (#FFFFFF,
  * max 680 px) where a 10 px #F2F4F6 band alone separates the sections:
  *
- *   1. header row — back · flag + city name (26 px) · °C/°F · compare icon
+ *   1. header bar — brand · 🔍 (v2: the only two things in the sticky bar) and the
+ *      city row under it: back · flag + city name (26 px) · compare icon; the
+ *      departure lives inline beside the `출발지 ... 대비` line in section 6 and
+ *      KO/EN · °C/°F live in the footer
  *   2. 3초 결론 — no yellow box; a 3 px #F59E0B left bar, heavy ink sentence, two plain
  *      figures, and the comparisons as a quiet line of text links
  *   3. 1~2주 옮기면 달라지는 것 — borderless rows, the current week on #F2F4F6,
@@ -65,6 +70,7 @@ export function CityClient({
   crossLinks,
   sameWeek,
   deep,
+  cityIndex,
 }: {
   city: City;
   lang: Lang;
@@ -77,6 +83,8 @@ export function CityClient({
   sameWeek?: SameWeekRegion;
   /** Phase 2 SSR deep body for Tier 1 cities (key numbers, guides, data dates) */
   deep?: React.ReactNode;
+  /** every city, for the search overlay behind the header's 🔍 */
+  cityIndex: CityIndexEntry[];
 }) {
   const s = cityCopy(lang);
   const { unit } = useUnit();
@@ -86,6 +94,7 @@ export function CityClient({
   const [week, setWeek] = useState(initialWeek);
   const [picker, setPicker] = useState(false);
   const [originSheet, setOriginSheet] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [originState, setOriginState] = useState<OriginState>({ meta: origin, series: originSeries });
   const [toast, setToast] = useState<string | null>(null);
   const [native, setNative] = useState(false);
@@ -295,17 +304,7 @@ export function CityClient({
   return (
     <div className="home-bg min-h-screen">
       <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
-        <SiteHeader
-          lang={lang}
-          wide
-          segmented
-          origin={{
-            name: originName,
-            prefix: lang === "ko" ? "출발" : "From",
-            ariaLabel: lang === "ko" ? "출발지 선택" : "Choose departure city",
-            onClick: () => setOriginSheet(true),
-          }}
-        />
+        <SiteHeader lang={lang} wide onSearch={() => setSearchOpen(true)} />
 
         {toast ? (
           <div
@@ -339,7 +338,6 @@ export function CityClient({
             </h1>
 
             <div className="flex shrink-0 items-center gap-[2px]">
-              <UnitToggle inline />
               <button
                 type="button"
                 onClick={() => {
@@ -436,6 +434,7 @@ export function CityClient({
           shareText={share().text}
           onShare={onShare}
           onCopy={onCopy}
+          onOriginClick={() => setOriginSheet(true)}
         />
 
         <SectionDivider className="mt-[18px]" />
@@ -463,6 +462,16 @@ export function CityClient({
       </div>
 
       <OriginSheet open={originSheet} onClose={() => setOriginSheet(false)} lang={lang} value={originState.meta.slug} onPick={pickOrigin} />
+
+      <HomeSearchOverlay
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        lang={lang}
+        copy={homeCopy(lang)}
+        cityIndex={cityIndex}
+        base={base}
+        from={originState.meta.slug}
+      />
 
       <CityPicker
         open={picker}
@@ -705,6 +714,7 @@ function WeekPanel({
   shareText,
   onShare,
   onCopy,
+  onOriginClick,
 }: {
   city: City;
   lang: Lang;
@@ -720,6 +730,7 @@ function WeekPanel({
   shareText: string;
   onShare: () => void;
   onCopy: () => void;
+  onOriginClick: () => void;
 }) {
   const k = city.weeks[week - 1];
   const band = gradeOf(k.rain, k.mm, k.tmax);
@@ -815,11 +826,40 @@ function WeekPanel({
         />
       </div>
 
-      <p className="mb-0 mt-[8px] text-center text-t12 font-semibold leading-[1.4] text-[#475569] tnum [word-break:keep-all]">
-        {lang === "ko"
-          ? `출발지 ${originName} 대비 · 비일수 ${signedText(rainDelta, 1)}일 · 체감 ${signedText(hiDelta, 0)}°`
-          : `vs ${originName} · rainy days ${signedText(rainDelta, 1)} · feels ${signedText(hiDelta, 0)}°`}
-      </p>
+      {/* v2: the departure moved off the top bar and sits right on the comparison
+          line it changes — `[📍 출발지 서울 ⌄] 대비 · 비일수 … · 체감 …°`. It wraps
+          as a whole row, so a long origin name never crowds the figures. */}
+      <div className="mb-0 mt-[8px] flex flex-wrap items-center justify-center gap-x-[4px] gap-y-[2px] text-t12 font-semibold leading-[1.4] text-[#475569] tnum [word-break:keep-all]">
+        <button
+          type="button"
+          data-origin-trigger
+          aria-haspopup="dialog"
+          aria-label={lang === "ko" ? "출발지 선택" : "Choose departure city"}
+          onClick={onOriginClick}
+          className="relative inline-flex h-[28px] max-w-[160px] shrink-0 items-center gap-[2px] rounded-chip bg-[#F2F4F6] pl-[7px] pr-[4px] text-t12 font-bold leading-none text-[#334155] transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] active:bg-[#E5E8EB]"
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+            <path
+              d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21Z"
+              stroke="#64748B"
+              strokeWidth="1.9"
+              strokeLinejoin="round"
+            />
+            <circle cx="12" cy="10.4" r="2.3" stroke="#64748B" strokeWidth="1.9" />
+          </svg>
+          <span className="min-w-0 truncate whitespace-nowrap">
+            {lang === "ko" ? `출발지 ${originName}` : `From ${originName}`}
+          </span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+            <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <span>
+          {lang === "ko"
+            ? `대비 · 비일수 ${signedText(rainDelta, 1)}일 · 체감 ${signedText(hiDelta, 0)}°`
+            : `· rainy days ${signedText(rainDelta, 1)} · feels ${signedText(hiDelta, 0)}°`}
+        </span>
+      </div>
 
       {holiday ? (
         <div className="mt-[12px] flex items-start gap-[8px] border-t border-[#F2F4F6] pt-[12px]">

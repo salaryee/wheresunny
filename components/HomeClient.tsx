@@ -20,7 +20,6 @@ import { SectionDivider } from "./SectionDivider";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { BAR, TimingCard } from "./TimingCard";
-import { UnitToggle } from "./Toggles";
 import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
 import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
@@ -30,16 +29,19 @@ import { useMounted } from "./use-mounted";
  *
  * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
- *   1. header: WhereSunny · search icon · departure · KO/EN (one line, no boxes)
+ *   1. header: WhereSunny · search icon (v2: the only two things in the bar; the
+ *      departure moved next to `언제 가세요?`, KO/EN · °C/°F moved to the footer)
  *   2. h1 in one line, the promise in one short line under it
  *   3. realtime strip: ✨ 인기 · 1 방콕 · 15명 확인 › (one 40 px row)
- *   4. 언제 가세요? — underline tabs 연휴 | 연차 활용 | 기간별, gold-tint chips,
- *      borderless ranking rows (no green capsules, no black pills)
+ *   4. 언제 가세요? — the departure button sits at the right of this heading row;
+ *      underline tabs 연휴 | 연차 활용 | 기간별, gold-tint chips, borderless ranking
+ *      rows (no green capsules, no black pills)
  *   5. 1년 날씨 타이밍 — underline region tabs, 6 borderless destination rows with
  *      12 bars each, then a full-width 더 보기 row
  *   6. 월별 전체 순위 보기 — 1~12월 plain text links (the monthly landing pages'
  *      internal links stay)
- *   7. guides as three plain rows, one-line data notice, minimal footer
+ *   7. guides as three plain rows, one-line data notice, minimal footer with the
+ *      `🌐 한국어 · °C` row
  *
  * Everything cut here was AdSense length-padding: the two-line promo headline, the
  * always-open search box, the eight city pill chips, the nested grey/white cards.
@@ -181,18 +183,7 @@ export function HomeClient({
   return (
     <div className="home-bg min-h-screen">
       <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
-        <SiteHeader
-          lang={lang}
-          wide
-          segmented
-          onSearch={() => setSearchOpen(true)}
-          origin={{
-            name: originName,
-            prefix: copy.originPrefix,
-            ariaLabel: copy.originAria,
-            onClick: () => setOriginSheet(true),
-          }}
-        />
+        <SiteHeader lang={lang} wide onSearch={() => setSearchOpen(true)} />
 
         {/* 1. one concise question, one short line of promise */}
         <section className="pt-[16px]">
@@ -221,18 +212,17 @@ export function HomeClient({
           initialOrigin={holiday.origin}
           vacationTable={vacationTable}
           month={month}
+          originName={originName}
+          onOriginClick={() => setOriginSheet(true)}
         />
 
         <SectionDivider className="mt-[22px]" />
 
         {/* 4. 1년 날씨 타이밍 — underline region tabs, 12-bar rows, full-width 더 보기 */}
         <section className="pt-[18px]">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
-              {copy.timingTitle}
-            </h2>
-            <UnitToggle inline />
-          </div>
+          <h2 className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
+            {copy.timingTitle}
+          </h2>
 
           <div className="mt-[7px] flex items-center gap-x-[9px] whitespace-nowrap text-t12 font-semibold leading-none text-[#475569]">
             {copy.legend.map((label, i) => (
@@ -246,7 +236,11 @@ export function HomeClient({
 
           {/* the tabs stay reachable while the rows scroll past them */}
           <div className="sticky top-14 z-20 -mx-4 mt-[10px] bg-white/95 px-4 backdrop-blur-sm sm:-mx-6 sm:px-6">
-            <div className="no-scrollbar flex gap-[2px] overflow-x-auto border-b border-[#E5E8EB]">
+            {/* v2: 6 px side padding and no gap between tabs so all five EN tabs
+                (Popular · SE Asia · Japan · Europe · Americas) fit inside 360 px
+                without clipping Americas; the trailing spacer keeps air on the right
+                if a longer label ever has to scroll. */}
+            <div className="no-scrollbar flex overflow-x-auto border-b border-[#E5E8EB]">
               {tabs.map((t) => {
                 const on = t.id === tab?.id;
                 return (
@@ -258,7 +252,7 @@ export function HomeClient({
                       trackGaEvent("region_tab_click", { tab: t.id, lang });
                     }}
                     aria-pressed={on}
-                    className={`-mb-px inline-flex h-[44px] shrink-0 items-center border-b-2 px-[8px] text-t14 leading-none transition-colors ${
+                    className={`-mb-px inline-flex h-[44px] shrink-0 items-center border-b-2 px-[6px] text-t14 leading-none transition-colors ${
                       on
                         ? "border-[#0F1728] font-extrabold text-[#0F1728]"
                         : "border-transparent font-bold text-[#64748B] hover:text-[#0F1728]"
@@ -268,6 +262,7 @@ export function HomeClient({
                   </button>
                 );
               })}
+              <span aria-hidden="true" className="w-[4px] shrink-0" />
             </div>
           </div>
 
