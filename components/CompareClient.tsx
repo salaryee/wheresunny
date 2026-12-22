@@ -16,6 +16,7 @@ import { Trophy } from "./primitives";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CountryFlag } from "./CountryFlag";
+import { WeatherGlyph } from "./WeatherGlyph";
 import { WeekSheet } from "./WeekSheet";
 import { CityPicker } from "./CityPicker";
 import { UnitToggle } from "./Toggles";
@@ -539,7 +540,7 @@ export function CompareClient({
                 </div>
                 {k.tmax < 10 ? (
                   <span className="mt-[2px] inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[1px] text-[11.5px] font-bold text-[#2C5F94]">
-                    <span aria-hidden="true">❄️</span>
+                    <WeatherGlyph tone="cold" size={12} />
                     {c.cold}
                   </span>
                 ) : null}

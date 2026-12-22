@@ -280,9 +280,24 @@ export function WeekShiftCard({
       </div>
 
       <p className="mb-0 mt-[7px] flex items-start gap-[5px] rounded-[12px] bg-[#F8FAFC] px-[10px] py-[5px] text-[11.5px] font-bold leading-[1.4] tracking-[-0.015em] text-[#334155] [word-break:keep-all]">
-        <span aria-hidden="true" className="shrink-0">
-          💡
-        </span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+          className="mt-[1px] shrink-0"
+        >
+          <path
+            d="M10 2.5a5 5 0 0 0-3 9c.6.5 1 1.2 1 2h4c0-.8.4-1.5 1-2a5 5 0 0 0-3-9Z"
+            fill="#FEF3C7"
+            stroke="#B45309"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path d="M8.2 16h3.6M8.8 18h2.4" stroke="#B45309" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
         <span className="min-w-0">
           {prefix ? (
             <>

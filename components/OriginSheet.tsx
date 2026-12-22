@@ -74,7 +74,7 @@ export function OriginSheet({
             onChange={(e) => setQ(e.target.value)}
             placeholder={s.originSheet.search}
             aria-label={s.originSheet.search}
-            className="w-full bg-transparent text-[13.5px] font-medium text-ink outline-none placeholder:text-muted2"
+            className="w-full bg-transparent text-[16px] font-medium text-ink outline-none placeholder:text-muted2"
           />
         </label>
       </div>

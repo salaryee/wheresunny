@@ -629,9 +629,10 @@ function PlaceList({
         const { name, country } = placeOf(c, lang);
         const ok = originSeries && week > 0 && originSeries.tmax[week - 1] !== undefined;
         const rainDelta = ok ? Math.round((p.rain - originSeries!.rain[week - 1]) * 10) / 10 : 0;
-        const hiDelta = ok
-          ? Math.round(heatIndexC(p.tmax, p.rh) - heatIndexC(originSeries!.tmax[week - 1], originSeries!.rh[week - 1]))
+        const hiDeltaC = ok
+          ? heatIndexC(p.tmax, p.rh) - heatIndexC(originSeries!.tmax[week - 1], originSeries!.rh[week - 1])
           : 0;
+        const hiDelta = ok ? Math.round(unit === "f" ? hiDeltaC * 1.8 : hiDeltaC) : 0;
         const delta = ok ? copy.holidayDelta(originName, rainDelta, hiDelta) : "";
         const href = mounted ? `${base}/city/${p.slug}?w=${week}${from ? `&from=${from}` : ""}` : `${base}/city/${p.slug}`;
         return (

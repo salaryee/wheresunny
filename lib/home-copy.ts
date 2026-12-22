@@ -195,7 +195,8 @@ const EN: HomeCopy = {
   holidaySheetTitle: "Every break this year",
   holidaySheetSub: "Pick one to see where it's driest",
   holidaySheetBase: (days) => (days === 3 ? "3-day weekend" : `${days}-day break`),
-  holidaySheetMax: (days, leaveDays) => (leaveDays ? `up to ${days} days (+${leaveDays} days off)` : `up to ${days} days`),
+  holidaySheetMax: (days, leaveDays) =>
+    leaveDays ? `up to ${days} days (+${leaveDays} ${leaveDays === 1 ? "day" : "days"} off)` : `up to ${days} days`,
   ptoChoose: "Choose days off",
   ptoOptions: ["+1 day", "+2 days", "+3 days"],
   ptoBreakAria: "Choose a break",

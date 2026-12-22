@@ -69,7 +69,7 @@ export function CityPicker({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={s.city.searchPlaceholder(CITY_COUNT)}
-            className="w-full bg-transparent text-[14px] font-medium text-ink outline-none placeholder:text-muted"
+            className="w-full bg-transparent text-[16px] font-medium text-ink outline-none placeholder:text-muted"
           />
         </label>
       </div>

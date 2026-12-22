@@ -10,6 +10,7 @@ import { trackGaEvent } from "@/lib/ga";
 import { ArrowRight } from "./ArrowRight";
 import { TrackLink } from "./TrackLink";
 import { useUnit } from "./UnitProvider";
+import { WeatherGlyph } from "./WeatherGlyph";
 
 /**
  * The three-second answer, directly under the city name.
@@ -92,11 +93,21 @@ export function CityConclusionCard({
       </p>
       <div className="mt-[9px] flex flex-wrap gap-[5px]">
         <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full border border-[#E1E9F3] bg-white px-[9px] py-[4px] text-[11.5px] font-bold tracking-[-0.01em] text-[#334155] tnum">
-          <span aria-hidden="true">🌧</span>
+          <WeatherGlyph tone="wet" size={13} />
           {badges.rain}
         </span>
         <span className="inline-flex items-center gap-[5px] whitespace-nowrap rounded-full border border-[#E1E9F3] bg-white px-[9px] py-[4px] text-[11.5px] font-bold tracking-[-0.01em] text-[#334155] tnum">
-          <span aria-hidden="true">🌡️</span>
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" className="shrink-0">
+            <path
+              d="M12.2 11.4V4.5a2.2 2.2 0 1 0-4.4 0v6.9a3.8 3.8 0 1 0 4.4 0Z"
+              fill="#FFFFFF"
+              stroke="#475569"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <circle cx="10" cy="14.2" r="2" fill="#E4711B" />
+            <path d="M10 8v6.2" stroke="#E4711B" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
           {badges.temp}
         </span>
       </div>

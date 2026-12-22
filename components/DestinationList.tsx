@@ -169,7 +169,12 @@ export function DestinationList({
           <span className="whitespace-nowrap text-[#334155]">{rainDaysText(it.rain, lang)}</span>
           <span className="whitespace-nowrap text-[#475569]">
             {lang === "ko" ? "낮" : "High"} {tempValue(it.hi, unit)}° / {lang === "ko" ? "밤" : "Low"} {tempValue(it.lo, unit)}°
-            {cold ? <span className="ml-[4px] text-[11.5px] font-bold text-[#2C5F94]">❄️ {s.explore.cold}</span> : null}
+            {cold ? (
+              <span className="ml-[4px] inline-flex items-center gap-[3px] align-[-1px] text-[11.5px] font-bold text-[#2C5F94]">
+                <WeatherGlyph tone="cold" size={12} />
+                {s.explore.cold}
+              </span>
+            ) : null}
           </span>
         </span>
       </Link>
@@ -219,7 +224,7 @@ export function DestinationList({
               onChange={(e) => setQ(e.target.value)}
               placeholder={s.explore.search}
               aria-label={s.explore.search}
-              className="min-w-0 flex-1 bg-transparent text-[14px] font-medium tracking-[-0.015em] text-[#0F1728] outline-none placeholder:text-[#64748B]"
+              className="min-w-0 flex-1 bg-transparent text-[16px] font-medium tracking-[-0.015em] text-[#0F1728] outline-none placeholder:text-[#64748B]"
             />
             {q ? (
               <button

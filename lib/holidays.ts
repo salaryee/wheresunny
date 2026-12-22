@@ -42,6 +42,40 @@ export function countryKo(code: string): string {
   return COUNTRY_KO[code] ?? code;
 }
 
+/** Natural English country names for holiday badges and chart legends (GB → UK, US → US) */
+const COUNTRY_EN: Record<string, string> = {
+  KR: "South Korea", US: "US", JP: "Japan", GB: "UK", IE: "Ireland", FR: "France", DE: "Germany",
+  NL: "Netherlands", BE: "Belgium", ES: "Spain", PT: "Portugal", IT: "Italy", GR: "Greece",
+  CH: "Switzerland", AT: "Austria", CZ: "Czechia", HU: "Hungary", PL: "Poland", SE: "Sweden",
+  NO: "Norway", DK: "Denmark", FI: "Finland", TR: "Turkey", AE: "UAE", QA: "Qatar",
+  SA: "Saudi Arabia", IL: "Israel", EG: "Egypt", ZA: "South Africa", IN: "India",
+  TH: "Thailand", VN: "Vietnam", PH: "Philippines", ID: "Indonesia", MY: "Malaysia", SG: "Singapore",
+  CN: "China", TW: "Taiwan", HK: "Hong Kong", AU: "Australia", NZ: "New Zealand", CA: "Canada", BR: "Brazil",
+  MX: "Mexico", AR: "Argentina", CL: "Chile", PE: "Peru", CO: "Colombia", RU: "Russia",
+  UA: "Ukraine", KZ: "Kazakhstan",
+};
+
+let EN_REGION_NAMES: Intl.DisplayNames | null | undefined;
+
+export function countryEn(code: string): string {
+  const upper = code.toUpperCase();
+  if (COUNTRY_EN[upper]) return COUNTRY_EN[upper];
+  if (EN_REGION_NAMES === undefined) {
+    try {
+      EN_REGION_NAMES = typeof Intl !== "undefined" && Intl.DisplayNames
+        ? new Intl.DisplayNames(["en"], { type: "region" })
+        : null;
+    } catch {
+      EN_REGION_NAMES = null;
+    }
+  }
+  try {
+    return EN_REGION_NAMES?.of(upper) || upper;
+  } catch {
+    return upper;
+  }
+}
+
 /** 🇰🇷 from "KR" — a flag reads faster than a code in a badge */
 export function flagOf(code: string): string {
   if (!/^[A-Za-z]{2}$/.test(code)) return "";
@@ -122,8 +156,9 @@ export function holidayNotice(
     };
   }
   const label = chosen.en;
+  const who = countryEn(code);
   return {
-    title: `${code} ${isLong ? "long weekend" : "holiday"} · ${label}`,
+    title: `${who} ${isLong ? "long weekend" : "holiday"} · ${label}`,
     sub: "Flights and hotels fill up around this holiday — book early or shift the week.",
   };
 }

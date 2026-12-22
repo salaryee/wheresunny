@@ -17,7 +17,7 @@ import { WeekShiftCard } from "./WeekShiftCard";
 import { MonthSummary } from "./MonthSummary";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { useGeo, useHolidayFile } from "./useHolidays";
-import { countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
+import { countryEn, countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { trackCityView } from "@/lib/view-track";
@@ -102,7 +102,7 @@ export function CityClient({
   const originHoliday = useHolidayFile(originCode);
   const destHoliday = useHolidayFile(city.cc);
   const holidayFile = originHoliday;
-  const holidayLabel = originCode ? (lang === "ko" ? `${countryKo(originCode)} 공휴일` : `${originCode} holidays`) : "";
+  const holidayLabel = originCode ? (lang === "ko" ? `${countryKo(originCode)} 공휴일` : `${countryEn(originCode)} holidays`) : "";
 
   const year = weekYear(week);
   const plan = useMemo(() => bestPlan(city), [city]);
@@ -652,7 +652,8 @@ function WeekPanel({
   // departure delta for the 1-line label: rainy days and NOAA heat index (T + RH)
   const originRain = originSeries.rain[week - 1];
   const rainDelta = Math.round((k.rain - originRain) * 10) / 10;
-  const hiDelta = Math.round(heatIndexC(k.tmax, k.rh) - heatIndexC(originSeries.tmax[week - 1], originSeries.rh[week - 1]));
+  const hiDeltaC = heatIndexC(k.tmax, k.rh) - heatIndexC(originSeries.tmax[week - 1], originSeries.rh[week - 1]);
+  const hiDelta = Math.round(unit === "f" ? hiDeltaC * 1.8 : hiDeltaC);
   const signedText = (v: number, digits: number) =>
     v === 0 ? "0" : `${v > 0 ? "+" : "-"}${Math.abs(v).toFixed(digits)}`;
 
@@ -706,7 +707,7 @@ function WeekPanel({
             badge={
               chilly ? (
                 <span className="inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[2px] text-[11.5px] font-bold text-[#2C5F94]">
-                  <span aria-hidden="true">❄️</span>
+                  <WeatherGlyph tone="cold" size={12} />
                   {s.chilly}
                 </span>
               ) : null

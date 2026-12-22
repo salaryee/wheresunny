@@ -144,7 +144,7 @@ export function SearchOverlay({
                 }}
                 placeholder={s.hero.search}
                 aria-label={s.hero.search}
-                className="min-w-0 flex-1 bg-transparent text-[15px] font-[650] tracking-[-0.015em] text-ink outline-none placeholder:font-[500] placeholder:text-[#475569]"
+                className="min-w-0 flex-1 bg-transparent text-[16px] font-[650] tracking-[-0.015em] text-ink outline-none placeholder:font-[500] placeholder:text-[#475569]"
               />
               {q ? (
                 <button
