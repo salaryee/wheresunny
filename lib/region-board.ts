@@ -383,12 +383,20 @@ export function fameOf(slug: string): number {
  * The curated leisure pool, fame-first, outbound only (a reader departs from Korea).
  * Exported because the home timing feed and the reverse-destination board both draw
  * from the same shortlist the popular board does — one definition, three screens.
+ *
+ * `minFame` narrows the pool to the fame tiers at or above the cut. The full pool is
+ * 233 of the 239 cities (POPULAR lists every city outside Korea — everything from a 3.0
+ * global icon down to a 1.6 secondary stop), which is fine for the boards that sort by
+ * fame but is no shortlist for a screen that ranks by weather alone (the holiday card).
+ * A caller that needs "the places people actually book" passes the tier cut:
+ * 3.0 global icon · 2.7 well-known holiday name · 2.3 recognised name · 1.9 secondary.
  */
-export function popularPool(): Entry[] {
+export function popularPool(minFame = 0): Entry[] {
   const out: Entry[] = [];
   for (const city of CITIES) {
     const fame = FAME.get(city.slug);
     if (fame === undefined || fame <= 0) continue;
+    if (fame < minFame) continue;
     if (city.cc === "KR") continue; // the reader departs from here; keep the board outbound
     out.push({ city, score: fame, order: PRIORITY.get(city.slug) ?? 999 });
   }

@@ -1,4 +1,4 @@
-import { HOLIDAY_REGIONS, nearRegionsFor } from "./holiday-picks";
+import { HOLIDAY_FALLBACK_INDEX, HOLIDAY_REGIONS, nearRegionsFor } from "./holiday-picks";
 import type { CityIndexEntry } from "./home-types";
 import type { Lang } from "./types";
 
@@ -25,7 +25,7 @@ export type VacationTier = (typeof VACATION_TIERS)[number];
 /** [cityIndex, rainy days/wk ×10, rain mm/wk ×10, daytime high ×10, comfort, clearest week of the month] */
 export type VacationCell = [number, number, number, number, number, number];
 
-/** month 0–11 → one bucket per HOLIDAY_REGIONS entry, clearest first */
+/** month 0–11 → one bucket per HOLIDAY_REGIONS entry (clearest first), then the whole-dataset safety bucket at HOLIDAY_FALLBACK_INDEX */
 export type VacationTable = Partial<Record<number, VacationCell[][]>>;
 
 export type VacationPick = {
@@ -73,7 +73,8 @@ function byVacation(a: VacationCell, b: VacationCell): number {
  * The three clearest places for a month and trip length. The departure city is never
  * offered, and the Korean home keeps its outbound promise (no Korean cities). When a
  * region cannot fill three places under the temperature guard, the next longer trip's
- * reach is searched rather than papering over the gap.
+ * reach is searched rather than papering over the gap; if even that leaves a row short,
+ * the month's whole-dataset safety bucket (comfort first) fills it.
  */
 export function pickVacationCities(
   table: VacationTable,
@@ -90,14 +91,7 @@ export function pickVacationCities(
 
   const seen = new Set<number>();
   const picks: VacationPick[] = [];
-  for (const step of WIDEN[tier]) {
-    if (picks.length >= 3) break;
-    const regions = new Set(vacationRegions(step, lang, originRegion));
-    const cells: VacationCell[] = [];
-    HOLIDAY_REGIONS.forEach((r, i) => {
-      if (regions.has(r) && buckets[i]) cells.push(...buckets[i]);
-    });
-    cells.sort(byVacation);
+  const take = (cells: VacationCell[]) => {
     for (const cell of cells) {
       if (picks.length >= 3) break;
       if (seen.has(cell[0])) continue;
@@ -114,6 +108,18 @@ export function pickVacationCities(
         week: cell[5],
       });
     }
+  };
+  for (const step of WIDEN[tier]) {
+    if (picks.length >= 3) break;
+    const regions = new Set(vacationRegions(step, lang, originRegion));
+    const cells: VacationCell[] = [];
+    HOLIDAY_REGIONS.forEach((r, i) => {
+      if (regions.has(r) && buckets[i]) cells.push(...buckets[i]);
+    });
+    cells.sort(byVacation);
+    take(cells);
   }
+  // never an empty row: the whole-dataset bucket built comfort-first when the reach is exhausted
+  if (picks.length < 3 && buckets[HOLIDAY_FALLBACK_INDEX]) take(buckets[HOLIDAY_FALLBACK_INDEX]);
   return picks;
 }

@@ -56,7 +56,7 @@ export default async function Page() {
         lang="ko"
         month={home.month}
         tabs={home.tabs}
-        vacationTable={vacationTable()}
+        vacationTable={vacationTable("ko")}
         cityIndex={cityIndex()}
         trending={trending}
         initialFrom={from}

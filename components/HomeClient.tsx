@@ -34,7 +34,7 @@ import { useMounted } from "./use-mounted";
  *   2. h1 in one line, the promise in one short line under it
  *   3. realtime strip: ✨ 인기 · 1 방콕 · 15명 확인 › (one 40 px row)
  *   4. 언제 가세요? — the departure button sits at the right of this heading row;
- *      underline tabs 연휴 | 연차 활용 | 기간별, gold-tint chips, borderless ranking
+ *      underline tabs 연휴 | 황금연휴 | 월별, gold-tint chips, borderless ranking
  *      rows (no green capsules, no black pills)
  *   5. 1년 날씨 타이밍 — underline region tabs, 6 borderless destination rows with
  *      12 bars each, then a full-width 더 보기 row
@@ -92,7 +92,7 @@ export function HomeClient({
   /** next month in Korea, 0–11 — where the monthly board starts */
   month: number;
   tabs: TimingTab[];
-  /** month × region → the clearest cities (기간별 tab) */
+  /** month × region → the clearest cities (월별 tab) */
   vacationTable: VacationTable;
   cityIndex: CityIndexEntry[];
   /** the cities opened most recently, each with its real count */

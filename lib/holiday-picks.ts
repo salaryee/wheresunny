@@ -62,10 +62,18 @@ export const HOLIDAY_REGIONS = [
 /** how many candidates each region keeps per week — a little slack for origin exclusion */
 export const HOLIDAY_TOP = 3;
 
+/**
+ * Index of the whole-dataset safety bucket every week carries after the ten regions.
+ * It is only read when the language's popularity pool cannot fill a row (a region whose
+ * pool cities are all under the temperature guard that week): the bucket holds the
+ * clearest cities of all 239, comfort first, never a low-demand city of the same region.
+ */
+export const HOLIDAY_FALLBACK_INDEX = HOLIDAY_REGIONS.length;
+
 /** one candidate: [cityIndex, rainy days×10, rain mm×10, high×10, low×10, humidity %, comfort] */
 export type HolidayCell = [number, number, number, number, number, number, number];
 
-/** week 1–52 → one bucket per HOLIDAY_REGIONS entry, best first */
+/** week 1–52 → one bucket per HOLIDAY_REGIONS entry (best first), then the fallback bucket at HOLIDAY_FALLBACK_INDEX */
 export type HolidayTable = Partial<Record<number, HolidayCell[][]>>;
 
 /** one way to take a break: a date range and the leave it costs */
@@ -96,7 +104,7 @@ export type HolidayChip = {
   label: string;
   /** a pill-sized short form for the chip row when the name is long (EN: Martin Luther King → MLK Day) */
   short?: string;
-  /** the break's short name for the `연차로 최대` chips — no 연휴 suffix: 설날 · 추석 · 5월 · 부처님오신날 */
+  /** the break's short name for the `황금연휴` chips — no 연휴 suffix: 설날 · 추석 · 5월 · 부처님오신날 */
   breakName?: string;
   /** the holiday's full name for the pill's title */
   name: string;
@@ -164,6 +172,12 @@ function byWeather(a: HolidayCell, b: HolidayCell): number {
  * The three rows for one holiday week, best weather first. A short break (3–4 days)
  * stays short-haul: three near places. A 5+ day break takes two near places and one
  * long-haul place. Empty until the table carries that week.
+ *
+ * The buckets are already the language's popularity pool (lib/holiday-table.ts: KO the
+ * well-known-outbound shortlist, EN the 52 Tier 1 cities), so a row is always a place
+ * people book. Only when the pool cannot fill a row under the temperature guard does the
+ * picker fall back to the week's whole-dataset bucket (comfort first) — the rows are
+ * never left empty.
  */
 export function pickHolidayCities(
   table: HolidayTable,
@@ -179,36 +193,60 @@ export function pickHolidayCities(
   const near = new Set(nearRegionsFor(originRegion, lang));
   const excluded = (c: CityIndexEntry) => c.slug === originSlug || (lang === "ko" && c.cc === "KR");
 
-  const collect = (short: boolean): HolidayPick[] => {
+  /** the week's pool cells of the near (short-haul) or far (long-haul) regions, best weather first */
+  const collect = (short: boolean): HolidayCell[] => {
     const cells: HolidayCell[] = [];
     HOLIDAY_REGIONS.forEach((r, i) => {
       if (near.has(r) === short && buckets[i]) cells.push(...buckets[i]);
     });
-    return cells
-      .slice()
-      .sort(byWeather)
-      .flatMap((cell) => {
-        const c = cityIndex[cell[0]];
-        if (!c || excluded(c)) return [];
-        return [
-          {
-            slug: c.slug,
-            idx: cell[0],
-            segment: short ? ("near" as const) : ("far" as const),
-            rain: cell[1] / 10,
-            mm: cell[2] / 10,
-            tmax: cell[3] / 10,
-            tmin: cell[4] / 10,
-            rh: cell[5],
-            score: cell[6],
-          },
-        ];
+    return cells.sort(byWeather);
+  };
+
+  const rows: HolidayPick[] = [];
+  const seen = new Set<string>();
+  const take = (cells: HolidayCell[], want: number, segment: "near" | "far") => {
+    let got = 0;
+    for (const cell of cells) {
+      if (got >= want) break;
+      const c = cityIndex[cell[0]];
+      if (!c || excluded(c) || seen.has(c.slug)) continue;
+      seen.add(c.slug);
+      rows.push({
+        slug: c.slug,
+        idx: cell[0],
+        segment,
+        rain: cell[1] / 10,
+        mm: cell[2] / 10,
+        tmax: cell[3] / 10,
+        tmin: cell[4] / 10,
+        rh: cell[5],
+        score: cell[6],
       });
+      got += 1;
+    }
+    return got;
+  };
+
+  // the whole-dataset safety bucket, comfort first as the table built it; a far row never
+  // borrows a near region's city, so the short-haul / long-haul promise still reads true
+  const safety = buckets[HOLIDAY_FALLBACK_INDEX] ?? [];
+  const safetyCells = (segment: "near" | "far") => {
+    const cityRegion = (cell: HolidayCell) => cityIndex[cell[0]]?.region ?? "";
+    return segment === "far" ? safety.filter((cell) => !near.has(cityRegion(cell))) : safety;
   };
 
   // a short break cannot justify a long flight: three near places
-  if (days !== undefined && days <= 4) return collect(true).slice(0, 3);
-  return [...collect(true).slice(0, 2), ...collect(false).slice(0, 1)];
+  if (days !== undefined && days <= 4) {
+    const got = take(collect(true), 3, "near");
+    if (got < 3) take(safetyCells("near"), 3 - got, "near");
+    return rows;
+  }
+  const nearGot = take(collect(true), 2, "near");
+  if (nearGot < 2) take(safetyCells("near"), 2 - nearGot, "near");
+  const farGot = take(collect(false), 1, "far");
+  if (farGot < 1) take(safetyCells("far"), 1, "far");
+  if (rows.length < 3) take(safetyCells("far"), 3 - rows.length, "far");
+  return rows;
 }
 
 /* ------------------------------------------------------------------ calendar */
@@ -590,7 +628,7 @@ function breakDaysText(days: number, lang: Lang): string {
 /**
  * The `연휴` mode — breaks taken with no leave at all (연차 0일 기준). A break only
  * counts when its first option costs no leave: 부처님 오신 날 needs one day off for a
- * 4-day break, so it belongs to `연차로 최대` instead. A country with no holiday file
+ * 4-day break, so it belongs to `황금연휴` instead. A country with no holiday file
  * keeps its three season weeks, unchanged.
  */
 export function pureHolidayBreaks(chips: HolidayChip[], lang: Lang): HolidayBreak[] {
@@ -636,7 +674,7 @@ export function pureHolidayBreaks(chips: HolidayChip[], lang: Lang): HolidayBrea
 }
 
 /**
- * The `연차로 최대` mode — the golden breaks a worker gets by spending up to N days of
+ * The `황금연휴` mode — the golden breaks a worker gets by spending up to N days of
  * leave (N = 1·2·3).
  *  · a break's option is the longest one costing 1..N days (a tie goes to fewer leave
  *    days — 추석's 9 days is taken with 2, never with 3);
@@ -644,9 +682,15 @@ export function pureHolidayBreaks(chips: HolidayChip[], lang: Lang): HolidayBrea
  *    KR result for 1일 is 추석 6일 · 5월 5일 · 부처님오신날 4일, for 2일 is 추석 9일(2일) ·
  *    5월 5일(1일) · 부처님오신날 4일(1일), for 3일 is 설날 9일(3일) · 5월 9일(3일) ·
  *    추석 9일(2일);
+ *  · the selection chips sit on one line at 360 px (2026-12-23): the longest breaks are
+ *    kept while the row fits — never fewer than two, at most three. The Korean three
+ *    fit for 1일·2일·3일 (measured 221 / 300 / 264 px of the 328 px card); the US row
+ *    for 1–3일 (`Veterans Day 4d (+1d)` · `Thanksgiving 4d (+1d)` · `Christmas 3d`)
+ *    is 393 px wide, so it keeps the two longest and their labels drop the leave count
+ *    (they agree: 1 day off);
  *  · when a country has fewer than three breaks that reward leave (the US has two),
  *    the row is filled with its longest natural breaks so the row is never empty;
- *  · the label carries the leave count only when the three rows do not agree on it
+ *  · the label carries the leave count only when the shown rows do not agree on it
  *    (`추석 6일` when all cost 1 day · `추석 9일(2일)` when they differ).
  */
 export function ptoBreaks(chips: HolidayChip[], ptoDays: number, lang: Lang): HolidayBreak[] {
@@ -685,14 +729,27 @@ export function ptoBreaks(chips: HolidayChip[], ptoDays: number, lang: Lang): Ho
     natural.sort(byDays);
     top.push(...natural.slice(0, 3 - top.length));
   }
-  const mixed = new Set(top.map((r) => r.leaveDays)).size > 1;
-  return top.map((r) => {
+
+  const labelOf = (r: Row, mixed: boolean) =>
+    lang === "ko"
+      ? `${r.breakName} ${r.days}일${mixed && r.leaveDays > 0 ? `(${r.leaveDays}일)` : ""}`
+      : `${r.breakName} ${r.days}d${mixed && r.leaveDays > 0 ? ` (+${r.leaveDays}d)` : ""}`;
+
+  // one line at 360 px: drop the shortest chip while the row is wider than the card
+  // (the leave-count suffix depends on the set, so each candidate row is labelled first)
+  let keep = top.length;
+  while (keep > 2) {
+    const sub = top.slice(0, keep);
+    const mixed = new Set(sub.map((r) => r.leaveDays)).size > 1;
+    if (chipsFitOneRow(sub.map((r) => labelOf(r, mixed)))) break;
+    keep -= 1;
+  }
+  const kept = top.slice(0, keep);
+  const mixed = new Set(kept.map((r) => r.leaveDays)).size > 1;
+  return kept.map((r) => {
     const span = r.option.span;
     const list = leaveList(r.option.leaveDates.map(dayNum), lang);
-    const label =
-      lang === "ko"
-        ? `${r.breakName} ${r.days}일${mixed && r.leaveDays > 0 ? `(${r.leaveDays}일)` : ""}`
-        : `${r.breakName} ${r.days}d${mixed && r.leaveDays > 0 ? ` (+${r.leaveDays}d)` : ""}`;
+    const label = labelOf(r, mixed);
     // 탭 2 summary: the leave dates, the leave it costs, and the days it buys —
     // `9/13 하루만 쓰면 추석에 6일 떠나요` (EN: `Take Sep 13 off for a 6-day break`).
     // A natural break that fills the last row (countries with fewer leave breaks) says
@@ -717,6 +774,45 @@ export function ptoBreaks(chips: HolidayChip[], ptoDays: number, lang: Lang): Ho
       start: r.start,
     };
   });
+}
+
+/* ------------------------------------------------ one-line chip row at 360 px */
+
+/** the 360 px card's inner width — the home column's px-4 on both sides */
+const CHIP_ROW_WIDTH = 328;
+/** a chip's own horizontal chrome: px-[9px] both sides + the 1px border each side */
+const CHIP_CHROME = 20;
+/** the gap-[4px] between two chips */
+const CHIP_GAP = 4;
+
+/**
+ * Approximate rendered width of a chip label at text-t12 bold, measured from the app
+ * font (InterVar · PretendardVar at 12 px, weight 700–800): Hangul 9.6 px, digit 7.6,
+ * brackets 4.6, space 2.6, Latin capitals 8.6 (M/W 10.6) and lowercase 7.0. Deliberately
+ * a touch generous on Latin so an EN row that "fits" by this measure fits the 328 px
+ * card without wrapping.
+ */
+export function chipLabelWidth(label: string): number {
+  let w = 0;
+  for (const ch of label) {
+    if (ch === " ") w += 2.6;
+    else if (ch === "(" || ch === ")") w += 4.6;
+    else if (ch === "·") w += 3.6;
+    else if (ch === "+") w += 7.6;
+    else if (ch >= "0" && ch <= "9") w += 7.6;
+    else if (ch.charCodeAt(0) >= 0x2e80) w += 9.6;
+    else if (ch === "M" || ch === "W") w += 10.6;
+    else if (ch >= "A" && ch <= "Z") w += 8.6;
+    else w += 7.0;
+  }
+  return Math.ceil(w);
+}
+
+/** do these chips sit on one row of the 328 px card? */
+export function chipsFitOneRow(labels: string[]): boolean {
+  const total =
+    labels.reduce((sum, l) => sum + chipLabelWidth(l) + CHIP_CHROME, 0) + CHIP_GAP * Math.max(0, labels.length - 1);
+  return total <= CHIP_ROW_WIDTH;
 }
 
 /**

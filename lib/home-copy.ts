@@ -26,7 +26,7 @@ export type HomeCopy = {
   originAria: string;
   /** the unified card under the hero: 제목 */
   holidayTitle: string;
-  /** the card's 1st-tier intent tabs: 연휴 · 연차 활용 · 기간별 */
+  /** the card's 1st-tier intent tabs: 연휴 · 황금연휴 · 월별 */
   modeAria: string;
   modeHoliday: string;
   modePto: string;
@@ -46,7 +46,7 @@ export type HomeCopy = {
   holidaySheetSub: string;
   holidaySheetBase: (days: number) => string;
   holidaySheetMax: (days: number, leaveDays: number) => string;
-  /** 연차 활용 mode: 연차 일수 칩 · 황금연휴 선택 줄 · 안내 */
+  /** 황금연휴 mode: 연차 일수 칩 · 황금연휴 선택 줄 · 안내 */
   ptoChoose: string;
   ptoOptions: string[];
   ptoBreakAria: string;
@@ -62,7 +62,7 @@ export type HomeCopy = {
   /** `2~4월 비 가장 적음` — the slate badge, for a year with no green month (London, Paris) */
   leastRainBadge: (span: string) => string;
   seeDetail: string;
-  /** 기간 선택 mode: 기간 칩 · 달 선택 · 추천 행 · 전체 순위 링크 */
+  /** 월별 mode: 기간 칩 · 달 선택 · 추천 행 · 전체 순위 링크 */
   vacationChooseLength: string;
   vacationChooseMonth: string;
   vacationTiers: { id: "short" | "mid" | "long"; label: string; hint: string }[];
@@ -102,8 +102,8 @@ const KO: HomeCopy = {
   holidayTitle: "언제 가세요?",
   modeAria: "일정 기준 선택",
   modeHoliday: "연휴",
-  modePto: "연차 활용",
-  modeLength: "기간별",
+  modePto: "황금연휴",
+  modeLength: "월별",
   holidayChoose: "연휴 선택",
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
@@ -175,8 +175,8 @@ const EN: HomeCopy = {
   holidayTitle: "When are you going?",
   modeAria: "Choose how to pick",
   modeHoliday: "Holidays",
-  modePto: "Add days off",
-  modeLength: "Trip length",
+  modePto: "Long breaks",
+  modeLength: "By month",
   holidayChoose: "Choose a holiday",
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayHigh: (deg) => `${deg}°`,

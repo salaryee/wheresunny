@@ -45,14 +45,16 @@ import { useHolidayFile } from "./useHolidays";
  *     `전체` which opens a bottom sheet listing every pure break in the next 12
  *     months, each with its base length and its widest leave option (최대 9일(연차 3일)).
  *     Summary line: `크리스마스 · 12/25–27 · 3일 연휴`.
- *  2. 연차로 최대 (Best PTO) — for the worker who spends as little leave as possible
- *     for the longest break: chips `연차 1일` · `연차 2일` · `연차 3일`, then the top
- *     three golden breaks of the year as a compact selection row — `추석 6일` ·
+ *  2. 황금연휴 (Long breaks) — for the worker who spends as little leave as possible
+ *     for the longest break: chips `1일 쓰면` · `2일 쓰면` · `3일 쓰면`, then the
+ *     longest golden breaks of the year as a compact selection row — `추석 6일` ·
  *     `5월 5일` · `부처님오신날 4일` for 1일, `추석 9일(2일)` · `5월 5일(1일)` ·
  *     `부처님오신날 4일(1일)` for 2일, `설날 9일(3일)` · `5월 9일(3일)` · `추석 9일(2일)`
  *     for 3일 — with the actual leave dates in the summary line:
- *     `추석 · 9/11–16 · 9/13 연차 1일 시 6일`.
- *  3. 기간 선택 (By length) — for the reader whose days are fixed: chips `3~4일` ·
+ *     `추석 · 9/11–16 · 9/13 연차 1일 시 6일`. The row stays on one line at 360 px:
+ *     when three labels are too wide (EN: `Veterans Day 4d (+1d)` ·
+ *     `Thanksgiving 4d (+1d)` · `Christmas 3d` = 393 px) only the longest two stay.
+ *  3. 월별 (By month) — for the reader whose days are fixed: chips `3~4일` ·
  *     `5~6일` · `7일+`, a 6×2 month grid (visual 32 px, 40 px hit area), the same
  *     vacation-picks engine the board used (`pickVacationCities`) and a footer link
  *     to the month's full ranking (`/ko/month/N` · `/best-time/{month}`).
@@ -74,6 +76,9 @@ import { useHolidayFile } from "./useHolidays";
  * (`#ECFDF3`/`#027A48`) and a `#475569` secondary line. A break of 3–4 days stays
  * short-haul (3 near places); 5+ days gets two near and one long-haul place. The
  * departure city is never recommended (the Korean home also leaves out Korean cities).
+ * The tables are the language's popularity pool (KO `popularPool(2.7)` 39 places, EN
+ * the 52 Tier 1 cities; lib/holiday-table.ts) — not all 239 cities, so a tab or chip
+ * change stops returning the same obscure names.
  */
 
 type Mode = "holiday" | "pto" | "length";
@@ -106,7 +111,7 @@ export function HolidayCard({
   initialAllChips?: HolidayChip[];
   table: HolidayTable;
   initialOrigin: { slug: string; series: Series };
-  /** month × region → the clearest cities (기간 선택 mode) */
+  /** month × region → the clearest cities (월별 mode) */
   vacationTable: VacationTable;
   /** next month in Korea, 0–11 — where the month grid opens */
   month: number;
@@ -124,10 +129,10 @@ export function HolidayCard({
   // 연휴 mode
   const [pickedKey, setPickedKey] = useState<string>(initialChips[0]?.key ?? "");
   const [sheetOpen, setSheetOpen] = useState(false);
-  // 연차로 최대 mode
+  // 황금연휴 mode
   const [ptoDays, setPtoDays] = useState<1 | 2 | 3>(1);
   const [pickedBreak, setPickedBreak] = useState<string>("");
-  // 기간 선택 mode
+  // 월별 mode
   const [lenTier, setLenTier] = useState<VacationTier>("short");
   const [lenMonth, setLenMonth] = useState<number>(month);
 
@@ -191,11 +196,11 @@ export function HolidayCard({
 
   const activePure = pureBreaks.find((b) => b.key === pickedKey) ?? pureBreaks[0] ?? null;
 
-  /** 연차로 최대 mode: the year's top three golden breaks for the chosen leave budget */
+  /** 황금연휴 mode: the year's top golden breaks for the chosen leave budget (one-line chips at 360 px) */
   const ptoList = useMemo(() => ptoBreaks(allChips, ptoDays, lang), [allChips, ptoDays, lang]);
   const activePto = ptoList.find((b) => b.key === pickedBreak) ?? ptoList[0] ?? null;
 
-  /** 기간 선택 mode: the three clearest places for the chosen month and trip length */
+  /** 월별 mode: the three clearest places for the chosen month and trip length */
   const vacPicks = useMemo(
     () => pickVacationCities(vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion),
     [vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion]
@@ -210,7 +215,7 @@ export function HolidayCard({
     if (!neededWeek || activeTable[neededWeek] || askedTable.current) return;
     askedTable.current = true;
     let live = true;
-    fetch("/api/holiday-picks")
+    fetch(`/api/holiday-picks?lang=${lang}`)
       .then((r) => (r.ok ? (r.json() as Promise<{ table: HolidayTable }>) : null))
       .then((d) => {
         if (live && d?.table) setFullTable(d.table);
@@ -403,7 +408,7 @@ export function HolidayCard({
           </>
         ) : null}
 
-        {/* ------------------------------------------------------ mode 2: 연차로 최대 */}
+        {/* ------------------------------------------------------ mode 2: 황금연휴 */}
         {mode === "pto" ? (
           <>
             <div role="group" aria-label={copy.ptoChoose} className="mt-[7px] flex flex-wrap items-center gap-[4px]">
@@ -513,7 +518,7 @@ export function HolidayCard({
           </>
         ) : null}
 
-        {/* ------------------------------------------------------ mode 3: 기간 선택 */}
+        {/* ------------------------------------------------------ mode 3: 월별 */}
         {mode === "length" ? (
           <>
             <div role="group" aria-label={copy.vacationChooseLength} className="mt-[7px] flex flex-wrap items-center gap-[4px]">
@@ -733,7 +738,7 @@ function PlaceList({
   );
 }
 
-/** 기간 선택 rows — the same Toss two-column row: 쾌적도 N점 + 맑음 badge, 쾌적도/비일수 line */
+/** 월별 rows — the same Toss two-column row: 쾌적도 N점 + 맑음 badge, 쾌적도/비일수 line */
 function VacationList({
   picks,
   cityIndex,
