@@ -27,7 +27,15 @@ export type HomeCopy = {
   /** the three standalone sections' headings (2026-12-23: no tabs, no `언제 가세요?`) */
   sectionHolidayTitle: string;
   sectionPtoTitle: string;
+  /** `몇 월에 떠나세요?` — the monthly section's question */
   sectionMonthTitle: string;
+  /** `가는 달의 추천 도시와 우기 함정을 바로 보여드려요` */
+  sectionMonthSub: string;
+  /** the two contrast blocks of the monthly section */
+  monthWarnGood: string;
+  monthWarnBad: string;
+  /** `주당 비 4.3일 · 대신 9월 추천` */
+  monthWarnLine: (rain: number, bestMonth: string) => string;
   /** each section's footer toggle: 5/6 by default → 12 */
   showMore: string;
   showLess: string;
@@ -68,13 +76,11 @@ export type HomeCopy = {
   /** `2~4월 비 가장 적음` — the slate badge, for a year with no green month (London, Paris) */
   leastRainBadge: (span: string) => string;
   seeDetail: string;
-  /** 월별 mode: 기간 칩 · 달 선택 · 추천 행 · 전체 순위 링크 */
+  /** 월별 mode: 기간 칩 · 달 선택 · 추천 행 */
   vacationChooseLength: string;
   vacationChooseMonth: string;
   vacationTiers: { id: "short" | "mid" | "long"; label: string; hint: string }[];
-  vacationHead: (month: string, tier: string) => string;
   vacationComfort: (score: number) => string;
-  vacationOpen: (month: string) => string;
   /** 하단 월별 전체 순위 보기 링크 칩 줄 */
   monthRankTitle: string;
   monthRankSub: string;
@@ -107,7 +113,11 @@ const KO: HomeCopy = {
   originAria: "출발지 선택",
   sectionHolidayTitle: "다가오는 연휴",
   sectionPtoTitle: "연차로 만드는 황금연휴",
-  sectionMonthTitle: "월별 날씨 좋은 곳",
+  sectionMonthTitle: "몇 월에 떠나세요?",
+  sectionMonthSub: "가는 달의 추천 도시와 우기 함정을 바로 보여드려요",
+  monthWarnGood: "✓ 지금 가기 좋아요",
+  monthWarnBad: "⚠ 이 달은 비 잦아요",
+  monthWarnLine: (rain, bestMonth) => `주당 비 ${rain.toFixed(1)}일 · 대신 ${bestMonth} 추천`,
   showMore: "더 보기",
   showLess: "접기",
   holidayChoose: "연휴 선택",
@@ -149,9 +159,7 @@ const KO: HomeCopy = {
     { id: "mid", label: "5~6일", hint: "오세아니아·중동까지 여유 있게 좋아요" },
     { id: "long", label: "7일+", hint: "멀리 유럽·미주까지 떠나기 좋아요" },
   ],
-  vacationHead: (month, tier) => `${month} ${tier} 휴가에 비 덜 오는 곳`,
   vacationComfort: (score) => `쾌적도 ${score}점`,
-  vacationOpen: (month) => `${month} 비 덜 오는 도시 더 보기`,
   monthRankTitle: "월별 비 덜 오는 도시 보기",
   monthRankSub: "1월부터 12월까지, 달마다 비가 덜 오는 도시 순위예요",
   trust:
@@ -183,7 +191,11 @@ const EN: HomeCopy = {
   originAria: "Choose departure city",
   sectionHolidayTitle: "Upcoming holidays",
   sectionPtoTitle: "Long breaks with PTO",
-  sectionMonthTitle: "Best weather by month",
+  sectionMonthTitle: "Which month are you traveling?",
+  sectionMonthSub: "Dry picks and rainy-season traps for your month",
+  monthWarnGood: "✓ Good to go",
+  monthWarnBad: "⚠ Too rainy this month",
+  monthWarnLine: (rain, bestMonth) => `${rain.toFixed(1)} rainy days/wk · Try ${bestMonth}`,
   showMore: "Show more",
   showLess: "Show less",
   holidayChoose: "Choose a holiday",
@@ -232,9 +244,7 @@ const EN: HomeCopy = {
     { id: "mid", label: "5–6 days", hint: "Medium-haul spots open up" },
     { id: "long", label: "7+ days", hint: "Anywhere, long-haul included" },
   ],
-  vacationHead: (month, tier) => `Driest spots for ${tier} in ${month}`,
   vacationComfort: (score) => `Comfort ${score}`,
-  vacationOpen: (month) => `See all ${month} picks`,
   monthRankTitle: "Driest cities by month",
   monthRankSub: "The driest cities for every month, January to December",
   trust:

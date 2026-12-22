@@ -19,16 +19,17 @@ import { HOLIDAY_FILE_MISSING } from "@/lib/holidays";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
-import { monthPath } from "@/lib/month-links";
 import { heatIndexC, tempValue } from "@/lib/origin";
 import { monthName, rainDaysText } from "@/lib/timing-words";
 import type { Lang, Series } from "@/lib/types";
 import {
   pickVacationCities,
+  pickVacationWarnings,
   VACATION_TIERS,
   type VacationPick,
   type VacationTable,
   type VacationTier,
+  type VacationWarning,
 } from "@/lib/vacation-picks";
 import { ArrowRight } from "./ArrowRight";
 import { CountryFlag } from "./CountryFlag";
@@ -52,8 +53,10 @@ import { useHolidayFile } from "./useHolidays";
  *      row: bold `추석 · 6일 휴가`, grey `9/13 하루 쓰면 · 9/11(토)~9/16(목)`, right `6일 ⌄`.
  *      Tapping a row opens its week's recommended cities beneath it (5 rows mobile /
  *      3×2 tiles PC, `더 보기` → 12); only one row is open at a time.
- *   3. 월별 날씨 좋은 곳 (`data-section="month"`) — `3~4일 · 5~6일 · 7일+`, a 6×2 month
- *      grid, the month's clearest cities and the link to the month's full ranking.
+ *   3. 몇 월에 떠나세요? (`data-section="month"`) — `3~4일 · 5~6일 · 7일+`, a 6×2 month
+ *      grid, then two contrasting blocks for the chosen month: `✓ 지금 가기 좋아요`
+ *      (the 3 clearest picks, 6 after `더 보기`) and `⚠ 이 달은 비 잦아요` (up to two
+ *      rainy-season traps with the clearer month to go instead).
  *
  * Each section is its own white block separated by the 10 px #F2F4F6 SectionDivider,
  * and each one shows:
@@ -72,8 +75,11 @@ import { useHolidayFile } from "./useHolidays";
  * also leaves out Korean cities), and the same 5°C–35.5°C guard applies.
  */
 
-/** how many cities each section holds at the most (default 5/6 + `더 보기`) */
+/** how many cities the holiday / PTO lists hold at the most (default 5/6 + `더 보기`) */
 const SECTION_LIMIT = 12;
+/** the monthly section's picks: 3 shown (one row on PC, three rows on mobile), 6 after `더 보기` */
+const MONTH_PICKS = 3;
+const MONTH_LIMIT = 6;
 
 export function HolidayCard({
   lang,
@@ -194,10 +200,25 @@ export function HolidayCard({
   const ptoList = useMemo(() => ptoBreakList(allChips, ptoDays, lang), [allChips, ptoDays, lang]);
   const openPto = ptoList.find((b) => b.key === openPtoKey) ?? null;
 
-  /** section 3: the clearest places for the chosen month and trip length (up to 12) */
+  /** section 3: the clearest places for the chosen month and trip length (3 shown, 6 after `더 보기`) */
   const vacPicks = useMemo(
-    () => pickVacationCities(vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion, SECTION_LIMIT),
+    () => pickVacationCities(vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion, MONTH_LIMIT),
     [vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion]
+  );
+  /** section 3: the month's rainy-season traps in the same reach, never a city already picked */
+  const vacWarnings = useMemo(
+    () =>
+      pickVacationWarnings(
+        vacationTable,
+        lenMonth,
+        lenTier,
+        cityIndex,
+        lang,
+        from,
+        originRegion,
+        new Set(vacPicks.map((p) => p.idx))
+      ),
+    [vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion, vacPicks]
   );
 
   const pureWeek = activePure?.chip.week ?? 0;
@@ -553,7 +574,7 @@ export function HolidayCard({
 
       <SectionDivider className="mt-[18px]" />
 
-      {/* ------------------------------------------------ 3. 월별 날씨 좋은 곳 */}
+      {/* ------------------------------------------------ 3. 몇 월에 떠나세요? */}
       <section aria-labelledby="holiday-month-title" data-section="month" className="pt-[18px] text-left">
         <h2
           id="holiday-month-title"
@@ -561,8 +582,11 @@ export function HolidayCard({
         >
           {copy.sectionMonthTitle}
         </h2>
+        <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
+          {copy.sectionMonthSub}
+        </p>
 
-        <div role="group" aria-label={copy.vacationChooseLength} className="mt-[7px] flex flex-wrap items-center gap-[4px]">
+        <div role="group" aria-label={copy.vacationChooseLength} className="mt-[9px] flex flex-wrap items-center gap-[4px]">
           {VACATION_TIERS.map((id) => {
             const t = copy.vacationTiers.find((x) => x.id === id) ?? copy.vacationTiers[0];
             const on = id === lenTier;
@@ -617,6 +641,9 @@ export function HolidayCard({
           })}
         </div>
 
+        <h3 className="m-0 mt-[12px] flex items-center text-[13px] font-extrabold leading-none text-[#047857]">
+          {copy.monthWarnGood}
+        </h3>
         <VacationList
           picks={vacPicks}
           expanded={expVac}
@@ -628,7 +655,7 @@ export function HolidayCard({
           base={base}
           from={from}
           mounted={mounted}
-          head={copy.vacationHead(monthName(lenMonth, lang), copy.vacationTiers.find((t) => t.id === lenTier)?.label ?? "")}
+          ariaLabel={copy.monthWarnGood}
           onTrack={(p) =>
             trackGaEvent("vacation_city_click", {
               city_slug: p.slug,
@@ -640,7 +667,7 @@ export function HolidayCard({
             })
           }
         />
-        {vacPicks.length > 6 ? (
+        {vacPicks.length > MONTH_PICKS ? (
           <MoreButton
             section="month"
             open={expVac}
@@ -652,16 +679,33 @@ export function HolidayCard({
           />
         ) : null}
 
-        <Link
-          href={monthPath(lang, lenMonth)}
-          onClick={() =>
-            trackGaEvent("vacation_month_open", { month: lenMonth + 1, duration: lenTier, lang, source: "card" })
-          }
-          className="relative mt-[8px] flex h-[44px] w-full items-center justify-center gap-[4px] border-t border-[#F2F4F6] text-t14 font-bold text-[#475569] no-underline transition-colors after:absolute after:inset-x-0 after:inset-y-0 after:content-[''] hover:text-[#0F1728]"
-        >
-          {copy.vacationOpen(monthName(lenMonth, lang))}
-          <ArrowRight size={12} className="shrink-0 text-[#475569]" />
-        </Link>
+        {vacWarnings.length > 0 ? (
+          <>
+            <h3 className="m-0 mt-[16px] flex items-center text-[13px] font-extrabold leading-none text-[#B45309]">
+              {copy.monthWarnBad}
+            </h3>
+            <VacationWarnings
+              warnings={vacWarnings}
+              cityIndex={cityIndex}
+              lang={lang}
+              copy={copy}
+              base={base}
+              from={from}
+              mounted={mounted}
+              onTrack={(w) =>
+                trackGaEvent("vacation_warn_click", {
+                  city_slug: w.slug,
+                  month: lenMonth + 1,
+                  duration: lenTier,
+                  best_month: w.bestMonth + 1,
+                  week: w.bestWeek,
+                  from,
+                  lang,
+                })
+              }
+            />
+          </>
+        ) : null}
       </section>
 
       <HolidaySheet
@@ -847,7 +891,16 @@ function PlaceList({
   );
 }
 
-/** 월별 rows — the same Toss two-column row: 쾌적도 N점 + 맑음 badge, 비일수 · 낮 N° line */
+/**
+ * The monthly picks' visibility: 3 shown (one row of 3 tiles on PC, three rows on mobile),
+ * 6 after `더 보기` — pure CSS, no layout measuring.
+ */
+function monthItemClass(i: number, expanded: boolean): string {
+  if (expanded || i < MONTH_PICKS) return "";
+  return "hidden";
+}
+
+/** 월별 추천 rows — the same Toss two-column row: 쾌적도 N점 + 맑음 badge, 비일수 · 낮 N° line */
 function VacationList({
   picks,
   expanded,
@@ -859,7 +912,7 @@ function VacationList({
   base,
   from,
   mounted,
-  head,
+  ariaLabel,
   onTrack,
 }: {
   picks: VacationPick[];
@@ -872,18 +925,18 @@ function VacationList({
   base: string;
   from: string;
   mounted: boolean;
-  head: string;
+  ariaLabel: string;
   onTrack: (p: VacationPick) => void;
 }) {
-  const skeletons = [0, 1, 2, 3, 4, 5];
+  const skeletons = [0, 1, 2];
   return (
-    <ol aria-label={head} className="m-0 mt-[4px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:mt-[10px] sm:grid-cols-3 sm:gap-[8px] sm:divide-y-0">
+    <ol aria-label={ariaLabel} className="m-0 mt-[4px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:mt-[8px] sm:grid-cols-3 sm:gap-[8px] sm:divide-y-0">
       {picks.length === 0
         ? skeletons.map((i) => (
             <li
               key={i}
               aria-hidden="true"
-              className={`h-[52px] border-b border-[#F2F4F6] sm:h-[98px] sm:rounded-control sm:border-b-0 sm:bg-[#F7F8FA] ${itemClass(i, expanded, 6)}`}
+              className={`h-[52px] border-b border-[#F2F4F6] sm:h-[98px] sm:rounded-control sm:border-b-0 sm:bg-[#F7F8FA] ${monthItemClass(i, expanded)}`}
             />
           ))
         : null}
@@ -898,7 +951,7 @@ function VacationList({
             data-slug={p.slug}
             data-week={p.week}
             data-region={c.region}
-            className={itemClass(i, expanded, picks.length)}
+            className={monthItemClass(i, expanded)}
           >
             <Link
               href={href}
@@ -941,6 +994,74 @@ function VacationList({
         );
       })}
     </ol>
+  );
+}
+
+/**
+ * `⚠ 이 달은 비 잦아요` — up to two rainy-season traps in a soft amber tile (#FFFBEB),
+ * never red: flag · city / `주당 비 4.3일 · 대신 9월 추천` and an arrow to the city at its
+ * clearest week of the month the row recommends. Two columns on PC, two stacked rows on
+ * mobile; a month where only one city clears the bar gives that card the full width.
+ */
+function VacationWarnings({
+  warnings,
+  cityIndex,
+  lang,
+  copy,
+  base,
+  from,
+  mounted,
+  onTrack,
+}: {
+  warnings: VacationWarning[];
+  cityIndex: CityIndexEntry[];
+  lang: Lang;
+  copy: HomeCopy;
+  base: string;
+  from: string;
+  mounted: boolean;
+  onTrack: (w: VacationWarning) => void;
+}) {
+  return (
+    <ul
+      aria-label={copy.monthWarnBad}
+      data-month-warn
+      className={`m-0 mt-[8px] grid list-none grid-cols-1 gap-[6px] p-0 ${
+        warnings.length > 1 ? "sm:grid-cols-2 sm:gap-[8px]" : ""
+      }`}
+    >
+      {warnings.map((w) => {
+        const c = cityIndex[w.idx];
+        if (!c) return null;
+        const { name, country } = placeOf(c, lang);
+        const href = mounted
+          ? `${base}/city/${w.slug}?w=${w.bestWeek}&from=${from}`
+          : `${base}/city/${w.slug}`;
+        return (
+          <li key={w.slug} data-slug={w.slug} data-week={w.bestWeek} data-best-month={w.bestMonth + 1}>
+            <Link
+              href={href}
+              onClick={() => onTrack(w)}
+              className="flex h-full items-center gap-[8px] rounded-control bg-[#FFFBEB] px-[12px] py-[10px] no-underline transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7] sm:py-[12px]"
+            >
+              <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="flex min-w-0 items-baseline gap-[6px]">
+                  <span className="truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">{name}</span>
+                  {country ? (
+                    <span className="truncate text-t12 font-semibold leading-[1.2] text-[#475569]">{country}</span>
+                  ) : null}
+                </span>
+                <span className="mt-[2px] block text-t12 font-bold leading-[1.3] text-[#92400E] tnum">
+                  {copy.monthWarnLine(w.rain, monthName(w.bestMonth, lang))}
+                </span>
+              </span>
+              <ArrowRight size={12} className="shrink-0 text-[#B45309]" />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

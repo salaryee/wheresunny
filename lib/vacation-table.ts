@@ -1,5 +1,6 @@
 import { CITIES } from "./data";
 import { HOLIDAY_FALLBACK_INDEX, HOLIDAY_REGIONS } from "./holiday-picks";
+import { monthWarningCells } from "./month-warnings";
 import type { VacationCell, VacationTable } from "./vacation-picks";
 import { clearestWeekInMonth } from "./region-board";
 import { monthOutlook } from "./signal";
@@ -26,6 +27,11 @@ import type { Lang } from "./types";
  * The guard is the monthly pages' own: a month whose daytime high stays under 5°C or
  * reaches 35.5°C is not sold as a clear trip (February's Beijing is dry at 4°C, and
  * July's Doha is dry at 42°C — neither is a beach month).
+ *
+ * Each month also carries its rainy-season warnings (`warnings`, lib/month-warnings.ts):
+ * the popular-pool cities whose rounded weekly rainy days reach 3.0 in that month,
+ * wettest first by wet load. The browser filters them by trip-length reach and departure
+ * city, the same reach the picks use — one table, both halves of `몇 월에 떠나세요?`.
  */
 
 const COLD_HI = 5;
@@ -76,7 +82,7 @@ export function vacationTable(lang: Lang = "ko"): VacationTable {
     safety.sort((a, b) => a.key[0] - b.key[0] || a.key[1] - b.key[1] || a.key[2] - b.key[2] || a.key[3] - b.key[3]);
     buckets[HOLIDAY_FALLBACK_INDEX] = safety.slice(0, HOLIDAY_SAFETY_TOP).map((r) => r.cell);
 
-    table[m] = buckets;
+    table[m] = { picks: buckets, warnings: monthWarningCells(m, lang) };
   }
   CACHE[lang] = table;
   return table;

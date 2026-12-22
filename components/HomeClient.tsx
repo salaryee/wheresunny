@@ -32,7 +32,8 @@ import { useMounted } from "./use-mounted";
  *        chips, 5 rows (mobile) / 3×2 tiles (PC 6), `더 보기` → 12;
  *      · 연차로 만드는 황금연휴 — `1일 · 4일+` / `2일 · 6일+` / `3일 · 8일+` filter and the
  *        flat accordion list of every golden break (closed; a tap opens its week's cities);
- *      · 월별 날씨 좋은 곳 — `3~4일 · 5~6일 · 7일+` + 6×2 month grid;
+ *      · 몇 월에 떠나세요? — `3~4일 · 5~6일 · 7일+` + 6×2 month grid, then the month's
+ *        `✓ 지금 가기 좋아요` picks and `⚠ 이 달은 비 잦아요` rainy-season traps;
  *      each separated by the 10 px #F2F4F6 band, each with its own `더 보기` toggle.
  *   5. one-line data notice, then the minimal footer with `월별 날씨 · 여행 가이드`
  *      text links beside the `🌐 한국어 · °C` row (the monthly landing pages and the

@@ -25,8 +25,23 @@ export type VacationTier = (typeof VACATION_TIERS)[number];
 /** [cityIndex, rainy days/wk ×10, rain mm/wk ×10, daytime high ×10, comfort, clearest week of the month] */
 export type VacationCell = [number, number, number, number, number, number];
 
-/** month 0–11 → one bucket per HOLIDAY_REGIONS entry (clearest first), then the whole-dataset safety bucket at HOLIDAY_FALLBACK_INDEX */
-export type VacationTable = Partial<Record<number, VacationCell[][]>>;
+/** [cityIndex, rainy days/wk ×10, rain mm/wk ×10, best month 0–11, clearest week of that best month] */
+export type VacationWarningCell = [number, number, number, number, number];
+
+/**
+ * One month of the monthly section's table:
+ *   · picks — one bucket per HOLIDAY_REGIONS entry (clearest first), then the whole-dataset
+ *     safety bucket at HOLIDAY_FALLBACK_INDEX;
+ *   · warnings — the month's popular pool cities in a clear rainy season (rounded weekly
+ *     rain ≥ 3.0 days), ranked wettest first by wet load (rainy days + mm/week ÷ 30).
+ */
+export type VacationMonthTable = {
+  picks: VacationCell[][];
+  warnings: VacationWarningCell[];
+};
+
+/** month 0–11 → that month's picks and rainy-season warnings */
+export type VacationTable = Partial<Record<number, VacationMonthTable>>;
 
 export type VacationPick = {
   slug: string;
@@ -39,6 +54,24 @@ export type VacationPick = {
   /** the clearest week of the chosen month — where the card opens */
   week: number;
 };
+
+/** a city to skip this month, with the clearer month the row recommends instead */
+export type VacationWarning = {
+  slug: string;
+  idx: number;
+  /** rainy days per week averaged over the chosen month (real numbers, one decimal shown) */
+  rain: number;
+  mm: number;
+  /** 0–11: the city's clearest month under the same 5°C–35.5°C guard */
+  bestMonth: number;
+  /** the clearest week of that best month — where the warning row opens */
+  bestWeek: number;
+};
+
+/** the weekly rainy-day bar a month must clear to carry an `이 달은 비 잦아요` warning */
+export const VACATION_WARN_MIN_RAIN = 3.0;
+/** how many rainy-season traps a month shows */
+export const VACATION_WARN_COUNT = 2;
 
 /**
  * The regions a trip of this length can reach from a departure region. The Korean
@@ -89,8 +122,9 @@ export function pickVacationCities(
   /** how many cities to return — 5/6 by default in the section, 12 after `더 보기` */
   limit = 12
 ): VacationPick[] {
-  const buckets = table[month];
-  if (!buckets) return [];
+  const monthTable = table[month];
+  if (!monthTable) return [];
+  const buckets = monthTable.picks;
   const excluded = (c: CityIndexEntry) => c.slug === originSlug || (lang === "ko" && c.cc === "KR");
 
   const seen = new Set<number>();
@@ -130,4 +164,44 @@ export function pickVacationCities(
   // never an empty row: the whole-dataset bucket built comfort-first when the reach is exhausted
   if (picks.length < 3 && buckets[HOLIDAY_FALLBACK_INDEX]) take(buckets[HOLIDAY_FALLBACK_INDEX]);
   return picks;
+}
+
+/**
+ * The month's rainy-season traps inside the same trip-length reach: the popular pool cities
+ * whose weekly rainy days reach 3.0 or more (rounded to the one decimal the row shows),
+ * wettest first. A warning is never a city already offered as a pick. Empty when no city
+ * in reach clears the bar — a dry month carries no `이 달은 비 잦아요` block at all.
+ */
+export function pickVacationWarnings(
+  table: VacationTable,
+  month: number,
+  tier: VacationTier,
+  cityIndex: CityIndexEntry[],
+  lang: Lang,
+  originSlug: string,
+  originRegion: string,
+  /** indices already shown as recommended picks — never warned twice in one month */
+  excludeIdx: Set<number>,
+  limit = VACATION_WARN_COUNT
+): VacationWarning[] {
+  const monthTable = table[month];
+  if (!monthTable) return [];
+  const reach = new Set(vacationRegions(tier, lang, originRegion));
+  const out: VacationWarning[] = [];
+  for (const cell of monthTable.warnings) {
+    if (out.length >= limit) break;
+    if (excludeIdx.has(cell[0])) continue;
+    const c = cityIndex[cell[0]];
+    if (!c || !reach.has(c.region)) continue;
+    if (c.slug === originSlug || (lang === "ko" && c.cc === "KR")) continue;
+    out.push({
+      slug: c.slug,
+      idx: cell[0],
+      rain: cell[1] / 10,
+      mm: cell[2] / 10,
+      bestMonth: cell[3],
+      bestWeek: cell[4],
+    });
+  }
+  return out;
 }
