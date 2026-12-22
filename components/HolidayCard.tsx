@@ -63,6 +63,12 @@ import { useHolidayFile } from "./useHolidays";
  * lazy `/api/holiday-picks` fetch for a week outside the seed. The card is built to
  * end inside 360×800 on all three tabs with `scrollWidth === 360`.
  *
+ * PC (sm: 1280) shares the tab rhythm of `1년 날씨 타이밍` below: the three intent tabs
+ * drop `flex-1` and sit left-aligned (px-6, h-44) like the region tabs, and the three
+ * city picks stop stretching a name across the 632px column — they become three equal
+ * flat #F7F8FA tiles (rank + flag + city on top, numbers and `서울보다` line under it).
+ * The 360px screen keeps the three-way tabs and the two-column rows unchanged.
+ *
  * The city rows are the same Toss two-column row everywhere: flag + city/country on
  * the left; on the right the key numbers with a green `맑음`/`Sunny` badge
  * (`#ECFDF3`/`#027A48`) and a `#475569` secondary line. A break of 3–4 days stays
@@ -280,7 +286,10 @@ export function HolidayCard({
           </button>
         </div>
 
-        {/* 1st-tier intent tabs — toss-flat underline tabs (no track, no pill) */}
+        {/* 1st-tier intent tabs — toss-flat underline tabs (no track, no pill).
+            360px: three equal segments. PC (sm+): left-aligned with the same 6px side
+            padding and 44px height as the `1년 날씨 타이밍` tabs below, so the two tab
+            rows share one rhythm. */}
         <div
           role="group"
           aria-label={copy.modeAria}
@@ -298,7 +307,7 @@ export function HolidayCard({
                   setMode(m.id);
                   trackGaEvent("home_mode_tab", { mode: m.id, lang });
                 }}
-                className={`-mb-px inline-flex h-[42px] flex-1 items-center justify-center border-b-2 text-t14 leading-none transition-colors ${
+                className={`-mb-px inline-flex h-[42px] flex-1 items-center justify-center border-b-2 text-t14 leading-none transition-colors sm:h-[44px] sm:flex-none sm:justify-start sm:px-[6px] ${
                   on
                     ? "border-[#0F1728] font-extrabold text-[#0F1728]"
                     : "border-transparent font-bold text-[#64748B] hover:text-[#0F1728]"
@@ -652,10 +661,14 @@ function PlaceList({
   track: (p: HolidayPick) => Record<string, string | number | boolean | undefined>;
 }) {
   return (
-    <ul className="m-0 mt-[2px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0">
+    <ul className="m-0 mt-[2px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:mt-[10px] sm:grid-cols-3 sm:gap-[8px] sm:divide-y-0">
       {picks.length === 0
         ? [0, 1, 2].map((i) => (
-            <li key={i} aria-hidden="true" className="h-[52px] border-b border-[#F2F4F6]" />
+            <li
+              key={i}
+              aria-hidden="true"
+              className="h-[52px] border-b border-[#F2F4F6] sm:h-[98px] sm:rounded-control sm:border-b-0 sm:bg-[#F7F8FA]"
+            />
           ))
         : null}
       {picks.map((p, i) => {
@@ -671,29 +684,34 @@ function PlaceList({
         const href = mounted ? `${base}/city/${p.slug}?w=${week}${from ? `&from=${from}` : ""}` : `${base}/city/${p.slug}`;
         return (
           <li key={p.slug} data-slug={p.slug} data-segment={p.segment}>
+            {/* 360px: the Toss two-column row. PC (sm+): one of three flat #F7F8FA tiles —
+                rank + flag + city on top, then the numbers and the `서울보다` line beneath,
+                so the row never stretches a name across 400px of white space. */}
             <Link
               href={href}
               onClick={() => trackGaEvent("holiday_city_click", track(p))}
-              className="flex items-center gap-[8px] py-[9px] no-underline transition-colors active:bg-[#F2F4F6]"
+              className="flex items-center gap-[8px] py-[9px] no-underline transition-colors active:bg-[#F2F4F6] sm:h-full sm:flex-col sm:items-stretch sm:gap-[8px] sm:rounded-control sm:bg-[#F7F8FA] sm:px-[12px] sm:py-[12px] sm:hover:bg-[#F2F4F6] sm:active:bg-[#F7F8FA]"
             >
-              <span className="w-[14px] shrink-0 text-center text-t14 font-extrabold leading-none text-[#0F1728] tnum">
-                {i + 1}
-              </span>
-              <span className="flex min-w-0 flex-1 items-center gap-[7px]">
-                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                <span className="min-w-0">
-                  <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                    {name}
-                  </span>
-                  {country ? (
-                    <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
-                      {country}
+              <span className="flex min-w-0 flex-1 items-center gap-[8px] sm:flex-none">
+                <span className="w-[14px] shrink-0 text-center text-t14 font-extrabold leading-none text-[#0F1728] tnum">
+                  {i + 1}
+                </span>
+                <span className="flex min-w-0 flex-1 items-center gap-[7px]">
+                  <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
+                      {name}
                     </span>
-                  ) : null}
+                    {country ? (
+                      <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
+                        {country}
+                      </span>
+                    ) : null}
+                  </span>
                 </span>
               </span>
-              <span className="shrink-0 text-right">
-                <span className="flex items-center justify-end gap-[5px]">
+              <span className="shrink-0 text-right sm:text-left">
+                <span className="flex items-center justify-end gap-[5px] sm:justify-start">
                   <span className="whitespace-nowrap text-t12 font-extrabold leading-none text-[#0F1728] tnum">
                     {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.tmax, unit))}
                   </span>
@@ -702,7 +720,7 @@ function PlaceList({
                   </span>
                 </span>
                 {delta ? (
-                  <span className="mt-[2px] block whitespace-nowrap text-t12 font-semibold leading-[1.25] text-[#475569] tnum">
+                  <span className="mt-[2px] block text-t12 font-semibold leading-[1.25] text-[#475569] tnum sm:mt-[5px] sm:whitespace-normal">
                     {delta}
                   </span>
                 ) : null}
@@ -742,10 +760,14 @@ function VacationList({
   onTrack: (p: VacationPick) => void;
 }) {
   return (
-    <ol aria-label={head} className="m-0 mt-[4px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0">
+    <ol aria-label={head} className="m-0 mt-[4px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:mt-[10px] sm:grid-cols-3 sm:gap-[8px] sm:divide-y-0">
       {picks.length === 0
         ? [0, 1, 2].map((i) => (
-            <li key={i} aria-hidden="true" className="h-[52px] border-b border-[#F2F4F6]" />
+            <li
+              key={i}
+              aria-hidden="true"
+              className="h-[52px] border-b border-[#F2F4F6] sm:h-[98px] sm:rounded-control sm:border-b-0 sm:bg-[#F7F8FA]"
+            />
           ))
         : null}
       {picks.map((p, i) => {
@@ -758,26 +780,28 @@ function VacationList({
             <Link
               href={href}
               onClick={() => onTrack(p)}
-              className="flex items-center gap-[8px] py-[9px] no-underline transition-colors active:bg-[#F2F4F6]"
+              className="flex items-center gap-[8px] py-[9px] no-underline transition-colors active:bg-[#F2F4F6] sm:h-full sm:flex-col sm:items-stretch sm:gap-[8px] sm:rounded-control sm:bg-[#F7F8FA] sm:px-[12px] sm:py-[12px] sm:hover:bg-[#F2F4F6] sm:active:bg-[#F7F8FA]"
             >
-              <span className="w-[14px] shrink-0 text-center text-t14 font-extrabold leading-none text-[#0F1728] tnum">
-                {i + 1}
-              </span>
-              <span className="flex min-w-0 flex-1 items-center gap-[7px]">
-                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                <span className="min-w-0">
-                  <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                    {name}
-                  </span>
-                  {country ? (
-                    <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
-                      {country}
+              <span className="flex min-w-0 flex-1 items-center gap-[8px] sm:flex-none">
+                <span className="w-[14px] shrink-0 text-center text-t14 font-extrabold leading-none text-[#0F1728] tnum">
+                  {i + 1}
+                </span>
+                <span className="flex min-w-0 flex-1 items-center gap-[7px]">
+                  <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
+                      {name}
                     </span>
-                  ) : null}
+                    {country ? (
+                      <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
+                        {country}
+                      </span>
+                    ) : null}
+                  </span>
                 </span>
               </span>
-              <span className="shrink-0 text-right">
-                <span className="flex items-center justify-end gap-[5px]">
+              <span className="shrink-0 text-right sm:text-left">
+                <span className="flex items-center justify-end gap-[5px] sm:justify-start">
                   <span className="whitespace-nowrap text-t12 font-extrabold leading-none text-[#0F1728] tnum">
                     {copy.vacationComfort(p.comfort)}
                   </span>
@@ -785,7 +809,7 @@ function VacationList({
                     {copy.holidaySunny}
                   </span>
                 </span>
-                <span className="mt-[2px] block whitespace-nowrap text-t12 font-semibold leading-[1.25] text-[#475569] tnum">
+                <span className="mt-[2px] block text-t12 font-semibold leading-[1.25] text-[#475569] tnum sm:mt-[5px] sm:whitespace-normal">
                   {rainDaysText(p.rain, lang)} · {ko ? "낮" : "High"} {tempValue(p.hi, unit)}°
                 </span>
               </span>
