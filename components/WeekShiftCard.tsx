@@ -176,8 +176,11 @@ export function WeekShiftCard({
 
   return (
     <section
+      data-shift-card
       aria-label={s.shiftTitle}
-      className="pt-[16px]"
+      /* attached right under the selected-week panel: the same hairline the panel
+         draws between its own blocks, so the two read as one block */
+      className="mt-[12px] border-t border-[#F2F4F6] pt-[12px]"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
@@ -203,6 +206,7 @@ export function WeekShiftCard({
             <button
               key={r.off}
               type="button"
+              data-shift-row={r.off}
               onClick={() => {
                 if (!active) onPick(r.w, r.off);
               }}

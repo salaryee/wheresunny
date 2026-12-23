@@ -5,9 +5,10 @@ import { DatesDetails, SectionHeading, TableBlock } from "./DeepParts";
 
 /**
  * The Phase 2 deep body on a Tier 1 city page (52 cities, EN/KO), rendered on the
- * server right after the 52-week screen and before the footer: the key-numbers table
- * at the page's own driest week, the related guides, and the data/date block folded
- * into a single summary line at the very bottom.
+ * server and placed at the foot of the city screen inside the closed
+ * `<details data-deep-details>` accordion (CityClient) — same SSR DOM for crawlers:
+ * the key-numbers table at the page's own driest week, the related guides, and the
+ * data/date block folded into a single summary line at the very bottom.
  *
  * The 1,000-character turning-point essay, the three FAQ items (and their FAQPage
  * JSON-LD), and the "Before you book" checklist were removed on 2026-12-21: the city
@@ -18,7 +19,7 @@ export function CityDeep({ slug, lang }: { slug: string; lang: Lang }) {
   const d = cityDeep(slug, lang);
   if (!d) return null;
   return (
-    <div className="mt-8">
+    <div>
       <section aria-labelledby="deep-numbers" className="max-w-[65ch] sm:max-w-[640px]">
         <SectionHeading>
           <span id="deep-numbers">{d.table.title}</span>
