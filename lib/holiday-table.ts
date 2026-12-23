@@ -8,9 +8,10 @@ import type { Lang } from "./types";
  * The weekly candidate table behind the holiday card.
  *
  * Server-only: it reads the 239-city dataset once per process and keeps, for each of
- * the 52 weeks and each of the ten regions, the clearest cities — ranked the way the
- * card ranks them (fewest rainy days, then least rain, then the highest comfort
- * score). The table keeps HOLIDAY_TOP (10) per region since 2026-12-23: the card's
+ * the 52 weeks and each of the ten regions, the clearest cities — the candidate pool
+ * the card's 60/25/15 ranker (lib/reco.ts) re-orders — bucketed in weather order
+ * (fewest rainy days, then least rain, then the highest comfort score). The table
+ * keeps HOLIDAY_TOP (10) per region since 2026-12-23: the card's
  * standalone sections show 5 rows (mobile) / 6 tiles (PC 3×2) by default and expand
  * with `더 보기` to 12, so a region has to carry more than the old three rows.
  *

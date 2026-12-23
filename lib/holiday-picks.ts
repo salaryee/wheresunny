@@ -1,6 +1,7 @@
 import { MONTHS_EN, monthIndex, weekRangeShort, weekStart } from "./format";
 import type { HolidayDay, HolidayFile } from "./holidays";
 import type { CityIndexEntry } from "./home-types";
+import { rankReco, RECO_TOP_N, type RecoCandidate, type RecoRanked, type RecoScore, type RecoSlot } from "./reco";
 import { TIMING_YEAR, weekName } from "./timing-words";
 import type { Lang } from "./types";
 
@@ -36,8 +37,12 @@ import type { Lang } from "./types";
  *  · the city rows follow the break length: a 3–4 day break stays short-haul
  *    (3 near places); a 5+ day break gets two near and one long-haul place, so a
  *    one-week trip can justify the long flight.
- *  · order: fewest rainy days → least rain → highest comfort, with the same
- *    temperature guard the site's grade uses (below 5° or 35.5°+ is never sold as
+ *  · order: the 60/25/15 recommendation score (lib/reco.ts, 2026-12-23) — W is the
+ *    week's clear_score, P is fame + access from the departure, and the top five
+ *    passes the qualification guard (☀️/🌤️ and W ≥ 60; a shortfall fills from the
+ *    clearest down) with the style quota (at most three of one style). Before this
+ *    the order was fewest rainy days → least rain → highest comfort (weather only);
+ *    the same temperature guard still applies (below 5° or 35.5°+ is never sold as
  *    the clearest week);
  *  · the departure city itself is never recommended (the Korean home also keeps
  *    its outbound promise and leaves out Korean cities);
@@ -144,7 +149,14 @@ export type HolidayPick = {
   tmax: number;
   tmin: number;
   rh: number;
+  /** W — the week's clear_score (0–100) */
+  weather: number;
+  /** 60/25/15 recommendation score, 0–100 = (0.60 · W + 0.25 · P) / 0.85, one decimal */
   score: number;
+  /** the score's full breakdown — grade, fame, access, qualification, style */
+  reco: RecoScore;
+  /** "balance" = brought into the top five by the style quota */
+  slot: RecoSlot;
 };
 
 /**
@@ -176,16 +188,27 @@ function byWeather(a: HolidayCell, b: HolidayCell): number {
 }
 
 /**
- * The rows for one holiday week, best weather first, up to `limit` (default 12: the
- * card's default 5/6 plus `더 보기`). A short break (3–4 days) stays short-haul: near
- * places only. A 5+ day break keeps the two-near-to-one-long-haul mix at any length
- * (3 → 2+1, 6 → 4+2, 12 → 8+4). Empty until the table carries that week.
+ * The rows for one holiday week, in recommendation order, up to `limit` (default 12:
+ * the card shows 5/6 by default and 12 after `더 보기`).
+ *
+ * Order is the 60/25/15 recommendation score (lib/reco.ts): the whole reachable pool
+ * is scored (W = the week's clear_score, P = fame + access from the departure), the
+ * top five passes the qualification guard (☀️/🌤️ and W ≥ 60, a shortfall filled in
+ * clear_score order) and the style quota (at most three of one style). Before
+ * 2026-12-23 the rows were cut to 12 by weather (rain → mm → comfort) and re-ranked
+ * by clear_score in the card; now the pool itself is ranked, so a famous, close place
+ * (Tokyo in Christmas week) can take the fifth row.
+ *
+ * A short break (3–4 days) stays short-haul: near places only. A 5+ day break keeps
+ * the two-near-to-one-long-haul mix at any length (3 → 2+1, 6 → 4+2, 12 → 8+4) — each
+ * half is ranked on its own with the same score.
  *
  * The buckets are already the language's popularity pool (lib/holiday-table.ts: KO the
  * well-known-outbound shortlist, EN the 52 Tier 1 cities), so a row is always a place
  * people book. Only when the pool cannot fill a row under the temperature guard does the
  * picker fall back to the week's whole-dataset bucket (comfort first) — the rows are
- * never left empty.
+ * never left empty. (EN Christmas is the case this shows: 11 Tier 1 near cities under
+ * the guard, so the 12th row is Santiago from the safety bucket.)
  */
 export function pickHolidayCities(
   table: HolidayTable,
@@ -200,10 +223,13 @@ export function pickHolidayCities(
 ): HolidayPick[] {
   const buckets = table[week];
   if (!buckets) return [];
+  const origin = cityIndex.find((c) => c.slug === originSlug);
+  if (!origin) return [];
+  const originLL = { lat: origin.lat, lon: origin.lon };
   const near = new Set(nearRegionsFor(originRegion, lang));
   const excluded = (c: CityIndexEntry) => c.slug === originSlug || (lang === "ko" && c.cc === "KR");
 
-  /** the week's pool cells of the near (short-haul) or far (long-haul) regions, best weather first */
+  /** the week's pool cells of the near (short-haul) or far (long-haul) regions */
   const collect = (short: boolean): HolidayCell[] => {
     const cells: HolidayCell[] = [];
     HOLIDAY_REGIONS.forEach((r, i) => {
@@ -212,29 +238,38 @@ export function pickHolidayCities(
     return cells.sort(byWeather);
   };
 
-  const rows: HolidayPick[] = [];
+  type Item = { cell: HolidayCell; segment: "near" | "far" };
   const seen = new Set<string>();
-  const take = (cells: HolidayCell[], want: number, segment: "near" | "far") => {
-    let got = 0;
+  /** append distinct candidates until `cands` holds `cap` (safety fills only the shortfall) */
+  const add = (cands: RecoCandidate<Item>[], cells: HolidayCell[], segment: "near" | "far", cap: number) => {
     for (const cell of cells) {
-      if (got >= want) break;
+      if (cands.length >= cap) break;
       const c = cityIndex[cell[0]];
       if (!c || excluded(c) || seen.has(c.slug)) continue;
       seen.add(c.slug);
-      rows.push({
-        slug: c.slug,
-        idx: cell[0],
-        segment,
-        rain: cell[1] / 10,
-        mm: cell[2] / 10,
-        tmax: cell[3] / 10,
-        tmin: cell[4] / 10,
-        rh: cell[5],
-        score: cell[6],
+      cands.push({
+        item: { cell, segment },
+        input: { slug: c.slug, weather: cell[6], rain: cell[1] / 10, mm: cell[2] / 10, lat: c.lat, lon: c.lon },
       });
-      got += 1;
     }
-    return got;
+  };
+  const toPick = ({ item, reco, slot }: RecoRanked<Item>): HolidayPick => {
+    const { cell, segment } = item;
+    const c = cityIndex[cell[0]];
+    return {
+      slug: c.slug,
+      idx: cell[0],
+      segment,
+      rain: cell[1] / 10,
+      mm: cell[2] / 10,
+      tmax: cell[3] / 10,
+      tmin: cell[4] / 10,
+      rh: cell[5],
+      weather: reco.weather,
+      score: Math.round(reco.total * 10) / 10,
+      reco,
+      slot,
+    };
   };
 
   // the whole-dataset safety bucket, comfort first as the table built it; a far row never
@@ -247,20 +282,33 @@ export function pickHolidayCities(
 
   // a short break cannot justify a long flight: near places only, up to the limit
   if (days !== undefined && days <= 4) {
-    const got = take(collect(true), limit, "near");
-    if (got < limit) take(safetyCells("near"), limit - got, "near");
-    return rows;
+    const cands: RecoCandidate<Item>[] = [];
+    add(cands, collect(true), "near", Infinity);
+    if (cands.length < limit) add(cands, safetyCells("near"), "near", limit);
+    return rankReco(cands, originLL, RECO_TOP_N)
+      .slice(0, limit)
+      .map(toPick);
   }
   // 5+ days keeps the same 2 near : 1 long-haul mix at any length
-  // (limit 3 → 2+1, limit 6 → 4+2, limit 12 → 8+4)
+  // (limit 3 → 2+1, limit 6 → 4+2, limit 12 → 8+4); each half takes the same ranking
   const nearWant = Math.ceil((limit * 2) / 3);
   const farWant = limit - nearWant;
-  const nearGot = take(collect(true), nearWant, "near");
-  if (nearGot < nearWant) take(safetyCells("near"), nearWant - nearGot, "near");
-  const farGot = take(collect(false), farWant + (nearWant - nearGot), "far");
-  if (farGot < farWant) take(safetyCells("far"), farWant - farGot, "far");
-  if (rows.length < limit) take(safetyCells("far"), limit - rows.length, "far");
-  return rows;
+  const nearCands: RecoCandidate<Item>[] = [];
+  add(nearCands, collect(true), "near", Infinity);
+  if (nearCands.length < nearWant) add(nearCands, safetyCells("near"), "near", nearWant);
+  const farCands: RecoCandidate<Item>[] = [];
+  add(farCands, collect(false), "far", Infinity);
+  if (farCands.length < farWant) add(farCands, safetyCells("far"), "far", farWant);
+  const picks = [
+    ...rankReco(nearCands, originLL, RECO_TOP_N).slice(0, nearWant),
+    ...rankReco(farCands, originLL, RECO_TOP_N).slice(0, farWant),
+  ].map(toPick);
+  if (picks.length < limit) {
+    const extra: RecoCandidate<Item>[] = [];
+    add(extra, safetyCells("far"), "far", limit - picks.length);
+    picks.push(...rankReco(extra, originLL, RECO_TOP_N).slice(0, limit - picks.length).map(toPick));
+  }
+  return picks;
 }
 
 /* ------------------------------------------------------------------ calendar */
