@@ -1,9 +1,9 @@
 "use client";
 
-import { toUnit } from "@/lib/format";
+import { toUnit, weekStart, WEEKDAYS_EN, WEEKDAYS_KO } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
 import { heatIndexC, outfitTransition, tempDelta } from "@/lib/origin";
-import { packTips, rainValue, weekDates, weekTitle } from "@/lib/city-week";
+import { packTips, weekDates, weekTitle } from "@/lib/city-week";
 import { holidayNotice, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import type { CityTexts } from "@/lib/city-copy";
 import type { City, Lang, Series } from "@/lib/types";
@@ -11,34 +11,31 @@ import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 
 /**
- * The selected week — toss-flat + three animated mini graphs (v3 visual, 2026-12-23).
+ * The selected week — toss-flat + a 7-day calendar strip + three compact figures
+ * (v4 weather card, 2026-12-23).
  *
- * Same numbers as before, read faster: the three figures sit over three graphs that
- * are rendered from the same 52 weekly cells and move with `transition` alone (no
- * library) when the week changes — so a tap on `±1~2주` (or a chart column) slides the
- * graphs in place:
+ * Same numbers as before, read faster: the heading steps down to the site's
+ * section-title scale (18 px) and the three values to 16 px tabular numbers so all
+ * three stay on one line on a 360 px phone. Right under the title, the week's seven
+ * real dates sit in a soft amber strip (`15 금 … 21 목`) — never a per-day weather
+ * icon, because the dataset behind it is a 10-year weekly normal, not a daily
+ * forecast (the top-right note says so).
  *
- *   · rain frequency — 7 day dots, `Math.round(rain)` of them #3B82F6, the rest gray
- *   · day / night temperature — the `tmin…tmax` range on a fixed −20…45 °C axis,
- *     blue → gold
- *   · trip comfort — a thin 0–100 gauge, mint / gold / orange by score
+ * The mini visuals come from the same weekly cell `k` and move with `transition`
+ * alone (no library) when the week changes — a tap on `±1~2주` updates the calendar
+ * strip, the dots, the diurnal-swing chip and the gauge in place:
+ *
+ *   · rain frequency — `비 3일 / 7일`, 7 day dots, `Math.round(rain)` of them #3B82F6
+ *   · day / night temperature — `22° / 15°`, and `일교차 7°` as a thin chip
+ *     (the old −20…45 °C bar was ambiguous and is gone)
+ *   · trip comfort — `63점 / 100점`, a thin 0–100 gauge, mint / gold / orange by score
  *
  * Every animation is turned off under `prefers-reduced-motion`.
  */
 
-/** fixed temperature axis (°C) — wide enough for every week in data/weekly.json
- *  (coldest measured night −19.6°, hottest day 43.6°), so a bar never leaves its track */
-const AXIS_LO = -20;
-const AXIS_HI = 45;
-
 const RAIN_ON = "#3B82F6";
 const RAIN_OFF = "#E5E8EB";
 const TRACK = "#F2F4F6";
-const TEMP_GRADIENT = "linear-gradient(90deg, #60A5FA 0%, #F59E0B 100%)";
-
-function pctOnAxis(t: number): number {
-  return ((Math.max(AXIS_LO, Math.min(AXIS_HI, t)) - AXIS_LO) / (AXIS_HI - AXIS_LO)) * 100;
-}
 
 /** comfort score colour: 75+ mint, 55–74 gold, below orange */
 function comfortColor(score: number): string {
@@ -105,11 +102,19 @@ export function WeekPanel({
   const signedText = (v: number, digits: number) =>
     v === 0 ? "0" : `${v > 0 ? "+" : "-"}${Math.abs(v).toFixed(digits)}`;
 
-  // the three graphs (v3 visual) — all from the same weekly cell `k`
-  const rainFilled = Math.min(7, Math.max(0, Math.round(k.rain)));
-  const tempLeft = pctOnAxis(k.tmin);
-  const tempWidth = Math.max(0, pctOnAxis(k.tmax) - tempLeft);
   const scorePct = Math.max(0, Math.min(100, k.score));
+  // the seven real dates of the selected week (w1 = Jan 1–7 … w52 = Dec 24–30)
+  const start = weekStart(week, year);
+  const startMonth = start.getUTCMonth();
+  const calDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(start);
+    d.setUTCDate(start.getUTCDate() + i);
+    return d;
+  });
+  // the same rounding the 7 dots use, and the day–night swing between the two numbers shown
+  const rainDays = Math.min(7, Math.max(0, Math.round(k.rain)));
+  const rainFilled = rainDays;
+  const swing = toUnit(k.tmax, unit) - toUnit(k.tmin, unit);
 
   return (
     <section
@@ -120,15 +125,49 @@ export function WeekPanel({
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-t12 font-extrabold uppercase text-[#B45309]">{s.panelTag}</span>
-        <span className="text-t12 font-bold text-[#64748B]">{s.decade}</span>
+        <span className="whitespace-nowrap text-t12 font-bold text-[#64748B]">
+          {s.decade} · {s.notDaily}
+        </span>
       </div>
 
-      <h2 data-week-title className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.2] text-[#0F1728]">
+      <h2 data-week-title className="m-0 mt-[5px] text-t18 font-extrabold leading-[1.3] text-[#0F1728]">
         {weekTitle(week, lang, year)}
       </h2>
       <p className="mb-0 mt-[3px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
         {weekDates(week, lang, year)}
       </p>
+
+      {/* the week's seven real dates in a soft amber strip — no per-day icon: the
+          numbers behind it are 10-year weekly normals, not a daily forecast */}
+      <div
+        data-week-cal
+        aria-hidden="true"
+        className="mt-[8px] overflow-hidden rounded-chip border border-[#F5E6B8] bg-[#FFF9EC]"
+      >
+        {/* keyed by week: the dates fade in softly when `±1~2주` moves the week */}
+        <div key={week} className="week-cal-in grid grid-cols-7">
+          {calDays.map((d, i) => {
+            const dow = d.getUTCDay();
+            const sun = dow === 0;
+            const sat = dow === 6;
+            const tone = sun ? "text-[#D9574A]" : sat ? "text-[#3B82F6]" : "text-[#334155]";
+            const soft = sun ? "text-[#D9574A]/75" : sat ? "text-[#3B82F6]/75" : "text-[#64748B]";
+            // a week that crosses a month boundary names the month on the new month's day
+            const label = d.getUTCMonth() !== startMonth ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : `${d.getUTCDate()}`;
+            return (
+              <span
+                key={i}
+                data-cal-day
+                data-date={`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`}
+                className="flex h-[30px] items-center justify-center gap-[3px] whitespace-nowrap text-t12 leading-none tnum"
+              >
+                <b className={`font-extrabold ${tone}`}>{label}</b>
+                <span className={`font-semibold ${soft}`}>{lang === "ko" ? WEEKDAYS_KO[dow] : WEEKDAYS_EN[dow]}</span>
+              </span>
+            );
+          })}
+        </div>
+      </div>
 
       <div className="mt-[8px] flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="inline-flex items-center gap-[5px] text-t14 font-bold leading-none text-[#0F1728]">
@@ -137,8 +176,8 @@ export function WeekPanel({
         </span>
       </div>
 
-      {/* the three figures and the three graphs under them — four rows so the graphs
-          line up across the columns even when a value wraps on a 360 px phone */}
+      {/* the three figures and the mini visuals under them — four rows so the visuals
+          line up across the columns on a 360 px phone */}
       <div data-week-stats className="relative mt-[10px] border-y border-[#F2F4F6] py-[12px] text-center">
         <span
           aria-hidden="true"
@@ -156,37 +195,30 @@ export function WeekPanel({
           <span className="px-[4px] text-t12 font-semibold leading-[1.25] text-[#475569]">{s.comfort}</span>
         </div>
 
-        {/* row 2 — values (plain blocks, like v2: a phone wraps `낮 21° / 밤 14°` inside its column) */}
-        <div className="mt-[4px] grid grid-cols-3 items-center">
+        {/* row 2 — values at 16 px extrabold, one line each at 360 px */}
+        <div className="mt-[5px] grid grid-cols-3 items-center">
           <b
             data-stat="rain"
-            className="block px-[4px] text-center text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]"
+            className="block whitespace-nowrap px-[2px] text-center text-t16 font-extrabold leading-[1.2] text-[#0F1728] tnum"
           >
-            {rainValue(k.rain, lang)}
+            {s.rainOfSeven(rainDays)}
           </b>
           <b
             data-stat="temp"
-            className="block px-[4px] text-center text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]"
+            className="block whitespace-nowrap px-[2px] text-center text-t16 font-extrabold leading-[1.2] text-[#0F1728] tnum"
           >
-            <span className="whitespace-nowrap">
-              {lang === "ko" ? "낮 " : ""}
-              {toUnit(k.tmax, unit)}° /
-            </span>{" "}
-            <span className="whitespace-nowrap">
-              {lang === "ko" ? "밤 " : ""}
-              {toUnit(k.tmin, unit)}°
-            </span>
+            {toUnit(k.tmax, unit)}° / {toUnit(k.tmin, unit)}°
           </b>
           <b
             data-stat="comfort"
-            className="block px-[4px] text-center text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]"
+            className="block whitespace-nowrap px-[2px] text-center text-t16 font-extrabold leading-[1.2] text-[#0F1728] tnum"
           >
             {s.scoreOf(k.score)}
-            <span className="ml-[2px] whitespace-nowrap text-t12 font-bold text-[#64748B]">{s.scoreMax}</span>
+            <span className="ml-[2px] text-t12 font-bold text-[#64748B]">{s.scoreMax}</span>
           </b>
         </div>
 
-        {/* row 3 — the three animated graphs */}
+        {/* row 3 — the three mini visuals */}
         <div aria-hidden="true" className="mt-[7px] grid grid-cols-3 items-center">
           {/* 1. rain frequency — 7 day dots, Math.round(rain) of them blue */}
           <div data-rain-dots className="flex h-[10px] items-center justify-center gap-[3px] px-[4px]">
@@ -203,15 +235,11 @@ export function WeekPanel({
             })}
           </div>
 
-          {/* 2. day/night temperature — the tmin…tmax range on the fixed axis */}
-          <div data-temp-track className="flex h-[10px] items-center px-[4px]">
-            <div className="relative h-[8px] w-full overflow-hidden rounded-full" style={{ backgroundColor: TRACK }}>
-              <span
-                data-temp-bar
-                className="absolute top-0 h-full rounded-full transition-[left,width] duration-[350ms] ease-out motion-reduce:transition-none"
-                style={{ left: `${tempLeft}%`, width: `${tempWidth}%`, minWidth: 8, background: TEMP_GRADIENT }}
-              />
-            </div>
+          {/* 2. day–night swing — a thin chip carries what the old temperature axis could not */}
+          <div data-temp-swing className="flex h-[10px] items-center justify-center px-[2px]">
+            <span className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[7px] py-[4px] text-t12 font-bold leading-none text-[#B45309] tnum">
+              {s.swing(swing)}
+            </span>
           </div>
 
           {/* 3. trip comfort — thin 0–100 gauge */}

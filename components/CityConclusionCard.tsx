@@ -98,7 +98,7 @@ export function CityConclusionCard({
       <div className="mt-[6px] flex flex-wrap items-baseline gap-x-[8px] gap-y-[1px]">
         <p
           data-conclusion-span
-          className="m-0 text-t22 font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728] tnum [word-break:keep-all]"
+          className="m-0 text-t18 font-extrabold leading-[1.3] tracking-[-0.025em] text-[#0F1728] tnum [word-break:keep-all]"
         >
           {conclusion.span}
         </p>
