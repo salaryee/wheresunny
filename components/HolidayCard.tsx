@@ -19,10 +19,10 @@ import { HOLIDAY_FILE_MISSING } from "@/lib/holidays";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
-import { heatIndexC, tempValue } from "@/lib/origin";
+import { tempValue } from "@/lib/origin";
 import { reasonHours, recoReasonKind } from "@/lib/reco";
 import { monthName } from "@/lib/timing-words";
-import type { Lang, Series } from "@/lib/types";
+import type { Lang } from "@/lib/types";
 import {
   type VacationPick,
   type VacationTier,
@@ -51,8 +51,9 @@ import { useHolidayFile } from "./useHolidays";
  *      it twice. The first break is open on entry and the rest are closed; a tap toggles
  *      a row (one open at a time). A closed row reads `크리스마스` / `12/25–27 · 3일` on
  *      the left and the week's no.1 `1위 🇹🇭 푸켓` with a chevron on the right. An open
- *      break shows its top five cities as a ranked horizontal bar chart:
- *      rank · flag · city (bold) · country / `종합 N점` (`Score N`, bold) · `비 X.X일 · 낮 Y°`,
+ *      break shows its top five cities as a ranked horizontal bar chart (v7, 2026-12-23):
+ *      rank · flag · city (bold) · country / right: `비 X.X일` (`0.2d rain`, 15 px extrabold
+ *      #0F1728 — the key fact first) over `종합 N점 · 낮 Y°` (`Score N · 88°`, 12 px #64748B),
  *      then a 6 px rounded bar whose length is the city's 0–100 recommendation score
  *      (`HolidayPick.score` = (0.60·W + 0.25·P) / 0.85, lib/reco.ts, 2026-12-23):
  *      track #F2F4F6, rank 1 gold #F59E0B, ranks 2–5 slate #CBD5E1, width `${score}%`.
@@ -69,11 +70,13 @@ import { useHolidayFile } from "./useHolidays";
  *      here: v5 (2026-12-23) removed the `서울 출발 ⌄` button beside this heading; the only
  *      departure picker on the page is the hero sentence card at the top.
  *   2. 연차로 만드는 황금연휴 (`data-section="pto"`) — one line of leave-budget chips
- *      (`1일 · 4일+` · `2일 · 6일+` · `3일 · 8일+`) and every golden break that budget
- *      buys as a toss-securities style flat accordion list — closed on entry. Each
- *      row: bold `추석 · 6일 휴가`, grey `9/13 하루 쓰면 · 9/11(토)~9/16(목)`, right `6일 ⌄`.
- *      Tapping a row opens its week's recommended cities beneath it (5 rows mobile /
- *      3×2 tiles PC, `더 보기` → 12); only one row is open at a time.
+ *      (v7: `연차 1일 → 4일+` · `연차 2일 → 6일+` · `연차 3일 → 8일+` · EN `+1d → 4d+` … —
+ *      three equal columns at 360 px, compact pills on PC) and every golden break that
+ *      budget buys as a toss-securities style flat accordion list — closed on entry. Each
+ *      row: bold `추석 · 6일 휴가`, grey `9/13 하루 쓰면 · 9/11(토)~9/16(목)`, right the same
+ *      no.1 preview as `다가오는 연휴` (`1위 🇻🇳 다낭 ⌄` · `#1 🇺🇸 Los Angeles ⌄`) from the
+ *      60/25/15 + guard picker. Tapping a row opens its week's cities in the same
+ *      RankedBars list (5 rows mobile / 6 PC, `더 보기` → 12); only one row is open at a time.
  *   3. 몇 월에 떠나세요? (`data-section="month"`) — one sentence-shaped selector
  *      `[1월 ⌄] 에 [3~4일 ⌄] 떠난다면` / `[Jan ⌄] for [3–4 days ⌄]` whose two gold pills
  *      open bottom sheets (a 4×3 month grid / three large trip-length rows), then a
@@ -90,7 +93,7 @@ import { useHolidayFile } from "./useHolidays";
  * Section 2 keeps the 5/6 + `더 보기` pattern: each section is its own white block
  * separated by the 10 px #F2F4F6 SectionDivider, and
  *    · mobile (360 px) — the first 5 rows;
- *    · PC (sm: 1280) — the first 6 tiles in a 3×2 grid, no gaps;
+ *    · PC (sm: 1280) — the first 6 rows;
  *    · `더 보기` — a full-width border-t text button (same tone as `1년 날씨 타이밍`'s
  *      footer button) that expands the section to 12 picks and toggles back to `접기`.
  * The sixth row is hidden on mobile with `hidden sm:block` and picks 7–12 are hidden
@@ -156,14 +159,12 @@ export function HolidayCard({
   initialChips,
   initialAllChips,
   table,
-  initialOrigin,
   month,
   onMonthPick,
   tier,
   onTierPick,
   picks,
   warnings,
-  originName,
 }: {
   lang: Lang;
   copy: HomeCopy;
@@ -176,7 +177,6 @@ export function HolidayCard({
   /** every break in the next 12 months — the `전체` sheet (defaults to initialChips) */
   initialAllChips?: HolidayChip[];
   table: HolidayTable;
-  initialOrigin: { slug: string; series: Series };
   /** the shared month (v6): the hero's `언제` chip and this section read one state */
   month: number;
   onMonthPick: (m: number) => void;
@@ -186,8 +186,6 @@ export function HolidayCard({
   /** the month's clearest picks and rainy-season traps, computed in HomeClient for the shared month */
   picks: VacationPick[];
   warnings: VacationWarning[];
-  /** the chosen departure city's name, printed in the `…보다 비 덜 오고` delta line */
-  originName: string;
 }) {
   const { unit } = useUnit();
   const [allChips, setAllChips] = useState<HolidayChip[]>(
@@ -217,9 +215,6 @@ export function HolidayCard({
     setExpVac(false);
   }, [month]);
 
-  const [seriesBySlug, setSeriesBySlug] = useState<Record<string, Series>>({
-    [initialOrigin.slug]: initialOrigin.series,
-  });
   // the page carries only its first weeks; any other week asks /api/holiday-picks once
   const [fullTable, setFullTable] = useState<HolidayTable | null>(null);
   const askedTable = useRef(false);
@@ -242,22 +237,6 @@ export function HolidayCard({
     if (!next || !next.length) return;
     setAllChips((prev) => (holidayChipsSignature(prev) === holidayChipsSignature(next) ? prev : next));
   }, [lang, originCc, holidayFile]);
-
-  // another departure's 52-week series — fetched once per slug, /api/series is CDN-cached
-  useEffect(() => {
-    if (seriesBySlug[from]) return;
-    let live = true;
-    fetch(`/api/series/${from}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ slug: string; series: Series }>) : null))
-      .then((d) => {
-        if (!live || !d?.series) return;
-        setSeriesBySlug((prev) => (prev[from] ? prev : { ...prev, [from]: d.series }));
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [from, seriesBySlug]);
 
   /** section 1: every pure (0-leave) break in the next 12 months, in calendar order */
   const pureBreaks = useMemo(() => pureHolidayBreaks(allChips, lang), [allChips, lang]);
@@ -288,10 +267,13 @@ export function HolidayCard({
     trackGaEvent("holiday_more_click", { open: !showAllHolidays, total: pureBreaks.length, lang });
   };
 
-  // every pure break's week (the accordion's 1위 previews) plus the open golden break
+  // every pure break's week (the accordion's 1위 previews) plus every golden break's week (v7:
+  // closed golden rows now show their no.1 city too, so all of them need the table)
   const ptoWeek = openPto?.chip.week ?? 0;
   const missingWeek =
-    [...pureBreaks.map((b) => b.chip.week), ptoWeek].find((w) => w > 0 && !activeTable[w]) ?? 0;
+    [...pureBreaks.map((b) => b.chip.week), ...ptoList.map((b) => b.chip.week)].find(
+      (w) => w > 0 && !activeTable[w]
+    ) ?? 0;
 
   useEffect(() => {
     if (!missingWeek || askedTable.current) return;
@@ -337,23 +319,22 @@ export function HolidayCard({
     }
   };
 
-  const ptoPicks = useMemo(
-    () =>
-      ptoWeek && originCity && openPto && activeTable[ptoWeek]
-        ? pickHolidayCities(
-            activeTable,
-            ptoWeek,
-            cityIndex,
-            lang,
-            from,
-            originRegion,
-            openPto.option?.days,
-            SECTION_LIMIT
-          )
-        : [],
-    [ptoWeek, openPto, activeTable, cityIndex, lang, from, originRegion, originCity]
-  );
-  const originSeries = seriesBySlug[from] ?? null;
+  /**
+   * section 2: each golden break's ranked places (v7, 2026-12-23) — the same 60/25/15
+   * picker and qualification guard as `다가오는 연휴`. Every closed row previews its no.1
+   * city (`1위 🇻🇳 다낭`) and the open row shows the bar ranking beneath it.
+   */
+  const ptoRanked = useMemo(() => {
+    const out: Record<string, HolidayPick[]> = {};
+    if (!originCity) return out;
+    for (const b of ptoList) {
+      const w = b.chip.week;
+      if (!w || !activeTable[w]) continue;
+      out[b.key] = pickHolidayCities(activeTable, w, cityIndex, lang, from, originRegion, b.option?.days, SECTION_LIMIT);
+    }
+    return out;
+  }, [ptoList, activeTable, cityIndex, lang, from, originRegion, originCity]);
+  const ptoPicks = openPto ? ptoRanked[openPto.key] ?? [] : [];
 
   const togglePto = (b: HolidayBreak) => {
     const willOpen = openPtoKey !== b.key;
@@ -424,7 +405,8 @@ export function HolidayCard({
             const ranked = pureRanked[b.key] ?? [];
             const top = ranked[0];
             const topCity = top ? cityIndex[top.idx] : undefined;
-            const title = lang === "ko" ? b.chip.label : b.breakName;
+            // KO: the name of the window this row actually takes (`노동절` 5/1–3 · `어린이날 연휴` 5/1–5/5)
+            const title = lang === "ko" ? b.label : b.breakName;
             return (
               <li
                 key={b.key}
@@ -478,112 +460,33 @@ export function HolidayCard({
 
                 {open ? (
                   <div id={panelId} data-holiday-panel={b.chip.key} className="accordion-panel pb-[6px]">
-                    {ranked.length ? (
-                      <ol
-                        aria-label={copy.holidayBarsAria(title)}
-                        data-holiday-bars={b.chip.key}
-                        className="m-0 list-none p-0"
-                      >
-                        {ranked.map((p, i) => {
-                          const c = cityIndex[p.idx];
-                          if (!c) return null;
-                          const { name, country } = placeOf(c, lang);
-                          const href = mounted
-                            ? `${base}/city/${p.slug}?w=${b.chip.week}${from ? `&from=${from}` : ""}`
-                            : `${base}/city/${p.slug}`;
-                          const first = i === 0;
-                          const score = Math.max(0, Math.min(100, p.score));
-                          return (
-                            <li
-                              key={p.slug}
-                              data-slug={p.slug}
-                              data-rank={i + 1}
-                              data-score={p.score}
-                              data-weather={p.weather}
-                              data-reco-slot={p.slot}
-                              className="border-b border-[#F2F4F6] last:border-b-0"
-                            >
-                              <Link
-                                href={href}
-                                onClick={() =>
-                                  trackGaEvent("holiday_city_click", {
-                                    city_slug: p.slug,
-                                    week: b.chip.week,
-                                    holiday: b.chip.key,
-                                    option: b.option?.key,
-                                    days: b.days,
-                                    rank: i + 1,
-                                    score: p.score,
-                                    mode: "holiday",
-                                    from,
-                                    segment: p.segment,
-                                    lang,
-                                  })
-                                }
-                                className="block rounded-control px-[2px] py-[9px] no-underline transition-colors hover:bg-[#F7F8FA] active:bg-[#F2F4F6]"
-                              >
-                                <span className="flex items-center gap-[8px]">
-                                  <span
-                                    className={`w-[12px] shrink-0 text-center text-t14 leading-none tnum ${
-                                      first ? "font-extrabold text-[#0F1728]" : "font-bold text-[#64748B]"
-                                    }`}
-                                  >
-                                    {i + 1}
-                                  </span>
-                                  <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                                  <span className="flex min-w-0 flex-1 flex-col">
-                                    <span className="flex min-w-0 items-baseline gap-[5px]">
-                                      <span className="truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                                        {name}
-                                      </span>
-                                      {country ? (
-                                        <span className="truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">
-                                          {country}
-                                        </span>
-                                      ) : null}
-                                    </span>
-                                    <span
-                                      data-holiday-reason
-                                      className="mt-[2px] block truncate text-t12 font-semibold leading-[1.3] text-[#475569] tnum"
-                                    >
-                                      {reasonTag(p, copy)}
-                                    </span>
-                                  </span>
-                                  <span className="flex shrink-0 flex-col items-end">
-                                    <span
-                                      title={copy.holidayScoreTitle(Math.round(p.score))}
-                                      className="whitespace-nowrap text-t14 font-extrabold leading-none text-[#0F1728] tnum"
-                                    >
-                                      {copy.holidayScore(Math.round(p.score))}
-                                    </span>
-                                    <span className="mt-[3px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] tnum">
-                                      {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.tmax, unit))}
-                                    </span>
-                                  </span>
-                                </span>
-                                <span
-                                  data-holiday-bar
-                                  role="img"
-                                  aria-label={copy.holidayScoreTitle(Math.round(p.score))}
-                                  className="mt-[8px] block h-[6px] w-full overflow-hidden rounded-full bg-[#F2F4F6]"
-                                >
-                                  <span
-                                    className="block h-full rounded-full"
-                                    style={{ width: `${score}%`, backgroundColor: first ? "#F59E0B" : "#CBD5E1" }}
-                                  />
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    ) : (
-                      <div aria-hidden="true">
-                        {[0, 1, 2, 3, 4].map((i) => (
-                          <div key={i} data-skeleton className="h-[58px] border-b border-[#F2F4F6] last:border-b-0" />
-                        ))}
-                      </div>
-                    )}
+                    <RankedBars
+                      barKey={b.chip.key}
+                      week={b.chip.week}
+                      picks={ranked}
+                      skeletons={HOLIDAY_RANKING_SIZE}
+                      cityIndex={cityIndex}
+                      lang={lang}
+                      unit={unit}
+                      copy={copy}
+                      base={base}
+                      from={from}
+                      mounted={mounted}
+                      label={title}
+                      onTrack={(p, rank) => ({
+                        city_slug: p.slug,
+                        week: b.chip.week,
+                        holiday: b.chip.key,
+                        option: b.option?.key,
+                        days: b.days,
+                        rank,
+                        score: p.score,
+                        mode: "holiday",
+                        from,
+                        segment: p.segment,
+                        lang,
+                      })}
+                    />
                   </div>
                 ) : null}
               </li>
@@ -615,8 +518,9 @@ export function HolidayCard({
           {copy.sectionPtoSub}
         </p>
 
-        {/* one line at 360 px: 1일 · 4일+ / 2일 · 6일+ / 3일 · 8일+ */}
-        <div role="group" aria-label={copy.ptoChoose} className="mt-[7px] flex items-center gap-[4px]">
+        {/* one line at 360 px (v7): 연차 1일 → 4일+ / 연차 2일 → 6일+ / 연차 3일 → 8일+ —
+            three equal columns on mobile, compact pills on PC */}
+        <div role="group" aria-label={copy.ptoChoose} className="mt-[7px] grid grid-cols-3 gap-[4px] sm:flex sm:items-center">
           {([1, 2, 3] as const).map((n) => {
             const on = ptoDays === n;
             return (
@@ -631,7 +535,7 @@ export function HolidayCard({
                   setExpPto(false);
                   trackGaEvent("pto_chip_click", { pto: n, lang });
                 }}
-                className={`relative inline-flex h-[36px] shrink-0 items-center justify-center whitespace-nowrap rounded-chip border px-[10px] text-t12 leading-none transition-colors tnum after:absolute after:inset-x-0 after:inset-y-[-2px] after:content-[''] ${
+                className={`relative inline-flex h-[36px] w-full min-w-0 items-center justify-center whitespace-nowrap rounded-chip border px-[2px] text-t12 leading-none tracking-[-0.01em] transition-colors tnum after:absolute after:inset-x-0 after:inset-y-[-2px] after:content-[''] sm:w-auto sm:shrink-0 sm:px-[10px] sm:tracking-normal ${
                   on
                     ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
                     : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
@@ -648,6 +552,8 @@ export function HolidayCard({
             {ptoList.map((b) => {
               const open = b.key === openPto?.key;
               const panelId = `pto-panel-${b.chip.key}`;
+              const top = ptoRanked[b.key]?.[0];
+              const topCity = top ? cityIndex[top.idx] : undefined;
               return (
                 <li
                   key={b.key}
@@ -671,14 +577,22 @@ export function HolidayCard({
                       <span className="block truncate text-t14 font-extrabold leading-[1.3] text-[#0F1728]">
                         {copy.ptoRowTitle(b.breakName, b.days)}
                       </span>
-                      <span className="mt-[3px] block truncate text-t12 font-semibold leading-[1.35] text-[#475569] tnum">
+                      <span className="mt-[3px] block text-t12 font-semibold leading-[1.35] text-[#475569] [overflow-wrap:anywhere] tnum">
                         {b.detail}
                       </span>
                     </span>
-                    <span className="flex shrink-0 items-center gap-[3px]">
-                      <span className="whitespace-nowrap text-t14 font-extrabold leading-none text-[#0F1728] tnum">
-                        {copy.ptoRowDays(b.days)}
-                      </span>
+                    <span className="flex shrink-0 items-center gap-[5px]">
+                      {topCity ? (
+                        <span data-pto-top={top.slug} className="flex items-center gap-[4px]">
+                          <span className="whitespace-nowrap text-t12 font-bold leading-none text-[#64748B]">
+                            {copy.holidayTopRank}
+                          </span>
+                          <CountryFlag cc={topCity.cc} className="shrink-0 text-[13px] leading-none" />
+                          <span className="max-w-[104px] truncate text-[13px] font-extrabold leading-none text-[#0F1728]">
+                            {placeOf(topCity, lang).name}
+                          </span>
+                        </span>
+                      ) : null}
                       <svg
                         width="12"
                         height="12"
@@ -694,10 +608,12 @@ export function HolidayCard({
 
                   {open ? (
                     <div id={panelId} data-pto-panel={b.chip.key} className="accordion-panel pb-[8px]">
-                      <PlaceList
+                      <RankedBars
+                        barKey={b.chip.key}
+                        week={b.chip.week}
                         picks={ptoPicks}
+                        skeletons={ptoWeek > 0 && !activeTable[ptoWeek] ? 1 : 6}
                         expanded={expPto}
-                        week={ptoWeek}
                         cityIndex={cityIndex}
                         lang={lang}
                         unit={unit}
@@ -705,10 +621,8 @@ export function HolidayCard({
                         base={base}
                         from={from}
                         mounted={mounted}
-                        originSeries={originSeries}
-                        originName={originName}
-                        skeletons={ptoWeek > 0 && !activeTable[ptoWeek] ? 1 : 6}
-                        track={(p) => ({
+                        label={copy.ptoRowTitle(b.breakName, b.days)}
+                        onTrack={(p, rank) => ({
                           city_slug: p.slug,
                           week: b.chip.week,
                           holiday: b.chip.key,
@@ -716,6 +630,8 @@ export function HolidayCard({
                           days: b.days,
                           leave_days: b.leaveDays,
                           pto: ptoDays,
+                          rank,
+                          score: p.score,
                           mode: "pto",
                           from,
                           segment: p.segment,
@@ -1023,11 +939,23 @@ function itemClass(i: number, expanded: boolean, total: number): string {
   return "hidden";
 }
 
-/** the city rows of a holiday / PTO break — Toss two-column row, green 맑음 badge */
-function PlaceList({
-  picks,
-  expanded,
+/**
+ * The ranked bar list shared by `다가오는 연휴` and an open golden break (v7, 2026-12-23).
+ *
+ * Each row is a toss-securities style ranking row: rank · flag · city (bold) + country,
+ * the one-line reason tag under the name (`인기 · 약 5.5시간`), and on the right the key
+ * fact first — `비 0.2일` (15 px extrabold #0F1728) over `종합 87점 · 낮 31°` (12 px
+ * #64748B) — then a 6 px bar whose length is the 0–100 recommendation score (rank 1 gold
+ * #F59E0B, ranks 2–5 slate #CBD5E1). The picker already returns the five in that order
+ * (qualification guard ☀️/🌤️ & W ≥ 60 first, then the style quota), so the bars descend.
+ * `expanded=false` keeps the section's 5 (mobile) / 6 (PC) row default until `더 보기`.
+ */
+function RankedBars({
+  barKey,
   week,
+  picks,
+  skeletons = 0,
+  expanded = true,
   cityIndex,
   lang,
   unit,
@@ -1035,14 +963,16 @@ function PlaceList({
   base,
   from,
   mounted,
-  originSeries,
-  originName,
-  track,
-  skeletons = 6,
+  label,
+  onTrack,
 }: {
-  picks: HolidayPick[];
-  expanded: boolean;
+  barKey: string;
   week: number;
+  picks: HolidayPick[];
+  /** placeholder rows while a week's table is not here yet */
+  skeletons?: number;
+  /** false = the 5/6 row default (mobile/PC); `더 보기` sets true */
+  expanded?: boolean;
   cityIndex: CityIndexEntry[];
   lang: Lang;
   unit: "c" | "f";
@@ -1050,84 +980,99 @@ function PlaceList({
   base: string;
   from: string;
   mounted: boolean;
-  originSeries: Series | null;
-  originName: string;
-  track: (p: HolidayPick) => Record<string, string | number | boolean | undefined>;
-  /** placeholder rows while a week's table is not here yet (1 line for a late week fetch) */
-  skeletons?: number;
+  label: string;
+  onTrack: (p: HolidayPick, rank: number) => Record<string, string | number | boolean | undefined>;
 }) {
-  const skeletonRows = Array.from({ length: skeletons }, (_, i) => i);
+  const total = picks.length || skeletons;
   return (
-    <ul className="m-0 mt-[2px] grid list-none grid-cols-1 divide-y divide-[#F2F4F6] p-0 sm:mt-[10px] sm:grid-cols-3 sm:gap-[8px] sm:divide-y-0">
+    <ol aria-label={copy.holidayBarsAria(label)} data-holiday-bars={barKey} className="m-0 list-none p-0">
       {picks.length === 0
-        ? skeletonRows.map((i) => (
+        ? Array.from({ length: skeletons }, (_, i) => (
             <li
               key={i}
               aria-hidden="true"
               data-skeleton
-              className={`h-[52px] border-b border-[#F2F4F6] sm:h-[98px] sm:rounded-control sm:border-b-0 sm:bg-[#F7F8FA] ${itemClass(i, expanded, 6)}`}
+              className={`h-[58px] border-b border-[#F2F4F6] last:border-b-0 ${itemClass(i, expanded, total)}`}
             />
           ))
         : null}
       {picks.map((p, i) => {
         const c = cityIndex[p.idx];
+        if (!c) return null;
         const { name, country } = placeOf(c, lang);
-        const ok = originSeries && week > 0 && originSeries.tmax[week - 1] !== undefined;
-        const rainDelta = ok ? Math.round((p.rain - originSeries!.rain[week - 1]) * 10) / 10 : 0;
-        const hiDeltaC = ok
-          ? heatIndexC(p.tmax, p.rh) - heatIndexC(originSeries!.tmax[week - 1], originSeries!.rh[week - 1])
-          : 0;
-        const hiDelta = ok ? Math.round(unit === "f" ? hiDeltaC * 1.8 : hiDeltaC) : 0;
-        const delta = ok ? copy.holidayDelta(originName, rainDelta, hiDelta) : "";
         const href = mounted ? `${base}/city/${p.slug}?w=${week}${from ? `&from=${from}` : ""}` : `${base}/city/${p.slug}`;
+        const first = i === 0;
+        const score = Math.max(0, Math.min(100, p.score));
         return (
-          <li key={p.slug} data-slug={p.slug} data-segment={p.segment} className={itemClass(i, expanded, picks.length)}>
-            {/* 360px: the Toss two-column row. PC (sm+): one of three flat #F7F8FA tiles —
-                rank + flag + city on top, then the numbers and the `서울보다` line beneath,
-                so the row never stretches a name across 400px of white space. */}
+          <li
+            key={p.slug}
+            data-slug={p.slug}
+            data-rank={i + 1}
+            data-score={p.score}
+            data-weather={p.weather}
+            data-reco-slot={p.slot}
+            className={`border-b border-[#F2F4F6] last:border-b-0 ${itemClass(i, expanded, total)}`}
+          >
             <Link
               href={href}
-              onClick={() => trackGaEvent("holiday_city_click", track(p))}
-              className="flex items-center gap-[8px] py-[9px] no-underline transition-colors active:bg-[#F2F4F6] sm:h-full sm:flex-col sm:items-stretch sm:gap-[8px] sm:rounded-control sm:bg-[#F7F8FA] sm:px-[12px] sm:py-[12px] sm:hover:bg-[#F2F4F6] sm:active:bg-[#F7F8FA]"
+              onClick={() => trackGaEvent("holiday_city_click", onTrack(p, i + 1))}
+              className="block rounded-control px-[2px] py-[9px] no-underline transition-colors hover:bg-[#F7F8FA] active:bg-[#F2F4F6]"
             >
-              <span className="flex min-w-0 flex-1 items-center gap-[8px] sm:flex-none">
-                <span className="w-[14px] shrink-0 text-center text-t14 font-extrabold leading-none text-[#0F1728] tnum">
+              <span className="flex items-center gap-[8px]">
+                <span
+                  className={`w-[12px] shrink-0 text-center text-t14 leading-none tnum ${
+                    first ? "font-extrabold text-[#0F1728]" : "font-bold text-[#64748B]"
+                  }`}
+                >
                   {i + 1}
                 </span>
-                <span className="flex min-w-0 flex-1 items-center gap-[7px]">
-                  <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                  <span className="min-w-0">
-                    <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                      {name}
-                    </span>
+                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="flex min-w-0 items-baseline gap-[5px]">
+                    <span className="truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">{name}</span>
                     {country ? (
-                      <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#475569]">
-                        {country}
-                      </span>
+                      <span className="truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">{country}</span>
                     ) : null}
+                  </span>
+                  <span
+                    data-holiday-reason
+                    className="mt-[2px] block truncate text-t12 font-semibold leading-[1.3] text-[#475569] tnum"
+                  >
+                    {reasonTag(p, copy)}
+                  </span>
+                </span>
+                <span className="flex shrink-0 flex-col items-end">
+                  <span
+                    data-holiday-rain
+                    className="whitespace-nowrap text-[15px] font-extrabold leading-none text-[#0F1728] tnum"
+                  >
+                    {copy.holidayRainShort(p.rain)}
+                  </span>
+                  <span
+                    data-holiday-score
+                    title={copy.holidayScoreTitle(Math.round(p.score))}
+                    className="mt-[3px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] tnum"
+                  >
+                    {copy.holidayScoreHigh(Math.round(p.score), tempValue(p.tmax, unit))}
                   </span>
                 </span>
               </span>
-              <span className="shrink-0 text-right sm:text-left">
-                <span className="flex items-center justify-end gap-[5px] sm:justify-start">
-                  <span className="whitespace-nowrap text-t12 font-extrabold leading-none text-[#0F1728] tnum">
-                    {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.tmax, unit))}
-                  </span>
-                  <span className="whitespace-nowrap text-t12 font-bold leading-none text-[#027A48]">
-                    {copy.holidaySunny}
-                  </span>
-                </span>
-                {delta ? (
-                  <span className="mt-[2px] block text-t12 font-semibold leading-[1.25] text-[#475569] tnum sm:mt-[5px] sm:whitespace-normal">
-                    {delta}
-                  </span>
-                ) : null}
+              <span
+                data-holiday-bar
+                role="img"
+                aria-label={copy.holidayScoreTitle(Math.round(p.score))}
+                className="mt-[8px] block h-[6px] w-full overflow-hidden rounded-full bg-[#F2F4F6]"
+              >
+                <span
+                  className="block h-full rounded-full"
+                  style={{ width: `${score}%`, backgroundColor: first ? "#F59E0B" : "#CBD5E1" }}
+                />
               </span>
             </Link>
           </li>
         );
       })}
-    </ul>
+    </ol>
   );
 }
 
