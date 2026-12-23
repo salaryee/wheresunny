@@ -7,7 +7,7 @@ import { toUnit, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
 import { timingOf } from "@/lib/timing";
 import { placeOf } from "@/lib/labels";
-import { inRun, rainValue, shareLine } from "@/lib/city-week";
+import { inRun, rainValue } from "@/lib/city-week";
 import { cityCopy } from "@/lib/city-copy";
 import { runLabel } from "@/lib/timing-words";
 import { WeekChart } from "./WeekChart";
@@ -28,11 +28,10 @@ import { SiteFooter } from "./SiteFooter";
 import { CityConclusionCard } from "./CityConclusionCard";
 import { CityCrossLinks } from "./CityCrossLinks";
 import { SectionDivider } from "./SectionDivider";
-import type { CityCrossLinks as CrossLinks, SameWeekRegion } from "@/lib/cross-links";
+import type { CityCrossLinks as CrossLinks } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
 import { readFromParam } from "./visit";
-import { canNativeShare, copyToClipboard, shareLink } from "./share";
 import { trackGaEvent } from "@/lib/ga";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
 import { cityConclusion } from "@/lib/conclusion";
@@ -52,11 +51,11 @@ type OriginState = { meta: CityMetaLite; series: Series };
  *      (26 px) · compare icon; KO/EN · °C/°F live in the footer
  *   2. 3초 결론 — 3 px #F59E0B left bar, heavy ink sentence, two plain figures,
  *      comparisons as a quiet line of text links
- *   3. 선택한 주간 — flat panel (stats, departure comparison, outfit, share/copy) and
+ *   3. 선택한 주간 — flat panel (stats, departure comparison, outfit) and
  *      directly under it `1~2주 옮기면 달라지는 것` (±1–2 week rows, current on #F2F4F6)
  *   4. 언제 가면 좋을까요? — timing underline tabs (가장 맑은 주간 | 맑고 한산한 주간 |
  *      비 잦은 우기) over the 52-week chart / monthly summary tabs
- *   5. same-week alternatives + popular comparisons (CityCrossLinks)
+ *   5. popular comparisons (CityCrossLinks)
  *   6. deep body (key numbers, guides, dates) — same SSR DOM, folded in a closed
  *      <details> `자세한 기후 데이터 보기` so a reader scrolls past less
  *   7. full-bleed #F2F4F6 footer
@@ -71,7 +70,6 @@ export function CityClient({
   origin,
   originSeries,
   crossLinks,
-  sameWeek,
   deep,
   cityIndex,
 }: {
@@ -82,8 +80,6 @@ export function CityClient({
   originSeries: Series;
   /** the three comparisons and the region's sunny neighbours, built on the server */
   crossLinks?: CrossLinks;
-  /** the same-week region board for the bottom alternatives card (TOP 2) */
-  sameWeek?: SameWeekRegion;
   /** Phase 2 SSR deep body for Tier 1 cities (key numbers, guides, data dates) */
   deep?: React.ReactNode;
   /** every city, for the search overlay behind the header's 🔍 */
@@ -99,9 +95,6 @@ export function CityClient({
   const [originSheet, setOriginSheet] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [originState, setOriginState] = useState<OriginState>({ meta: origin, series: originSeries });
-  const [toast, setToast] = useState<string | null>(null);
-  const [native, setNative] = useState(false);
-  const toastTimer = useRef<number | null>(null);
   /** the departure this screen settled on itself — a later server render must not undo it */
   const localOrigin = useRef(false);
   /** the departure a link named (`?from=`), read from the address bar after mount */
@@ -122,17 +115,12 @@ export function CityClient({
   const timing = useMemo(() => timingOf(city), [city]);
   const place = placeOf(city, lang);
   const originName = lang === "ko" ? originState.meta.ko : originState.meta.en;
-  const k = city.weeks[week - 1];
   // the 3-second answer's run — used only to drop the duplicate numbers in TimingTabs
   const conclusion = useMemo(() => cityConclusion(city, lang), [city, lang]);
 
   useEffect(() => {
     setWeek(initialWeek);
   }, [initialWeek]);
-
-  useEffect(() => {
-    setNative(canNativeShare());
-  }, []);
 
   // every route into a city lands here, so one look at the screen is one view
   useEffect(() => {
@@ -181,18 +169,6 @@ export function CityClient({
       live = false;
     };
   }, [geo, originState.meta.slug]);
-
-  const flash = (message: string) => {
-    setToast(message);
-    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(null), 2400);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
-    };
-  }, []);
 
   /**
    * A week change stays on this screen: no reload, no server render, and the address
@@ -253,73 +229,10 @@ export function CityClient({
     }
   };
 
-  /** the line a friend receives: place, week, dates, three numbers — and the URL */
-  const share = () =>
-    shareLine({
-      cityName: place.name,
-      w: week,
-      lang,
-      unit,
-      year,
-      k,
-      driest: inRun(week, timing.dry.a, timing.dry.b),
-    });
-
-  /** the URL the line carries: `?w=` always, so the recipient lands on this week */
-  const shareUrl = () => {
-    try {
-      const url = new URL(window.location.href);
-      url.pathname = url.pathname.replace(/\/w\/\w+\/?$/, "") || url.pathname;
-      url.search = `?w=${week}`;
-      return url.toString();
-    } catch {
-      return `${base}/city/${city.slug}?w=${week}`;
-    }
-  };
-
-  const onShare = async () => {
-    const outcome = await shareLink({ ...share(), url: shareUrl() });
-    trackGaEvent("share", {
-      action: "share",
-      method: canNativeShare() ? "native" : "clipboard",
-      content_type: "city",
-      item_id: city.slug,
-      week,
-      lang,
-      result: outcome,
-    });
-    if (outcome === "copied") flash(s.copied);
-    else if (outcome === "failed") flash(s.failed);
-  };
-
-  const onCopy = async () => {
-    const ok = await copyToClipboard(`${share().text}\n${shareUrl()}`);
-    trackGaEvent("share", {
-      action: "copy",
-      method: "clipboard",
-      content_type: "city",
-      item_id: city.slug,
-      week,
-      lang,
-      result: ok ? "copied" : "failed",
-    });
-    flash(ok ? s.copied : s.failed);
-  };
-
   return (
     <div className="home-bg min-h-screen">
       <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
         <SiteHeader lang={lang} wide onSearch={() => setSearchOpen(true)} />
-
-        {toast ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-chip bg-[#0F1728] px-4 py-2 text-t12 font-semibold text-white shadow-card"
-          >
-            {toast}
-          </div>
-        ) : null}
 
         <div className="mt-[4px]">
           {/* ------------------------------------------------------------ 1. the city */}
@@ -378,11 +291,7 @@ export function CityClient({
           originSeries={originState.series}
           holidayFile={holidayFile}
           holidayCountry={originCode}
-          native={native}
           texts={s}
-          shareText={share().text}
-          onShare={onShare}
-          onCopy={onCopy}
           onOriginClick={() => setOriginSheet(true)}
         />
 
@@ -441,15 +350,10 @@ export function CityClient({
           <div className="pt-[2px]">
             <CityCrossLinks
               links={crossLinks}
-              sameWeek={sameWeek}
               city={{ slug: city.slug, en: city.en, ko: city.ko }}
               lang={lang}
               week={week}
               year={year}
-              unit={unit}
-              originSlug={originState.meta.slug}
-              curRain={k.rain}
-              curTmax={k.tmax}
             />
           </div>
         ) : null}

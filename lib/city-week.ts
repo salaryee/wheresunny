@@ -1,22 +1,20 @@
-import type { Lang, Unit, WeekCell } from "./types";
+import type { Lang, WeekCell } from "./types";
 import {
   MONTHS_EN,
   MONTHS_KO,
   WEEKDAYS_EN,
   WEEKDAYS_KO,
   monthIndex,
-  toUnit,
   weekEnd,
   weekOfMonth,
   weekStart,
 } from "./format";
 import { rainDaysText } from "./timing-words";
-import { gradeOf } from "./comfort";
 import { withJosa } from "./v3";
 
 /**
  * The small words of a city week, shared by the chart, the sticky panel and the
- * share box.
+ * shift card.
  *
  * A week is a real calendar week — `w1` is Jan 1–7, `w52` is Dec 24–30 — so every
  * label here is derived from `lib/format`, the same functions the data pipeline
@@ -112,47 +110,4 @@ export function packTips(k: WeekCell, lang: Lang): string[] {
   if (k.tmin <= 5) out.push(lang === "ko" ? "장갑·목도리" : "gloves & scarf");
   else if (k.tmin <= 12) out.push(lang === "ko" ? "얇은 겉옷" : "a light layer");
   return out.slice(0, 3);
-}
-
-/**
- * The line a friend receives: the place, the week with its dates, the three
- * numbers that decide a trip, and whether this is one of the year's driest weeks
- * (only claimed when it is true for this city).
- */
-export function shareLine({
-  cityName,
-  w,
-  lang,
-  unit,
-  year,
-  k,
-  driest,
-}: {
-  cityName: string;
-  w: number;
-  lang: Lang;
-  unit: Unit;
-  year: number;
-  k: WeekCell;
-  driest: boolean;
-}): { title: string; text: string } {
-  const hi = toUnit(k.tmax, unit);
-  const lo = toUnit(k.tmin, unit);
-  const rain = rainDaysText(k.rain, lang);
-  const when = weekShort(w, lang, year);
-  const dates = weekDatesShort(w, lang, year);
-  const temps = lang === "ko" ? `낮 ${hi}° / 밤 ${lo}°` : `High ${hi}° / Low ${lo}°`;
-  const weather = gradeOf(k.rain, k.mm, k.tmax);
-  const tail = driest
-    ? lang === "ko"
-      ? "10년 평균으로 비가 가장 적게 오는 주간이래!"
-      : "That's one of the driest weeks in 10 years of normals."
-    : lang === "ko"
-      ? "10년 평균 날씨는 이래."
-      : "That's the 10-year weekly normal.";
-  const ask = lang === "ko" ? "이 날짜 어때?" : "How about these dates?";
-  return {
-    title: `${cityName} ${when} · WhereSunny`,
-    text: `${lang === "ko" ? "[" : "["}${cityName} · ${when} (${dates})] ${rain} · ${temps} — ${weather.emoji} ${lang === "ko" ? weather.ko : weather.en} · ${tail} ${ask}`,
-  };
 }

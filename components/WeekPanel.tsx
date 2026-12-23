@@ -54,11 +54,7 @@ export function WeekPanel({
   originSeries,
   holidayFile,
   holidayCountry,
-  native,
   texts: s,
-  shareText,
-  onShare,
-  onCopy,
   onOriginClick,
 }: {
   city: City;
@@ -70,11 +66,7 @@ export function WeekPanel({
   originSeries: Series;
   holidayFile: HolidayFile | null;
   holidayCountry: string | null;
-  native: boolean;
   texts: CityTexts;
-  shareText: string;
-  onShare: () => void;
-  onCopy: () => void;
   onOriginClick: () => void;
 }) {
   const k = city.weeks[week - 1];
@@ -338,45 +330,6 @@ export function WeekPanel({
         ) : null}
       </div>
 
-      <div className="mt-[12px] border-t border-[#F2F4F6] pt-[12px]">
-        {/* v2: one title line — the helper sentence that repeated the copy button's
-            label is gone (`이 날짜 어때?` stays) */}
-        <div className="flex flex-col items-start gap-[1px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-          <b className="shrink-0 text-t16 font-extrabold text-[#0F1728] [word-break:keep-all]">{s.shareTitle}</b>
-        </div>
-        <p className="m-0 mt-[7px] rounded-chip bg-[#F7F8FA] px-[10px] py-[8px] text-t14 font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
-          {shareText}
-        </p>
-        <div className="mt-[8px] flex gap-[6px]">
-          {native ? (
-            <button
-              type="button"
-              onClick={onShare}
-              className="inline-flex h-[40px] flex-1 items-center justify-center gap-[5px] rounded-chip border border-[#FDE68A] bg-[#FFFBEB] text-t14 font-extrabold text-[#B45309]"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {s.shareAction}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={onCopy}
-            className={`inline-flex h-[40px] flex-1 items-center justify-center gap-[5px] rounded-chip text-t14 font-extrabold ${
-              native
-                ? "border border-transparent bg-[#F2F4F6] text-[#334155]"
-                : "border border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
-            }`}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="8.5" y="8.5" width="11" height="11" rx="2.4" stroke="currentColor" strokeWidth="1.9" />
-              <path d="M15.5 5.5H6.9A1.4 1.4 0 0 0 5.5 6.9v8.6" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-            </svg>
-            {s.copyAction}
-          </button>
-        </div>
-      </div>
     </section>
   );
 }
