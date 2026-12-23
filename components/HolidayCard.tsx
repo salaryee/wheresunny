@@ -19,8 +19,9 @@ import { HOLIDAY_FILE_MISSING } from "@/lib/holidays";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
+import { gradeOf } from "@/lib/comfort";
 import { tempValue } from "@/lib/origin";
-import { reasonHours, recoReasonKind } from "@/lib/reco";
+import { reasonHours } from "@/lib/reco";
 import type { Lang } from "@/lib/types";
 import { CountryFlag } from "./CountryFlag";
 import { SectionDivider } from "./SectionDivider";
@@ -48,21 +49,17 @@ import { useHolidayFile } from "./useHolidays";
  *      it twice. The first break is open on entry and the rest are closed; a tap toggles
  *      a row (one open at a time). A closed row reads `크리스마스` / `12/25–27 · 3일` on
  *      the left and the week's no.1 `1위 🇹🇭 푸켓` with a chevron on the right. An open
- *      break shows its top five cities as a ranked horizontal bar chart (v7, 2026-12-23):
- *      rank · flag · city (bold) · country / right: `비 X.X일` (`0.2d rain`, 15 px extrabold
- *      #0F1728 — the key fact first) over `종합 N점 · 낮 Y°` (`Score N · 88°`, 12 px #64748B),
- *      then a 6 px rounded bar whose length is the city's 0–100 recommendation score
- *      (`HolidayPick.score` = (0.60·W + 0.25·P) / 0.85, lib/reco.ts, 2026-12-23):
- *      track #F2F4F6, rank 1 gold #F59E0B, ranks 2–5 slate #CBD5E1, width `${score}%`.
- *      The picker already returns the five in that order (qualification guard ☀️/🌤️ &
- *      W ≥ 60 first, then the style quota — at most three of one style), so the bars
- *      descend as served. Under the city name each row carries its one-line reason tag
- *      (`인기 · 약 5.5시간` · `Popular · ~5.5h` · `비행 약 3.6시간`) — popularity, distance
- *      and style only: the weather figures already sit on the right. The heading's
- *      subtitle says the ranking blends weather, popularity and distance, and a small
- *      `기준 ⓘ` (`Ranking ⓘ`) button at the heading's right end opens a thin bottom sheet
- *      with the weights, the rainy-place guard and the flight-time estimate
- *      (progressive disclosure, 2026-12-23 final polish).
+ *      break shows its top five places as value-first rows (2026-12-24 value redesign):
+ *      rank (1 amber, 2–5 light grey) · flag · city (bold) · country, with the left
+ *      sub-line the same one-rule fact for every row — `비행 5.7시간 · 도시 · 31°`
+ *      (`5.7h flight · City · 31°`; 휴양/Beach when lib/city-style.ts says resort). On
+ *      the right the conclusion: bold `비 0.2일` (`0.2d rain`, 15 px extrabold #0F1728)
+ *      over a 12 px inline SVG mini weather icon + one word (`아주 맑음` · `대체로 맑음`
+ *      · `맑다 흐렸다` · `비 잦음`, lib/comfort.ts gradeOf; no OS emoji). The hidden score
+ *      (`종합 N점`) and the score-proportional bar are gone. The heading's subtitle is
+ *      `비 걱정 없이 떠날 곳만 골랐어요.` and a small `기준 ⓘ` (`Ranking ⓘ`) button at
+ *      the heading's right end opens a thin bottom sheet with the three axes (날씨 60%
+ *      · 인기 25% · 거리 15%).
  *      A row opens `/city/{slug}?w={week}&from={departure}`. The departure is not chosen
  *      here: v5 (2026-12-23) removed the `서울 출발 ⌄` button beside this heading; the only
  *      departure picker on the page is the hero sentence card at the top.
@@ -100,33 +97,61 @@ const HOLIDAY_RANKING_SIZE = 5;
 const HOLIDAY_DEFAULT_VISIBLE = 3;
 
 /**
- * 다가오는 연휴 1~5위 행 왼쪽 부제의 1줄 이유 태그 (2026-12-23 최종 다듬기).
+ * 12px 미니 날씨 아이콘 (2026-12-24 가치 중심 개편).
  *
- * 오른쪽에 이미 `비 X.X일 · 낮 Y°`가 있으므로 날씨 사실(`비 X일` · `맑음`)은 뺐다.
- * 왼쪽은 왜 이 도시가 위인지만 짧게 말한다 — 인기·거리·유형 근거(lib/reco.ts
- * `recoReasonKind`)에 비행시간 `약 X시간`을 붙인 한 줄:
- *   `인기 · 약 5.5시간` · `가까운 인기 · 약 2.6시간` · `비행 약 3.6시간` ·
- *   `휴양 추천 · 약 5.5시간` · `휴양·도시 균형 · 약 X시간`
- * 자격 미달 부족분(통과 도시가 5곳 미만일 때만 나옴)은 거리 사실만 말한다.
+ * OS 이모지(☀️·🌤️·⛅·🌧️)는 기기마다 그림이 달라서, 12px 인라인 SVG로 같은
+ * 실루엣을 그린다 — 국기 옆에 놓여도 어수선하지 않게 색을 절제했다(앰버 해 ·
+ * 흰 구름 + 슬레이트 선 · 비는 파란 획 3개). tone은 lib/comfort.ts의 4등급.
  */
-function reasonTag(p: HolidayPick, copy: HomeCopy): string {
-  const hours = reasonHours(p.reco.hours);
-  const kind = p.reco.qualified ? recoReasonKind(p.reco, p.slot) : "flight";
-  switch (kind) {
-    case "balance":
-      return `${copy.holidayReason.balance} · ${copy.holidayReason.hours(hours)}`;
-    case "nearPopular":
-      return `${copy.holidayReason.nearPopular} · ${copy.holidayReason.hours(hours)}`;
-    case "nearby":
-      return `${copy.holidayReason.nearby} · ${copy.holidayReason.hours(hours)}`;
-    case "popular":
-      return `${copy.holidayReason.popular} · ${copy.holidayReason.hours(hours)}`;
-    case "resort":
-      return `${copy.holidayReason.resort} · ${copy.holidayReason.hours(hours)}`;
-    case "flight":
-    default:
-      return copy.holidayReason.flight(hours);
-  }
+function ToneMiniIcon({ tone }: { tone: "ideal" | "clear" | "mixed" | "wet" }) {
+  const cloud = "M3.4 9.6c-.9 0-1.6-.7-1.6-1.5 0-.8.6-1.4 1.4-1.5C3.5 5.5 4.6 4.6 6 4.6c1.3 0 2.4.8 2.7 2 .2-.1.5-.1.7-.1 1 0 1.8.8 1.8 1.7 0 .9-.7 1.4-1.6 1.4z";
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      data-holiday-icon={tone}
+      className="shrink-0"
+      style={{ display: "block" }}
+    >
+      {tone === "ideal" ? (
+        <>
+          <circle cx="6" cy="6" r="2.4" fill="#F59E0B" />
+          <g stroke="#D97706" strokeWidth="1.1" strokeLinecap="round">
+            <path d="M6 1.1v1.2M6 9.7v1.2M1.1 6h1.2M9.7 6h1.2" />
+            <path d="M2.5 2.5l.9.9M8.6 8.6l.9.9M9.5 2.5l-.9.9M3.4 8.6l-.9.9" />
+          </g>
+        </>
+      ) : null}
+      {tone === "clear" ? (
+        <>
+          <circle cx="8.3" cy="3.9" r="1.8" fill="#F59E0B" />
+          <path d="M8.3 1v.7M11 3.9h-.7M10.2 2l-.5.5" stroke="#D97706" strokeWidth="1" strokeLinecap="round" />
+          <g transform="translate(-0.6 0.9) scale(0.92)">
+            <path d={cloud} fill="#FFFFFF" stroke="#64748B" strokeWidth="1.1" strokeLinejoin="round" />
+          </g>
+        </>
+      ) : null}
+      {tone === "mixed" ? (
+        <g transform="translate(0 0.4)">
+          <path d={cloud} fill="#E2E8F0" stroke="#64748B" strokeWidth="1.05" strokeLinejoin="round" />
+        </g>
+      ) : null}
+      {tone === "wet" ? (
+        <>
+          <g transform="translate(0 -0.5) scale(1 0.86)">
+            <path d={cloud} fill="#CBD5E1" stroke="#475569" strokeWidth="1.1" strokeLinejoin="round" />
+          </g>
+          <g stroke="#3B82F6" strokeWidth="1.1" strokeLinecap="round">
+            <path d="M4.2 9.4l-.4 1.4M6.3 9.4l-.4 1.4M8.4 9.4l-.4 1.4" />
+          </g>
+        </>
+      ) : null}
+    </svg>
+  );
 }
 
 export function HolidayCard({
@@ -627,15 +652,15 @@ export function HolidayCard({
         title={copy.holidayCriteriaTitle}
       >
         <ul data-holiday-criteria-list className="m-0 list-none p-0 pb-[6px]">
-          <li className="border-b border-[#F2F4F6] py-[12px] text-t14 font-extrabold leading-[1.45] text-[#0F1728] [word-break:keep-all]">
-            {copy.holidayCriteriaWeights}
-          </li>
-          <li className="border-b border-[#F2F4F6] py-[12px] text-t14 font-semibold leading-[1.45] text-[#334155] [word-break:keep-all]">
-            {copy.holidayCriteriaGuard}
-          </li>
-          <li className="py-[12px] text-t14 font-semibold leading-[1.45] text-[#334155] [word-break:keep-all]">
-            {copy.holidayCriteriaFlight}
-          </li>
+          {copy.holidayCriteriaAxes.map((axis) => (
+            <li
+              key={axis.title}
+              className="border-b border-[#F2F4F6] py-[12px] last:border-b-0 [word-break:keep-all]"
+            >
+              <span className="block text-t14 font-extrabold leading-[1.4] text-[#0F1728]">{axis.title}</span>
+              <span className="mt-[2px] block text-t12 font-semibold leading-[1.45] text-[#475569]">{axis.desc}</span>
+            </li>
+          ))}
         </ul>
       </Sheet>
     </>
@@ -698,14 +723,15 @@ function itemClass(i: number, expanded: boolean, total: number): string {
 }
 
 /**
- * The ranked bar list shared by `다가오는 연휴` and an open golden break (v7, 2026-12-23).
+ * The value-first rank list shared by `다가오는 연휴` and an open golden break
+ * (2026-12-24 value redesign).
  *
- * Each row is a toss-securities style ranking row: rank · flag · city (bold) + country,
- * the one-line reason tag under the name (`인기 · 약 5.5시간`), and on the right the key
- * fact first — `비 0.2일` (15 px extrabold #0F1728) over `종합 87점 · 낮 31°` (12 px
- * #64748B) — then a 6 px bar whose length is the 0–100 recommendation score (rank 1 gold
- * #F59E0B, ranks 2–5 slate #CBD5E1). The picker already returns the five in that order
- * (qualification guard ☀️/🌤️ & W ≥ 60 first, then the style quota), so the bars descend.
+ * Each row: rank (1 amber #B45309, 2–5 light grey #94A3B8) · flag · city (bold) + country,
+ * the same one-rule fact line under the name (`비행 5.7시간 · 도시 · 31°`), and on the
+ * right the conclusion — `비 0.2일` (15 px extrabold #0F1728) over the 12 px mini SVG icon
+ * + one word (`아주 맑음`/`대체로 맑음`/`맑다 흐렸다`/`비 잦음`). No score, no bar. The
+ * picker still returns the five in 60/25/15 order (qualification guard ☀️/🌤️ & W ≥ 60
+ * first, then the style quota) — display only.
  * `expanded=false` keeps the section's 5 (mobile) / 6 (PC) row default until `더 보기`.
  */
 function RankedBars({
@@ -760,7 +786,7 @@ function RankedBars({
         const { name, country } = placeOf(c, lang);
         const href = mounted ? `${base}/city/${p.slug}?w=${week}${from ? `&from=${from}` : ""}` : `${base}/city/${p.slug}`;
         const first = i === 0;
-        const score = Math.max(0, Math.min(100, p.score));
+        const tone = gradeOf(p.rain, p.mm, p.tmax).tone;
         return (
           <li
             key={p.slug}
@@ -778,8 +804,9 @@ function RankedBars({
             >
               <span className="flex items-center gap-[8px]">
                 <span
+                  data-holiday-rank
                   className={`w-[12px] shrink-0 text-center text-t14 leading-none tnum ${
-                    first ? "font-extrabold text-[#0F1728]" : "font-bold text-[#64748B]"
+                    first ? "font-extrabold text-[#B45309]" : "font-semibold text-[#94A3B8]"
                   }`}
                 >
                   {i + 1}
@@ -796,10 +823,10 @@ function RankedBars({
                     data-holiday-reason
                     className="mt-[2px] block truncate text-t12 font-semibold leading-[1.3] text-[#475569] tnum"
                   >
-                    {reasonTag(p, copy)}
+                    {copy.holidayFlightMeta(reasonHours(p.reco.hours), p.reco.style, tempValue(p.tmax, unit))}
                   </span>
                 </span>
-                <span className="flex shrink-0 flex-col items-end">
+                <span className="flex shrink-0 flex-col items-end gap-[4px]">
                   <span
                     data-holiday-rain
                     className="whitespace-nowrap text-[15px] font-extrabold leading-none text-[#0F1728] tnum"
@@ -807,24 +834,13 @@ function RankedBars({
                     {copy.holidayRainShort(p.rain)}
                   </span>
                   <span
-                    data-holiday-score
-                    title={copy.holidayScoreTitle(Math.round(p.score))}
-                    className="mt-[3px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] tnum"
+                    data-holiday-state={tone}
+                    className="inline-flex items-center gap-[3px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B]"
                   >
-                    {copy.holidayScoreHigh(Math.round(p.score), tempValue(p.tmax, unit))}
+                    <ToneMiniIcon tone={tone} />
+                    <span>{copy.holidayTone[tone]}</span>
                   </span>
                 </span>
-              </span>
-              <span
-                data-holiday-bar
-                role="img"
-                aria-label={copy.holidayScoreTitle(Math.round(p.score))}
-                className="mt-[8px] block h-[6px] w-full overflow-hidden rounded-full bg-[#F2F4F6]"
-              >
-                <span
-                  className="block h-full rounded-full"
-                  style={{ width: `${score}%`, backgroundColor: first ? "#F59E0B" : "#CBD5E1" }}
-                />
               </span>
             </Link>
           </li>

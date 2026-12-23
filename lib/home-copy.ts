@@ -96,39 +96,19 @@ export type HomeCopy = {
   holidayTopRank: string;
   /** 펼친 연휴의 가로 막대 순위표 aria */
   holidayBarsAria: (label: string) => string;
-  /** 막대 오른쪽 아래 보조 줄: `종합 87점 · 낮 31°` · `Score 87 · 88°` (v7, 2026-12-23) */
-  holidayScoreHigh: (score: number, deg: number) => string;
-  /** 점수의 뜻을 알려주는 title/aria — lib/reco.ts의 60/25/15 공식 */
-  holidayScoreTitle: (score: number) => string;
+  /** 행 왼쪽 아래 보조줄 — 전 행 1규칙 (2026-12-24 가치 중심 개편):
+   *  `비행 5.7시간 · 도시 · 31°` · `5.7h flight · City · 31°` */
+  holidayFlightMeta: (hours: string, kind: "city" | "resort", deg: number) => string;
+  /** 행 오른쪽 아래 — 미니 SVG 옆 한 단어 날씨 상태 (`아주 맑음` · `대체로 맑음` · `맑다 흐렸다` · `비 잦음`) */
+  holidayTone: Record<"ideal" | "clear" | "mixed" | "wet", string>;
   /** `다가오는 연휴` 제목 오른쪽 끝의 점진적 공개 버튼 글자: `기준` · `Ranking` (ⓘ 아이콘은 버튼이 그린다) */
   holidayCriteriaButton: string;
   /** 기준 버튼의 title/aria: `추천 기준 보기` · `See how places are ranked` */
   holidayCriteriaAria: string;
   /** 기준 바텀시트의 제목: `추천 기준` · `Ranking criteria` */
   holidayCriteriaTitle: string;
-  /** 기준 바텀시트 3줄 — 가중치 · 자격 가드 · 비행시간 추정 */
-  holidayCriteriaWeights: string;
-  holidayCriteriaGuard: string;
-  holidayCriteriaFlight: string;
-  /** 다가오는 연휴 1~5위 행 왼쪽 부제의 1줄 이유 태그: 인기·거리·유형 근거 + `약 X시간`
-   *  (`인기 · 약 5.5시간` · `Popular · ~5.5h`) — 오른쪽 `비 X.X일 · 낮 Y°`와 겹치지 않게
-   *  날씨 사실은 넣지 않는다 */
-  holidayReason: {
-    /** 가깝고 이름난 곳 (비행 3시간 이내 · fame 2.7+) — `가까운 인기 · 약 2.6시간` */
-    nearPopular: string;
-    /** 가까운 곳 (비행 3시간 이내) — `가까운 거리 · 약 X시간` */
-    nearby: string;
-    /** 이름난 곳 (fame 2.95+) — `인기 · 약 5.5시간` */
-    popular: string;
-    /** 휴양지 (해변·리조트·섬) — `휴양 추천 · 약 5.5시간` */
-    resort: string;
-    /** 유형 균형 슬롯으로 들어온 곳 — `휴양·도시 균형 · 약 X시간` */
-    balance: string;
-    /** 앞의 근거 뒤에 붙는 비행시간: `약 5.5시간` · `~5.5h` (호출부가 ` · `를 붙인다) */
-    hours: (hours: string) => string;
-    /** 비행시간이 순위를 만든 곳: `비행 약 3.6시간` · `~3.6h flight` */
-    flight: (hours: string) => string;
-  };
+  /** 기준 바텀시트 3축 — 제목(`날씨 60%`)과 한 줄 설명 */
+  holidayCriteriaAxes: { title: string; desc: string }[];
   holidayRain: (rain: number) => string;
   /** 순위 행 오른쪽 위의 핵심 사실(굵게): `비 0.2일` · `0.2d rain` (v7, 2026-12-23) */
   holidayRainShort: (rain: number) => string;
@@ -231,7 +211,7 @@ const KO: HomeCopy = {
   bestTime: "최적기",
   originPrefix: "출발",
   sectionHolidayTitle: "다가오는 연휴",
-  sectionHolidaySub: "날씨·인기·거리를 종합해 순위를 매겼어요.",
+  sectionHolidaySub: "비 걱정 없이 떠날 곳만 골랐어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
   sectionPtoSub: "연휴를 누르면 가장 맑은 도시가 나와요.",
   sectionMonthTitle: "몇 월에 떠나세요?",
@@ -247,23 +227,16 @@ const KO: HomeCopy = {
   holidayRowMeta: (span, days) => `${span} · ${days}일`,
   holidayTopRank: "1위",
   holidayBarsAria: (label) => `${label} 날씨 좋은 곳 순위`,
-  holidayScoreHigh: (score, deg) => `종합 ${score}점 · 낮 ${deg}°`,
-  holidayScoreTitle: (score) => `종합 ${score}점 (날씨 60% · 인기·거리 25% · 휴양/도시 균형 15%)`,
+  holidayFlightMeta: (hours, kind, deg) => `비행 ${hours}시간 · ${kind === "resort" ? "휴양" : "도시"} · ${deg}°`,
+  holidayTone: { ideal: "아주 맑음", clear: "대체로 맑음", mixed: "맑다 흐렸다", wet: "비 잦음" },
   holidayCriteriaButton: "기준",
   holidayCriteriaAria: "추천 기준 보기",
   holidayCriteriaTitle: "추천 기준",
-  holidayCriteriaWeights: "날씨 60% · 인기·거리 25% · 휴양/도시 균형 15%",
-  holidayCriteriaGuard: "비가 잦은 곳(🌧️·날씨 60점 미만)은 1위에서 제외해요.",
-  holidayCriteriaFlight: "비행시간은 출발지 기준 직선거리 추정치예요.",
-  holidayReason: {
-    nearPopular: "가까운 인기",
-    nearby: "가까운 거리",
-    popular: "인기",
-    resort: "휴양 추천",
-    balance: "휴양·도시 균형",
-    hours: (hours) => `약 ${hours}시간`,
-    flight: (hours) => `비행 약 ${hours}시간`,
-  },
+  holidayCriteriaAxes: [
+    { title: "날씨 60%", desc: "비 오는 날이 적고 쾌적한 곳 (비 잦은 곳 제외)" },
+    { title: "인기 25%", desc: "검증된 대표 도시·휴양지" },
+    { title: "거리 15%", desc: "연휴 길이에 맞는 비행시간" },
+  ],
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayRainShort: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
@@ -361,7 +334,7 @@ const EN: HomeCopy = {
   bestTime: "Best time",
   originPrefix: "From",
   sectionHolidayTitle: "Upcoming holidays",
-  sectionHolidaySub: "Ranked by weather, popularity, and flight time.",
+  sectionHolidaySub: "Only sunny picks with low rain risk.",
   sectionPtoTitle: "Long breaks with PTO",
   sectionPtoSub: "Tap a break to see the sunniest places.",
   sectionMonthTitle: "Which month are you traveling?",
@@ -377,23 +350,16 @@ const EN: HomeCopy = {
   holidayRowMeta: (span, days) => `${span} · ${days}d`,
   holidayTopRank: "#1",
   holidayBarsAria: (label) => `Best weather for ${label}`,
-  holidayScoreHigh: (score, deg) => `Score ${score} · ${deg}°`,
-  holidayScoreTitle: (score) => `Score ${score}/100 (weather 60% · popularity & flight time 25% · style balance 15%)`,
+  holidayFlightMeta: (hours, kind, deg) => `${hours}h flight · ${kind === "resort" ? "Beach" : "City"} · ${deg}°`,
+  holidayTone: { ideal: "Very sunny", clear: "Mostly sunny", mixed: "Mixed", wet: "Rainy" },
   holidayCriteriaButton: "Ranking",
   holidayCriteriaAria: "See how places are ranked",
   holidayCriteriaTitle: "Ranking criteria",
-  holidayCriteriaWeights: "Weather 60% · Popularity & flight time 25% · Style balance 15%",
-  holidayCriteriaGuard: "Rainy-season or <60 weather cities are never ranked #1.",
-  holidayCriteriaFlight: "Flight time is an estimate from straight-line distance.",
-  holidayReason: {
-    nearPopular: "Close pick",
-    nearby: "Nearby",
-    popular: "Popular",
-    resort: "Beach pick",
-    balance: "Balanced pick",
-    hours: (hours) => `~${hours}h`,
-    flight: (hours) => `~${hours}h flight`,
-  },
+  holidayCriteriaAxes: [
+    { title: "Weather 60%", desc: "Fewer rainy days and comfortable (rainy spots excluded)" },
+    { title: "Popularity 25%", desc: "Proven cities and beach getaways" },
+    { title: "Distance 15%", desc: "Flight time that fits the break" },
+  ],
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayRainShort: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")}d rain`,
   holidayHigh: (deg) => `${deg}°`,
