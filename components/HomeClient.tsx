@@ -320,9 +320,10 @@ export function HomeClient({
             (rounded-full · #FFFBEB · #FDE68A border · #B45309 bold · 40 px). */}
         <section className="pt-[16px]" data-section="hero">
           <h1 className="m-0 text-t22 font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all]">
-            {copy.heroTitleLead}
+            <span className="block">{copy.heroTitleLine1}</span>
+            <span className="block">{copy.heroTitleLine2}</span>
           </h1>
-          <p className="m-0 mt-[2px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
+          <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
             {copy.heroSub}
           </p>
 
@@ -330,7 +331,7 @@ export function HomeClient({
             role="group"
             aria-label={copy.destSentenceAria}
             data-dest-sentence
-            className="mt-[11px] flex flex-wrap items-center gap-x-[5px] gap-y-[6px] whitespace-nowrap"
+            className="mt-[11px] flex flex-wrap items-center gap-x-[5px] gap-y-[6px]"
           >
             {copy.destSentenceFrom ? (
               <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
@@ -401,6 +402,11 @@ export function HomeClient({
                     <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
+                {copy.destSentenceTail ? (
+                  <span className="-ml-[5px] whitespace-nowrap text-t16 font-bold leading-none text-[#0F1728]">
+                    {copy.destSentenceTail}
+                  </span>
+                ) : null}
               </span>
             ) : (
               <button
@@ -422,8 +428,8 @@ export function HomeClient({
                 </svg>
               </button>
             )}
-            {copy.destSentenceTail ? (
-              <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
+            {ko && copy.destSentenceTail ? (
+              <span className="min-w-0 text-t16 font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]">
                 {copy.destSentenceTail}
               </span>
             ) : null}
@@ -483,14 +489,12 @@ export function HomeClient({
           initialChips={holiday.chips}
           initialAllChips={holiday.allChips}
           table={holiday.table}
-          initialOrigin={holiday.origin}
           month={sectionMonth}
           onMonthPick={(m) => setPickMonth(m)}
           tier={lenTier}
           onTierPick={(t) => setLenTier(t)}
           picks={vacPicks}
           warnings={vacWarnings}
-          originName={originName}
         />
 
       </div>

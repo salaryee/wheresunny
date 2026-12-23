@@ -9,9 +9,10 @@ import type { Lang } from "./types";
 export type Chip = { slug: string; label: string };
 
 export type HomeCopy = {
-  /** the question, on its own line: `어디로 떠나세요?` */
-  heroTitleLead: string;
-  /** the one-line promise under the title: `비 덜 오는 주간부터 찾아드려요.` */
+  /** the two-line hero headline: `비 오는 주간 피해,` / `가장 맑을 때 떠나요.` (v7, 2026-12-23) */
+  heroTitleLine1: string;
+  heroTitleLine2: string;
+  /** the one-line promise under the title: `지난 10년 날씨로 고른 여행 최적기` */
   heroSub: string;
   /** 맨 위 문장형 카드: `[서울 ⌄] 에서 [도시 검색 🔍] 떠난다면` · `From [New York ⌄] to [Search city 🔍]` */
   destSentenceAria: string;
@@ -19,7 +20,7 @@ export type HomeCopy = {
   destSentenceFrom: string;
   /** the word between the departure and destination chips (`에서` · `to`) */
   destSentenceThen: string;
-  /** KO only — the tail after the destination chip (`떠난다면`) */
+  /** the tail that closes the question — KO `떠난다면, 비 올까요?` · EN `, will it rain?` */
   destSentenceTail: string;
   /** the gold destination chip's label (`도시 검색` · `Search city`) */
   destSearchLabel: string;
@@ -86,8 +87,8 @@ export type HomeCopy = {
   holidayTopRank: string;
   /** 펼친 연휴의 가로 막대 순위표 aria */
   holidayBarsAria: (label: string) => string;
-  /** 막대 오른쪽의 종합 점수: `종합 87점` · `Score 87` (2026-12-23: 60/25/15 3축 점수) */
-  holidayScore: (score: number) => string;
+  /** 막대 오른쪽 아래 보조 줄: `종합 87점 · 낮 31°` · `Score 87 · 88°` (v7, 2026-12-23) */
+  holidayScoreHigh: (score: number, deg: number) => string;
   /** 점수의 뜻을 알려주는 title/aria — lib/reco.ts의 60/25/15 공식 */
   holidayScoreTitle: (score: number) => string;
   /** `다가오는 연휴` 제목 오른쪽 끝의 점진적 공개 버튼 글자: `기준` · `Ranking` (ⓘ 아이콘은 버튼이 그린다) */
@@ -120,6 +121,8 @@ export type HomeCopy = {
     flight: (hours: string) => string;
   };
   holidayRain: (rain: number) => string;
+  /** 순위 행 오른쪽 위의 핵심 사실(굵게): `비 0.2일` · `0.2d rain` (v7, 2026-12-23) */
+  holidayRainShort: (rain: number) => string;
   holidayHigh: (deg: number) => string;
   holidayDelta: (originName: string, rainDelta: number, hiDelta: number) => string;
   /** the per-city green badge beside the key numbers (맑음 · Sunny) */
@@ -130,9 +133,8 @@ export type HomeCopy = {
   ptoOptions: string[];
   ptoBreakAria: string;
   ptoEmpty: string;
-  /** one accordion row: left bold title `추석 · 6일 휴가`, right day count `6일` */
+  /** one accordion row: left bold title `추석 · 6일 휴가`, right the no.1 city preview `1위 🇻🇳 다낭` */
   ptoRowTitle: (breakName: string, days: number) => string;
-  ptoRowDays: (days: number) => string;
   /** nothing meets the budget's minimum (US +2d → no 6+ day break) */
   ptoEmptyFor: (leaveDays: number, minDays: number) => string;
   timingTitle: string;
@@ -171,12 +173,13 @@ export type HomeCopy = {
 };
 
 const KO: HomeCopy = {
-  heroTitleLead: "어디로 떠나세요?",
-  heroSub: "비 덜 오는 주간부터 찾아드려요.",
+  heroTitleLine1: "비 오는 주간 피해,",
+  heroTitleLine2: "가장 맑을 때 떠나요.",
+  heroSub: "지난 10년 날씨로 고른 여행 최적기",
   destSentenceAria: "출발지와 떠나는 달, 목적지 선택",
   destSentenceFrom: "",
   destSentenceThen: "에서",
-  destSentenceTail: "떠난다면",
+  destSentenceTail: "떠난다면, 비 올까요?",
   destSearchLabel: "도시 검색",
   destSearchAria: "목적지 도시 검색",
   whenChipLabel: "언제",
@@ -217,7 +220,7 @@ const KO: HomeCopy = {
   sectionHolidayTitle: "다가오는 연휴",
   sectionHolidaySub: "날씨·인기·거리를 종합해 순위를 매겼어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
-  sectionPtoSub: "연휴를 누르면 갈 곳이 나와요.",
+  sectionPtoSub: "연휴를 누르면 가장 맑은 도시가 나와요.",
   sectionMonthTitle: "몇 월에 떠나세요?",
   sectionMonthSub: "가기 좋은 곳, 피할 곳 한눈에 봐요.",
   monthWarnGood: "✓ 지금 가기 좋아요",
@@ -231,7 +234,7 @@ const KO: HomeCopy = {
   holidayRowMeta: (span, days) => `${span} · ${days}일`,
   holidayTopRank: "1위",
   holidayBarsAria: (label) => `${label} 날씨 좋은 곳 순위`,
-  holidayScore: (score) => `종합 ${score}점`,
+  holidayScoreHigh: (score, deg) => `종합 ${score}점 · 낮 ${deg}°`,
   holidayScoreTitle: (score) => `종합 ${score}점 (날씨 60% · 인기·거리 25% · 휴양/도시 균형 15%)`,
   holidayCriteriaButton: "기준",
   holidayCriteriaAria: "추천 기준 보기",
@@ -249,6 +252,7 @@ const KO: HomeCopy = {
     flight: (hours) => `비행 약 ${hours}시간`,
   },
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
+  holidayRainShort: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
   holidayDelta: (originName, rainDelta, hiDelta) => {
     const rain = rainDelta <= -0.3 ? `${originName}보다 비 덜 오고` : rainDelta >= 0.3 ? `${originName}보다 비 잦고` : "";
@@ -258,11 +262,10 @@ const KO: HomeCopy = {
   },
   holidaySunny: "맑음",
   ptoChoose: "연차 일수 선택",
-  ptoOptions: ["1일 · 4일+", "2일 · 6일+", "3일 · 8일+"],
+  ptoOptions: ["연차 1일 → 4일+", "연차 2일 → 6일+", "연차 3일 → 8일+"],
   ptoBreakAria: "황금연휴 목록",
   ptoEmpty: "이 나라 공휴일에는 연차를 더할 연휴가 아직 없어요",
   ptoRowTitle: (breakName, days) => `${breakName} · ${days}일 휴가`,
-  ptoRowDays: (days) => `${days}일`,
   ptoEmptyFor: (leaveDays, minDays) => `연차 ${leaveDays}일로 ${minDays}일 이상 쉬는 연휴가 없어요. 다른 연차를 골라보세요.`,
   timingTitle: "1년 날씨 타이밍",
   legend: ["맑음", "보통", "비 잦음"],
@@ -296,12 +299,13 @@ const KO: HomeCopy = {
 };
 
 const EN: HomeCopy = {
-  heroTitleLead: "Where are you headed?",
-  heroSub: "Start with the driest weeks.",
+  heroTitleLine1: "Skip the rainy weeks.",
+  heroTitleLine2: "Travel when it's sunny.",
+  heroSub: "Best travel weeks from 10 years of weather",
   destSentenceAria: "Choose departure, travel month and destination",
   destSentenceFrom: "From",
   destSentenceThen: "to",
-  destSentenceTail: "",
+  destSentenceTail: ", will it rain?",
   destSearchLabel: "Search city",
   destSearchAria: "Search destination city",
   whenChipLabel: "When",
@@ -342,7 +346,7 @@ const EN: HomeCopy = {
   sectionHolidayTitle: "Upcoming holidays",
   sectionHolidaySub: "Ranked by weather, popularity, and flight time.",
   sectionPtoTitle: "Long breaks with PTO",
-  sectionPtoSub: "Tap a break to see where to go.",
+  sectionPtoSub: "Tap a break to see the sunniest places.",
   sectionMonthTitle: "Which month are you traveling?",
   sectionMonthSub: "See where to go and where to skip.",
   monthWarnGood: "✓ Good to go",
@@ -356,7 +360,7 @@ const EN: HomeCopy = {
   holidayRowMeta: (span, days) => `${span} · ${days}d`,
   holidayTopRank: "#1",
   holidayBarsAria: (label) => `Best weather for ${label}`,
-  holidayScore: (score) => `Score ${score}`,
+  holidayScoreHigh: (score, deg) => `Score ${score} · ${deg}°`,
   holidayScoreTitle: (score) => `Score ${score}/100 (weather 60% · popularity & flight time 25% · style balance 15%)`,
   holidayCriteriaButton: "Ranking",
   holidayCriteriaAria: "See how places are ranked",
@@ -374,6 +378,7 @@ const EN: HomeCopy = {
     flight: (hours) => `~${hours}h flight`,
   },
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
+  holidayRainShort: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")}d rain`,
   holidayHigh: (deg) => `${deg}°`,
   // One line at 360 px: rain · temp · feels-like, each card the same shape as the Korean one.
   // "drier, +24° warmer than Los Angeles" runs past the card edge, so the line keeps the
@@ -389,11 +394,10 @@ const EN: HomeCopy = {
   },
   holidaySunny: "Sunny",
   ptoChoose: "Choose days off",
-  ptoOptions: ["+1d · 4d+", "+2d · 6d+", "+3d · 8d+"],
+  ptoOptions: ["+1d → 4d+", "+2d → 6d+", "+3d → 8d+"],
   ptoBreakAria: "Golden breaks",
   ptoEmpty: "No public-holiday breaks to extend for this country yet",
   ptoRowTitle: (breakName, days) => `${breakName} · ${days}-day break`,
-  ptoRowDays: (days) => `${days}d`,
   ptoEmptyFor: (leaveDays, minDays) => `No ${minDays}+ day breaks with ${leaveDays} ${leaveDays === 1 ? "day" : "days"} off. Try another option.`,
   timingTitle: "Weather timing across the year",
   legend: ["Dry", "Mixed", "Rainy"],
