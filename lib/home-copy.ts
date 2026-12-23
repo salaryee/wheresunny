@@ -46,8 +46,12 @@ export type HomeCopy = {
   /** the two contrast blocks of the monthly section */
   monthWarnGood: string;
   monthWarnBad: string;
-  /** `주당 비 4.3일 · 대신 9월 추천` */
-  monthWarnLine: (rain: number, bestMonth: string) => string;
+  /** the warning row's one key figure: `비 4.3일` · `4.3 rainy days/wk` */
+  monthWarnDays: (rain: number) => string;
+  /** the clearer month link on a warning row: `대신 9월 →` · `Try Sep →` */
+  monthWarnAlt: (bestMonth: string) => string;
+  /** the warning column's one-line note for a month with no rainy-season trap */
+  monthWarnNone: string;
   /** each section's footer toggle: 5/6 by default → 12 */
   showMore: string;
   showLess: string;
@@ -147,7 +151,9 @@ const KO: HomeCopy = {
   sectionMonthSub: "가기 좋은 곳, 피할 곳 한눈에 봐요.",
   monthWarnGood: "✓ 지금 가기 좋아요",
   monthWarnBad: "⚠ 이 달은 비가 잦아요",
-  monthWarnLine: (rain, bestMonth) => `주당 비 ${rain.toFixed(1)}일 · 대신 ${bestMonth} 추천`,
+  monthWarnDays: (rain) => `비 ${rain.toFixed(1)}일`,
+  monthWarnAlt: (bestMonth) => `대신 ${bestMonth} →`,
+  monthWarnNone: "이 달은 큰 우기 함정이 적어요",
   showMore: "더 보기",
   showLess: "접기",
   holidayChoose: "연휴 선택",
@@ -239,7 +245,9 @@ const EN: HomeCopy = {
   sectionMonthSub: "See where to go and where to skip.",
   monthWarnGood: "✓ Good to go",
   monthWarnBad: "⚠ Rainier this month",
-  monthWarnLine: (rain, bestMonth) => `${rain.toFixed(1)} rainy days/wk · Try ${bestMonth}`,
+  monthWarnDays: (rain) => `${rain.toFixed(1)} rainy days/wk`,
+  monthWarnAlt: (bestMonth) => `Try ${bestMonth} →`,
+  monthWarnNone: "Few rainy-season traps this month",
   showMore: "Show more",
   showLess: "Show less",
   holidayChoose: "Choose a holiday",

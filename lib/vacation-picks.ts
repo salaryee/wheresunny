@@ -70,8 +70,8 @@ export type VacationWarning = {
 
 /** the weekly rainy-day bar a month must clear to carry an `이 달은 비 잦아요` warning */
 export const VACATION_WARN_MIN_RAIN = 3.0;
-/** how many rainy-season traps a month shows */
-export const VACATION_WARN_COUNT = 2;
+/** how many rainy-season traps a month shows at most (the contrast column holds up to 3) */
+export const VACATION_WARN_COUNT = 3;
 
 /**
  * The regions a trip of this length can reach from a departure region. The Korean
