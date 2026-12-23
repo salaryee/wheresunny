@@ -14,6 +14,19 @@ export type HomeCopy = {
   heroTitleLine2: string;
   /** the one-line promise under the title: `지난 10년 날씨로 고른 여행 최적기` */
   heroSub: string;
+  /** v8 (2026-12-23) 글로벌 통합 검색 캡슐 — 어디로(검색 입력) · 언제(선택) · 확인 */
+  capsuleAria: string;
+  wherePlaceholder: string;
+  whenOptional: string;
+  searchGo: string;
+  /** 캡슐 아래 작은 출발지 버튼: `출발: 서울 ⌄` · `From: New York ⌄` */
+  originShort: (name: string) => string;
+  /** 캡슐 바로 아래 빠른 선택 칩 (v8: 방콕·다낭·발리 스미냑·도쿄 / Bangkok·Tokyo·Bali·Paris) */
+  quickChips: Chip[];
+  /** 인기 티커 아래·연휴 섹션 위 구분 라벨: `아직 갈 곳을 못 정하셨나요?` */
+  heroSkyDivider: string;
+  /** 비 잦은 주간 판정 카드의 보조 링크: `상세 보기` · `See details` */
+  verdictDetailLink: string;
   /** 맨 위 문장형 카드: `[서울 ⌄] 에서 [도시 검색 🔍] 떠난다면` · `From [New York ⌄] to [Search city 🔍]` */
   destSentenceAria: string;
   /** EN only — the word before the departure chip (`From`) */
@@ -176,6 +189,19 @@ const KO: HomeCopy = {
   heroTitleLine1: "비 오는 주간 피해,",
   heroTitleLine2: "가장 맑을 때 떠나요.",
   heroSub: "지난 10년 날씨로 고른 여행 최적기",
+  capsuleAria: "도시와 떠나는 달을 골라 1초 판정 받기",
+  wherePlaceholder: "어디로 떠나세요?",
+  whenOptional: "언제 (선택)",
+  searchGo: "확인",
+  originShort: (name) => `출발: ${name}`,
+  quickChips: [
+    { slug: "bangkok", label: "방콕" },
+    { slug: "da-nang", label: "다낭" },
+    { slug: "bali-seminyak", label: "발리 스미냑" },
+    { slug: "tokyo", label: "도쿄" },
+  ],
+  heroSkyDivider: "아직 갈 곳을 못 정하셨나요?",
+  verdictDetailLink: "상세 보기",
   destSentenceAria: "출발지와 떠나는 달, 목적지 선택",
   destSentenceFrom: "",
   destSentenceThen: "에서",
@@ -300,8 +326,21 @@ const KO: HomeCopy = {
 
 const EN: HomeCopy = {
   heroTitleLine1: "Skip the rainy weeks.",
-  heroTitleLine2: "Travel when it's sunny.",
-  heroSub: "Best travel weeks from 10 years of weather",
+  heroTitleLine2: "Travel when it’s clearest.",
+  heroSub: "10 years of weather data, one clear answer",
+  capsuleAria: "Pick a city and travel month for a one-second verdict",
+  wherePlaceholder: "Where to?",
+  whenOptional: "When (optional)",
+  searchGo: "Go",
+  originShort: (name) => `From: ${name}`,
+  quickChips: [
+    { slug: "bangkok", label: "Bangkok" },
+    { slug: "tokyo", label: "Tokyo" },
+    { slug: "bali-seminyak", label: "Bali" },
+    { slug: "paris", label: "Paris" },
+  ],
+  heroSkyDivider: "Still deciding where to go?",
+  verdictDetailLink: "See details",
   destSentenceAria: "Choose departure, travel month and destination",
   destSentenceFrom: "From",
   destSentenceThen: "to",

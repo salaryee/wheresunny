@@ -13,6 +13,8 @@ import { runLabel } from "@/lib/timing-words";
 import { WeekChart } from "./WeekChart";
 import { WeekPanel } from "./WeekPanel";
 import { WeekShiftCard } from "./WeekShiftCard";
+import { WeekAltCard } from "./WeekAltCard";
+import { weekIsRainy, type WeekAltTable } from "@/lib/week-alts";
 import { MonthSummary } from "./MonthSummary";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { useGeo, useHolidayFile } from "./useHolidays";
@@ -31,6 +33,7 @@ import { SectionDivider } from "./SectionDivider";
 import type { CityCrossLinks as CrossLinks } from "@/lib/cross-links";
 import { CountryFlag } from "./CountryFlag";
 import { useUnit } from "./UnitProvider";
+import { useMounted } from "./use-mounted";
 import { readFromParam } from "./visit";
 import { trackGaEvent } from "@/lib/ga";
 import type { City, CityMetaLite, Lang, Series } from "@/lib/types";
@@ -52,7 +55,10 @@ type OriginState = { meta: CityMetaLite; series: Series };
  *   2. 3초 결론 — 3 px #F59E0B left bar, heavy ink sentence, two plain figures,
  *      comparisons as a quiet line of text links
  *   3. 선택한 주간 — flat panel (stats, departure comparison, outfit) and
- *      directly under it `1~2주 옮기면 달라지는 것` (±1–2 week rows, current on #F2F4F6)
+ *      directly under it `1~2주 옮기면 달라지는 것` (±1–2 week rows, current on #F2F4F6).
+ *      v8 (2026-12-23): only when the selected week is a rainy week (비 ≥ 3.0일 or grade
+ *      🌧️) a compact `같은 주에 비 덜 오는 비슷한 도시 2곳` card sits directly under it
+ *      (components/WeekAltCard); a clear or ordinary week keeps this screen exactly as v4.
  *   4. 언제 가면 좋을까요? — timing underline tabs (가장 맑은 주간 | 맑고 한산한 주간 |
  *      비 잦은 우기) over the 52-week chart / monthly summary tabs
  *   5. popular comparisons (CityCrossLinks)
@@ -72,6 +78,7 @@ export function CityClient({
   crossLinks,
   deep,
   cityIndex,
+  weekAlts,
 }: {
   city: City;
   lang: Lang;
@@ -84,9 +91,12 @@ export function CityClient({
   deep?: React.ReactNode;
   /** every city, for the search overlay behind the header's 🔍 */
   cityIndex: CityIndexEntry[];
+  /** wet-week alternatives per week (v8) — rows only where the city's week is rainy */
+  weekAlts: WeekAltTable;
 }) {
   const s = cityCopy(lang);
   const { unit } = useUnit();
+  const mounted = useMounted();
   const router = useRouter();
   const base = lang === "ko" ? "/ko" : "";
 
@@ -113,6 +123,12 @@ export function CityClient({
   const year = weekYear(week);
   const plan = useMemo(() => bestPlan(city), [city]);
   const timing = useMemo(() => timingOf(city), [city]);
+  // v8: only a rainy week (비 ≥ 3.0일 or grade 🌧️) offers the same-week alternatives;
+  // the reader's current departure city is never offered as a destination
+  const weekCell = city.weeks[week - 1];
+  const altRows = weekCell && weekIsRainy(weekCell)
+    ? (weekAlts[week - 1] ?? []).filter((a) => a.slug !== originState.meta.slug)
+    : [];
   const place = placeOf(city, lang);
   const originName = lang === "ko" ? originState.meta.ko : originState.meta.en;
   // the 3-second answer's run — used only to drop the duplicate numbers in TimingTabs
@@ -308,6 +324,22 @@ export function CityClient({
           destCode={city.cc}
           onPick={(w, off) => changeWeek(w, "shift_row", { offset: off })}
         />
+
+        {altRows.length > 0 && weekCell ? (
+          <WeekAltCard
+            lang={lang}
+            unit={unit}
+            week={week}
+            year={year}
+            citySlug={city.slug}
+            from={originState.meta.slug}
+            mounted={mounted}
+            base={base}
+            rain={weekCell.rain}
+            alts={altRows}
+            texts={s}
+          />
+        ) : null}
 
         <SectionDivider className="mt-[16px]" />
 

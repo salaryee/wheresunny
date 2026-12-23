@@ -89,6 +89,10 @@ export function HeroVerdict({
         : copy.verdictMidLink(bestName);
   const linkWeek = kind === "good" ? data.week : data.best.week;
   const href = mounted ? `${base}/city/${data.slug}?w=${linkWeek}&from=${from}` : `${base}/city/${data.slug}`;
+  /** v8: the rainy card keeps the `대신 N월 추천` hint and adds `상세 보기 →` for the chosen month itself */
+  const detailHref = mounted
+    ? `${base}/city/${data.slug}?w=${data.week}&from=${from}`
+    : `${base}/city/${data.slug}`;
   const stats = copy.verdictStats(data.rain.toFixed(1), String(tempValue(data.hi, unit)));
 
   return (
@@ -121,15 +125,28 @@ export function HeroVerdict({
           <span className="whitespace-nowrap">{copy.verdictReset}</span>
         </button>
       </div>
-      <Link
-        href={href}
-        data-verdict-link
-        onClick={() => onTrack(kind)}
-        className={`mt-[6px] inline-flex max-w-full items-center gap-[4px] rounded-chip py-[2px] text-[13px] font-extrabold leading-[1.35] no-underline transition-opacity hover:opacity-80 ${tone.ink}`}
-      >
-        <span className="min-w-0 [word-break:keep-all]">{linkText}</span>
-        <ArrowRight size={12} className="shrink-0" />
-      </Link>
+      <div className="mt-[6px] flex flex-wrap items-center gap-x-[12px] gap-y-[2px]">
+        <Link
+          href={href}
+          data-verdict-link
+          onClick={() => onTrack(kind)}
+          className={`inline-flex max-w-full items-center gap-[4px] rounded-chip py-[2px] text-[13px] font-extrabold leading-[1.35] no-underline transition-opacity hover:opacity-80 ${tone.ink}`}
+        >
+          <span className="min-w-0 [word-break:keep-all]">{linkText}</span>
+          <ArrowRight size={12} className="shrink-0" />
+        </Link>
+        {kind === "rainy" ? (
+          <Link
+            href={detailHref}
+            data-verdict-detail
+            onClick={() => onTrack("detail")}
+            className="inline-flex shrink-0 items-center gap-[3px] whitespace-nowrap rounded-chip py-[2px] text-[13px] font-bold leading-[1.35] text-[#475569] no-underline transition-colors hover:text-[#0F1728]"
+          >
+            <span>{copy.verdictDetailLink}</span>
+            <ArrowRight size={12} className="shrink-0" />
+          </Link>
+        ) : null}
+      </div>
     </div>
   );
 }

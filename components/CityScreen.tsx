@@ -6,6 +6,7 @@ import { cityIndex } from "@/lib/home-data";
 import { cityCrossLinks } from "@/lib/cross-links";
 import { defaultOrigin, seriesOf } from "@/lib/origin";
 import { timingOf } from "@/lib/timing";
+import { weekAltTable } from "@/lib/week-alts-server";
 import type { City, Lang } from "@/lib/types";
 
 /**
@@ -41,6 +42,7 @@ export function CityScreen({ city, lang, week }: { city: City; lang: Lang; week?
       }}
       originSeries={seriesOf(origin)}
       crossLinks={cityCrossLinks(city)}
+      weekAlts={weekAltTable(city, lang)}
       deep={hasCityDeep(city.slug) ? <CityDeep slug={city.slug} lang={lang} /> : undefined}
       cityIndex={cityIndex()}
     />

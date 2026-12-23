@@ -83,6 +83,13 @@ const COPY = {
     seasonOff: "비수기 · 한산해요",
     seasonNormal: "보통",
     compareSubWeek: (week: string) => `${week} 기준, 같은 주에 어느 쪽이 더 맑은지`,
+    // 우기·비 잦은 주간에만 나오는 대안 도시 카드 (v8, 2026-12-23)
+    altTitle: (n: number) => `같은 주에 비 덜 오는 비슷한 도시 ${n}곳`,
+    altSub: (week: string, rain: string) => `${week} · 여기는 비 ${rain}일 · 대신 비 덜 오는 곳`,
+    altRain: (rain: string) => `비 ${rain}일`,
+    altHi: (deg: number) => `낮 ${deg}°`,
+    altCta: "비교하기",
+    altAria: (name: string) => `${name} 보기`,
   },
   en: {
     compare: "+ Compare Cities",
@@ -157,6 +164,13 @@ const COPY = {
     seasonOff: "Off season · quiet",
     seasonNormal: "Average",
     compareSubWeek: (week: string) => `${week} — which is drier that same week`,
+    // wet-week alternatives card (v8, 2026-12-23)
+    altTitle: (n: number) => `${n} drier alternative${n === 1 ? "" : "s"} that same week`,
+    altSub: (week: string, rain: string) => `${week} · ${rain} rainy days here · drier that week`,
+    altRain: (rain: string) => `${rain} rainy days`,
+    altHi: (deg: number) => `high ${deg}°`,
+    altCta: "Compare",
+    altAria: (name: string) => `View ${name}`,
   },
 } as const;
 

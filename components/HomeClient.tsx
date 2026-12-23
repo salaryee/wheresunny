@@ -18,11 +18,11 @@ import {
 import type { VacationTable } from "@/lib/vacation-picks";
 import { bestOf, verdictOf } from "@/lib/hero-verdict";
 import { HolidayCard, MONTH_LIMIT, MONTH_PICKS } from "./HolidayCard";
+import { HeroSearchCapsule } from "./HeroSearchCapsule";
 import { HeroVerdict, type HeroVerdictData } from "./HeroVerdict";
 import { HomeSearchOverlay } from "./HomeSearchOverlay";
 import { MonthSheet } from "./MonthSheet";
 import { OriginSheet } from "./OriginSheet";
-import { SectionDivider } from "./SectionDivider";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { TrendingTicker, type TickerItem, tickerSignature } from "./TrendingTicker";
@@ -31,32 +31,31 @@ import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
 
 /**
- * The home screen — v6 `4대 타깃 집중` (2026-12-23), on top of toss-flat.
+ * The home screen — global v8 `Sunlit Sky` (2026-12-23), on top of toss-flat.
  *
  * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
- *   1. header: WhereSunny · search icon (the only two things in the bar; KO/EN ·
- *      °C/°F moved to the footer)
- *   2. hero — h1 in one line, the promise in one short line, then the integrated
- *      sentence card (v6):
- *        `[서울 ⌄] 에서 [언제 ⌄] [어디로 ⌄] 떠난다면`
- *        EN: `From [New York ⌄] [When ⌄] to [Where ⌄]`
- *      The gold `언제` chip opens the month sheet (`미정 / 1월~12월`, 4×3) and writes the
- *      SAME month state the `몇 월에 떠나세요?` section reads, so the two never disagree.
- *      The gold `어디로` chip opens HomeSearchOverlay; what a pick does depends on what
- *      the reader already knows:
- *        · ① month not chosen — straight to `/city/{slug}?from={from}` (as before);
- *        · ② month chosen, destination not — the month section below re-ranks at once
- *          and a one-line summary under the hero (`{M}월 가기 좋은 곳 {n}곳 · 비 잦은
- *          곳 {m}곳 보기 ⌄`) scrolls down to it;
- *        · ③ both chosen — no navigation: the `1초 판정` card (components/HeroVerdict)
- *          appears right under the sentence with the city's real monthly average
- *          (rainy · good · ordinary) and a link to the right week.
- *      The popular ticker sits under the verdict card / summary line.
- *   3. 세 개의 독립 섹션 (no tab bar): 다가오는 연휴 (nearest 3 open-by-list + `나머지
- *      연휴 7개 보기 ⌄`), 연차로 만드는 황금연휴, 몇 월에 떠나세요? (one sentence, month
- *      and trip length in sheets, `✓ 지금 가기 좋아요` rows without the repeated comfort
- *      score, `⚠ 이 달은 비가 잦아요`).
+ *   1. header: WhereSunny · search icon, full-bleed sticky so the sky canvas runs behind it
+ *   2. hero — the Sunlit Sky band only (linear #EFF6FF → #FFFFFF + one soft top-right glow):
+ *      the two-line headline (`비 오는 주간 피해, / 가장 맑을 때 떠나요.`), the one-line
+ *      promise, then ONE white search capsule (components/HeroSearchCapsule):
+ *        PC     `[ 🔍 어디로 떠나세요? | 📅 언제 (선택) | 확인 ]`
+ *        모바일  a two-row white card
+ *      The departure city is not a field: a small `출발: 서울 ⌄` button under the capsule
+ *      opens the origin sheet (`From: New York ⌄` in EN). Quick chips right under the
+ *      capsule pick a city (`방콕 · 다낭 · 발리 스미냑 · 도쿄` / `Bangkok · Tokyo · Bali · Paris`).
+ *      What a pick does depends on what the reader already chose:
+ *        · city only — straight to `/city/{slug}?from={from}`;
+ *        · month only — the `몇 월에 떠나세요?` section below re-ranks at once and the
+ *          one-line summary (`{M}월 가기 좋은 곳 {n}곳 · 비 잦은 곳 {m}곳 보기 ⌄`) scrolls to it;
+ *        · both — no navigation: the `1초 판정` card (components/HeroVerdict) appears right
+ *          under the capsule (rainy amber · good mint · ordinary grey) with the city's real
+ *          monthly average.
+ *      The popular ticker sits in the same DOM slot under the verdict card, then a hairline
+ *      divider labelled `아직 갈 곳을 못 정하셨나요?` separates the hero from the secondary
+ *      exploration below.
+ *   3. 세 개의 독립 섹션 (no tab bar): 다가오는 연휴 (nearest 3 open-by-list + `나머지 연휴
+ *      7개 보기 ⌄`), 연차로 만드는 황금연휴, 몇 월에 떠나세요? — unchanged from v7/v6.
  *   4. one-line data notice, then the minimal footer.
  *
  * Everything cut here was AdSense length-padding. Every number is still computed on
@@ -137,6 +136,8 @@ export function HomeClient({
   const [whenSheetOpen, setWhenSheetOpen] = useState(false);
   const [lenTier, setLenTier] = useState<VacationTier>("short");
   const [destSlug, setDestSlug] = useState<string | null>(null);
+  /** bumped by `다시 고르기` so the capsule clears its typed city too */
+  const [resetSignal, setResetSignal] = useState(0);
 
   const originName = bySlug.has(from) ? placeOf(bySlug.get(from)!, lang).name : from;
   const originRegion = bySlug.get(from)?.region ?? "";
@@ -266,10 +267,13 @@ export function HomeClient({
     trackGaEvent("when_chip_click", { month: m === null ? 0 : m + 1, from, lang });
   };
 
-  /** `어디로` / header search pick — ① navigates, ③ stays and shows the verdict */
-  const pickDestination = (slug: string) => {
-    setSearchOpen(false);
-    if (searchIntent === "where" && pickMonth !== null) {
+  /**
+   * v8 capsule / quick-chip pick — the only two behaviours:
+   *   · month chosen (`언제`) → stay and show the 1-second verdict card;
+   *   · no month → go straight to the city page at the reader's departure.
+   */
+  const chooseCity = (slug: string) => {
+    if (pickMonth !== null) {
       setDestSlug(slug);
       const idx = idxBySlug.get(slug);
       // the verdict table and cityIndex walk the same CITIES list, but a pick must
@@ -288,10 +292,17 @@ export function HomeClient({
     }
   };
 
+  /** header search overlay pick — always navigates (it is a plain city lookup) */
+  const pickDestination = (slug: string) => {
+    setSearchOpen(false);
+    router.push(`${base}/city/${slug}?from=${from}`);
+  };
+
   const resetVerdict = () => {
     trackGaEvent("hero_verdict_reset", { from, len: destSlug ? 1 : 0, month: pickMonth === null ? 0 : pickMonth + 1, lang });
     setDestSlug(null);
     setPickMonth(null);
+    setResetSignal((n) => n + 1);
   };
 
   const scrollToMonth = () => {
@@ -303,183 +314,176 @@ export function HomeClient({
     trackGaEvent("month_summary_click", { month: pickMonth === null ? 0 : pickMonth + 1, from, lang });
   };
 
-  const goldChip =
-    "inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[12px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]";
-
   return (
-    <div className="home-bg min-h-screen">
-      <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
-        <SiteHeader
-          lang={lang}
-          wide
-          onSearch={() => {
-            setSearchIntent("header");
-            setSearchOpen(true);
+    <div className="home-bg relative min-h-screen">
+      {/* header spans the viewport (sticky) so the Sunlit Sky canvas can run behind it */}
+      <SiteHeader
+        lang={lang}
+        full
+        onSearch={() => {
+          setSearchIntent("header");
+          setSearchOpen(true);
+        }}
+      />
+
+      {/* 1. Sunlit Sky canvas (v8, 2026-12-23) — the hero band ONLY carries the sky tint:
+          linear-gradient(180deg, #EFF6FF → #FFFFFF) plus one soft sunlight glow at the
+          top right. The band is pulled up 56 px behind the translucent header. Every
+          section below is pure #FFFFFF until the #F2F4F6 footer. */}
+      <div
+        data-hero-sky
+        className="relative -mt-14"
+        style={{
+          background: "linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%)",
+        }}
+      >
+        {/* the one soft sunlight glow at the top right — masked to fade out before the
+            band's bottom edge so the white section below starts with no seam */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 88% 12%, rgba(254, 243, 199, 0.72), transparent 52%)",
+            WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 40%, transparent 88%)",
+            maskImage: "linear-gradient(180deg, #000 0%, #000 40%, transparent 88%)",
           }}
         />
+        <div className="relative mx-auto w-full max-w-[680px] px-4 sm:px-6">
+          <section className="pb-[6px] pt-[72px]" data-section="hero">
+            <h1 className="m-0 text-t22 font-extrabold leading-[1.26] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-t28">
+              <span className="block">{copy.heroTitleLine1}</span>
+              <span className="block">{copy.heroTitleLine2}</span>
+            </h1>
+            <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
+              {copy.heroSub}
+            </p>
 
-        {/* 1. hero — the integrated sentence card `[서울 ⌄] 에서 [언제 ⌄] [어디로 ⌄] 떠난다면`
-            (v6, 2026-12-23). All three chips keep the same gold pill
-            (rounded-full · #FFFBEB · #FDE68A border · #B45309 bold · 40 px). */}
-        <section className="pt-[16px]" data-section="hero">
-          <h1 className="m-0 text-t22 font-extrabold leading-[1.3] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all]">
-            <span className="block">{copy.heroTitleLine1}</span>
-            <span className="block">{copy.heroTitleLine2}</span>
-          </h1>
-          <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
-            {copy.heroSub}
-          </p>
+            {/* the one white search capsule: [ 🔍 어디로 떠나세요? | 📅 언제 (선택) | 확인 ] */}
+            <div className="mt-[18px]" role="group" aria-label={copy.capsuleAria}>
+              <HeroSearchCapsule
+                lang={lang}
+                copy={copy}
+                cityIndex={cityIndex}
+                destSlug={destSlug}
+                destCityName={destCityName}
+                pickMonth={pickMonth}
+                resetSignal={resetSignal}
+                onPickCity={chooseCity}
+                onClearDest={() => setDestSlug(null)}
+                onOpenMonth={() => setWhenSheetOpen(true)}
+                onGo={() => {
+                  if (destSlug) chooseCity(destSlug);
+                }}
+              />
+            </div>
 
-          <div
-            role="group"
-            aria-label={copy.destSentenceAria}
-            data-dest-sentence
-            className="mt-[11px] flex flex-wrap items-center gap-x-[5px] gap-y-[6px]"
-          >
-            {copy.destSentenceFrom ? (
-              <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
-                {copy.destSentenceFrom}
-              </span>
-            ) : null}
-            <button
-              type="button"
-              data-origin-trigger
-              aria-haspopup="dialog"
-              aria-expanded={originSheet}
-              aria-label={copy.originAria}
-              onClick={() => {
-                setOriginSheet(true);
-                trackGaEvent("origin_sheet_open", { from, lang, source: "hero" });
-              }}
-              className={`${goldChip} min-w-0 shrink`}
-            >
-              <span className="min-w-0 truncate whitespace-nowrap tnum">{originName}</span>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {ko ? (
-              <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
-                {copy.destSentenceThen}
-              </span>
-            ) : null}
-            <button
-              type="button"
-              data-when-trigger
-              aria-haspopup="dialog"
-              aria-expanded={whenSheetOpen}
-              aria-label={copy.whenAria}
-              onClick={() => {
-                setWhenSheetOpen(true);
-                trackGaEvent("when_sheet_open", { month: pickMonth === null ? 0 : pickMonth + 1, from, lang });
-              }}
-              className={goldChip}
-            >
-              <span className="whitespace-nowrap tnum">
-                {pickMonth === null ? copy.whenChipLabel : monthName(pickMonth, lang)}
-              </span>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {!ko ? (
-              <span className="inline-flex shrink-0 items-center gap-x-[5px]">
-                <span className="shrink-0 text-t16 font-bold leading-none text-[#0F1728]">
-                  {copy.destSentenceThen}
-                </span>
-                <button
-                  type="button"
-                  data-dest-search
-                  aria-haspopup="dialog"
-                  aria-expanded={searchOpen}
-                  aria-label={copy.whereAria}
-                  onClick={() => {
-                    setSearchIntent("where");
-                    setSearchOpen(true);
-                    trackGaEvent("dest_search_open", { from, lang, source: "hero", month: pickMonth === null ? 0 : pickMonth + 1 });
-                  }}
-                  className={`${goldChip} ${destCityName ? "min-w-0 max-w-[180px]" : ""}`}
-                >
-                  <span className="min-w-0 truncate whitespace-nowrap">{destCityName ?? copy.whereChipLabel}</span>
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                    <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                {copy.destSentenceTail ? (
-                  <span className="-ml-[5px] whitespace-nowrap text-t16 font-bold leading-none text-[#0F1728]">
-                    {copy.destSentenceTail}
-                  </span>
-                ) : null}
-              </span>
-            ) : (
+            {/* 1-second verdict card (both chosen) — or the one-line pointer when only a month is chosen */}
+            {verdict ? (
+              <HeroVerdict
+                lang={lang}
+                copy={copy}
+                base={base}
+                from={from}
+                mounted={mounted}
+                unit={unit}
+                data={verdict}
+                onReset={resetVerdict}
+                onTrack={(kind) =>
+                  trackGaEvent("hero_verdict_click", {
+                    city_slug: verdict.slug,
+                    month: verdict.month + 1,
+                    verdict: kind,
+                    from,
+                    lang,
+                  })
+                }
+              />
+            ) : summary ? (
               <button
                 type="button"
-                data-dest-search
-                aria-haspopup="dialog"
-                aria-expanded={searchOpen}
-                aria-label={copy.whereAria}
-                onClick={() => {
-                  setSearchIntent("where");
-                  setSearchOpen(true);
-                  trackGaEvent("dest_search_open", { from, lang, source: "hero", month: pickMonth === null ? 0 : pickMonth + 1 });
-                }}
-                className={`${goldChip} ${destCityName ? "min-w-0 max-w-[180px]" : ""}`}
+                data-month-summary
+                onClick={scrollToMonth}
+                className="mt-[10px] inline-flex max-w-full items-center gap-[3px] text-left text-[13px] font-bold leading-[1.35] text-[#475569] transition-colors hover:text-[#0F1728]"
               >
-                <span className="min-w-0 truncate whitespace-nowrap">{destCityName ?? copy.whereChipLabel}</span>
+                <span className="min-w-0 [word-break:break-word]">
+                  {copy.monthSummary(monthName(summary.month, lang), summary.good, summary.warn)}
+                </span>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-            )}
-            {ko && copy.destSentenceTail ? (
-              <span className="min-w-0 text-t16 font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]">
-                {copy.destSentenceTail}
-              </span>
             ) : null}
-          </div>
 
-          {/* ③ 1초 판정 card (both chosen) — or ② the one-line pointer to the month section */}
-          {verdict ? (
-            <HeroVerdict
-              lang={lang}
-              copy={copy}
-              base={base}
-              from={from}
-              mounted={mounted}
-              unit={unit}
-              data={verdict}
-              onReset={resetVerdict}
-              onTrack={(kind) =>
-                trackGaEvent("hero_verdict_click", {
-                  city_slug: verdict.slug,
-                  month: verdict.month + 1,
-                  verdict: kind,
-                  from,
-                  lang,
-                })
-              }
-            />
-          ) : summary ? (
-            <button
-              type="button"
-              data-month-summary
-              onClick={scrollToMonth}
-              className="mt-[9px] inline-flex max-w-full items-center gap-[3px] text-left text-[13px] font-bold leading-[1.35] text-[#475569] transition-colors hover:text-[#0F1728]"
-            >
-              <span className="min-w-0 [word-break:keep-all]">
-                {copy.monthSummary(monthName(summary.month, lang), summary.good, summary.warn)}
-              </span>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          ) : null}
+            {/* 빠른 선택 칩 — one line right under the capsule, a tap picks the city */}
+            <div data-quick-chips className="mt-[12px] flex flex-wrap items-center justify-center gap-[6px]">
+              {copy.quickChips.map((chip) => {
+                const on = destSlug === chip.slug;
+                return (
+                  <button
+                    key={chip.slug}
+                    type="button"
+                    data-quick-chip={chip.slug}
+                    aria-pressed={on}
+                    onClick={() => {
+                      trackGaEvent("quick_chip_click", {
+                        city_slug: chip.slug,
+                        month: pickMonth === null ? 0 : pickMonth + 1,
+                        from,
+                        lang,
+                      });
+                      chooseCity(chip.slug);
+                    }}
+                    className={`inline-flex h-[38px] items-center rounded-full border px-[14px] text-t14 font-bold leading-none transition-colors ${
+                      on
+                        ? "border-[#0F1728] bg-[#0F1728] text-white"
+                        : "border-[#E2E8F0] bg-white/80 text-[#334155] hover:border-[#CBD5E1] hover:text-[#0F1728]"
+                    }`}
+                  >
+                    {chip.label}
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* 2. realtime strip — ✨ 인기 · 1 방콕 · 15명 확인 › */}
-          <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
-        </section>
+            {/* the departure city lives here — a small button under the capsule */}
+            <div className="mt-[10px] flex justify-center">
+              <button
+                type="button"
+                data-origin-trigger
+                aria-haspopup="dialog"
+                aria-expanded={originSheet}
+                aria-label={copy.originAria}
+                onClick={() => {
+                  setOriginSheet(true);
+                  trackGaEvent("origin_sheet_open", { from, lang, source: "hero" });
+                }}
+                className="inline-flex h-[32px] max-w-full items-center gap-[4px] rounded-full px-[12px] text-t12 font-bold leading-none text-[#475569] transition-colors hover:bg-white hover:text-[#0F1728]"
+              >
+                <span className="min-w-0 truncate whitespace-nowrap tnum">{copy.originShort(originName)}</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
 
-        <SectionDivider className="mt-[18px]" />
+            {/* 2. realtime strip — ✨ 인기 · 1 방콕 · 15명 확인했어요 › (DB empty locally: kept in the same DOM spot) */}
+            <div data-hero-ticker>
+              <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* the rest of the page: pure white, the secondary exploration under the labelled divider */}
+      <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
+        <div data-hero-divider className="flex items-center gap-[10px] pt-[18px]">
+          <span aria-hidden="true" className="h-px flex-1 bg-[#E2E8F0]" />
+          <span className="shrink-0 text-t12 font-bold leading-none text-[#64748B] [word-break:keep-all]">
+            {copy.heroSkyDivider}
+          </span>
+          <span aria-hidden="true" className="h-px flex-1 bg-[#E2E8F0]" />
+        </div>
 
         {/* 3. 세 개의 독립 섹션 — 다가오는 연휴 · 연차로 만드는 황금연휴 · 월별 날씨 좋은 곳 */}
         <HolidayCard
@@ -499,7 +503,6 @@ export function HomeClient({
           picks={vacPicks}
           warnings={vacWarnings}
         />
-
       </div>
 
       <SiteFooter lang={lang} column="max-w-[680px]" className="mt-[6px]" />

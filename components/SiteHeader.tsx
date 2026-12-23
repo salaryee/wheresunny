@@ -16,19 +16,21 @@ import type { Lang } from "@/lib/types";
 export function SiteHeader({
   lang,
   wide = false,
+  full = false,
   onSearch,
 }: {
   lang: Lang;
   /** align to the page's container instead of the 440 px page frame */
   wide?: boolean;
+  /** the v8 home bar: the header spans the whole viewport (sticky) with the 680 px
+   *  column inside it, so the Sunlit Sky canvas can run behind it edge to edge */
+  full?: boolean;
   /** opens the city search overlay — the one control on the right of the bar */
   onSearch?: () => void;
 }) {
   const gutter = wide ? "-mx-4 px-4 sm:-mx-6 sm:px-6" : "-mx-5 px-5";
-  return (
-    <header
-      className={`sticky top-0 z-30 flex h-14 items-center justify-between gap-[6px] border-b border-[#F2F4F6] bg-white/95 backdrop-blur-md ${gutter}`}
-    >
+  const controls = (
+    <>
       <Brand lang={lang} />
       {onSearch ? (
         <button
@@ -45,6 +47,22 @@ export function SiteHeader({
       ) : (
         <span aria-hidden="true" className="h-[40px] w-[40px] shrink-0" />
       )}
+    </>
+  );
+  if (full) {
+    return (
+      <header className="sticky top-0 z-30 border-b border-[#F2F4F6] bg-white/80 backdrop-blur-md">
+        <div className="mx-auto flex h-14 w-full max-w-[680px] items-center justify-between gap-[6px] px-4 sm:px-6">
+          {controls}
+        </div>
+      </header>
+    );
+  }
+  return (
+    <header
+      className={`sticky top-0 z-30 flex h-14 items-center justify-between gap-[6px] border-b border-[#F2F4F6] bg-white/95 backdrop-blur-md ${gutter}`}
+    >
+      {controls}
     </header>
   );
 }
