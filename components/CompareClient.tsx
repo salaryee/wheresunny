@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { currentWeek, monthIndex, weekLabel, weekYear } from "@/lib/format";
 import { weekName } from "@/lib/v3";
 import { gradeOf } from "@/lib/comfort";
 import { rainMmShort } from "@/lib/rain";
-import { compareVerdict } from "@/lib/compare-verdict";
+import { compareHeadline, compareVerdict } from "@/lib/compare-verdict";
 import { timingOf } from "@/lib/timing";
-import { rainDaysText, runLabel } from "@/lib/timing-words";
+import { TIMING_YEAR, monthName, runLabel } from "@/lib/timing-words";
 import { tempValue } from "@/lib/origin";
-import { Trophy } from "./primitives";
+import { cityConclusion, type ConclusionTimelineTone } from "@/lib/conclusion";
+import { cityCopy } from "@/lib/city-copy";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { SectionDivider } from "./SectionDivider";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { WeekSheet } from "./WeekSheet";
@@ -27,28 +29,77 @@ import { trackGaEvent } from "@/lib/ga";
 import type { City, Lang } from "@/lib/types";
 
 /**
- * Two cities, one week — the screen a reader lands on from a shared link or a picker.
+ * Two cities, one week — toss-flat v2 (2026-12-23).
  *
- * The URL is the state: the pair and the week live in `/compare/[pair]/w[week]`, so
- * changing either (a city selector, the swap button, the week sheet) pushes a new URL
- * and the link in the address bar is already the one to share. `?from=` rides along so
- * the departure comparison on the city screen still knows where the reader starts.
+ * Same URL-as-state and same data as before (`/compare/[pair]/w[week]`, `?from=`
+ * rides along), in the same single 680 px white column as the home (v7) and the
+ * city screen (v3): one `#F2F4F6` band separates the sections, amber `#F59E0B` is
+ * the only accent, no grey canvas, no shadowed boxes, no gradient.
  *
- * What the screen answers, in order: one sentence on which city gets less rain that
- * week, the whole year as two lines (rainy days and daytime high, both cities), the
- * five facts a decision needs, and a share card that carries the answer and the URL.
+ *   1. header controls — flat `도시 A ⇄ 도시 B` selectors + the gold week chip
+ *   2. 3-second answer — 3 px amber left bar, one-line headline (`방콕이 비가 훨씬
+ *      적어요`), one fact line (`주당 비 0.6일 vs 4.8일 · 낮 35° vs 28°`, the better
+ *      figure in ink), the loser's better window as a quiet line
+ *   3. at a glance — the five facts as three-animated graphs, two cities side by
+ *      side: 52-week mini timelines (gold best · grey ordinary · blue rainy + ▼
+ *      this week), rainy days + 7 day dots, day/night range on the fixed −20…45 °C
+ *      axis, trip comfort gauge. A week change slides the markers, dots, temperature
+ *      bars and gauges in place (350 ms ease-out, off under reduced motion)
+ *   4. the 52-week line chart on flat white
+ *   5. one thin soft-gold share row (copy / share button + a one-line preview)
+ *   6. full-bleed `#F2F4F6` footer
+ *
+ * Every visible text is at least 12 px (the chart's axis figures included).
  */
 
 const COLOR_A = "#C2721A";
 const COLOR_B = "#1D6FD0";
 
+/** the year timeline's three tones — same colours as CityConclusionCard */
+const TONE_BG: Record<ConclusionTimelineTone, string> = {
+  best: "#F59E0B",
+  mid: "#E5E8EB",
+  wet: "#60A5FA",
+};
+
+/** fixed temperature axis (°C) — same as WeekPanel, so a bar never leaves its track */
+const AXIS_LO = -20;
+const AXIS_HI = 45;
+const RAIN_ON = "#3B82F6";
+const RAIN_OFF = "#E5E8EB";
+const TRACK = "#F2F4F6";
+const TEMP_GRADIENT = "linear-gradient(90deg, #60A5FA 0%, #F59E0B 100%)";
+
+function pctOnAxis(temp: number): number {
+  return ((Math.max(AXIS_LO, Math.min(AXIS_HI, temp)) - AXIS_LO) / (AXIS_HI - AXIS_LO)) * 100;
+}
+
+/** comfort score colour: 75+ mint, 55–74 gold, below orange (same as WeekPanel) */
+function comfortColor(score: number): string {
+  if (score >= 75) return "#12B76A";
+  if (score >= 55) return "#F59E0B";
+  return "#D97706";
+}
+
+/** one decimal, the way the weekly cells read: 0.6 · 4.8 */
+function n1(x: number): string {
+  const v = Math.round(x * 10) / 10;
+  return v === 0 ? "0" : v.toFixed(1);
+}
+
+/** where June starts on the same 52-week axis the weeks are numbered on */
+function junePctOf(city: City): number {
+  const w = city.weeks.find((k) => monthIndex(k.w, TIMING_YEAR) === 5)?.w ?? 23;
+  return ((w - 0.5) / 52) * 100;
+}
+
 /**
  * The 52-week chart: rainy days on the left axis, daytime highs on the right one.
  *
  * It is drawn in CSS pixels, not in a fixed 720-unit viewBox, so the month names and
- * axis figures are the same 10 px on a 324 px phone card as on a wide one instead of
- * shrinking to five. The two panels—rain above, temperature below—are split by a
- * labelled band, so the temperature lines can never read as values below a rain zero.
+ * axis figures keep their 12 px on a 328 px phone card instead of shrinking to six.
+ * The two panels—rain above, temperature below—are split by a labelled band, so the
+ * temperature lines can never read as values below a rain zero.
  */
 function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number; lang: Lang }) {
   const s = t(lang);
@@ -58,11 +109,11 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
   const nameB = lang === "ko" ? b.ko : b.en;
 
   const boxRef = useRef<HTMLDivElement>(null);
-  const [cssW, setCssW] = useState(720);
+  const [cssW, setCssW] = useState(680);
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    const read = () => setCssW(el.clientWidth || 720);
+    const read = () => setCssW(el.clientWidth || 680);
     read();
     const ro = new ResizeObserver(read);
     ro.observe(el);
@@ -71,18 +122,18 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
 
   const W = Math.max(280, Math.round(cssW));
   const narrow = W < 520;
-  const H = narrow ? 268 : 300;
-  const padL = 24;
-  const padR = 36;
+  const H = narrow ? 272 : 304;
+  const padL = 28;
+  const padR = 40;
   const padT = 14;
-  const padB = 30;
-  const gap = 24; // the labelled divider between the rain panel and the temperature panel
+  const padB = 32;
+  const gap = 26; // the labelled divider between the rain panel and the temperature panel
   const plotH = H - padT - padB;
   const rainH = Math.round((plotH - gap) * 0.6);
   const tempH = plotH - gap - rainH;
   const tempTop = padT + rainH + gap;
   const bandY = padT + rainH;
-  const axis = { fontSize: 10, fontWeight: 700, fill: "#64748B" } as const;
+  const axis = { fontSize: 12, fontWeight: 700, fill: "#64748B" } as const;
 
   // the temperature panel scales to the two cities, not to a fixed 0–40, so twenty
   // degrees between them is a visible gap rather than two flat lines at the floor
@@ -130,7 +181,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
 
   return (
     <div ref={boxRef}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-bold tracking-[-0.01em] text-[#475569]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-t12 font-bold tracking-[-0.01em] text-[#475569]">
         <span className="inline-flex items-center gap-[5px]">
           <i className="block h-[3px] w-[14px] rounded-full" style={{ background: COLOR_A }} />
           {nameA}
@@ -139,7 +190,6 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
           <i className="block h-[3px] w-[14px] rounded-full" style={{ background: COLOR_B }} />
           {nameB}
         </span>
-        <span className="text-[#64748B]">{c.chartSub}</span>
       </div>
 
       <svg
@@ -154,7 +204,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
           <g key={w}>
             <line x1={x(w)} x2={x(w)} y1={padT} y2={tempTop + tempH} stroke="#EDF1F7" strokeWidth={1} />
             {i % 2 === 0 ? (
-              <text x={x(w) + 3} y={H - padB + 14} {...axis}>
+              <text x={x(w) + 3} y={H - padB + 15} {...axis}>
                 {lang === "ko" ? `${i + 1}월` : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i]}
               </text>
             ) : null}
@@ -169,18 +219,18 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
         <rect x={padL} y={bandY} width={W - padL - padR} height={gap} fill="#F7F9FC" />
         <line x1={padL} x2={W - padR} y1={bandY} y2={bandY} stroke="#DCE4EE" strokeWidth={1} />
         <line x1={padL} x2={W - padR} y1={tempTop} y2={tempTop} stroke="#DCE4EE" strokeWidth={1} />
-        <text x={padL + 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#64748B">
+        <text x={padL + 2} y={bandY + gap / 2 + 4} {...axis} fill="#64748B">
           {lang === "ko" ? "주당 비 오는 날" : "Rainy days / wk"}
         </text>
-        <text x={W - padR - 2} y={bandY + gap / 2 + 3.5} {...axis} fill="#64748B" textAnchor="end">
+        <text x={W - padR - 2} y={bandY + gap / 2 + 4} {...axis} fill="#64748B" textAnchor="end">
           {lang === "ko" ? `낮 기온 °${unit.toUpperCase()}` : `Daytime high °${unit.toUpperCase()}`}
         </text>
 
         {/* left axis: rainy days */}
-        <text x={padL - 6} y={padT + 9} {...axis} fill="#64748B" textAnchor="end">
+        <text x={padL - 6} y={padT + 10} {...axis} fill="#64748B" textAnchor="end">
           7
         </text>
-        <text x={padL - 6} y={bandY + 3.5} {...axis} fill="#64748B" textAnchor="end">
+        <text x={padL - 6} y={bandY + 4} {...axis} fill="#64748B" textAnchor="end">
           0
         </text>
 
@@ -188,7 +238,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
         {ticks.map((t) => (
           <g key={t}>
             <line x1={W - padR} x2={W - padR + 4} y1={tempY(t)} y2={tempY(t)} stroke="#C9D3DF" strokeWidth={1} />
-            <text x={W - padR + 7} y={tempY(t) + 3.5} {...axis} textAnchor="start">
+            <text x={W - padR + 7} y={tempY(t) + 4} {...axis} textAnchor="start">
               {Math.round(t)}°
             </text>
           </g>
@@ -209,7 +259,7 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
 export function CompareClient({
   a,
   b,
-  week,
+  week: initialWeek,
   lang,
   deep,
 }: {
@@ -222,12 +272,15 @@ export function CompareClient({
 }) {
   const s = t(lang);
   const c = s.compare;
+  const cc = cityCopy(lang);
+  const ko = lang === "ko";
   const router = useRouter();
   const { unit } = useUnit();
+  const [week, setWeek] = useState(initialWeek);
   const [weekSheet, setWeekSheet] = useState(false);
   const [picker, setPicker] = useState<"a" | "b" | null>(null);
   const year = weekYear(week);
-  const base = lang === "ko" ? "/ko" : "";
+  const base = ko ? "/ko" : "";
   const ka = a.weeks[week - 1];
   const kb = b.weeks[week - 1];
   const [copied, setCopied] = useState(false);
@@ -236,10 +289,10 @@ export function CompareClient({
   // the back link is a clean URL in SSR HTML; the week and departure ride along after mount
   const mounted = useMounted();
 
-  const nameA = lang === "ko" ? a.ko : a.en;
-  const nameB = lang === "ko" ? b.ko : b.en;
-  const countryA = lang === "ko" ? a.countryKo : a.countryEn;
-  const countryB = lang === "ko" ? b.countryKo : b.countryEn;
+  const nameA = ko ? a.ko : a.en;
+  const nameB = ko ? b.ko : b.en;
+  const countryA = ko ? a.countryKo : a.countryEn;
+  const countryB = ko ? b.countryKo : b.countryEn;
   const label = weekLabel(week, lang, year);
 
   // the departure rides in the address bar, never in storage
@@ -249,9 +302,34 @@ export function CompareClient({
   }, []);
   const qs = from ? `?from=${from}` : "";
 
-  /** the URL is the state: every control writes it, so the link is always shareable */
-  const go = (slugA: string, slugB: string, w: number) => {
-    router.push(`${base}/compare/${slugA}-vs-${slugB}/w${w}${qs}`);
+  // a server render with a new week (a link, the browser's back) wins over the local one
+  useEffect(() => {
+    setWeek(initialWeek);
+  }, [initialWeek]);
+
+  /** a different pair is a new render: the server sends that pair's 52 weeks */
+  const goPair = (slugA: string, slugB: string) => {
+    router.push(`${base}/compare/${slugA}-vs-${slugB}/w${week}${qs}`);
+  };
+
+  /**
+   * A week change stays on this screen: every city already carries all 52 weeks, so
+   * the bars, dots and gauges re-render in place and slide with their 350 ms
+   * transitions (a `router.push` to `/w7` remounts the dynamic segment and the
+   * transitions would never run). The address bar still names the week, so a copied
+   * URL opens the same one — the same pattern the city screen uses for its week rows.
+   */
+  const changeWeek = (w: number) => {
+    if (w === week) return;
+    setWeek(w);
+    trackGaEvent("compare_week_change", { cities: `${a.slug},${b.slug}`, week_from: week, week_to: w, lang });
+    try {
+      const url = new URL(window.location.href);
+      url.pathname = url.pathname.replace(/\/w\d+\/?$/, `/w${w}`);
+      window.history.replaceState(null, "", url.toString());
+    } catch {
+      /* an address bar the browser will not let us edit keeps the old URL */
+    }
   };
 
   const dryA = timingOf(a).dry;
@@ -261,9 +339,26 @@ export function CompareClient({
 
   /** the sentence that decides the week — computed in this render, so the SSR HTML carries it */
   const verdict = compareVerdict(a, b, week, lang, year);
+  const headline = useMemo(() => compareHeadline(a, b, week, lang, year), [a, b, week, lang, year]);
 
-  // the city the card and the table both mark — one source, the verdict
   const picked: City | null = verdict.winner === "a" ? a : verdict.winner === "b" ? b : null;
+
+  /** the year's shape for each city — gold best window, grey ordinary, blue rainy week */
+  const conclA = useMemo(() => cityConclusion(a, lang), [a, lang]);
+  const conclB = useMemo(() => cityConclusion(b, lang), [b, lang]);
+
+  // the same-week figures, formatted once in the reader's unit
+  const rA = n1(ka.rain);
+  const rB = n1(kb.rain);
+  const hiA = tempValue(ka.tmax, unit);
+  const hiB = tempValue(kb.tmax, unit);
+  const loA = tempValue(ka.tmin, unit);
+  const loB = tempValue(kb.tmin, unit);
+  // which side wins each row — the better figure is set in ink, the other stays quiet
+  const rainBetter: "a" | "b" | null = ka.rain < kb.rain ? "a" : kb.rain < ka.rain ? "b" : null;
+  const tempBetter: "a" | "b" | null =
+    Math.abs(ka.tmax - 22) < Math.abs(kb.tmax - 22) ? "a" : Math.abs(kb.tmax - 22) < Math.abs(ka.tmax - 22) ? "b" : null;
+  const comfortBetter: "a" | "b" | null = ka.score > kb.score ? "a" : kb.score > ka.score ? "b" : null;
 
   useEffect(() => {
     setSharing(canNativeShare());
@@ -277,14 +372,14 @@ export function CompareClient({
     trackGaEvent("compare_cities", { cities: `${a.slug},${b.slug}`, lang });
   }, [a.slug, b.slug, lang]);
 
-  const shareUrl = `https://wheresunny.app/${lang === "ko" ? "ko/" : ""}compare/${a.slug}-vs-${b.slug}/w${week}`;
+  const shareUrl = `https://wheresunny.app/${ko ? "ko/" : ""}compare/${a.slug}-vs-${b.slug}/w${week}`;
 
   const shareText = () => {
     const gradeA = gradeOf(ka.rain, ka.mm, ka.tmax);
     const gradeB = gradeOf(kb.rain, kb.mm, kb.tmax);
     // the same sentence the card shows, so what is sent and what is read agree
-    const head = verdict.title;
-    if (lang === "ko") {
+    const head = headline;
+    if (ko) {
       return [
         head,
         `${nameA} 주당 비 ${rainMmShort(ka.rain, ka.mm, lang)} · ${gradeA.emoji} ${gradeA.ko}`,
@@ -299,6 +394,10 @@ export function CompareClient({
       shareUrl,
     ].join("\n");
   };
+
+  const preview = ko
+    ? `${headline} · ${nameA} ${rA}일 vs ${nameB} ${rB}일`
+    : `${headline} · ${nameA} ${rA} vs ${nameB} ${rB} rainy days`;
 
   const onShare = async () => {
     const outcome = await shareLink({
@@ -319,9 +418,19 @@ export function CompareClient({
     }
   };
 
-  const rowLabel = "w-[92px] shrink-0 text-[11.5px] font-extrabold leading-[1.3] tracking-[-0.01em] text-[#5A6678] sm:w-[132px] sm:text-[12.5px]";
-  const cell = "min-w-0 flex-1 text-center";
-  const cellB = "min-w-0 flex-1 border-l border-[#EFF3F8] text-center";
+  const markerPct = ((Math.min(52, Math.max(1, week)) - 0.5) / 52) * 100;
+  const strong = "font-extrabold text-[#0F1728]";
+  const weak = "font-semibold text-[#334155]";
+
+  const rowLabel =
+    "w-[84px] shrink-0 pr-[4px] text-t12 font-extrabold leading-[1.3] tracking-[-0.01em] text-[#5A6678] [word-break:keep-all] sm:w-[140px] sm:text-[13px]";
+  const cellA = "min-w-0 flex-1 px-[6px] text-center";
+  const cellB = "min-w-0 flex-1 border-l border-[#F2F4F6] px-[6px] text-center";
+
+  const sides = [
+    { side: "a" as const, city: a, k: ka, concl: conclA, name: nameA, country: countryA, r: rA, hi: hiA, lo: loA },
+    { side: "b" as const, city: b, k: kb, concl: conclB, name: nameB, country: countryB, r: rB, hi: hiB, lo: loB },
+  ];
 
   const cityButton = (side: "a" | "b") => {
     const city = side === "a" ? a : b;
@@ -332,59 +441,59 @@ export function CompareClient({
         type="button"
         onClick={() => setPicker(side)}
         aria-label={`${side === "a" ? c.cityA : c.cityB}: ${name}`}
-        className="flex min-h-[54px] w-full min-w-0 items-center gap-[6px] rounded-[14px] border border-line bg-white px-[8px] py-[6px] text-left shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1] sm:gap-[8px] sm:px-[11px] sm:py-0"
+        className="flex min-h-[56px] w-full min-w-0 items-center gap-[7px] rounded-control bg-[#F2F4F6] px-[10px] py-[8px] text-left transition-colors hover:bg-[#E9ECEF] active:bg-[#E5E8EB] sm:px-[12px]"
       >
-        <CountryFlag cc={city.cc} className="shrink-0 text-[16px] leading-none sm:text-[17px]" />
+        <CountryFlag cc={city.cc} className="shrink-0 text-[18px] leading-none" />
         <span className="min-w-0 flex-1">
           {/* no truncate: a long name (Belize · San Pedro, 벨리즈 산페드로) wraps inside the
               picker at 360 px instead of clipping — ellipsis hides which city is selected */}
-          <span className="block text-[13px] font-extrabold leading-[1.2] tracking-[-0.03em] text-[#0F1728] sm:text-[14.5px]">
+          <span className="block text-t14 font-extrabold leading-[1.2] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]">
             {name}
           </span>
-          <span className="block text-[10.5px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#64748B] sm:text-[11.5px]">
+          <span className="block text-t12 font-semibold leading-[1.25] tracking-[-0.01em] text-[#64748B] [word-break:keep-all]">
             {country}
           </span>
         </span>
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-          <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#8A97A8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
     );
   };
 
   return (
-    <div className="page-bg min-h-screen">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
+    <div className="home-bg min-h-screen">
+      <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
         <SiteHeader lang={lang} wide />
 
-        <div className="pt-4 sm:pt-5">
+        {/* ------------------------------------------------------------ 1. header + controls */}
+        <div className="mt-[4px] flex items-center gap-[2px]">
           <Link
             href={mounted ? `${base}/city/${a.slug}?w=${week}${from ? `&from=${from}` : ""}` : `${base}/city/${a.slug}`}
-            className="inline-flex items-center gap-[3px] text-[12.5px] font-bold text-[#475569] no-underline"
+            aria-label={ko ? "뒤로" : "Back"}
+            className="-ml-[10px] grid h-[44px] w-[40px] shrink-0 place-items-center text-[#0F1728]"
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M15 5.5 8.5 12 15 18.5" />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14.5 5.5 8 12l6.5 6.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            {nameA}
           </Link>
-          <h1 className="m-0 mt-[2px] text-[22px] font-extrabold leading-[1.18] tracking-[-0.045em] text-[#0F1728] [word-break:keep-all] sm:text-[27px]">
-            {nameA} <span className="font-semibold text-[#526071]">{c.vs}</span> {nameB}{" "}
-            <span className="text-[15px] font-bold text-[#475569] sm:text-[17px]">· {label}</span>
+          <h1 className="m-0 min-w-0 flex-1 text-t22 font-extrabold leading-[1.2] tracking-[-0.04em] text-[#0F1728] [word-break:keep-all] sm:text-hero">
+            <CountryFlag cc={a.cc} className="mr-[5px]" />
+            {nameA} <span className="font-semibold text-[#64748B]">{c.vs}</span>{" "}
+            <CountryFlag cc={b.cc} className="mr-[5px]" />
+            {nameB}
           </h1>
-          <p className="m-0 mt-[5px] text-[12.5px] font-semibold leading-[1.5] tracking-[-0.012em] text-[#475569] [word-break:keep-all] sm:text-[13.5px]">
-            {c.sub}
-          </p>
         </div>
 
-        {/* the controls: two city selectors, the swap, the week (unit lives in the footer) */}
-        <div className="mt-[12px] grid grid-cols-[1fr_auto_1fr] items-center gap-[6px] sm:gap-2">
+        {/* the controls: two flat city selectors, the swap, the week chip */}
+        <div className="mt-[12px] grid grid-cols-[1fr_auto_1fr] items-stretch gap-[6px] sm:gap-2">
           {cityButton("a")}
           <button
             type="button"
-            onClick={() => go(b.slug, a.slug, week)}
+            onClick={() => goPair(b.slug, a.slug)}
             aria-label={c.swap}
             title={c.swap}
-            className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full border border-line bg-white text-[#0F1728] shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1]"
+            className="grid h-[44px] w-[44px] shrink-0 place-items-center self-center rounded-full border border-[#E5E8EB] bg-white text-[#0F1728] transition-colors active:bg-[#F2F4F6]"
           >
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 8h13m0 0-3.4-3.4M17 8l-3.4 3.4M20 16H7m0 0 3.4-3.4M7 16l3.4 3.4" />
@@ -393,182 +502,323 @@ export function CompareClient({
           {cityButton("b")}
         </div>
 
-        <div className="mt-[8px] flex flex-wrap items-center gap-[6px]">
+        <div className="mt-[8px]">
           <button
             type="button"
+            data-cmp-week
             onClick={() => setWeekSheet(true)}
             aria-label={`${c.weekPick}: ${week}`}
-            className="inline-flex h-[44px] items-center gap-[6px] rounded-full border border-line bg-white px-[14px] text-[13px] font-bold tracking-[-0.02em] text-[#334155] shadow-[0_1px_2px_rgba(15,23,40,.04)] transition-colors hover:border-[#CBD5E1]"
+            className="inline-flex h-[40px] items-center gap-[6px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t14 font-extrabold tracking-[-0.02em] text-[#B45309] transition-colors active:bg-[#FEF3C7]"
           >
-            <span className="tnum">{lang === "ko" ? `${week}주차` : `W${week}`}</span>
-            <span className="text-[11.5px] font-semibold text-[#64748B]">{weekName(week, lang, year)}</span>
+            <span className="tnum">{ko ? `${week}주차` : `W${week}`}</span>
+            <span className="text-t12 font-semibold text-[#8A6413]">{weekName(week, lang, year)}</span>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#8A97A8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         </div>
 
-        <section className="mt-[14px] rounded-[18px] border border-amber-line bg-[linear-gradient(180deg,#FFF9EC_0%,#FFF6E3_100%)] px-4 py-3.5">
-          <div className="flex items-start gap-3">
-            <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-white/80">
-              <Trophy size={19} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-extrabold leading-[1.32] tracking-[-0.025em] text-[#6B4008] [word-break:keep-all] [text-wrap:balance]">
-                {verdict.title}
-              </div>
-              <div className="mt-[3px] text-[12px] font-semibold leading-[1.45] tracking-[-0.01em] text-[#8A6413] tnum [word-break:keep-all]">
-                {verdict.evidence}
-              </div>
-              {verdict.alt ? (
-                <div className="mt-[7px] border-t border-[#F0DDB4] pt-[7px] text-[11.5px] font-bold leading-[1.45] tracking-[-0.01em] text-[#7A5A12] [word-break:keep-all]">
-                  {verdict.alt}
+        {/* ------------------------------------------------------------ 2. the 3-second answer */}
+        <section
+          data-cmp-conclusion
+          aria-label={c.sub}
+          className="mt-[14px] border-l-[3px] border-[#F59E0B] pl-[12px]"
+        >
+          <span data-cmp-tag className="block text-t12 font-extrabold leading-none text-[#B45309]">
+            {c.sameWeek(label)}
+          </span>
+          <h2
+            data-cmp-headline
+            className="m-0 mt-[6px] text-t22 font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728] [word-break:keep-all]"
+          >
+            {headline}
+          </h2>
+          <p
+            data-cmp-fact
+            className="m-0 mt-[6px] text-t14 font-semibold leading-[1.45] tracking-[-0.01em] text-[#475569] tnum [word-break:keep-all]"
+          >
+            {ko ? "주당 비 " : ""}
+            <b className={rainBetter === "a" ? strong : weak}>
+              {rA}
+              {ko ? "일" : ""}
+            </b>
+            <span className="font-semibold text-[#94A3B8]">{" vs "}</span>
+            <b className={rainBetter === "b" ? strong : weak}>
+              {rB}
+              {ko ? "일" : ""}
+            </b>
+            <span>{ko ? " · 낮 " : " rainy days/wk · high "}</span>
+            <b className={tempBetter === "a" ? strong : weak}>{hiA}°</b>
+            <span className="font-semibold text-[#94A3B8]">{" vs "}</span>
+            <b className={tempBetter === "b" ? strong : weak}>{hiB}°</b>
+          </p>
+          {verdict.alt ? (
+            <p className="m-0 mt-[5px] text-t12 font-semibold leading-[1.45] tracking-[-0.01em] text-[#64748B] [word-break:keep-all]">
+              {verdict.alt}
+            </p>
+          ) : null}
+        </section>
+
+        <SectionDivider className="mt-[16px]" />
+
+        {/* ------------------------------------------------------------ 3. at a glance */}
+        <section aria-label={c.glanceTitle} className="pt-[16px]">
+          <h2 className="m-0 text-t18 font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728]">{c.glanceTitle}</h2>
+
+          <div data-cmp-table className="mt-[8px] border-t border-[#E5E8EB]">
+            {/* city header — the verdict's winner in amber */}
+            <div className="flex items-start border-b border-[#F2F4F6] pb-[10px] pt-[12px]">
+              <div className="w-[84px] shrink-0 sm:w-[140px]" />
+              {sides.map(({ side, city, name, country }) => (
+                <div key={side} className={side === "a" ? cellA : cellB}>
+                  <div
+                    className={`text-t14 font-extrabold leading-[1.25] tracking-[-0.03em] [word-break:keep-all] ${
+                      verdict.winner === side ? "text-[#B45309]" : "text-[#0F1728]"
+                    }`}
+                  >
+                    <CountryFlag cc={city.cc} className="mr-[4px]" />
+                    {name}
+                    {verdict.winner === side ? (
+                      <span className="ml-[4px] inline-block rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[6px] py-[1px] align-[1px] text-t12 font-bold leading-[1.25] text-[#B45309]">
+                        {c.winner}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="mt-[2px] text-t12 font-semibold leading-[1.25] text-[#64748B] [word-break:keep-all]">{country}</div>
                 </div>
-              ) : null}
+              ))}
             </div>
+
+            {/* row 1 — the year as two 52-week mini timelines + ▼ this week */}
+            <div className="flex items-center border-b border-[#F2F4F6] py-[12px]">
+              <div className={rowLabel}>
+                {c.rowTimeline.split(" · ").map((part, i) => (
+                  <span key={i} className="block">
+                    {i === 0 ? part : `· ${part}`}
+                  </span>
+                ))}
+              </div>
+              {sides.map(({ side, city, concl }) => (
+                <div key={side} className={side === "a" ? cellA : cellB}>
+                  <div data-cmp-timeline={side} role="img" aria-label={cc.timelineAria(concl.span)}>
+                    <div className="relative h-[9px]" aria-hidden="true">
+                      <span
+                        data-cmp-marker={side}
+                        data-week={week}
+                        className="absolute top-0 -translate-x-1/2 transition-[left] duration-[350ms] ease-out motion-reduce:transition-none"
+                        style={{ left: `${markerPct}%` }}
+                      >
+                        <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true" focusable="false" className="block">
+                          <path d="M0.5 0.5h9L5 7.5 0.5 0.5Z" fill="#0F1728" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div data-cmp-bar={side} className="flex h-[10px] w-full overflow-hidden rounded-full bg-[#E5E8EB]">
+                      {concl.timeline.map((tone, i) => (
+                        <span
+                          key={i}
+                          data-cmp-cell
+                          data-tone={tone}
+                          className="h-full min-w-0 flex-1"
+                          style={{ backgroundColor: TONE_BG[tone] }}
+                        />
+                      ))}
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="relative mt-[4px] h-[12px] text-t12 font-semibold leading-none text-[#64748B] tnum"
+                    >
+                      <span className="absolute left-0 top-0">{monthName(0, lang)}</span>
+                      <span className="absolute top-0 -translate-x-1/2" style={{ left: `${junePctOf(city)}%` }}>
+                        {monthName(5, lang)}
+                      </span>
+                      <span className="absolute right-0 top-0">{monthName(11, lang)}</span>
+                    </div>
+                  </div>
+                  <div className="mt-[4px] text-center text-t12 font-semibold leading-[1.3] text-[#475569] tnum [word-break:keep-all]">
+                    {concl.span}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[2px] border-b border-[#F2F4F6] pb-[12px] pl-[84px] pt-[2px] text-t12 font-semibold leading-none text-[#475569] sm:pl-[140px]">
+              {(["best", "mid", "wet"] as const).map((tone) => (
+                <span key={tone} className="inline-flex items-center gap-[5px]">
+                  <i aria-hidden="true" className="inline-block h-[8px] w-[8px] rounded-full" style={{ backgroundColor: TONE_BG[tone] }} />
+                  {cc.timelineLegend[tone]}
+                </span>
+              ))}
+            </div>
+
+            {/* row 2 — rainy days this week + 7 day dots */}
+            <div className="flex items-center border-b border-[#F2F4F6] py-[12px]">
+              <div className={rowLabel}>{c.rowWeekRain}</div>
+              {sides.map(({ side, k, r }) => {
+                const filled = Math.min(7, Math.max(0, Math.round(k.rain)));
+                return (
+                  <div key={side} className={side === "a" ? cellA : cellB}>
+                    <div
+                      data-cmp-rain={side}
+                      className={`text-t16 leading-[1.15] tnum sm:text-t18 ${rainBetter === side ? strong : weak}`}
+                    >
+                      {r}
+                      {ko ? "일" : " days"}
+                    </div>
+                    <div data-cmp-dots={side} aria-hidden="true" className="mt-[7px] flex h-[10px] items-center justify-center gap-[3px]">
+                      {Array.from({ length: 7 }, (_, i) => {
+                        const on = i < filled;
+                        return (
+                          <span
+                            key={i}
+                            data-cmp-dot={on ? "on" : "off"}
+                            className="inline-block h-[9px] w-[9px] shrink-0 rounded-full transition-[background-color,transform] duration-[350ms] ease-out motion-reduce:transition-none"
+                            style={{ backgroundColor: on ? RAIN_ON : RAIN_OFF, transform: on ? "scale(1)" : "scale(0.8)" }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="mt-[5px] text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">{Math.round(k.mm)}mm</div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* row 3 — day / night temperature on the fixed −20…45 °C axis */}
+            <div className="flex items-center border-b border-[#F2F4F6] py-[12px]">
+              <div className={rowLabel}>{c.rowWeekTemp}</div>
+              {sides.map(({ side, k, hi, lo }) => {
+                const tempLeft = pctOnAxis(k.tmin);
+                const tempWidth = Math.max(0, pctOnAxis(k.tmax) - tempLeft);
+                return (
+                  <div key={side} className={side === "a" ? cellA : cellB}>
+                    <div
+                      data-cmp-temp={side}
+                      className={`text-t16 leading-[1.2] tnum sm:text-t18 ${tempBetter === side ? strong : weak}`}
+                    >
+                      <span className="whitespace-nowrap">
+                        {ko ? "낮 " : ""}
+                        {hi}° /
+                      </span>{" "}
+                      <span className="whitespace-nowrap">
+                        {ko ? "밤 " : ""}
+                        {lo}°
+                      </span>
+                    </div>
+                    {k.tmax < 10 ? (
+                      <span className="mt-[3px] inline-flex items-center justify-center gap-[3px] text-t12 font-bold text-[#2C5F94]">
+                        <WeatherGlyph tone="cold" size={12} />
+                        {c.cold}
+                      </span>
+                    ) : null}
+                    <div data-cmp-temp-track={side} aria-hidden="true" className="mt-[7px] px-[2px]">
+                      <div className="relative h-[8px] w-full overflow-hidden rounded-full" style={{ backgroundColor: TRACK }}>
+                        <span
+                          data-cmp-temp-bar={side}
+                          className="absolute top-0 h-full rounded-full transition-[left,width] duration-[350ms] ease-out motion-reduce:transition-none"
+                          style={{ left: `${tempLeft}%`, width: `${tempWidth}%`, minWidth: 8, background: TEMP_GRADIENT }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* row 4 — trip comfort gauge */}
+            <div className="flex items-center py-[12px]">
+              <div className={rowLabel}>{c.rowComfort}</div>
+              {sides.map(({ side, k }) => {
+                const scorePct = Math.max(0, Math.min(100, k.score));
+                return (
+                  <div key={side} className={side === "a" ? cellA : cellB}>
+                    <div
+                      data-cmp-comfort={side}
+                      className={`text-t16 leading-[1.15] tnum sm:text-t18 ${comfortBetter === side ? strong : weak}`}
+                    >
+                      {cc.scoreOf(Math.round(k.score))}
+                      <span className="ml-[2px] text-t12 font-bold text-[#64748B]">{cc.scoreMax}</span>
+                    </div>
+                    <div data-cmp-comfort-track={side} aria-hidden="true" className="mt-[7px] px-[2px]">
+                      <div className="relative h-[8px] w-full overflow-hidden rounded-full" style={{ backgroundColor: TRACK }}>
+                        <span
+                          data-cmp-comfort-bar={side}
+                          className="absolute left-0 top-0 h-full rounded-full transition-[width] duration-[350ms] ease-out motion-reduce:transition-none"
+                          style={{ width: `${scorePct}%`, backgroundColor: comfortColor(k.score) }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <p className="mt-[12px] flex gap-[6px] text-t12 font-medium leading-[1.5] text-[#64748B]">
+            <svg className="mt-[2px] shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5.5M12 7.6v.6" strokeLinecap="round" />
+            </svg>
+            <span>{c.insight(nameA, runLabel(dryA.a, dryA.b, lang), nameB, runLabel(dryB.a, dryB.b, lang))}</span>
+          </p>
+        </section>
+
+        <SectionDivider className="mt-[16px]" />
+
+        {/* ------------------------------------------------------------ 4. 52-week chart */}
+        <section aria-label={c.chartTitle} className="pt-[16px]">
+          <h2 className="m-0 text-t18 font-extrabold leading-[1.3] tracking-[-0.03em] text-[#0F1728]">{c.chartTitle}</h2>
+          <p className="m-0 mt-[3px] text-t12 font-semibold leading-[1.45] text-[#475569]">{c.chartSub}</p>
+          <div className="mt-[8px]">
+            <YearCompareChart a={a} b={b} week={week} lang={lang} />
           </div>
         </section>
 
-        <div className="mt-[14px] grid gap-3 lg:grid-cols-3 lg:gap-4">
-          <section className="rounded-[18px] border border-line bg-white px-4 py-4 shadow-[0_1px_2px_rgba(15,23,40,.04)] lg:col-span-2">
-            <h2 className="m-0 text-[16px] font-extrabold tracking-[-0.03em] text-[#0F1728]">{c.chartTitle}</h2>
-            <YearCompareChart a={a} b={b} week={week} lang={lang} />
-          </section>
+        <SectionDivider className="mt-[16px]" />
 
-          <section className="rounded-[18px] border border-[#D8E5F5] bg-[#F4F8FE] px-4 py-4">
-            <h2 className="m-0 text-[16px] font-extrabold tracking-[-0.03em] text-[#0F1728]">{c.share}</h2>
-            <p className="m-0 mt-[4px] text-[12.5px] font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">{c.shareSub}</p>
-            <p className="m-0 mt-[10px] rounded-[10px] bg-white/80 px-[10px] py-[8px] text-[11.5px] font-medium leading-[1.5] text-[#334155] [word-break:keep-all] [overflow-wrap:break-word]">
-              {shareText()}
-            </p>
+        {/* ------------------------------------------------------------ 5. one thin share row */}
+        <section
+          data-cmp-share
+          aria-label={c.share}
+          className="mt-[16px] rounded-control border border-[#F5E6B8] bg-[#FFF9EC] px-[14px] py-[12px]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-x-[8px] gap-y-[6px]">
+            <b className="min-w-0 text-t14 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">{c.share}</b>
             <button
               type="button"
               onClick={onShare}
-              className="mt-[10px] flex h-[46px] w-full items-center justify-center gap-2 rounded-[13px] bg-[#0B6FE8] text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgba(11,111,232,.8)]"
+              className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[5px] whitespace-nowrap rounded-full border border-[#F5E6B8] bg-white px-[14px] text-t14 font-extrabold text-[#B45309] transition-colors active:bg-[#FEF3C7]"
             >
               {sharing ? (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" />
                 </svg>
               ) : (
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
                   <path d="M15.5 8.5v-2a2.5 2.5 0 0 0-2.5-2.5H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2" />
                 </svg>
               )}
-              {copied ? c.copied : sharing ? c.send : c.copy}
+              {copied ? c.linkCopied : sharing ? c.linkShare : c.linkCopy}
             </button>
-            <p className="m-0 mt-[7px] text-center text-[11.5px] font-semibold text-[#526071]">{c.copyNote}</p>
-          </section>
-        </div>
-
-        {/* the five facts the decision needs, both cities on the same week */}
-        <section className="mt-[14px] overflow-hidden rounded-[18px] border border-line bg-white shadow-[0_1px_2px_rgba(15,23,40,.04)]">
-          <div className="flex items-end gap-2 border-b border-line px-3 pb-2.5 pt-3.5 sm:px-4">
-            <div className="w-[92px] shrink-0 sm:w-[132px]" />
-            <div className={cell}>
-              <div className={`text-[14.5px] font-extrabold tracking-[-0.03em] ${picked === a ? "text-amber-deep" : "text-[#0F1728]"}`}>
-                {picked === a ? <span className="mr-[3px] inline-block align-middle"><Trophy size={12} /></span> : null}
-                {nameA}
-              </div>
-              <div className="mt-[1px] text-[11.5px] font-semibold text-[#64748B]">
-                <CountryFlag cc={a.cc} className="mr-[3px] align-[-1px]" />
-                {countryA}
-              </div>
-            </div>
-            <div className={cellB}>
-              <div className={`text-[14.5px] font-extrabold tracking-[-0.03em] ${picked === b ? "text-amber-deep" : "text-[#0F1728]"}`}>
-                {picked === b ? <span className="mr-[3px] inline-block align-middle"><Trophy size={12} /></span> : null}
-                {nameB}
-              </div>
-              <div className="mt-[1px] text-[11.5px] font-semibold text-[#64748B]">
-                <CountryFlag cc={b.cc} className="mr-[3px] align-[-1px]" />
-                {countryB}
-              </div>
-            </div>
           </div>
-
-          {/* 1. the clearest two weeks of each city's year */}
-          <div className="flex items-center border-b border-[#EFF3F8] px-3 py-[11px] sm:px-4">
-            <div className={rowLabel}>{c.rowClear}</div>
-            <div className="min-w-0 flex-1 px-1 text-center text-[13px] font-bold leading-[1.35] text-[#0F1728] tnum [word-break:keep-all]">
-              {runLabel(dryA.a, dryA.b, lang)}
-            </div>
-            <div className={`${cellB} px-1 text-[13px] font-bold leading-[1.35] text-[#0F1728] tnum [word-break:keep-all]`}>
-              {runLabel(dryB.a, dryB.b, lang)}
-            </div>
-          </div>
-
-          {/* 2. the rainy season to avoid */}
-          <div className="flex items-center border-b border-[#EFF3F8] px-3 py-[11px] sm:px-4">
-            <div className={rowLabel}>{c.rowWet}</div>
-            <div className="min-w-0 flex-1 px-1 text-center text-[13px] font-bold leading-[1.35] text-[#3F6C93] tnum [word-break:keep-all]">
-              {runLabel(wetA.a, wetA.b, lang)}
-            </div>
-            <div className={`${cellB} px-1 text-[13px] font-bold leading-[1.35] text-[#3F6C93] tnum [word-break:keep-all]`}>
-              {runLabel(wetB.a, wetB.b, lang)}
-            </div>
-          </div>
-
-          {/* 3. the selected week's rain — days and millimetres */}
-          <div className="flex items-center border-b border-[#EFF3F8] px-3 py-[11px] sm:px-4">
-            <div className={rowLabel}>{c.rowWeekRain}</div>
-            <div className="min-w-0 flex-1 px-1 text-center">
-              {/* EN "under 1 rainy day/wk" is wider than the 105 px cell on a 360 px phone:
-                  let it wrap on mobile, nowrap from `sm:` up */}
-              <div className="text-[13px] font-extrabold leading-[1.3] text-[#0F1728] tnum sm:whitespace-nowrap">{rainDaysText(ka.rain, lang)}</div>
-              <div className="mt-[1px] whitespace-nowrap text-[11.5px] font-semibold text-[#64748B] tnum">{Math.round(ka.mm)}mm</div>
-            </div>
-            <div className={`${cellB} px-1`}>
-              <div className="text-[13px] font-extrabold leading-[1.3] text-[#0F1728] tnum sm:whitespace-nowrap">{rainDaysText(kb.rain, lang)}</div>
-              <div className="mt-[1px] whitespace-nowrap text-[11.5px] font-semibold text-[#64748B] tnum">{Math.round(kb.mm)}mm</div>
-            </div>
-          </div>
-
-          {/* 4. the selected week's high and low, with the cold badge */}
-          <div className="flex items-center border-b border-[#EFF3F8] px-3 py-[11px] sm:px-4">
-            <div className={rowLabel}>{c.rowWeekTemp}</div>
-            {[
-              { k: ka, side: "a" as const },
-              { k: kb, side: "b" as const },
-            ].map(({ k, side }) => (
-              <div key={side} className={`min-w-0 flex-1 px-1 text-center ${side === "b" ? "border-l border-[#EFF3F8]" : ""}`}>
-                <div className="whitespace-nowrap text-[13px] font-extrabold text-[#0F1728] tnum">
-                  {lang === "ko" ? "낮" : ""} {tempValue(k.tmax, unit)}° / {lang === "ko" ? "밤" : ""} {tempValue(k.tmin, unit)}°
-                </div>
-                {k.tmax < 10 ? (
-                  <span className="mt-[2px] inline-flex items-center gap-[3px] rounded-full bg-[#EAF2FE] px-[6px] py-[1px] text-[11.5px] font-bold text-[#2C5F94]">
-                    <WeatherGlyph tone="cold" size={12} />
-                    {c.cold}
-                  </span>
-                ) : null}
-              </div>
-            ))}
-          </div>
-
-          {/* 5. the trip comfort score of the same week */}
-          <div className="flex items-center px-3 py-[11px] sm:px-4">
-            <div className={rowLabel}>{c.rowComfort}</div>
-            <div className="min-w-0 flex-1 px-1 text-center text-[13.5px] font-extrabold text-[#0F1728] tnum">{c.comfortOf(Math.round(ka.score))}</div>
-            <div className={`${cellB} px-1 text-[13.5px] font-extrabold text-[#0F1728] tnum`}>{c.comfortOf(Math.round(kb.score))}</div>
-          </div>
+          <p
+            data-share-preview
+            title={preview}
+            className="m-0 mt-[6px] truncate text-t12 font-semibold leading-[1.4] text-[#8A6413] tnum"
+          >
+            {preview}
+          </p>
         </section>
 
-        <p className="mt-3.5 flex gap-2 px-0.5 text-[12.5px] font-medium leading-[1.5] text-[#64748B]">
-          <svg className="mt-[2px] shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A97A8" strokeWidth="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 11v5.5M12 7.6v.6" strokeLinecap="round" />
-          </svg>
-          <span>
-            {c.insight(nameA, runLabel(dryA.a, dryA.b, lang), nameB, runLabel(dryB.a, dryB.b, lang))}
-          </span>
-        </p>
-
-        {deep}
-
+        {deep && week === initialWeek ? (
+          <>
+            <SectionDivider className="mt-[16px]" />
+            {deep}
+          </>
+        ) : null}
       </div>
 
-      <SiteFooter lang={lang} column="max-w-6xl" />
+      <SiteFooter lang={lang} column="max-w-[680px]" />
 
       <WeekSheet
         open={weekSheet}
@@ -578,8 +828,8 @@ export function CompareClient({
         value={week}
         current={currentWeek()}
         cells={a.weeks}
-        note={lang === "ko" ? `${nameA} 날씨 기준` : `${nameA}'s weather`}
-        onPick={(w) => go(a.slug, b.slug, w)}
+        note={ko ? `${nameA} 날씨 기준` : `${nameA}'s weather`}
+        onPick={(w) => changeWeek(w)}
       />
 
       <CityPicker
@@ -591,8 +841,8 @@ export function CompareClient({
         onPick={(slug) => {
           const side = picker;
           setPicker(null);
-          if (side === "a") go(slug, b.slug, week);
-          else go(a.slug, slug, week);
+          if (side === "a") goPair(slug, b.slug);
+          else goPair(a.slug, slug);
         }}
       />
     </div>

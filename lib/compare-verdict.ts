@@ -44,6 +44,8 @@ export type CompareVerdict = {
   winner: "a" | "b" | null;
 };
 
+/** from here one city gets "far" less rain than the other (the headline's word) */
+const FAR_GAP = 1.5;
 /** a gap under this many rainy days a week is not a difference a trip can feel */
 const CLEAR_GAP = 0.6;
 /** from here a week is wet season, not merely showery */
@@ -146,4 +148,42 @@ export function compareVerdict(a: City, b: City, week: number, lang: Lang, year 
         : `${percent}% less likely to rain than ${loserName} — ${fewer} fewer rainy ${fewer === 1 ? "day" : "days"} a week.`,
     alt,
   };
+}
+
+/**
+ * The compare page's one-line headline (toss-flat v2, 2026-12-23) — the same
+ * decision `compareVerdict` already made, said in the short form a reader scans:
+ *
+ *   `방콕이 비가 훨씬 적어요` / `Bangkok gets far less rain`   (rain gap ≥ 1.5 days)
+ *   `방콕이 비가 더 적어요`   / `Bangkok gets less rain`       (gap 0.6–1.5)
+ *   `방콕이 비가 조금 적어요` / `Bangkok gets a little less rain` (both wet)
+ *   `둘 다 비 걱정이 적어요`  / `Both are dry this week`       (both under 1 day)
+ *   `방콕이 훨씬 쾌적해요`     / `Bangkok is the more comfortable pick` (temperature decides)
+ *   `날씨는 거의 비슷해요`     / `Weather is nearly a tie`
+ *
+ * No week label and no adjective the data cannot carry: the week sits on the tag
+ * line above it (`같은 주간 · 2월 1주차`), and every word comes from the two cells.
+ */
+export function compareHeadline(a: City, b: City, week: number, lang: Lang, year = 2027): string {
+  const ko = lang === "ko";
+  const v = compareVerdict(a, b, week, lang, year);
+  if (!v.winner) return ko ? "날씨는 거의 비슷해요" : "Weather is nearly a tie";
+  const ka = a.weeks[week - 1];
+  const kb = b.weeks[week - 1];
+  const winnerName = v.winner === "a" ? (ko ? a.ko : a.en) : ko ? b.ko : b.en;
+  const win = v.winner === "a" ? ka : kb;
+  const lose = v.winner === "a" ? kb : ka;
+  const gap = Math.abs(ka.rain - kb.rain);
+  if (gap >= CLEAR_GAP) {
+    if (Math.min(ka.rain, kb.rain) >= WET_DAYS) {
+      return ko ? `${withJosa(winnerName, "이", "가")} 비가 조금 적어요` : `${winnerName} gets a little less rain`;
+    }
+    if (lose.rain < DRY_DAYS) {
+      return ko ? "둘 다 비 걱정이 적어요" : "Both are dry this week";
+    }
+    const far = gap >= FAR_GAP;
+    if (ko) return `${withJosa(winnerName, "이", "가")} 비가 ${far ? "훨씬 " : ""}적어요`;
+    return `${winnerName} gets ${far ? "far " : ""}less rain`;
+  }
+  return ko ? `${withJosa(winnerName, "이", "가")} 훨씬 쾌적해요` : `${winnerName} is the more comfortable pick`;
 }
