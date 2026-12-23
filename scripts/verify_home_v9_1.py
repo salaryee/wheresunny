@@ -109,6 +109,8 @@ HOME_JS = r"""
   const tickerSlot = document.querySelector('[data-hero-ticker]');
   const ticker = tickerSlot ? tickerSlot.querySelector('[role="group"]') : null;
   const h1 = document.querySelector('h1');
+  const header = document.querySelector('header');
+  const headerSearch = header ? Array.from(header.querySelectorAll('button')).filter((b) => /도시 검색|Search cities/.test(b.getAttribute('aria-label') || '')) : [];
   const footer = document.querySelector('footer');
   const heroSection = document.querySelector('[data-section="hero"]');
   const holiday = document.querySelector('[data-section="holiday"]');
@@ -192,6 +194,9 @@ HOME_JS = r"""
     domTickerBeforeHoliday: follows(tickerSlot, holiday),
     domDividerBeforeHoliday: follows(divider, holiday),
     h1: h1 ? h1.innerText : null,
+    headerSearchCount: headerSearch.length,
+    headerButtonCount: header ? header.querySelectorAll('button').length : 0,
+    headerSvgCount: header ? header.querySelectorAll('svg').length : 0,
     sub: h1 && h1.nextElementSibling ? h1.nextElementSibling.textContent.trim() : null,
     footerBg: footer ? getComputedStyle(footer).backgroundColor : null,
     footerHasNasa: footer ? /NASA POWER/.test(footer.textContent) : null,
@@ -301,6 +306,7 @@ def main() -> int:
             check("ko pc: no horizontal overflow", m["docW"] == m["W"], f'{m["docW"]} vs {m["W"]}')
             check("ko pc: text < 12px = 0", len(m["small"]) == 0, json.dumps(m["small"], ensure_ascii=False))
             check("ko pc: sky linear gradient kept", "linear-gradient" in (h["skyBg"] or "") and "239, 246, 255" in (h["skyBg"] or ""), str(h["skyBg"]))
+            check("ko pc: home header search icon removed (0 buttons, brand svg only)", h["headerSearchCount"] == 0 and h["headerButtonCount"] == 0 and h["headerSvgCount"] == 1, json.dumps({k: h[k] for k in ["headerSearchCount", "headerButtonCount", "headerSvgCount"]}))
             check("ko pc: top-right sun glow kept", "radial-gradient" in (h["glowBg"] or "") and "254, 243, 199" in (h["glowBg"] or ""), str(h["glowBg"]))
             check("ko pc: hero copy kept", "비 오는 주간 피해," in (h["h1"] or "") and "가장 맑을 때 떠나요." in (h["h1"] or ""), str(h["h1"]))
             check("ko pc: sub kept", h["sub"] == "지난 10년 날씨로 고른 여행 최적기", str(h["sub"]))
@@ -370,14 +376,19 @@ def main() -> int:
             origin_after = hb["origin"]
             report["ko_pc_origin_pick"] = {"origin": origin_after, "expanded": hb["originExpanded"], "dialogs": page.locator('[role="dialog"]').count()}
             check("origin sheet pick updates the capsule left segment (부산)", origin_after == "부산" and hb["originExpanded"] == "false", json.dumps({"o": origin_after, "e": hb["originExpanded"]}, ensure_ascii=False))
-            # header search overlay still navigates
-            page.locator('header button[aria-label="도시 검색"]').click()
-            page.wait_for_timeout(200)
-            page.locator('div[role="dialog"] input').first.fill("도쿄")
-            page.wait_for_timeout(200)
-            page.locator('div[role="dialog"] button[role="option"]').first.click()
-            page.wait_for_url("**/ko/city/tokyo**", timeout=6000)
-            check("header search overlay: pick navigates to the city", "/ko/city/tokyo" in page.url, page.url)
+            # the home header no longer carries a search icon (v9.1); subpage headers keep theirs
+            home_search = page.locator('header button[aria-label="도시 검색"]').count()
+            page.goto(BASE + "/ko/city/tokyo/w/42", wait_until="networkidle")
+            page.evaluate("async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 300)); }")
+            city_search = page.locator('header button[aria-label="도시 검색"]').count()
+            page.goto(BASE + "/ko/compare/bangkok-vs-bali-seminyak/w6", wait_until="networkidle")
+            page.evaluate("async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 300)); }")
+            cmp_search = page.locator('header button[aria-label="도시 검색"]').count()
+            report["subpage_header_search"] = {"home": home_search, "city_tokyo_w42": city_search, "compare": cmp_search}
+            check("home header: no 도시 검색 button after origin pick", home_search == 0, str(home_search))
+            check("city detail header keeps 도시 검색 button (1)", city_search == 1, str(city_search))
+            # compare never passed onSearch (SiteHeader renders the passive spacer), same as main f72dd03
+            check("compare header unchanged: no search icon (as before)", cmp_search == 0, str(cmp_search))
             ctx.close()
 
             # ============================================================ KO PC: 2월 chip only -> contrast opens immediately
@@ -482,6 +493,7 @@ def main() -> int:
             check("ko 360: no horizontal overflow", m["docW"] == m["W"], f'{m["docW"]} vs {m["W"]}')
             check("ko 360: text < 12px = 0", len(m["small"]) == 0, json.dumps(m["small"], ensure_ascii=False))
             check("ko 360: no app console errors", not app_errs(errs), str(app_errs(errs)[:3]))
+            check("ko 360: home header search icon removed (0 buttons)", h["headerSearchCount"] == 0 and h["headerButtonCount"] == 0, json.dumps({k: h[k] for k in ["headerSearchCount", "headerButtonCount"]}))
             check("ko 360: capsule is ONE line (h<=60, flex, origin & input same row)", h["capRadius"] == "9999px" and h["capDisplay"] == "flex" and h["capBarBox"]["height"] <= 60 and abs((h["originY"] or 0) - (h["inputY"] or 0)) <= 1.5 and h["capInputs"] == 1, json.dumps({"h": h["capBarBox"]["height"], "oy": h["originY"], "iy": h["inputY"], "inputs": h["capInputs"]}))
             check("ko 360: origin segment fixed 74–80px", 74 <= h["originBox"]["width"] <= 80, str(h["originBox"]["width"]))
             check("ko 360: origin = `서울` in capsule, not truncated", h["origin"] == "서울" and h["originNameScrollW"] <= h["originNameClientW"] + 1, json.dumps({"o": h["origin"], "sw": h["originNameScrollW"], "cw": h["originNameClientW"]}, ensure_ascii=False))
@@ -524,6 +536,7 @@ def main() -> int:
             h = page.evaluate(HOME_JS)
             report["en_pc_home"] = {"measure": m, "home": h, "errs": app_errs(errs)}
             check("en pc: no overflow / <12px / errors", m["docW"] == m["W"] and len(m["small"]) == 0 and not app_errs(errs), json.dumps({"docW": m["docW"], "small": m["small"], "errs": app_errs(errs)[:2]}, ensure_ascii=False))
+            check("en pc: home header search icon removed (0 buttons)", h["headerSearchCount"] == 0 and h["headerButtonCount"] == 0 and h["headerSvgCount"] == 1, json.dumps({k: h[k] for k in ["headerSearchCount", "headerButtonCount", "headerSvgCount"]}))
             check("en pc: title lines kept", "Skip the rainy weeks." in (h["h1"] or "") and "Travel when it\u2019s clearest." in (h["h1"] or ""), str(h["h1"]))
             check("en pc: sub kept", h["sub"] == "10 years of weather data, one clear answer", str(h["sub"]))
             check("en pc: capsule ONE line with origin `New York` (~24%)", h["capRadius"] == "9999px" and h["capDisplay"] == "flex" and h["capBarBox"]["height"] <= 64 and h["origin"] == "New York" and h["originRatio"] is not None and 0.22 <= h["originRatio"] <= 0.26 and abs((h["originY"] or 0) - (h["inputY"] or 0)) <= 1.5, json.dumps({"o": h["origin"], "r": h["originRatio"], "h": h["capBarBox"]["height"], "oy": h["originY"], "iy": h["inputY"]}))

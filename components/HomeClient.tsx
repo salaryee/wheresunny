@@ -19,7 +19,6 @@ import { bestOf, verdictOf } from "@/lib/hero-verdict";
 import { HolidayCard } from "./HolidayCard";
 import { HeroSearchCapsule } from "./HeroSearchCapsule";
 import { HeroVerdict, type HeroVerdictData } from "./HeroVerdict";
-import { HomeSearchOverlay } from "./HomeSearchOverlay";
 import { MonthChips } from "./MonthChips";
 import { MonthContrast } from "./MonthContrast";
 import { OriginSheet } from "./OriginSheet";
@@ -35,7 +34,10 @@ import { useMounted } from "./use-mounted";
  *
  * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
- *   1. header: WhereSunny · search icon, full-bleed sticky so the sky canvas runs behind it
+ *   1. header: WhereSunny only, full-bleed sticky so the sky canvas runs behind it — the
+ *      right-hand search icon is omitted on the home (v9.1): the capsule right below
+ *      already is the search, so the header search would be a duplicate. Subpage headers
+ *      (city, compare) keep theirs.
  *   2. hero — the Sunlit Sky band only (linear #EFF6FF → #FFFFFF + one soft top-right glow):
  *      the two-line headline (`비 오는 주간 피해, / 가장 맑을 때 떠나요.`), the one-line
  *      promise, then ONE asymmetric white capsule (components/HeroSearchCapsule):
@@ -133,7 +135,6 @@ export function HomeClient({
   const idxBySlug = useMemo(() => new Map(cityIndex.map((c, i) => [c.slug, i])), [cityIndex]);
   const [from, setFrom] = useState(initialFrom);
   const [originSheet, setOriginSheet] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const picked = useRef(false);
 
   // v9: `전체` (null) on entry — no month picked, so a city tap navigates straight to its page
@@ -300,12 +301,6 @@ export function HomeClient({
     }
   };
 
-  /** header search overlay pick — always navigates (it is a plain city lookup) */
-  const pickDestination = (slug: string) => {
-    setSearchOpen(false);
-    router.push(`${base}/city/${slug}?from=${from}`);
-  };
-
   const resetVerdict = () => {
     trackGaEvent("hero_verdict_reset", { from, len: destSlug ? 1 : 0, month: pickMonth === null ? 0 : pickMonth + 1, lang });
     setDestSlug(null);
@@ -316,11 +311,7 @@ export function HomeClient({
   return (
     <div className="home-bg relative min-h-screen">
       {/* header spans the viewport (sticky) so the Sunlit Sky canvas can run behind it */}
-      <SiteHeader
-        lang={lang}
-        full
-        onSearch={() => setSearchOpen(true)}
-      />
+      <SiteHeader lang={lang} full />
 
       {/* 1. Sunlit Sky canvas (v8, 2026-12-23) — the hero band ONLY carries the sky tint:
           linear-gradient(180deg, #EFF6FF → #FFFFFF) plus one soft sunlight glow at the
@@ -459,14 +450,6 @@ export function HomeClient({
         onPick={chooseOrigin}
       />
 
-      <HomeSearchOverlay
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        lang={lang}
-        copy={copy}
-        cityIndex={cityIndex}
-        onPick={pickDestination}
-      />
     </div>
   );
 }

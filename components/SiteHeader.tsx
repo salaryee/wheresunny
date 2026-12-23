@@ -25,7 +25,9 @@ export function SiteHeader({
   /** the v8 home bar: the header spans the whole viewport (sticky) with the 680 px
    *  column inside it, so the Sunlit Sky canvas can run behind it edge to edge */
   full?: boolean;
-  /** opens the city search overlay — the one control on the right of the bar */
+  /** opens the city search overlay — the one control on the right of the bar.
+   *  Omit it where the page already carries that search: the home (v9.1) keeps its
+   *  header to the brand alone because the hero capsule right below is the search. */
   onSearch?: () => void;
 }) {
   const gutter = wide ? "-mx-4 px-4 sm:-mx-6 sm:px-6" : "-mx-5 px-5";
