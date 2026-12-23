@@ -28,6 +28,9 @@ import { withJosa } from "./v3";
 
 export type ConclusionKind = "seasonal" | "temperate" | "arid";
 
+/** one cell of the year's mini timeline: gold best window, gray ordinary, blue rainy */
+export type ConclusionTimelineTone = "best" | "mid" | "wet";
+
 export type CityConclusion = {
   kind: ConclusionKind;
   /** the 3-second sentence: when to go */
@@ -40,7 +43,30 @@ export type CityConclusion = {
   highC: number;
   /** every period label the sentence prints, so `verify_josa.mjs` can check its particle */
   labels: string[];
+  /** the best stretch the short answer names, weeks 1..52 (may wrap New Year) — the gold band */
+  window: { a: number; b: number };
+  /** that window as the screen prints it: `12월 4주 ~ 1월 3주` · `Dec W4 – Jan W3` */
+  span: string;
+  /** the short phrase beside the span: `가장 맑아요` · `best time` */
+  short: string;
+  /** one tone per week (index 0 = week 1) for the mini year timeline (v3 visual) */
+  timeline: ConclusionTimelineTone[];
 };
+
+/**
+ * The 52-week mini timeline: the best window is gold, a wet-grade week (🌧️, the same
+ * grade the week badge shows) is blue, everything else is ordinary gray. The window
+ * wins over a single wet week inside it so the gold band always matches the headline.
+ */
+function timelineOf(city: City, a: number, b: number): ConclusionTimelineTone[] {
+  const len = ((b - a + 52) % 52) + 1;
+  return city.weeks.map((k) => {
+    const offset = (k.w - a + 52) % 52;
+    if (offset < len) return "best";
+    if (gradeOf(k.rain, k.mm, k.tmax).tone === "wet") return "wet";
+    return "mid";
+  });
+}
 
 /* ---------------------------------------------------------------- thresholds */
 
@@ -263,6 +289,10 @@ export function cityConclusion(city: City, lang: Lang): CityConclusion {
         rainyDays: dry.rain,
         highC: dry.hi,
         labels: [span, first, last, wetSpan, prevLabel],
+        window: { a: dry.a, b: dry.b },
+        span,
+        short: realDry ? (ko ? "가장 맑아요" : "best time") : ko ? "비가 가장 적어요" : "driest stretch",
+        timeline: timelineOf(city, dry.a, dry.b),
       };
     }
 
@@ -278,6 +308,10 @@ export function cityConclusion(city: City, lang: Lang): CityConclusion {
       rainyDays: dry.rain,
       highC: dry.hi,
       labels: [span, first, last, wetSpan],
+      window: { a: dry.a, b: dry.b },
+      span,
+      short: realDry ? (ko ? "가장 맑아요" : "best time") : ko ? "비가 가장 적어요" : "driest stretch",
+      timeline: timelineOf(city, dry.a, dry.b),
     };
   }
 
@@ -305,6 +339,10 @@ export function cityConclusion(city: City, lang: Lang): CityConclusion {
       rainyDays: run.rain,
       highC: run.hi,
       labels: clustered ? [span, label(wet, lang)] : [span],
+      window: { a: run.a, b: run.b },
+      span,
+      short: ko ? "여행하기 가장 좋아요" : "best time",
+      timeline: timelineOf(city, run.a, run.b),
     };
   }
 
@@ -312,19 +350,26 @@ export function cityConclusion(city: City, lang: Lang): CityConclusion {
   const heat = heatRun(city);
   const mild = pleasantRun(city);
   const wettest = Math.max(1, Math.round(p.maxRain));
+  const mildSpan = label(mild, lang);
   return {
     kind,
     headline: ko ? "일 년 내내 비 걱정이 적은 편이에요" : "Generally dry and pleasant year-round",
     turning: heat
       ? ko
-        ? `다만 ${label(heat, lang)}엔 낮이 크게 올라요. ${withJosa(label(mild, lang), "이", "가")} 더 편해요`
-        : `Just skip the ${label(heat, lang)} heat. ${label(mild, lang)} is lovelier.`
+        ? `다만 ${label(heat, lang)}엔 낮이 크게 올라요. ${withJosa(mildSpan, "이", "가")} 더 편해요`
+        : `Just skip the ${label(heat, lang)} heat. ${mildSpan} is lovelier.`
       : ko
         ? `비가 가장 많은 주도 주 ${wettest}일이라 어느 때든 괜찮아요`
         : `Even the wettest week stays under ${wettest} ${wettest === 1 ? "rainy day" : "rainy days"}.`,
     rainyDays: p.meanRain,
     highC: mild.hi,
-    labels: heat ? [label(heat, lang), label(mild, lang)] : [],
+    labels: heat ? [label(heat, lang), mildSpan] : [],
+    // a hot run makes the mild stretch the answer (gold there); with no hot week at
+    // all the whole year is the answer — `일 년 내내` with the full gold bar
+    window: heat ? { a: mild.a, b: mild.b } : { a: 1, b: 52 },
+    span: heat ? mildSpan : ko ? "일 년 내내" : "All year",
+    short: heat ? (ko ? "가장 편해요" : "most comfortable") : ko ? "맑고 비 걱정 적어요" : "sunny and dry",
+    timeline: timelineOf(city, heat ? mild.a : 1, heat ? mild.b : 52),
   };
 }
 
@@ -334,17 +379,18 @@ export function cityConclusion(city: City, lang: Lang): CityConclusion {
  * while the page has not mounted — so the server's HTML and the first paint agree.
  */
 export function conclusionBadges(c: CityConclusion, unit: "c" | "f", lang: Lang): { rain: string; temp: string } {
-  const deg = unit === "f" ? "°F" : "°C";
   const t = unit === "f" ? Math.round(c.highC * 1.8 + 32) : Math.round(c.highC);
   const n = Math.round(c.rainyDays);
   const rain =
     c.rainyDays < 0.5
       ? lang === "ko"
-        ? "일주일에 비 거의 없음"
-        : "under 1 rainy day/wk"
+        ? "비 거의 없음"
+        : "barely any rain"
       : lang === "ko"
-        ? `일주일에 비 ${n}일`
+        ? `비 ${n}일/주`
         : `${n} rainy ${n === 1 ? "day" : "days"}/wk`;
-  const temp = lang === "ko" ? `낮 최고 ${t}${deg}` : `${t}${deg} highs`;
+  // v3: compact, like every other temperature on the screen (`낮 21°`) — the
+  // °C/°F toggle in the footer labels the unit for the whole page
+  const temp = lang === "ko" ? `낮 ${t}°` : `high ${t}°`;
   return { rain, temp };
 }

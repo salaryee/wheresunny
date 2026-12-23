@@ -2,45 +2,54 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import type { City, Lang } from "@/lib/types";
-import { cityConclusion, conclusionBadges } from "@/lib/conclusion";
+import { cityConclusion, conclusionBadges, type ConclusionTimelineTone } from "@/lib/conclusion";
 import { cityCopy } from "@/lib/city-copy";
+import { monthIndex } from "@/lib/format";
+import { TIMING_YEAR, monthName } from "@/lib/timing-words";
 import type { CompareLink } from "@/lib/cross-links";
 import { withJosa } from "@/lib/v3";
-import { trackGaEvent } from "@/lib/ga";
 import { placeOf } from "@/lib/labels";
-import { ArrowRight } from "./ArrowRight";
 import { TrackLink } from "./TrackLink";
 import { useUnit } from "./UnitProvider";
 import { WeatherGlyph } from "./WeatherGlyph";
 
 /**
- * The three-second answer, directly under the city name — toss-flat (2026-12-22).
+ * The three-second answer, directly under the city name — toss-flat + data visual (v3,
+ * 2026-12-23).
  *
- * No rounded yellow box any more: a plain white block with a thin 3 px #F59E0B bar
- * on the left, the conclusion in heavy ink type, the turning line, the two measured
- * figures as plain text (no bordered capsules) and the comparisons as one quiet line
- * of text links — `방콕과 비교 · 푸켓과 비교 · 다낭과 비교` plus the picker trigger.
+ * One scan line instead of a paragraph: the best stretch in heavy ink (`12월 4주 ~
+ * 1월 3주`) with its one short phrase beside it (`가장 맑아요`), the year as a 52-week
+ * mini timeline (gold = best window, gray = ordinary, blue = rainy week), and a ▼
+ * marker on the selected week that slides when the week changes — so a tap on `±1~2주`
+ * moves the marker without leaving the block. Two measured figures stay as compact
+ * text (`비 1일/주 · 낮 21°`), and the comparisons are one quiet line of text links.
+ * (The old `다른 도시와 날씨 비교하기 →` button is gone: the header ⇄ button already
+ * opens the same picker.)
  *
  * Everything is computed in this render from the city's own 52 measured weeks, so the
- * sentence is in the server HTML, not added after paint.
+ * headline and the timeline are in the server HTML, not added after paint.
  */
+
+const TONE_BG: Record<ConclusionTimelineTone, string> = {
+  best: "#F59E0B",
+  mid: "#E5E8EB",
+  wet: "#60A5FA",
+};
+
 export function CityConclusionCard({
   city,
   lang,
-  onCompare,
   compares,
   base = "",
   week,
 }: {
   city: City;
   lang: Lang;
-  /** opens the city picker — the same modal the header's compare button opens */
-  onCompare?: () => void;
   /** the popular comparisons the server built for this city */
   compares?: CompareLink[];
   /** `/ko` on the Korean screen: every chip is a plain path, like the rest of the site */
   base?: string;
-  /** the week selected on the screen — comparison links open that same week */
+  /** the week selected on the screen — the ▼ marker sits on it and slides to the next */
   week: number;
 }) {
   const s = cityCopy(lang);
@@ -70,26 +79,98 @@ export function CityConclusionCard({
     return list;
   }, [compares, city.slug, lang]);
 
+  /** where June starts on the same 52-week axis the weeks are numbered on */
+  const junePct = useMemo(() => {
+    const w = city.weeks.find((k) => monthIndex(k.w, TIMING_YEAR) === 5)?.w ?? 23;
+    return ((w - 0.5) / 52) * 100;
+  }, [city.weeks]);
+
+  const markerPct = ((Math.min(52, Math.max(1, week)) - 0.5) / 52) * 100;
+
   return (
     <section aria-label={s.conclusionTag} className="mt-[14px] border-l-[3px] border-[#F59E0B] pl-[12px]">
       <span className="block text-t12 font-extrabold leading-none text-[#B45309]">
         {place.country ? `${place.country} · ` : ""}
         {s.conclusionTag}
       </span>
-      <p className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all] [text-wrap:balance]">
-        {conclusion.headline}
-      </p>
-      <p className="m-0 mt-[4px] text-t14 font-semibold leading-[1.5] text-[#475569] [word-break:keep-all]">
-        {conclusion.turning}
-      </p>
 
-      {/* the two measured figures as plain text — no capsule, no border */}
+      {/* one scan line: the best stretch, then its short phrase beside (or under) it */}
+      <div className="mt-[6px] flex flex-wrap items-baseline gap-x-[8px] gap-y-[1px]">
+        <p
+          data-conclusion-span
+          className="m-0 text-t22 font-extrabold leading-[1.25] tracking-[-0.03em] text-[#0F1728] tnum [word-break:keep-all]"
+        >
+          {conclusion.span}
+        </p>
+        <span data-conclusion-short className="text-t14 font-bold leading-none text-[#B45309] [word-break:keep-all]">
+          {conclusion.short}
+        </span>
+      </div>
+
+      {/* the year in 52 measured weeks — gold best window · gray ordinary · blue rainy */}
+      <div
+        data-timeline
+        role="img"
+        aria-label={`${s.timelineAria(conclusion.span)}`}
+        className="mt-[9px]"
+      >
+        <div className="relative h-[9px]" aria-hidden="true">
+          <span
+            data-timeline-marker
+            data-week={week}
+            className="absolute top-0 -translate-x-1/2 transition-[left] duration-[350ms] ease-out motion-reduce:transition-none"
+            style={{ left: `${markerPct}%` }}
+          >
+            <svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true" focusable="false" className="block">
+              <path d="M0.5 0.5h9L5 7.5 0.5 0.5Z" fill="#0F1728" />
+            </svg>
+          </span>
+        </div>
+        <div data-timeline-bar className="flex h-[10px] w-full overflow-hidden rounded-full bg-[#E5E8EB]">
+          {conclusion.timeline.map((tone, i) => (
+            <span
+              key={i}
+              data-timeline-cell
+              data-tone={tone}
+              className="h-full min-w-0 flex-1"
+              style={{ backgroundColor: TONE_BG[tone] }}
+            />
+          ))}
+        </div>
+        {/* month ticks under the bar, on the same axis: 1월 at the left edge, 6월 where June starts, 12월 at the right */}
+        <div
+          aria-hidden="true"
+          className="relative mt-[4px] h-[12px] text-t12 font-semibold leading-none text-[#64748B] tnum"
+        >
+          <span className="absolute left-0 top-0">{monthName(0, lang)}</span>
+          <span className="absolute top-0 -translate-x-1/2" style={{ left: `${junePct}%` }}>
+            {monthName(5, lang)}
+          </span>
+          <span className="absolute right-0 top-0">{monthName(11, lang)}</span>
+        </div>
+      </div>
+
+      {/* ● 최적 · ● 무난 · ● 비 잦음 — the three colours, one quiet line */}
+      <div className="mt-[5px] flex flex-wrap items-center gap-x-[12px] gap-y-[2px] text-t12 font-semibold leading-none text-[#475569]">
+        {(["best", "mid", "wet"] as const).map((tone) => (
+          <span key={tone} className="inline-flex items-center gap-[5px]">
+            <i
+              aria-hidden="true"
+              className="inline-block h-[8px] w-[8px] rounded-full"
+              style={{ backgroundColor: TONE_BG[tone] }}
+            />
+            {s.timelineLegend[tone]}
+          </span>
+        ))}
+      </div>
+
+      {/* the two measured figures, compact — `비 1일/주 · 낮 21°` */}
       <div className="mt-[8px] flex flex-wrap items-center gap-x-[14px] gap-y-[2px] text-t12 font-bold leading-none text-[#334155] tnum">
-        <span className="inline-flex items-center gap-[4px]">
+        <span className="inline-flex items-center gap-[4px] whitespace-nowrap">
           <WeatherGlyph tone="wet" size={13} />
           {badges.rain}
         </span>
-        <span className="inline-flex items-center gap-[4px]">
+        <span className="inline-flex items-center gap-[4px] whitespace-nowrap">
           <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" className="shrink-0">
             <path
               d="M12.2 11.4V4.5a2.2 2.2 0 1 0-4.4 0v6.9a3.8 3.8 0 1 0 4.4 0Z"
@@ -126,19 +207,6 @@ export function CityConclusionCard({
             </Fragment>
           ))}
         </div>
-      ) : null}
-      {onCompare ? (
-        <button
-          type="button"
-          onClick={() => {
-            trackGaEvent("compare_click", { city: city.slug, target: "picker", week, lang, source: "conclusion_cta" });
-            onCompare?.();
-          }}
-          className="relative mt-[2px] inline-flex min-h-[32px] items-center gap-[3px] text-t12 font-bold leading-[1.4] text-[#475569] after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] hover:text-[#0F1728]"
-        >
-          {s.compareCta}
-          <ArrowRight size={11} className="shrink-0" />
-        </button>
       ) : null}
     </section>
   );
