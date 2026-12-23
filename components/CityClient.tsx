@@ -6,18 +6,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toUnit, weekYear } from "@/lib/format";
 import { bestPlan } from "@/lib/best";
 import { timingOf } from "@/lib/timing";
-import { gradeOf } from "@/lib/comfort";
 import { placeOf } from "@/lib/labels";
-import { heatIndexC, outfitTransition, tempDelta } from "@/lib/origin";
-import { inRun, packTips, rainValue, shareLine, weekDates, weekTitle } from "@/lib/city-week";
+import { inRun, rainValue, shareLine } from "@/lib/city-week";
 import { cityCopy } from "@/lib/city-copy";
 import { runLabel } from "@/lib/timing-words";
 import { WeekChart } from "./WeekChart";
+import { WeekPanel } from "./WeekPanel";
 import { WeekShiftCard } from "./WeekShiftCard";
 import { MonthSummary } from "./MonthSummary";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { useGeo, useHolidayFile } from "./useHolidays";
-import { countryEn, countryKo, holidayNotice, holidayWeeksOfYear, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
+import { countryEn, countryKo, holidayWeeksOfYear } from "@/lib/holidays";
 import { OriginSheet } from "./OriginSheet";
 import { CityPicker } from "./CityPicker";
 import { HomeSearchOverlay } from "./HomeSearchOverlay";
@@ -361,14 +360,7 @@ export function CityClient({
           </div>
 
           {/* 2. the three-second answer, directly under the name — flat, amber left bar */}
-          <CityConclusionCard
-            city={city}
-            lang={lang}
-            onCompare={() => setPicker(true)}
-            compares={crossLinks?.compares}
-            base={base}
-            week={week}
-          />
+          <CityConclusionCard city={city} lang={lang} compares={crossLinks?.compares} base={base} week={week} />
         </div>
 
         <SectionDivider className="mt-[16px]" />
@@ -713,267 +705,6 @@ function ChartTabs({
       ) : (
         <div className="mt-[12px]">{months}</div>
       )}
-    </section>
-  );
-}
-
-/* --------------------------------------------------------- the week, in the panel */
-
-function PanelRow({
-  label,
-  value,
-  sub,
-  badge,
-}: {
-  label: string;
-  value: React.ReactNode;
-  sub?: React.ReactNode;
-  badge?: React.ReactNode;
-}) {
-  return (
-    <div className="px-[4px] text-center">
-      <span className="block text-t12 font-semibold leading-[1.25] text-[#475569]">{label}</span>
-      <b className="mt-[4px] block text-t22 font-extrabold leading-[1.15] text-[#0F1728] tnum [word-break:keep-all]">
-        {value}
-      </b>
-      {badge ? <span className="mt-[3px] block">{badge}</span> : null}
-      {sub ? <span className="mt-[3px] block text-t12 font-semibold leading-[1.3] text-[#64748B] tnum">{sub}</span> : null}
-    </div>
-  );
-}
-
-/* --------------------------------------------------------- the selected week */
-
-function WeekPanel({
-  city,
-  lang,
-  week,
-  year,
-  unit,
-  originName,
-  originSeries,
-  holidayFile,
-  holidayCountry,
-  native,
-  texts: s,
-  shareText,
-  onShare,
-  onCopy,
-  onOriginClick,
-}: {
-  city: City;
-  lang: Lang;
-  week: number;
-  year: number;
-  unit: "c" | "f";
-  originName: string;
-  originSeries: Series;
-  holidayFile: HolidayFile | null;
-  holidayCountry: string | null;
-  native: boolean;
-  texts: ReturnType<typeof cityCopy>;
-  shareText: string;
-  onShare: () => void;
-  onCopy: () => void;
-  onOriginClick: () => void;
-}) {
-  const k = city.weeks[week - 1];
-  const band = gradeOf(k.rain, k.mm, k.tmax);
-  const originMax = originSeries.tmax[week - 1];
-  const delta = tempDelta(k.tmax, originMax, unit);
-  const outfit = outfitTransition(k.tmax, originMax);
-  const tips = packTips(k, lang);
-  const holiday = holidayCountry ? holidayNotice(holidaysInWeek(holidayFile, year, week), lang, holidayCountry) : null;
-  const chilly = k.tmax < 10;
-  const deltaSentence =
-    delta >= 3
-      ? s.warmer(originName, delta)
-      : delta <= -3
-        ? s.colder(originName, -delta)
-        : s.similar(originName);
-  const deltaTone = "text-[#64748B]";
-  // 3칸 카드 한 칸에 한 줄로 들어가는 문장인지 — 출발지가 길거나 차이가 두 자릿수면 줄바꿈 허용
-  const deltaInline = originName.length <= 3 && Math.abs(delta) <= 9;
-  // departure delta for the 1-line label: rainy days and NOAA heat index (T + RH)
-  const originRain = originSeries.rain[week - 1];
-  const rainDelta = Math.round((k.rain - originRain) * 10) / 10;
-  const hiDeltaC = heatIndexC(k.tmax, k.rh) - heatIndexC(originSeries.tmax[week - 1], originSeries.rh[week - 1]);
-  const hiDelta = Math.round(unit === "f" ? hiDeltaC * 1.8 : hiDeltaC);
-  const signedText = (v: number, digits: number) =>
-    v === 0 ? "0" : `${v > 0 ? "+" : "-"}${Math.abs(v).toFixed(digits)}`;
-
-  return (
-    <section
-      data-week-panel
-      data-week={week}
-      aria-label={`${weekTitle(week, lang, year)} ${lang === "ko" ? "날씨" : "weather"}`}
-      className="pt-[16px]"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-t12 font-extrabold uppercase text-[#B45309]">{s.panelTag}</span>
-        <span className="text-t12 font-bold text-[#64748B]">{s.decade}</span>
-      </div>
-
-      <h2 data-week-title className="m-0 mt-[5px] text-t22 font-extrabold leading-[1.2] text-[#0F1728]">
-        {weekTitle(week, lang, year)}
-      </h2>
-      <p className="mb-0 mt-[3px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
-        {weekDates(week, lang, year)}
-      </p>
-
-      <div className="mt-[8px] flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="inline-flex items-center gap-[5px] text-t14 font-bold leading-none text-[#0F1728]">
-          <WeatherGlyph tone={band.tone} size={16} />
-          {lang === "ko" ? band.ko : band.en}
-        </span>
-      </div>
-
-      <div className="mt-[10px] grid grid-cols-3 divide-x divide-[#E5E8EB] border-y border-[#F2F4F6] py-[12px]">
-        <PanelRow label={s.rainFreq} value={rainValue(k.rain, lang)} sub={s.avgMm(Math.round(k.mm))} />
-        <PanelRow
-          label={s.tempRange}
-          value={
-            <>
-              <span className="whitespace-nowrap">
-                {lang === "ko" ? "낮 " : ""}
-                {toUnit(k.tmax, unit)}° /
-              </span>{" "}
-              <span className="whitespace-nowrap">
-                {lang === "ko" ? "밤 " : ""}
-                {toUnit(k.tmin, unit)}°
-              </span>
-            </>
-          }
-          badge={
-            chilly ? (
-              <span className="inline-flex items-center gap-[3px] text-t12 font-bold text-[#334155]">
-                <WeatherGlyph tone="cold" size={12} />
-                {s.chilly}
-              </span>
-            ) : null
-          }
-          sub={
-            <span
-              className={`block text-t12 [word-break:keep-all] ${
-                deltaInline ? "min-[340px]:whitespace-nowrap" : ""
-              } ${deltaTone}`}
-            >
-              {deltaSentence}
-            </span>
-          }
-        />
-        <PanelRow
-          label={s.comfort}
-          value={
-            <>
-              {s.scoreOf(k.score)}
-              <span className="ml-[2px] whitespace-nowrap text-t12 font-bold text-[#64748B]">{s.scoreMax}</span>
-            </>
-          }
-        />
-      </div>
-
-      {/* v2: the departure moved off the top bar and sits right on the comparison
-          line it changes — `[📍 출발지 서울 ⌄] 대비 · 비일수 … · 체감 …°`. It wraps
-          as a whole row, so a long origin name never crowds the figures. */}
-      <div className="mb-0 mt-[8px] flex flex-wrap items-center justify-center gap-x-[4px] gap-y-[2px] text-t12 font-semibold leading-[1.4] text-[#475569] tnum [word-break:keep-all]">
-        <button
-          type="button"
-          data-origin-trigger
-          aria-haspopup="dialog"
-          aria-label={lang === "ko" ? "출발지 선택" : "Choose departure city"}
-          onClick={onOriginClick}
-          className="relative inline-flex h-[28px] max-w-[160px] shrink-0 items-center gap-[2px] rounded-chip bg-[#F2F4F6] pl-[7px] pr-[4px] text-t12 font-bold leading-none text-[#334155] transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-[40px] after:-translate-y-1/2 after:content-[''] active:bg-[#E5E8EB]"
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-            <path
-              d="M12 21s6.5-5.7 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.3 12 21 12 21Z"
-              stroke="#64748B"
-              strokeWidth="1.9"
-              strokeLinejoin="round"
-            />
-            <circle cx="12" cy="10.4" r="2.3" stroke="#64748B" strokeWidth="1.9" />
-          </svg>
-          <span className="min-w-0 truncate whitespace-nowrap">
-            {lang === "ko" ? `출발지 ${originName}` : `From ${originName}`}
-          </span>
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-            <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-        <span>
-          {lang === "ko"
-            ? `대비 · 비일수 ${signedText(rainDelta, 1)}일 · 체감 ${signedText(hiDelta, 0)}°`
-            : `· rainy days ${signedText(rainDelta, 1)} · feels ${signedText(hiDelta, 0)}°`}
-        </span>
-      </div>
-
-      {holiday ? (
-        <div className="mt-[12px] flex items-start gap-[8px] border-t border-[#F2F4F6] pt-[12px]">
-          <CountryFlag cc={holidayCountry ?? ""} className="mt-[2px] shrink-0 text-t16 leading-none" />
-          <span className="min-w-0">
-            <b className="block text-t14 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">{holiday.title}</b>
-            <span className="mt-[2px] block text-t12 font-semibold leading-[1.45] text-[#475569] [word-break:keep-all]">{holiday.sub}</span>
-          </span>
-        </div>
-      ) : null}
-
-      <div className="mt-[12px] border-t border-[#F2F4F6] pt-[12px]">
-        <div className="flex items-baseline gap-[8px]">
-          <span className="shrink-0 text-t12 font-extrabold leading-[1.3] text-[#475569]">{s.outfit}</span>
-          <span className="min-w-0 text-t14 font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]">
-            {lang === "ko" ? outfit.ko : outfit.en}
-          </span>
-        </div>
-        {tips.length ? (
-          <div className="mt-[5px] flex items-baseline gap-[8px]">
-            <span className="shrink-0 text-t12 font-extrabold leading-[1.3] text-[#475569]">{s.pack}</span>
-            <span className="min-w-0 text-t12 font-bold leading-[1.45] text-[#334155] [word-break:keep-all]">
-              {tips.join(" · ")}
-            </span>
-          </div>
-        ) : null}
-      </div>
-
-      <div className="mt-[12px] border-t border-[#F2F4F6] pt-[12px]">
-        {/* v2: one title line — the helper sentence that repeated the copy button's
-            label is gone (`이 날짜 어때?` stays) */}
-        <div className="flex flex-col items-start gap-[1px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-          <b className="shrink-0 text-t16 font-extrabold text-[#0F1728] [word-break:keep-all]">{s.shareTitle}</b>
-        </div>
-        <p className="m-0 mt-[7px] rounded-chip bg-[#F7F8FA] px-[10px] py-[8px] text-t14 font-medium leading-[1.5] text-[#334155] [word-break:keep-all]">
-          {shareText}
-        </p>
-        <div className="mt-[8px] flex gap-[6px]">
-          {native ? (
-            <button
-              type="button"
-              onClick={onShare}
-              className="inline-flex h-[40px] flex-1 items-center justify-center gap-[5px] rounded-chip border border-[#FDE68A] bg-[#FFFBEB] text-t14 font-extrabold text-[#B45309]"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 15.5V4.5M8 8.2l4-3.7 4 3.7M5.5 14v5.5h13V14" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {s.shareAction}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={onCopy}
-            className={`inline-flex h-[40px] flex-1 items-center justify-center gap-[5px] rounded-chip text-t14 font-extrabold ${
-              native
-                ? "border border-transparent bg-[#F2F4F6] text-[#334155]"
-                : "border border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
-            }`}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="8.5" y="8.5" width="11" height="11" rx="2.4" stroke="currentColor" strokeWidth="1.9" />
-              <path d="M15.5 5.5H6.9A1.4 1.4 0 0 0 5.5 6.9v8.6" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-            </svg>
-            {s.copyAction}
-          </button>
-        </div>
-      </div>
     </section>
   );
 }
