@@ -21,24 +21,21 @@ import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
 import { tempValue } from "@/lib/origin";
 import { reasonHours, recoReasonKind } from "@/lib/reco";
-import { monthName } from "@/lib/timing-words";
 import type { Lang } from "@/lib/types";
-import {
-  type VacationPick,
-  type VacationTier,
-  type VacationWarning,
-} from "@/lib/vacation-picks";
 import { CountryFlag } from "./CountryFlag";
-import { MonthSheet, TierSheet } from "./MonthSheet";
 import { SectionDivider } from "./SectionDivider";
 import { Sheet } from "./Sheet";
 import { useUnit } from "./UnitProvider";
 import { useHolidayFile } from "./useHolidays";
 
 /**
- * 세 개의 독립 섹션 (standalone sections, 2026-12-23): the home's three answers to
- * "when should I go?" laid out as three Toss-securities style feed blocks instead of
- * one tabbed card. There is no tab bar and no `언제 가세요?` heading any more:
+ * 두 개의 독립 섹션 (standalone sections, 2026-12-24 v9): the home's answers below the
+ * hero — 다가오는 연휴 and 연차로 만드는 황금연휴 — laid out as Toss-securities style feed
+ * blocks separated by the 10 px #F2F4F6 SectionDivider. There is no tab bar and no
+ * `언제 가세요?` heading any more. v9 (2026-12-24) removed the third block,
+ * `몇 월에 떠나세요?` (`data-section="month"`): the hero's one-line month chip row now
+ * owns the month (components/MonthChips + MonthContrast expand right under the chips),
+ * so the same question is no longer asked twice.
  *
  *   1. 다가오는 연휴 (`data-section="holiday"`) — every pure days off break (연차 0일) in
  *      the next 12 months, in calendar order, as one accordion (2026-12-23 holiday
@@ -77,21 +74,8 @@ import { useHolidayFile } from "./useHolidays";
  *      no.1 preview as `다가오는 연휴` (`1위 🇻🇳 다낭 ⌄` · `#1 🇺🇸 Los Angeles ⌄`) from the
  *      60/25/15 + guard picker. Tapping a row opens its week's cities in the same
  *      RankedBars list (5 rows mobile / 6 PC, `더 보기` → 12); only one row is open at a time.
- *   3. 몇 월에 떠나세요? (`data-section="month"`) — one sentence-shaped selector
- *      `[1월 ⌄] 에 [3~4일 ⌄] 떠난다면` / `[Jan ⌄] for [3–4 days ⌄]` whose two gold pills
- *      open bottom sheets (a 4×3 month grid / three large trip-length rows), then a
- *      side-by-side contrast of the chosen month in one shared Toss-securities list row
- *      style: left `✓ 지금 가기 좋아요` (the 3 clearest picks, 6 after the small `더 보기`
- *      link in the heading line) and right `⚠ 이 달은 비가 잦아요` (up to three
- *      rainy-season traps with `대신 M월 →`), two columns on PC (md: grid-cols-2 gap-6)
- *      and stacked tight on mobile. A month with no trap says so in one line.
- *      v6 (2026-12-23): the month and the trip length are OWNED by HomeClient — the
- *      hero's `언제` chip writes the same month state, and the hero summary reads the
- *      same picks/warnings — and each `가기 좋은 달` row drops the repeated `쾌적도 N점`,
- *      leaving just `비 X.X일 · 낮 Y°` (14 px bold) over the mint `맑음` badge (12 px):
  *
- * Section 2 keeps the 5/6 + `더 보기` pattern: each section is its own white block
- * separated by the 10 px #F2F4F6 SectionDivider, and
+ * Section 2 keeps the 5/6 + `더 보기` pattern:
  *    · mobile (360 px) — the first 5 rows;
  *    · PC (sm: 1280) — the first 6 rows;
  *    · `더 보기` — a full-width border-t text button (same tone as `1년 날씨 타이밍`'s
@@ -102,8 +86,7 @@ import { useHolidayFile } from "./useHolidays";
  * shows exactly its top five bars (HOLIDAY_RANKING_SIZE).
  *
  * Every section re-ranks in place from the tables the page carries: the holiday table
- * now keeps HOLIDAY_TOP 10 per region and the monthly table VACATION_TOP 10, so
- * `pickHolidayCities(..., limit 12)` / `pickVacationCities(..., limit 12)` can fill the
+ * keeps HOLIDAY_TOP 10 per region, so `pickHolidayCities(..., limit 12)` can fill the
  * expanded list (3–4 day breaks stay short-haul; 5+ days keeps two near : one
  * long-haul — 8 + 4 at 12). The departure city is never recommended (the Korean home
  * also leaves out Korean cities), and the same 5°C–35.5°C guard applies.
@@ -115,9 +98,6 @@ const SECTION_LIMIT = 12;
 const HOLIDAY_RANKING_SIZE = 5;
 /** 다가오는 연휴: 가까운 3개만 기본 노출, `나머지 연휴 7개 보기`로 펼침 (v6, 2026-12-23) */
 const HOLIDAY_DEFAULT_VISIBLE = 3;
-/** the monthly section's picks: 3 shown (three list rows), 6 after the heading's `더 보기` link */
-export const MONTH_PICKS = 3;
-export const MONTH_LIMIT = 6;
 
 /**
  * 다가오는 연휴 1~5위 행 왼쪽 부제의 1줄 이유 태그 (2026-12-23 최종 다듬기).
@@ -159,12 +139,6 @@ export function HolidayCard({
   initialChips,
   initialAllChips,
   table,
-  month,
-  onMonthPick,
-  tier,
-  onTierPick,
-  picks,
-  warnings,
 }: {
   lang: Lang;
   copy: HomeCopy;
@@ -177,15 +151,6 @@ export function HolidayCard({
   /** every break in the next 12 months — the `전체` sheet (defaults to initialChips) */
   initialAllChips?: HolidayChip[];
   table: HolidayTable;
-  /** the shared month (v6): the hero's `언제` chip and this section read one state */
-  month: number;
-  onMonthPick: (m: number) => void;
-  /** the shared trip length (v6) — the hero summary counts the same picks */
-  tier: VacationTier;
-  onTierPick: (t: VacationTier) => void;
-  /** the month's clearest picks and rainy-season traps, computed in HomeClient for the shared month */
-  picks: VacationPick[];
-  warnings: VacationWarning[];
 }) {
   const { unit } = useUnit();
   const [allChips, setAllChips] = useState<HolidayChip[]>(
@@ -204,16 +169,6 @@ export function HolidayCard({
   const [ptoDays, setPtoDays] = useState<1 | 2 | 3>(1);
   const [openPtoKey, setOpenPtoKey] = useState<string>("");
   const [expPto, setExpPto] = useState(false);
-  // section 3 — 월별 날씨 좋은 곳 (month and tier are shared with the hero, v6)
-  const [expVac, setExpVac] = useState(false);
-  // the one-line sentence's two bottom sheets: month grid and trip length
-  const [monthSheetOpen, setMonthSheetOpen] = useState(false);
-  const [tierSheetOpen, setTierSheetOpen] = useState(false);
-  const activeTier = copy.vacationTiers.find((x) => x.id === tier) ?? copy.vacationTiers[0];
-  // a month change from the hero closes the monthly `더 보기` expansion too
-  useEffect(() => {
-    setExpVac(false);
-  }, [month]);
 
   // the page carries only its first weeks; any other week asks /api/holiday-picks once
   const [fullTable, setFullTable] = useState<HolidayTable | null>(null);
@@ -665,203 +620,6 @@ export function HolidayCard({
         )}
       </section>
 
-      <SectionDivider className="mt-[18px]" />
-
-      {/* ------------------------------------------------ 3. 몇 월에 떠나세요? */}
-      <section aria-labelledby="holiday-month-title" data-section="month" className="pt-[18px] text-left">
-        <h2
-          id="holiday-month-title"
-          className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
-        >
-          {copy.sectionMonthTitle}
-        </h2>
-        <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
-          {copy.sectionMonthSub}
-        </p>
-
-        {/* 한 줄 문장형 선택 — `[ 1월 ⌄ ] 에 [ 3~4일 ⌄ ] 떠난다면` · `[ Jan ⌄ ] for [ 3–4 days ⌄ ]`.
-            Each chip is a gold-tint pill that opens its own bottom sheet (month grid /
-            trip length), so the old 3 + 12 pill buttons collapse to one readable sentence. */}
-        <div
-          role="group"
-          aria-label={copy.vacationChoose}
-          data-month-sentence
-          className="mt-[11px] flex flex-wrap items-center gap-x-[5px] gap-y-[6px]"
-        >
-          <button
-            type="button"
-            data-month-trigger
-            aria-haspopup="dialog"
-            aria-expanded={monthSheetOpen}
-            title={copy.vacationChooseMonth}
-            onClick={() => {
-              setMonthSheetOpen(true);
-              trackGaEvent("month_sheet_open", { month: month + 1, lang });
-            }}
-            className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
-          >
-            <span className="whitespace-nowrap tnum">{monthName(month, lang)}</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <span className="text-t16 font-bold leading-none text-[#0F1728] [word-break:keep-all]">
-            {copy.vacationSentenceAfterMonth}
-          </span>
-          <button
-            type="button"
-            data-duration-trigger
-            aria-haspopup="dialog"
-            aria-expanded={tierSheetOpen}
-            title={activeTier.hint}
-            onClick={() => {
-              setTierSheetOpen(true);
-              trackGaEvent("duration_sheet_open", { duration: tier, month: month + 1, lang });
-            }}
-            className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
-          >
-            <span className="whitespace-nowrap tnum">{activeTier.label}</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          {copy.vacationSentenceTail ? (
-            <span className="text-t16 font-bold leading-none text-[#0F1728] [word-break:keep-all]">
-              {copy.vacationSentenceTail}
-            </span>
-          ) : null}
-        </div>
-
-        {/* 좌우 대조 (2026-12-23): one shared Toss-securities list style for both halves —
-            left `✓ 지금 가기 좋아요` · right `⚠ 이 달은 비가 잦아요`. PC (md+) puts the two
-            columns side by side (grid-cols-2 gap-6) so they are compared without scrolling;
-            mobile stacks them tight, with `더 보기` moved into the left heading line so it
-            never sits between the two groups. */}
-        <div
-          data-month-contrast
-          className="mt-[12px] grid grid-cols-1 gap-y-[14px] md:grid-cols-2 md:gap-x-[24px] md:gap-y-0"
-        >
-          <div data-month-col="good">
-            <div className="flex h-[18px] items-center justify-between gap-[8px]">
-              <h3 className="m-0 flex items-center text-[13px] font-extrabold leading-none text-[#047857]">
-                {copy.monthWarnGood}
-              </h3>
-              {picks.length > MONTH_PICKS ? (
-                <button
-                  type="button"
-                  data-more="month"
-                  aria-expanded={expVac}
-                  onClick={() => {
-                    setExpVac((v) => !v);
-                    trackGaEvent("section_more_click", { section: "month", open: !expVac, lang });
-                  }}
-                  className="inline-flex shrink-0 items-center gap-[2px] text-t12 font-bold leading-none text-[#475569] transition-colors hover:text-[#0F1728]"
-                >
-                  <span>{expVac ? copy.showLess : copy.showMore}</span>
-                  <svg
-                    width="9"
-                    height="9"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                    className={`shrink-0 transition-transform ${expVac ? "rotate-180" : ""}`}
-                  >
-                    <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#475569" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              ) : null}
-            </div>
-            <VacationList
-              picks={picks}
-              expanded={expVac}
-              cityIndex={cityIndex}
-              lang={lang}
-              unit={unit}
-              copy={copy}
-              base={base}
-              from={from}
-              mounted={mounted}
-              ariaLabel={copy.monthWarnGood}
-              onTrack={(p) =>
-                trackGaEvent("vacation_city_click", {
-                  city_slug: p.slug,
-                  month: month + 1,
-                  duration: tier,
-                  week: p.week,
-                  from,
-                  lang,
-                })
-              }
-            />
-          </div>
-
-          <div data-month-col="warn">
-            <div className="flex h-[18px] items-center">
-              <h3 className="m-0 flex items-center text-[13px] font-extrabold leading-none text-[#B45309]">
-                {copy.monthWarnBad}
-              </h3>
-            </div>
-            {warnings.length > 0 ? (
-              <VacationWarnings
-                warnings={warnings}
-                cityIndex={cityIndex}
-                lang={lang}
-                copy={copy}
-                base={base}
-                from={from}
-                mounted={mounted}
-                onTrack={(w) =>
-                  trackGaEvent("vacation_warn_click", {
-                    city_slug: w.slug,
-                    month: month + 1,
-                    duration: tier,
-                    best_month: w.bestMonth + 1,
-                    week: w.bestWeek,
-                    from,
-                    lang,
-                  })
-                }
-              />
-            ) : (
-              <p
-                data-month-warn-empty
-                className="m-0 mt-[4px] flex min-h-[54px] items-center border-b border-[#F2F4F6] text-t12 font-semibold leading-[1.4] text-[#64748B] [word-break:keep-all]"
-              >
-                {copy.monthWarnNone}
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <MonthSheet
-        open={monthSheetOpen}
-        onClose={() => setMonthSheetOpen(false)}
-        copy={copy}
-        lang={lang}
-        month={month}
-        onPick={(m) => {
-          if (m === null) return;
-          onMonthPick(m);
-          setExpVac(false);
-          setMonthSheetOpen(false);
-          trackGaEvent("month_chip_click", { month: m + 1, lang });
-        }}
-      />
-
-      <TierSheet
-        open={tierSheetOpen}
-        onClose={() => setTierSheetOpen(false)}
-        copy={copy}
-        tier={tier}
-        onPick={(id) => {
-          onTierPick(id);
-          setExpVac(false);
-          setTierSheetOpen(false);
-          trackGaEvent("vacation_duration_click", { duration: id, month: month + 1, lang });
-        }}
-      />
-
       {/* `기준 ⓘ` — 얇은 바텀시트: 가중치 · 자격 가드 · 비행시간 추정 3줄 (닫기 × · 바깥 클릭 · Esc) */}
       <Sheet
         open={criteriaOpen}
@@ -897,7 +655,7 @@ function MoreButton({
   onToggle,
   label,
 }: {
-  section: "holiday" | "pto" | "month";
+  section: "holiday" | "pto";
   open: boolean;
   copy: HomeCopy;
   onToggle: () => void;
@@ -1073,185 +831,5 @@ function RankedBars({
         );
       })}
     </ol>
-  );
-}
-
-/**
- * The monthly picks' visibility: 3 shown (three list rows), 6 after the small `더 보기`
- * link in the heading line — pure CSS, no layout measuring.
- */
-function monthItemClass(i: number, expanded: boolean): string {
-  if (expanded || i < MONTH_PICKS) return "";
-  return "hidden";
-}
-
-/**
- * 月별 추천 rows — the shared Toss-securities list row of the `몇 월에 떠나세요?` contrast:
- * flag + city (bold) + country (light) on the left, the one key figure line
- * `비 X일 · 낮 Y°` on the right (14 px bold) over a mint `맑음` badge (12 px) — v6
- * (2026-12-23) dropped the repeated `쾌적도 N점` so the row answers the warning row
- * beside it 1:1. White background, thin #F2F4F6 divider, same 54 px rhythm as
- * the warning rows beside it.
- */
-function VacationList({
-  picks,
-  expanded,
-  cityIndex,
-  lang,
-  unit,
-  copy,
-  base,
-  from,
-  mounted,
-  ariaLabel,
-  onTrack,
-}: {
-  picks: VacationPick[];
-  expanded: boolean;
-  cityIndex: CityIndexEntry[];
-  lang: Lang;
-  unit: "c" | "f";
-  copy: HomeCopy;
-  base: string;
-  from: string;
-  mounted: boolean;
-  ariaLabel: string;
-  onTrack: (p: VacationPick) => void;
-}) {
-  const skeletons = [0, 1, 2];
-  return (
-    <ol aria-label={ariaLabel} className="m-0 mt-[4px] list-none p-0">
-      {picks.length === 0
-        ? skeletons.map((i) => (
-            <li
-              key={i}
-              aria-hidden="true"
-              className={`h-[54px] border-b border-[#F2F4F6] last:border-b-0 ${monthItemClass(i, expanded)}`}
-            />
-          ))
-        : null}
-      {picks.map((p, i) => {
-        const c = cityIndex[p.idx];
-        if (!c) return null;
-        const { name, country } = placeOf(c, lang);
-        const href = mounted ? `${base}/city/${p.slug}?w=${p.week}&from=${from}` : `${base}/city/${p.slug}`;
-        return (
-          <li
-            key={p.slug}
-            data-slug={p.slug}
-            data-week={p.week}
-            data-region={c.region}
-            className={`border-b border-[#F2F4F6] last:border-b-0 ${monthItemClass(i, expanded)}`}
-          >
-            <Link
-              href={href}
-              onClick={() => onTrack(p)}
-              className="flex min-h-[54px] items-center justify-between gap-[8px] py-[8px] no-underline transition-colors hover:bg-[#F7F8FA] active:bg-[#F2F4F6]"
-            >
-              <span className="flex min-w-0 flex-1 items-center gap-[8px]">
-                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                <span className="min-w-0">
-                  <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                    {name}
-                  </span>
-                  {country ? (
-                    <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">
-                      {country}
-                    </span>
-                  ) : null}
-                </span>
-              </span>
-              <span className="flex shrink-0 flex-col items-end text-right">
-                <span className="whitespace-nowrap text-t14 font-extrabold leading-[1.25] text-[#0F1728] tnum">
-                  {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.hi, unit))}
-                </span>
-                <span className="mt-[3px] flex h-[16px] items-center gap-[5px]">
-                  <span className="inline-flex shrink-0 items-center rounded-full bg-[#ECFDF3] px-[6px] py-[2px] text-t12 font-bold leading-none text-[#027A48]">
-                    {copy.holidaySunny}
-                  </span>
-                </span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/**
- * `⚠ 이 달은 비가 잦아요` — up to three rainy-season traps as plain white list rows in
- * the same rhythm as the picks beside them (no amber box any more): flag + city (bold) +
- * country (light) on the left, the key figure `비 4.3일` in #B45309 and the clearer-month
- * link `대신 9월 →` on the right. The row opens the city at its clearest week of the month
- * it recommends.
- */
-function VacationWarnings({
-  warnings,
-  cityIndex,
-  lang,
-  copy,
-  base,
-  from,
-  mounted,
-  onTrack,
-}: {
-  warnings: VacationWarning[];
-  cityIndex: CityIndexEntry[];
-  lang: Lang;
-  copy: HomeCopy;
-  base: string;
-  from: string;
-  mounted: boolean;
-  onTrack: (w: VacationWarning) => void;
-}) {
-  return (
-    <ul aria-label={copy.monthWarnBad} data-month-warn className="m-0 mt-[4px] list-none p-0">
-      {warnings.map((w) => {
-        const c = cityIndex[w.idx];
-        if (!c) return null;
-        const { name, country } = placeOf(c, lang);
-        const href = mounted
-          ? `${base}/city/${w.slug}?w=${w.bestWeek}&from=${from}`
-          : `${base}/city/${w.slug}`;
-        return (
-          <li
-            key={w.slug}
-            data-slug={w.slug}
-            data-week={w.bestWeek}
-            data-best-month={w.bestMonth + 1}
-            className="border-b border-[#F2F4F6] last:border-b-0"
-          >
-            <Link
-              href={href}
-              onClick={() => onTrack(w)}
-              className="flex min-h-[54px] items-center justify-between gap-[8px] py-[8px] no-underline transition-colors hover:bg-[#FFFBEB] active:bg-[#FEF3C7]"
-            >
-              <span className="flex min-w-0 flex-1 items-center gap-[8px]">
-                <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                <span className="min-w-0">
-                  <span className="block truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                    {name}
-                  </span>
-                  {country ? (
-                    <span className="mt-[1px] block truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">
-                      {country}
-                    </span>
-                  ) : null}
-                </span>
-              </span>
-              <span className="flex shrink-0 flex-col items-end text-right">
-                <span className="whitespace-nowrap text-t14 font-extrabold leading-[1.25] text-[#B45309] tnum">
-                  {copy.monthWarnDays(w.rain)}
-                </span>
-                <span className="mt-[3px] flex h-[16px] items-center whitespace-nowrap text-t12 font-bold leading-none text-[#B45309] tnum">
-                  {copy.monthWarnAlt(monthName(w.bestMonth, lang))}
-                </span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
   );
 }

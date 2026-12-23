@@ -8,7 +8,6 @@ import { homeCopy } from "@/lib/home-copy";
 import type { HolidaySeed } from "@/lib/holiday-seed";
 import type { CityIndexEntry, VerdictFact } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
-import { monthName } from "@/lib/timing-words";
 import type { Lang } from "@/lib/types";
 import {
   pickVacationCities,
@@ -17,11 +16,12 @@ import {
 } from "@/lib/vacation-picks";
 import type { VacationTable } from "@/lib/vacation-picks";
 import { bestOf, verdictOf } from "@/lib/hero-verdict";
-import { HolidayCard, MONTH_LIMIT, MONTH_PICKS } from "./HolidayCard";
+import { HolidayCard } from "./HolidayCard";
 import { HeroSearchCapsule } from "./HeroSearchCapsule";
 import { HeroVerdict, type HeroVerdictData } from "./HeroVerdict";
 import { HomeSearchOverlay } from "./HomeSearchOverlay";
-import { MonthSheet } from "./MonthSheet";
+import { MonthChips } from "./MonthChips";
+import { MonthContrast } from "./MonthContrast";
 import { OriginSheet } from "./OriginSheet";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -31,39 +31,46 @@ import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
 
 /**
- * The home screen — global v8 `Sunlit Sky` (2026-12-23), on top of toss-flat.
+ * The home screen — global v9 `instant` (2026-12-24), on top of v8 `Sunlit Sky`.
  *
  * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
  *   1. header: WhereSunny · search icon, full-bleed sticky so the sky canvas runs behind it
  *   2. hero — the Sunlit Sky band only (linear #EFF6FF → #FFFFFF + one soft top-right glow):
  *      the two-line headline (`비 오는 주간 피해, / 가장 맑을 때 떠나요.`), the one-line
- *      promise, then ONE white search capsule (components/HeroSearchCapsule):
- *        PC     `[ 🔍 어디로 떠나세요? | 📅 언제 (선택) | 확인 ]`
- *        모바일  a two-row white card
- *      The departure city is not a field: a small `출발: 서울 ⌄` button under the capsule
- *      opens the origin sheet (`From: New York ⌄` in EN). Quick chips right under the
- *      capsule pick a city (`방콕 · 다낭 · 발리 스미냑 · 도쿄` / `Bangkok · Tokyo · Bali · Paris`).
- *      What a pick does depends on what the reader already chose:
- *        · city only — straight to `/city/{slug}?from={from}`;
- *        · month only — the `몇 월에 떠나세요?` section below re-ranks at once and the
- *          one-line summary (`{M}월 가기 좋은 곳 {n}곳 · 비 잦은 곳 {m}곳 보기 ⌄`) scrolls to it;
- *        · both — no navigation: the `1초 판정` card (components/HeroVerdict) appears right
- *          under the capsule (rainy amber · good mint · ordinary grey) with the city's real
- *          monthly average.
- *      The popular ticker sits in the same DOM slot under the verdict card, then a hairline
- *      divider labelled `아직 갈 곳을 못 정하셨나요?` separates the hero from the secondary
- *      exploration below.
- *   3. 세 개의 독립 섹션 (no tab bar): 다가오는 연휴 (nearest 3 open-by-list + `나머지 연휴
- *      7개 보기 ⌄`), 연차로 만드는 황금연휴, 몇 월에 떠나세요? — unchanged from v7/v6.
+ *      promise, then ONE field: the white search bar (components/HeroSearchCapsule,
+ *      `🔍 어디로 떠나세요?` · `🔍 Where to?`) — no `언제 (선택)` dropdown and no `확인 →`
+ *      button any more (v9). Right under the field one horizontal line of month chips
+ *      (components/MonthChips: `전체` · `1월` … `12월`, scrollbar hidden). Zero buttons,
+ *      0 ms reactions:
+ *        · city only (chips on `전체`) — straight to `/city/{slug}?from={from}`;
+ *        · month chip only (e.g. `2월`) — the month's two-column contrast (components/
+ *          MonthContrast: `✓ 지금 가기 좋아요` 3곳 | `⚠ 이 달은 비가 잦아요` 최대 3곳)
+ *          opens right under the chips; tapping the same chip again closes it back to `전체`;
+ *        · month chip + city (e.g. `2월` + `발리 스미냑`) — the `1초 판정` card (components/
+ *          HeroVerdict, rainy amber · good mint · ordinary grey) replaces the contrast right
+ *          there, with the city's real monthly average.
+ *      Under the answer: the four quick city chips (`방콕 · 다낭 · 발리 스미냑 · 도쿄` /
+ *      `Bangkok · Tokyo · Bali · Paris`), the small `출발: 서울 ⌄` (`From: New York ⌄`)
+ *      origin button, then the popular ticker in its DOM slot (`[data-hero-ticker]`).
+ *      A hairline divider labelled `아직 갈 곳을 못 정하셨나요?` separates the hero from
+ *      the exploration below.
+ *   3. 두 개의 독립 섹션 (no tab bar): 다가오는 연휴 (nearest 3 open-by-list + `나머지 연휴
+ *      7개 보기 ⌄`) and 연차로 만드는 황금연휴. The old bottom `몇 월에 떠나세요?` section is
+ *      gone (v9): the month chip row above absorbed it 100%.
  *   4. one-line data notice, then the minimal footer.
  *
- * Everything cut here was AdSense length-padding. Every number is still computed on
- * the server from the same 52 weekly cells.
+ * Every number is still computed on the server from the same weekly cells the rest of the
+ * site draws, and nothing is rounded up or made up.
  */
 
 type TrendingSeed = { slug: string; rank: number; views: number; showCount: boolean };
 type TrendingApi = { ok: boolean; items?: TrendingSeed[] };
+
+/** v9: the month contrast always answers for a short trip (3~4일) — the tier selector left with the old section */
+const VACATION_TIER: VacationTier = "short";
+/** `✓ 지금 가기 좋아요` shows exactly 3 places (MonthContrast slices the same 3) */
+const MONTH_PICK_COUNT = 3;
 
 function toTickerItems(rows: TrendingSeed[], bySlug: Map<string, CityIndexEntry>): TickerItem[] {
   return rows.flatMap((t) => {
@@ -93,7 +100,6 @@ const QUALIFIER_CC = new Set(["SG", "GU", "HK", "MO"]);
 
 export function HomeClient({
   lang,
-  month,
   vacationTable,
   cityIndex,
   trending,
@@ -102,9 +108,9 @@ export function HomeClient({
   verdictFacts,
 }: {
   lang: Lang;
-  /** next month in Korea, 0–11 — where the monthly board starts when `언제` is 미정 */
+  /** next month in Korea, 0–11 — kept for the page contract; v9 opens on the `전체` chip */
   month: number;
-  /** month × region → the clearest cities (월별 section) */
+  /** month × region → the clearest cities (the month chip's contrast) */
   vacationTable: VacationTable;
   cityIndex: CityIndexEntry[];
   /** the cities opened most recently, each with its real count */
@@ -128,20 +134,16 @@ export function HomeClient({
   const [from, setFrom] = useState(initialFrom);
   const [originSheet, setOriginSheet] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchIntent, setSearchIntent] = useState<"where" | "header">("header");
   const picked = useRef(false);
 
-  // hero sentence state (v6) — shared with `몇 월에 떠나세요?` so both chips move together
+  // v9: `전체` (null) on entry — no month picked, so a city tap navigates straight to its page
   const [pickMonth, setPickMonth] = useState<number | null>(null);
-  const [whenSheetOpen, setWhenSheetOpen] = useState(false);
-  const [lenTier, setLenTier] = useState<VacationTier>("short");
   const [destSlug, setDestSlug] = useState<string | null>(null);
   /** bumped by `다시 고르기` so the capsule clears its typed city too */
   const [resetSignal, setResetSignal] = useState(0);
 
   const originName = bySlug.has(from) ? placeOf(bySlug.get(from)!, lang).name : from;
   const originRegion = bySlug.get(from)?.region ?? "";
-  const sectionMonth = pickMonth ?? month;
 
   const renderedTicker = useMemo(() => toTickerItems(trending, bySlug), [trending, bySlug]);
   const [lateTicker, setLateTicker] = useState<TickerItem[]>([]);
@@ -204,25 +206,38 @@ export function HomeClient({
     setFrom(slug);
   };
 
-  /** the monthly section's lists for the shared month — the hero summary reads the same ones */
+  /** the month chip's two lists — the contrast under the chips reads these; nothing is computed on `전체` */
   const vacPicks = useMemo(
     () =>
-      pickVacationCities(vacationTable, sectionMonth, lenTier, cityIndex, lang, from, originRegion, MONTH_LIMIT),
-    [vacationTable, sectionMonth, lenTier, cityIndex, lang, from, originRegion]
+      pickMonth === null
+        ? []
+        : pickVacationCities(
+            vacationTable,
+            pickMonth,
+            VACATION_TIER,
+            cityIndex,
+            lang,
+            from,
+            originRegion,
+            MONTH_PICK_COUNT
+          ),
+    [vacationTable, pickMonth, cityIndex, lang, from, originRegion]
   );
   const vacWarnings = useMemo(
     () =>
-      pickVacationWarnings(
-        vacationTable,
-        sectionMonth,
-        lenTier,
-        cityIndex,
-        lang,
-        from,
-        originRegion,
-        new Set(vacPicks.map((p) => p.idx))
-      ),
-    [vacationTable, sectionMonth, lenTier, cityIndex, lang, from, originRegion, vacPicks]
+      pickMonth === null
+        ? []
+        : pickVacationWarnings(
+            vacationTable,
+            pickMonth,
+            VACATION_TIER,
+            cityIndex,
+            lang,
+            from,
+            originRegion,
+            new Set(vacPicks.map((p) => p.idx))
+          ),
+    [vacationTable, pickMonth, cityIndex, lang, from, originRegion, vacPicks]
   );
 
   /** ③ both chosen — the 1-second verdict for the destination + month, from real averages */
@@ -249,28 +264,21 @@ export function HomeClient({
   const destCityName =
     destSlug && bySlug.has(destSlug) ? placeOf(bySlug.get(destSlug)!, lang).name : null;
 
-  /** ② month chosen, no destination yet — the one-line pointer to the monthly section */
-  const summary =
-    pickMonth !== null && !destSlug
-      ? { month: pickMonth, good: Math.min(vacPicks.length, MONTH_PICKS), warn: vacWarnings.length }
-      : null;
-
-  /** `언제` sheet → the shared month. `미정` clears both the month and any verdict city. */
+  /**
+   * v9 month chip — zero buttons:
+   *   · a month (`2월`) → the contrast opens right under the chips at once;
+   *   · the same month again, or `전체` → back to no month (contrast closes);
+   *   · with a city already picked, the verdict follows the new month (or closes on `전체`).
+   */
   const chooseMonth = (m: number | null) => {
-    setWhenSheetOpen(false);
-    if (m === null) {
-      setDestSlug(null);
-      setPickMonth(null);
-    } else {
-      setPickMonth(m);
-    }
-    trackGaEvent("when_chip_click", { month: m === null ? 0 : m + 1, from, lang });
+    setPickMonth(m);
+    trackGaEvent("month_chip_click", { month: m === null ? 0 : m + 1, from, lang });
   };
 
   /**
-   * v8 capsule / quick-chip pick — the only two behaviours:
-   *   · month chosen (`언제`) → stay and show the 1-second verdict card;
-   *   · no month → go straight to the city page at the reader's departure.
+   * v9 search-field / quick-chip pick — the only two behaviours:
+   *   · month chip picked → stay and show the 1-second verdict card right under the chips;
+   *   · no month (`전체`) → go straight to the city page at the reader's departure.
    */
   const chooseCity = (slug: string) => {
     if (pickMonth !== null) {
@@ -305,25 +313,13 @@ export function HomeClient({
     setResetSignal((n) => n + 1);
   };
 
-  const scrollToMonth = () => {
-    const el = document.querySelector('[data-section="month"]');
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 64;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    }
-    trackGaEvent("month_summary_click", { month: pickMonth === null ? 0 : pickMonth + 1, from, lang });
-  };
-
   return (
     <div className="home-bg relative min-h-screen">
       {/* header spans the viewport (sticky) so the Sunlit Sky canvas can run behind it */}
       <SiteHeader
         lang={lang}
         full
-        onSearch={() => {
-          setSearchIntent("header");
-          setSearchOpen(true);
-        }}
+        onSearch={() => setSearchOpen(true)}
       />
 
       {/* 1. Sunlit Sky canvas (v8, 2026-12-23) — the hero band ONLY carries the sky tint:
@@ -359,7 +355,7 @@ export function HomeClient({
               {copy.heroSub}
             </p>
 
-            {/* the one white search capsule: [ 🔍 어디로 떠나세요? | 📅 언제 (선택) | 확인 ] */}
+            {/* v9: ONE white search field — `🔍 어디로 떠나세요?` · `🔍 Where to?` (no when, no 확인) */}
             <div className="mt-[18px]" role="group" aria-label={copy.capsuleAria}>
               <HeroSearchCapsule
                 lang={lang}
@@ -367,18 +363,18 @@ export function HomeClient({
                 cityIndex={cityIndex}
                 destSlug={destSlug}
                 destCityName={destCityName}
-                pickMonth={pickMonth}
                 resetSignal={resetSignal}
                 onPickCity={chooseCity}
                 onClearDest={() => setDestSlug(null)}
-                onOpenMonth={() => setWhenSheetOpen(true)}
-                onGo={() => {
-                  if (destSlug) chooseCity(destSlug);
-                }}
               />
             </div>
 
-            {/* 1-second verdict card (both chosen) — or the one-line pointer when only a month is chosen */}
+            {/* v9: one line of month chips — `전체` · `1월` … `12월` (the whole month question lives here) */}
+            <MonthChips lang={lang} copy={copy} value={pickMonth} onChange={chooseMonth} />
+
+            {/* the chip's answer, right under the chips:
+                · month + city → 1-second verdict card (rainy amber · good mint · mid grey)
+                · month only   → the two-column contrast (가기 좋아요 3곳 | 비가 잦아요 최대 3곳) */}
             {verdict ? (
               <HeroVerdict
                 lang={lang}
@@ -399,24 +395,24 @@ export function HomeClient({
                   })
                 }
               />
-            ) : summary ? (
-              <button
-                type="button"
-                data-month-summary
-                onClick={scrollToMonth}
-                className="mt-[10px] inline-flex max-w-full items-center gap-[3px] text-left text-[13px] font-bold leading-[1.35] text-[#475569] transition-colors hover:text-[#0F1728]"
-              >
-                <span className="min-w-0 [word-break:break-word]">
-                  {copy.monthSummary(monthName(summary.month, lang), summary.good, summary.warn)}
-                </span>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
+            ) : pickMonth !== null ? (
+              <MonthContrast
+                lang={lang}
+                copy={copy}
+                base={base}
+                from={from}
+                mounted={mounted}
+                cityIndex={cityIndex}
+                unit={unit}
+                month={pickMonth}
+                tier={VACATION_TIER}
+                picks={vacPicks}
+                warnings={vacWarnings}
+              />
             ) : null}
 
-            {/* 빠른 선택 칩 — one line right under the capsule, a tap picks the city */}
-            <div data-quick-chips className="mt-[12px] flex flex-wrap items-center justify-center gap-[6px]">
+            {/* 빠른 선택 칩 — one line right under the chips, a tap picks the city */}
+            <div data-quick-chips className="mt-[14px] flex flex-wrap items-center justify-center gap-[6px]">
               {copy.quickChips.map((chip) => {
                 const on = destSlug === chip.slug;
                 return (
@@ -434,7 +430,7 @@ export function HomeClient({
                       });
                       chooseCity(chip.slug);
                     }}
-                    className={`inline-flex h-[38px] items-center rounded-full border px-[14px] text-t14 font-bold leading-none transition-colors ${
+                    className={`inline-flex h-[36px] items-center rounded-full border px-[14px] text-t14 font-bold leading-none transition-colors ${
                       on
                         ? "border-[#0F1728] bg-[#0F1728] text-white"
                         : "border-[#E2E8F0] bg-white/80 text-[#334155] hover:border-[#CBD5E1] hover:text-[#0F1728]"
@@ -446,7 +442,7 @@ export function HomeClient({
               })}
             </div>
 
-            {/* the departure city lives here — a small button under the capsule */}
+            {/* the departure city lives here — a small button under the chips */}
             <div className="mt-[10px] flex justify-center">
               <button
                 type="button"
@@ -485,7 +481,7 @@ export function HomeClient({
           <span aria-hidden="true" className="h-px flex-1 bg-[#E2E8F0]" />
         </div>
 
-        {/* 3. 세 개의 독립 섹션 — 다가오는 연휴 · 연차로 만드는 황금연휴 · 월별 날씨 좋은 곳 */}
+        {/* 3. 두 개의 독립 섹션 — 다가오는 연휴 · 연차로 만드는 황금연휴 (v9: 몇 월에 떠나세요? 삭제) */}
         <HolidayCard
           lang={lang}
           copy={copy}
@@ -496,12 +492,6 @@ export function HomeClient({
           initialChips={holiday.chips}
           initialAllChips={holiday.allChips}
           table={holiday.table}
-          month={sectionMonth}
-          onMonthPick={(m) => setPickMonth(m)}
-          tier={lenTier}
-          onTierPick={(t) => setLenTier(t)}
-          picks={vacPicks}
-          warnings={vacWarnings}
         />
       </div>
 
@@ -513,18 +503,6 @@ export function HomeClient({
         lang={lang}
         value={from}
         onPick={chooseOrigin}
-      />
-
-      <MonthSheet
-        open={whenSheetOpen}
-        onClose={() => setWhenSheetOpen(false)}
-        copy={copy}
-        lang={lang}
-        month={pickMonth}
-        onPick={chooseMonth}
-        allowUnset
-        title={copy.whenSheetTitle}
-        subtitle={copy.whenSheetSub}
       />
 
       <HomeSearchOverlay

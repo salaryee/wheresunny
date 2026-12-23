@@ -14,11 +14,13 @@ export type HomeCopy = {
   heroTitleLine2: string;
   /** the one-line promise under the title: `지난 10년 날씨로 고른 여행 최적기` */
   heroSub: string;
-  /** v8 (2026-12-23) 글로벌 통합 검색 캡슐 — 어디로(검색 입력) · 언제(선택) · 확인 */
+  /** v9 (2026-12-24) 글로벌 히어로 검색 — 1칸 검색 바(어디로) + 가로 1줄 월 칩 */
   capsuleAria: string;
   wherePlaceholder: string;
-  whenOptional: string;
-  searchGo: string;
+  /** 월 칩 첫 칸 — 선택 없는 상태(모든 달) · 낙력 가능 */
+  monthAll: string;
+  /** 월 칩 줄의 aria-label: `떠나는 달 선택` · `Choose a travel month` */
+  monthChipsAria: string;
   /** 캡슐 아래 작은 출발지 버튼: `출발: 서울 ⌄` · `From: New York ⌄` */
   originShort: (name: string) => string;
   /** 캡슐 바로 아래 빠른 선택 칩 (v8: 방콕·다낭·발리 스미냑·도쿄 / Bangkok·Tokyo·Bali·Paris) */
@@ -41,14 +43,11 @@ export type HomeCopy = {
   /** v6 hero sentence (2026-12-23): `[서울 ⌄] 에서 [언제 ⌄] [어디로 ⌄] 떠난다면` — the two new chips */
   whenChipLabel: string;
   whereChipLabel: string;
-  whenAria: string;
   whereAria: string;
   /** the `언제` bottom sheet: `미정 / 1월~12월` 4×3 */
   whenSheetTitle: string;
   whenSheetSub: string;
   whenUnset: string;
-  /** ② 언제만 정해진 사람: `{M}월 가기 좋은 곳 {n}곳 · 비 잦은 곳 {m}곳 보기` */
-  monthSummary: (month: string, good: number, warn: number) => string;
   /** ③ 1초 판정 카드 — one line of title, one line of real figures, one link */
   verdictAria: string;
   verdictRainyTitle: (city: string, month: string) => string;
@@ -189,10 +188,10 @@ const KO: HomeCopy = {
   heroTitleLine1: "비 오는 주간 피해,",
   heroTitleLine2: "가장 맑을 때 떠나요.",
   heroSub: "지난 10년 날씨로 고른 여행 최적기",
-  capsuleAria: "도시와 떠나는 달을 골라 1초 판정 받기",
+  capsuleAria: "도시 검색 — 239개 도시를 바로 찾아요",
   wherePlaceholder: "어디로 떠나세요?",
-  whenOptional: "언제 (선택)",
-  searchGo: "확인",
+  monthAll: "전체",
+  monthChipsAria: "떠나는 달 선택",
   originShort: (name) => `출발: ${name}`,
   quickChips: [
     { slug: "bangkok", label: "방콕" },
@@ -210,12 +209,10 @@ const KO: HomeCopy = {
   destSearchAria: "목적지 도시 검색",
   whenChipLabel: "언제",
   whereChipLabel: "어디로",
-  whenAria: "떠나는 달 선택",
   whereAria: "목적지 도시 검색",
   whenSheetTitle: "언제 떠나세요?",
   whenSheetSub: "달을 고르면 추천이 바로 바뀌어요.",
   whenUnset: "아직 미정",
-  monthSummary: (month, good, warn) => `${month} 가기 좋은 곳 ${good}곳 · 비 잦은 곳 ${warn}곳 보기`,
   verdictAria: "1초 판정 결과",
   verdictRainyTitle: (city, month) => `${city} · ${month}은 비가 잦아요`,
   verdictGoodTitle: (city, month) => `${city} · ${month}은 가기 좋아요`,
@@ -328,10 +325,10 @@ const EN: HomeCopy = {
   heroTitleLine1: "Skip the rainy weeks.",
   heroTitleLine2: "Travel when it’s clearest.",
   heroSub: "10 years of weather data, one clear answer",
-  capsuleAria: "Pick a city and travel month for a one-second verdict",
+  capsuleAria: "Search destinations — find any of 239 cities at once",
   wherePlaceholder: "Where to?",
-  whenOptional: "When (optional)",
-  searchGo: "Go",
+  monthAll: "All",
+  monthChipsAria: "Choose a travel month",
   originShort: (name) => `From: ${name}`,
   quickChips: [
     { slug: "bangkok", label: "Bangkok" },
@@ -349,12 +346,10 @@ const EN: HomeCopy = {
   destSearchAria: "Search destination city",
   whenChipLabel: "When",
   whereChipLabel: "Where",
-  whenAria: "Choose travel month",
   whereAria: "Search destination city",
   whenSheetTitle: "When are you going?",
   whenSheetSub: "Pick a month — the picks below change at once.",
   whenUnset: "Not decided yet",
-  monthSummary: (month, good, warn) => `${month}: ${good} good picks · ${warn} rainy spots`,
   verdictAria: "One-second verdict",
   verdictRainyTitle: (city, month) => `${city} · ${month} is rainy`,
   verdictGoodTitle: (city, month) => `${city} · ${month} is a great month`,

@@ -4,30 +4,31 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { aliasHit, normalize } from "@/lib/aliases";
 import { trackGaEvent } from "@/lib/ga";
 import { placeOf } from "@/lib/labels";
-import { monthName, runLabel } from "@/lib/timing-words";
+import { runLabel } from "@/lib/timing-words";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import type { Lang } from "@/lib/types";
-import { ArrowRight } from "./ArrowRight";
 import { CountryFlag } from "./CountryFlag";
 
 /**
- * The v8 global home's one search capsule (2026-12-23) — replaces the
- * `[서울] 에서 [언제] [어디로] 떠난다면` sentence.
+ * The v9 global home's one search field (2026-12-24) — the Sunlit Sky capsule cut
+ * down to its single job: `🔍 어디로 떠나세요?` · `🔍 Where to?`.
  *
- * One white capsule directly under the hero copy:
- *   PC   `[ 🔍 어디로 떠나세요?  |  📅 언제 (선택)  ( 확인 → ) ]` — a single pill row
- *   모바일 a two-row white card (where on top, when + 확인 below)
- * The departure city is not a field here: a small `출발: 서울 ⌄` button sits
- * under the capsule (HomeClient) and opens the same origin sheet.
+ * v8 carried three things inside the capsule (`어디로 | 언제 (선택) | 확인 →`). The
+ * month moved out to the one-line chip row right under the field (components/
+ * MonthChips) and the `확인 →` button is gone: a pick reacts on the spot.
  *
- * The search is the same zero-latency index the header sheet uses — all 239
- * cities ride in the page, so typing filters memory (no request, no spinner).
- * A row says its own answer (`최적기: 2월 3주 ~ 4월 2주`).
+ *   PC · 모바일  the same one-field white pill (rounded-full, soft shadow, 56/60 px)
  *
- * What a pick does is decided by the parent (HomeClient): with a month chosen
- * it shows the 1-second verdict card right under the capsule; without one it
- * goes straight to `/city/{slug}?from={from}`.
+ * The search is the same zero-latency index the header sheet uses — all 239 cities
+ * ride in the page, so typing filters memory (no request, no spinner). A row says
+ * its own answer (`최적기: 2월 3주 ~ 4월 2주`).
+ *
+ * What a pick does is decided by the parent (HomeClient):
+ *   · no month chip picked — straight to `/city/{slug}?from={from}`;
+ *   · a month chip picked — stay and show the 1-second verdict card right under the
+ *     chips. Enter still picks the highlighted row for keyboard readers; there is no
+ *     button to press.
  */
 
 type Row = { c: CityIndexEntry; start: boolean };
@@ -38,25 +39,19 @@ export function HeroSearchCapsule({
   cityIndex,
   destSlug,
   destCityName,
-  pickMonth,
   resetSignal,
   onPickCity,
   onClearDest,
-  onOpenMonth,
-  onGo,
 }: {
   lang: Lang;
   copy: HomeCopy;
   cityIndex: CityIndexEntry[];
   destSlug: string | null;
   destCityName: string | null;
-  pickMonth: number | null;
   /** bumped by the parent's `다시 고르기` so the typed text clears too */
   resetSignal: number;
   onPickCity: (slug: string) => void;
   onClearDest: () => void;
-  onOpenMonth: () => void;
-  onGo: () => void;
 }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -105,29 +100,19 @@ export function HeroSearchCapsule({
     return () => document.removeEventListener("mousedown", onDown);
   }, [open, close]);
 
-  const pick = (slug: string, source: "search" | "enter" | "go") => {
+  const pick = (slug: string, source: "search" | "enter") => {
     const c = cityIndex.find((x) => x.slug === slug);
     const name = c ? placeOf(c, lang).name : "";
     setOpen(false);
     setQ(name);
     inputRef.current?.blur();
     trackGaEvent("select_city", {
-      search_term: source === "search" || source === "enter" ? q.trim() : "",
+      search_term: source === "enter" ? q.trim() : "",
       city_slug: slug,
       lang,
       source: "capsule",
     });
     onPickCity(slug);
-  };
-
-  const confirm = () => {
-    const trimmed = q.trim();
-    if (trimmed && results.length > 0) {
-      const hit = results[active] ?? results[0];
-      pick(hit.c.slug, "go");
-      return;
-    }
-    if (destSlug) onGo();
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -150,103 +135,62 @@ export function HeroSearchCapsule({
       e.preventDefault();
       if (results.length > 0 && q.trim()) {
         pick((results[active] ?? results[0]).c.slug, "enter");
-      } else {
-        confirm();
       }
     }
   };
 
   const showList = open && q.trim().length > 0;
-  const canGo = Boolean(q.trim()) || Boolean(destSlug);
-  const whenText = pickMonth === null ? copy.whenOptional : monthName(pickMonth, lang);
 
   return (
     <div ref={boxRef} className="relative" data-hero-capsule>
-      <div className="rounded-[20px] border border-[#E2E8F0] bg-white shadow-[0_12px_32px_rgba(15,23,42,0.08)] sm:rounded-full">
-        <div className="flex flex-col sm:flex-row sm:items-center">
-          {/* 어디로 — the search input (zero-latency, 239 cities in memory) */}
-          <div className="flex h-[54px] min-w-0 items-center gap-[9px] border-b border-[#F1F5F9] px-[16px] sm:h-[60px] sm:flex-1 sm:border-b-0 sm:pl-[20px] sm:pr-[10px]">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-              <circle cx="10.8" cy="10.8" r="6.4" stroke="#64748B" strokeWidth="2" />
-              <path d="M15.6 15.6 20 20" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-            <input
-              ref={inputRef}
-              data-capsule-input
-              value={q}
-              onChange={(e) => {
-                setQ(e.target.value);
-                setOpen(true);
-                if (destSlug) onClearDest();
-              }}
-              onFocus={() => setOpen(true)}
-              onKeyDown={onKeyDown}
-              placeholder={copy.wherePlaceholder}
-              aria-label={copy.wherePlaceholder}
-              aria-expanded={showList}
-              aria-controls="ws-capsule-results"
-              aria-autocomplete="list"
-              role="combobox"
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              className="min-w-0 flex-1 bg-transparent text-t16 font-semibold leading-[22px] text-[#0F1728] outline-none placeholder:font-medium placeholder:text-[#64748B]"
-            />
-            {q ? (
-              <button
-                type="button"
-                aria-label={lang === "ko" ? "지우기" : "Clear"}
-                onClick={() => {
-                  setQ("");
-                  if (destSlug) onClearDest();
-                  inputRef.current?.focus();
-                }}
-                className="grid h-[24px] w-[24px] shrink-0 place-items-center rounded-full bg-[#F2F4F6] text-[#475569]"
-              >
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden="true">
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </button>
-            ) : null}
-          </div>
-
-          {/* 언제 (선택) + 확인 — the right half of the pill, the bottom row on a phone */}
-          <div className="flex h-[52px] items-center gap-[4px] pl-[8px] pr-[6px] sm:h-auto sm:gap-[6px] sm:pl-0 sm:pr-[7px]">
-            <span aria-hidden="true" className="hidden h-[24px] w-px shrink-0 bg-[#E2E8F0] sm:block" />
+      <div
+        data-capsule-bar
+        className="rounded-full border border-[#E2E8F0] bg-white shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition-colors focus-within:border-[#CBD5E1]"
+      >
+        {/* 어디로 — the only field (zero-latency, 239 cities in memory) */}
+        <div className="flex h-[56px] min-w-0 items-center gap-[10px] pl-[18px] pr-[14px] sm:h-[60px] sm:pl-[22px] sm:pr-[18px]">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+            <circle cx="10.8" cy="10.8" r="6.4" stroke="#64748B" strokeWidth="2" />
+            <path d="M15.6 15.6 20 20" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <input
+            ref={inputRef}
+            data-capsule-input
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setOpen(true);
+              if (destSlug) onClearDest();
+            }}
+            onFocus={() => setOpen(true)}
+            onKeyDown={onKeyDown}
+            placeholder={copy.wherePlaceholder}
+            aria-label={copy.wherePlaceholder}
+            aria-expanded={showList}
+            aria-controls="ws-capsule-results"
+            aria-autocomplete="list"
+            role="combobox"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            className="min-w-0 flex-1 bg-transparent text-t16 font-semibold leading-[22px] text-[#0F1728] outline-none placeholder:font-medium placeholder:text-[#64748B]"
+          />
+          {q ? (
             <button
               type="button"
-              data-when-trigger
-              aria-haspopup="dialog"
-              aria-expanded={false}
-              aria-label={copy.whenAria}
+              aria-label={lang === "ko" ? "지우기" : "Clear"}
               onClick={() => {
-                onOpenMonth();
-                trackGaEvent("when_sheet_open", { month: pickMonth === null ? 0 : pickMonth + 1, lang, source: "capsule" });
+                setQ("");
+                if (destSlug) onClearDest();
+                inputRef.current?.focus();
               }}
-              className={`inline-flex h-[42px] min-w-0 flex-1 items-center justify-center gap-[6px] rounded-full px-[10px] text-t14 leading-none transition-colors hover:bg-[#F8FAFC] sm:min-w-[148px] sm:flex-none sm:px-[14px] ${
-                pickMonth === null ? "font-bold text-[#64748B]" : "font-extrabold text-[#0F1728]"
-              }`}
+              className="grid h-[24px] w-[24px] shrink-0 place-items-center rounded-full bg-[#F2F4F6] text-[#475569]"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                <rect x="3.5" y="5" width="17" height="15.5" rx="3" stroke={pickMonth === null ? "#64748B" : "#0F1728"} strokeWidth="1.9" />
-                <path d="M3.5 9.5h17M8 3v4M16 3v4" stroke={pickMonth === null ? "#64748B" : "#0F1728"} strokeWidth="1.9" strokeLinecap="round" />
-              </svg>
-              <span className="min-w-0 truncate whitespace-nowrap tnum">{whenText}</span>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                <path d="M5.5 9.5 12 16l6.5-6.5" stroke={pickMonth === null ? "#64748B" : "#0F1728"} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
-            <button
-              type="button"
-              data-capsule-go
-              onClick={confirm}
-              disabled={!canGo}
-              className="inline-flex h-[42px] shrink-0 items-center gap-[4px] rounded-full bg-[#0F1728] px-[16px] text-t14 font-bold leading-none text-white transition-colors hover:bg-[#1E293B] disabled:bg-[#E2E8F0] disabled:text-[#94A3B8] sm:h-[46px] sm:px-[18px]"
-            >
-              <span className="whitespace-nowrap">{copy.searchGo}</span>
-              <ArrowRight size={13} className="shrink-0" />
-            </button>
-          </div>
+          ) : null}
         </div>
       </div>
 
