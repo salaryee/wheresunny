@@ -1,4 +1,3 @@
-import type { CityStyle } from "./city-style";
 import type { Lang } from "./types";
 
 /**
@@ -87,30 +86,38 @@ export type HomeCopy = {
   holidayTopRank: string;
   /** 펼친 연휴의 가로 막대 순위표 aria */
   holidayBarsAria: (label: string) => string;
-  /** 막대 오른쪽의 추천 점수: `87점` · `87` (2026-12-23: 60/25/15 3축 점수) */
+  /** 막대 오른쪽의 종합 점수: `종합 87점` · `Score 87` (2026-12-23: 60/25/15 3축 점수) */
   holidayScore: (score: number) => string;
   /** 점수의 뜻을 알려주는 title/aria — lib/reco.ts의 60/25/15 공식 */
   holidayScoreTitle: (score: number) => string;
-  /** 다가오는 연휴 1~5위 행 부제의 1줄 이유 태그: `비 0.2일 · 가까운 인기` · `0.2 rainy d · nearby pick` */
+  /** `다가오는 연휴` 제목 오른쪽 끝의 점진적 공개 버튼 글자: `기준` · `Ranking` (ⓘ 아이콘은 버튼이 그린다) */
+  holidayCriteriaButton: string;
+  /** 기준 버튼의 title/aria: `추천 기준 보기` · `See how places are ranked` */
+  holidayCriteriaAria: string;
+  /** 기준 바텀시트의 제목: `추천 기준` · `Ranking criteria` */
+  holidayCriteriaTitle: string;
+  /** 기준 바텀시트 3줄 — 가중치 · 자격 가드 · 비행시간 추정 */
+  holidayCriteriaWeights: string;
+  holidayCriteriaGuard: string;
+  holidayCriteriaFlight: string;
+  /** 다가오는 연휴 1~5위 행 왼쪽 부제의 1줄 이유 태그: 인기·거리·유형 근거 + `약 X시간`
+   *  (`인기 · 약 5.5시간` · `Popular · ~5.5h`) — 오른쪽 `비 X.X일 · 낮 Y°`와 겹치지 않게
+   *  날씨 사실은 넣지 않는다 */
   holidayReason: {
-    /** 날씨 앞부분 — ☀️인 날의 비 일수 */
-    rain: (rain: number) => string;
-    /** 날씨 앞부분 — 🌤️인 날 */
-    clear: string;
-    /** 가깝고 이름난 곳 (비행 3시간 이내 · fame 2.7+) */
+    /** 가깝고 이름난 곳 (비행 3시간 이내 · fame 2.7+) — `가까운 인기 · 약 2.6시간` */
     nearPopular: string;
-    /** 가까운 곳 (비행 3시간 이내) */
+    /** 가까운 곳 (비행 3시간 이내) — `가까운 거리 · 약 X시간` */
     nearby: string;
-    /** 이름난 곳 (fame 2.95+) */
+    /** 이름난 곳 (fame 2.95+) — `인기 · 약 5.5시간` */
     popular: string;
-    /** 휴양지 (해변·리조트·섬) */
+    /** 휴양지 (해변·리조트·섬) — `휴양 추천 · 약 5.5시간` */
     resort: string;
-    /** 비행시간이 순위를 만든 곳 */
+    /** 유형 균형 슬롯으로 들어온 곳 — `휴양·도시 균형 · 약 X시간` */
+    balance: string;
+    /** 앞의 근거 뒤에 붙는 비행시간: `약 5.5시간` · `~5.5h` (호출부가 ` · `를 붙인다) */
+    hours: (hours: string) => string;
+    /** 비행시간이 순위를 만든 곳: `비행 약 3.6시간` · `~3.6h flight` */
     flight: (hours: string) => string;
-    /** 유형 균형 슬롯으로 들어온 곳 */
-    balance: (style: CityStyle) => string;
-    /** 자격 통과가 5곳 미만일 때 날씨 점수 순 부족분 */
-    weather: (score: number) => string;
   };
   holidayRain: (rain: number) => string;
   holidayHigh: (deg: number) => string;
@@ -208,7 +215,7 @@ const KO: HomeCopy = {
   originPrefix: "출발",
   originAria: "출발지 선택",
   sectionHolidayTitle: "다가오는 연휴",
-  sectionHolidaySub: "연휴마다 날씨 좋은 곳만 모았어요.",
+  sectionHolidaySub: "날씨·인기·거리를 종합해 순위를 매겼어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
   sectionPtoSub: "연휴를 누르면 갈 곳이 나와요.",
   sectionMonthTitle: "몇 월에 떠나세요?",
@@ -224,18 +231,22 @@ const KO: HomeCopy = {
   holidayRowMeta: (span, days) => `${span} · ${days}일`,
   holidayTopRank: "1위",
   holidayBarsAria: (label) => `${label} 날씨 좋은 곳 순위`,
-  holidayScore: (score) => `${score}점`,
-  holidayScoreTitle: (score) => `추천 점수 ${score}점 (날씨 60% · 인기·접근성 25% · 유형 균형 15%)`,
+  holidayScore: (score) => `종합 ${score}점`,
+  holidayScoreTitle: (score) => `종합 ${score}점 (날씨 60% · 인기·거리 25% · 휴양/도시 균형 15%)`,
+  holidayCriteriaButton: "기준",
+  holidayCriteriaAria: "추천 기준 보기",
+  holidayCriteriaTitle: "추천 기준",
+  holidayCriteriaWeights: "날씨 60% · 인기·거리 25% · 휴양/도시 균형 15%",
+  holidayCriteriaGuard: "비가 잦은 곳(🌧️·날씨 60점 미만)은 1위에서 제외해요.",
+  holidayCriteriaFlight: "비행시간은 출발지 기준 직선거리 추정치예요.",
   holidayReason: {
-    rain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
-    clear: "맑음",
     nearPopular: "가까운 인기",
     nearby: "가까운 거리",
     popular: "인기",
     resort: "휴양 추천",
+    balance: "휴양·도시 균형",
+    hours: (hours) => `약 ${hours}시간`,
     flight: (hours) => `비행 약 ${hours}시간`,
-    balance: (style) => `${style === "resort" ? "휴양" : "도시"} 균형`,
-    weather: (score) => `날씨 ${score}점`,
   },
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
@@ -329,7 +340,7 @@ const EN: HomeCopy = {
   originPrefix: "From",
   originAria: "Choose departure city",
   sectionHolidayTitle: "Upcoming holidays",
-  sectionHolidaySub: "Best weather for each upcoming holiday.",
+  sectionHolidaySub: "Ranked by weather, popularity, and flight time.",
   sectionPtoTitle: "Long breaks with PTO",
   sectionPtoSub: "Tap a break to see where to go.",
   sectionMonthTitle: "Which month are you traveling?",
@@ -345,18 +356,22 @@ const EN: HomeCopy = {
   holidayRowMeta: (span, days) => `${span} · ${days}d`,
   holidayTopRank: "#1",
   holidayBarsAria: (label) => `Best weather for ${label}`,
-  holidayScore: (score) => `${score}`,
-  holidayScoreTitle: (score) => `Recommendation score ${score}/100 (weather 60% · popularity & access 25% · style balance 15%)`,
+  holidayScore: (score) => `Score ${score}`,
+  holidayScoreTitle: (score) => `Score ${score}/100 (weather 60% · popularity & flight time 25% · style balance 15%)`,
+  holidayCriteriaButton: "Ranking",
+  holidayCriteriaAria: "See how places are ranked",
+  holidayCriteriaTitle: "Ranking criteria",
+  holidayCriteriaWeights: "Weather 60% · Popularity & flight time 25% · Style balance 15%",
+  holidayCriteriaGuard: "Rainy-season or <60 weather cities are never ranked #1.",
+  holidayCriteriaFlight: "Flight time is an estimate from straight-line distance.",
   holidayReason: {
-    rain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy d`,
-    clear: "Sunny",
-    nearPopular: "nearby pick",
-    nearby: "nearby",
-    popular: "popular",
-    resort: "beach pick",
+    nearPopular: "Close pick",
+    nearby: "Nearby",
+    popular: "Popular",
+    resort: "Beach pick",
+    balance: "Balanced pick",
+    hours: (hours) => `~${hours}h`,
     flight: (hours) => `~${hours}h flight`,
-    balance: (style) => `${style} balance`,
-    weather: (score) => `weather ${score}`,
   },
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayHigh: (deg) => `${deg}°`,

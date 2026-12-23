@@ -31,6 +31,7 @@ import {
 import { CountryFlag } from "./CountryFlag";
 import { MonthSheet, TierSheet } from "./MonthSheet";
 import { SectionDivider } from "./SectionDivider";
+import { Sheet } from "./Sheet";
 import { useUnit } from "./UnitProvider";
 import { useHolidayFile } from "./useHolidays";
 
@@ -51,14 +52,19 @@ import { useHolidayFile } from "./useHolidays";
  *      a row (one open at a time). A closed row reads `크리스마스` / `12/25–27 · 3일` on
  *      the left and the week's no.1 `1위 🇹🇭 푸켓` with a chevron on the right. An open
  *      break shows its top five cities as a ranked horizontal bar chart:
- *      rank · flag · city (bold) · country / score (bold) · `비 X.X일 · 낮 Y°`, then a
- *      6 px rounded bar whose length is the city's 0–100 recommendation score
+ *      rank · flag · city (bold) · country / `종합 N점` (`Score N`, bold) · `비 X.X일 · 낮 Y°`,
+ *      then a 6 px rounded bar whose length is the city's 0–100 recommendation score
  *      (`HolidayPick.score` = (0.60·W + 0.25·P) / 0.85, lib/reco.ts, 2026-12-23):
  *      track #F2F4F6, rank 1 gold #F59E0B, ranks 2–5 slate #CBD5E1, width `${score}%`.
  *      The picker already returns the five in that order (qualification guard ☀️/🌤️ &
  *      W ≥ 60 first, then the style quota — at most three of one style), so the bars
  *      descend as served. Under the city name each row carries its one-line reason tag
- *      (`비 0.2일 · 가까운 인기` · `0.7 rainy d · nearby pick`) built from the same score.
+ *      (`인기 · 약 5.5시간` · `Popular · ~5.5h` · `비행 약 3.6시간`) — popularity, distance
+ *      and style only: the weather figures already sit on the right. The heading's
+ *      subtitle says the ranking blends weather, popularity and distance, and a small
+ *      `기준 ⓘ` (`Ranking ⓘ`) button at the heading's right end opens a thin bottom sheet
+ *      with the weights, the rainy-place guard and the flight-time estimate
+ *      (progressive disclosure, 2026-12-23 final polish).
  *      A row opens `/city/{slug}?w={week}&from={departure}`. The departure is not chosen
  *      here: v5 (2026-12-23) removed the `서울 출발 ⌄` button beside this heading; the only
  *      departure picker on the page is the hero sentence card at the top.
@@ -111,28 +117,32 @@ export const MONTH_PICKS = 3;
 export const MONTH_LIMIT = 6;
 
 /**
- * 다가오는 연휴 1~5위 행의 1줄 이유 태그 — 날씨 사실(☀️는 비 일수, 🌤️는 `맑음`) +
- * 왜 위인지(lib/reco.ts `recoReasonKind`). 실제 데이터 조건만 말한다: 가까운 인기,
- * 가까운 거리, 인기, 휴양 추천, 비행시간, 유형 균형, 또는 자격 미달 부족분이면 날씨 점수.
+ * 다가오는 연휴 1~5위 행 왼쪽 부제의 1줄 이유 태그 (2026-12-23 최종 다듬기).
+ *
+ * 오른쪽에 이미 `비 X.X일 · 낮 Y°`가 있으므로 날씨 사실(`비 X일` · `맑음`)은 뺐다.
+ * 왼쪽은 왜 이 도시가 위인지만 짧게 말한다 — 인기·거리·유형 근거(lib/reco.ts
+ * `recoReasonKind`)에 비행시간 `약 X시간`을 붙인 한 줄:
+ *   `인기 · 약 5.5시간` · `가까운 인기 · 약 2.6시간` · `비행 약 3.6시간` ·
+ *   `휴양 추천 · 약 5.5시간` · `휴양·도시 균형 · 약 X시간`
+ * 자격 미달 부족분(통과 도시가 5곳 미만일 때만 나옴)은 거리 사실만 말한다.
  */
 function reasonTag(p: HolidayPick, copy: HomeCopy): string {
-  if (!p.reco.qualified) return copy.holidayReason.weather(Math.round(p.reco.weather));
-  const lead = p.reco.tone === "ideal" ? copy.holidayReason.rain(p.rain) : copy.holidayReason.clear;
-  switch (recoReasonKind(p.reco, p.slot)) {
+  const hours = reasonHours(p.reco.hours);
+  const kind = p.reco.qualified ? recoReasonKind(p.reco, p.slot) : "flight";
+  switch (kind) {
     case "balance":
-      return `${lead} · ${copy.holidayReason.balance(p.reco.style)}`;
+      return `${copy.holidayReason.balance} · ${copy.holidayReason.hours(hours)}`;
     case "nearPopular":
-      return `${lead} · ${copy.holidayReason.nearPopular}`;
+      return `${copy.holidayReason.nearPopular} · ${copy.holidayReason.hours(hours)}`;
     case "nearby":
-      return `${lead} · ${copy.holidayReason.nearby}`;
+      return `${copy.holidayReason.nearby} · ${copy.holidayReason.hours(hours)}`;
     case "popular":
-      return `${lead} · ${copy.holidayReason.popular}`;
+      return `${copy.holidayReason.popular} · ${copy.holidayReason.hours(hours)}`;
     case "resort":
-      return `${lead} · ${copy.holidayReason.resort}`;
+      return `${copy.holidayReason.resort} · ${copy.holidayReason.hours(hours)}`;
     case "flight":
-      return `${lead} · ${copy.holidayReason.flight(reasonHours(p.reco.hours))}`;
     default:
-      return lead;
+      return copy.holidayReason.flight(hours);
   }
 }
 
@@ -186,6 +196,8 @@ export function HolidayCard({
   // section 1 — 다가오는 연휴 (time-ordered accordion: the first pure break opens on entry;
   // only the nearest three are listed until `나머지 연휴 7개 보기` is tapped, v6)
   const [showAllHolidays, setShowAllHolidays] = useState(false);
+  // `기준 ⓘ` — 점진적 공개: 점수 공식·자격 가드·비행시간 추정을 얇은 바텀시트로 연다
+  const [criteriaOpen, setCriteriaOpen] = useState(false);
   const [openHolidayKey, setOpenHolidayKey] = useState<string>(() => {
     const first = initialChips.find((c) => !(c.options ?? []).length || (c.options ?? []).some((o) => o.leaveDays === 0));
     return first?.key ?? initialChips[0]?.key ?? "";
@@ -370,12 +382,35 @@ export function HolidayCard({
         {/* No departure button here any more (v5, 2026-12-23): the departure is chosen
             only in the hero sentence card at the top of the page, and every section
             re-ranks from the same `from`. */}
-        <h2
-          id="holiday-picks"
-          className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
-        >
-          {copy.sectionHolidayTitle}
-        </h2>
+        <div className="flex items-center justify-between gap-[8px]">
+          <h2
+            id="holiday-picks"
+            className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
+          >
+            {copy.sectionHolidayTitle}
+          </h2>
+          {/* 점진적 공개 (2026-12-23): 점수 공식은 길게 설명하지 않고 `기준 ⓘ` 뒤에 둔다 */}
+          <button
+            type="button"
+            data-holiday-criteria
+            aria-haspopup="dialog"
+            aria-expanded={criteriaOpen}
+            aria-label={copy.holidayCriteriaAria}
+            title={copy.holidayCriteriaAria}
+            onClick={() => {
+              setCriteriaOpen(true);
+              trackGaEvent("holiday_criteria_open", { lang });
+            }}
+            className="inline-flex h-[28px] shrink-0 items-center gap-[3px] rounded-full px-[8px] text-t12 font-bold leading-none text-[#475569] transition-colors hover:bg-[#F2F4F6] hover:text-[#0F1728] active:bg-[#F2F4F6]"
+          >
+            <span className="whitespace-nowrap">{copy.holidayCriteriaButton}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+              <path d="M12 11v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="12" cy="7.5" r="1.2" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
         <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
           {copy.sectionHolidaySub}
         </p>
@@ -910,6 +945,25 @@ export function HolidayCard({
           trackGaEvent("vacation_duration_click", { duration: id, month: month + 1, lang });
         }}
       />
+
+      {/* `기준 ⓘ` — 얇은 바텀시트: 가중치 · 자격 가드 · 비행시간 추정 3줄 (닫기 × · 바깥 클릭 · Esc) */}
+      <Sheet
+        open={criteriaOpen}
+        onClose={() => setCriteriaOpen(false)}
+        title={copy.holidayCriteriaTitle}
+      >
+        <ul data-holiday-criteria-list className="m-0 list-none p-0 pb-[6px]">
+          <li className="border-b border-[#F2F4F6] py-[12px] text-t14 font-extrabold leading-[1.45] text-[#0F1728] [word-break:keep-all]">
+            {copy.holidayCriteriaWeights}
+          </li>
+          <li className="border-b border-[#F2F4F6] py-[12px] text-t14 font-semibold leading-[1.45] text-[#334155] [word-break:keep-all]">
+            {copy.holidayCriteriaGuard}
+          </li>
+          <li className="py-[12px] text-t14 font-semibold leading-[1.45] text-[#334155] [word-break:keep-all]">
+            {copy.holidayCriteriaFlight}
+          </li>
+        </ul>
+      </Sheet>
     </>
   );
 }
