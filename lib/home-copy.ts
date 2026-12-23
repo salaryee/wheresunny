@@ -9,10 +9,9 @@ import type { Lang } from "./types";
 export type Chip = { slug: string; label: string };
 
 export type HomeCopy = {
-  /** the question, on its own line */
+  /** the question, on its own line: `어디로 떠나세요?` */
   heroTitleLead: string;
-  /** what we answer, on the lines below it */
-  heroTitleRest: string;
+  /** the one-line promise under the title: `비 덜 오는 주간부터 찾아드려요.` */
   heroSub: string;
   /** 맨 위 문장형 카드: `[서울 ⌄] 에서 [도시 검색 🔍] 떠난다면` · `From [New York ⌄] to [Search city 🔍]` */
   destSentenceAria: string;
@@ -35,12 +34,14 @@ export type HomeCopy = {
   bestTime: string;
   originPrefix: string;
   originAria: string;
-  /** the three standalone sections' headings (2026-12-23: no tabs, no `언제 가세요?`) */
+  /** the three standalone sections' headings and one-line subtitles (2026-12-23: no tabs, no `언제 가세요?`) */
   sectionHolidayTitle: string;
+  sectionHolidaySub: string;
   sectionPtoTitle: string;
+  sectionPtoSub: string;
   /** `몇 월에 떠나세요?` — the monthly section's question */
   sectionMonthTitle: string;
-  /** `가는 달의 추천 도시와 우기 함정을 바로 보여드려요` */
+  /** `가기 좋은 곳, 피할 곳 한눈에 봐요.` */
   sectionMonthSub: string;
   /** the two contrast blocks of the monthly section */
   monthWarnGood: string;
@@ -113,9 +114,8 @@ export type HomeCopy = {
 };
 
 const KO: HomeCopy = {
-  heroTitleLead: "어디로 떠나시나요?",
-  heroTitleRest: "비 안 오는 주간부터 바로 알려드릴게요",
-  heroSub: "과거 10년 기상 데이터로 1년을 52주로 분석해 여행 중 비 맞을 확률이 가장 낮은 시기를 찾아드려요.",
+  heroTitleLead: "어디로 떠나세요?",
+  heroSub: "비 덜 오는 주간부터 찾아드려요.",
   destSentenceAria: "출발지와 목적지 선택",
   destSentenceFrom: "",
   destSentenceThen: "에서",
@@ -140,11 +140,13 @@ const KO: HomeCopy = {
   originPrefix: "출발",
   originAria: "출발지 선택",
   sectionHolidayTitle: "다가오는 연휴",
+  sectionHolidaySub: "연휴마다 날씨 좋은 곳만 모았어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
+  sectionPtoSub: "연휴를 누르면 갈 곳이 나와요.",
   sectionMonthTitle: "몇 월에 떠나세요?",
-  sectionMonthSub: "추천 도시와 우기 함정을 바로 보여드려요",
+  sectionMonthSub: "가기 좋은 곳, 피할 곳 한눈에 봐요.",
   monthWarnGood: "✓ 지금 가기 좋아요",
-  monthWarnBad: "⚠ 이 달은 비 잦아요",
+  monthWarnBad: "⚠ 이 달은 비가 잦아요",
   monthWarnLine: (rain, bestMonth) => `주당 비 ${rain.toFixed(1)}일 · 대신 ${bestMonth} 추천`,
   showMore: "더 보기",
   showLess: "접기",
@@ -161,7 +163,7 @@ const KO: HomeCopy = {
   holidayAll: "전체",
   holidayAllAria: "남은 연휴 전체 보기",
   holidaySheetTitle: "남은 연휴 한눈에 보기",
-  holidaySheetSub: "고르신 연휴에 비 덜 오는 곳을 바로 보여드려요",
+  holidaySheetSub: "고른 연휴에 비 덜 오는 곳이에요.",
   holidaySheetBase: (days) => `${days}일 연휴`,
   holidaySheetMax: (days, leaveDays) => (leaveDays ? `최대 ${days}일(연차 ${leaveDays}일)` : `최대 ${days}일`),
   ptoChoose: "연차 일수 선택",
@@ -186,9 +188,9 @@ const KO: HomeCopy = {
   vacationSentenceAfterMonth: "에",
   vacationSentenceTail: "떠난다면",
   monthSheetTitle: "떠나는 달",
-  monthSheetSub: "고르신 달의 추천과 우기 주의를 바로 보여드려요",
+  monthSheetSub: "원하는 달을 골라 보세요.",
   tierSheetTitle: "여행 기간",
-  tierSheetSub: "기간에 맞는 거리까지 골라드려요",
+  tierSheetSub: "기간에 맞는 거리로 추려요.",
   vacationTiers: [
     { id: "short", label: "3~4일", desc: "단거리 추천", hint: "가까운 동아시아·동남아로 가볍게 좋아요" },
     { id: "mid", label: "5~6일", desc: "근·중거리", hint: "오세아니아·중동까지 여유 있게 좋아요" },
@@ -205,8 +207,7 @@ const KO: HomeCopy = {
 
 const EN: HomeCopy = {
   heroTitleLead: "Where are you headed?",
-  heroTitleRest: "We'll find the driest weeks first",
-  heroSub: "52-week rainfall analysis from 10 years of NASA data so you book when rain is least likely.",
+  heroSub: "Start with the driest weeks.",
   destSentenceAria: "Choose departure and destination",
   destSentenceFrom: "From",
   destSentenceThen: "to",
@@ -231,11 +232,13 @@ const EN: HomeCopy = {
   originPrefix: "From",
   originAria: "Choose departure city",
   sectionHolidayTitle: "Upcoming holidays",
+  sectionHolidaySub: "Best weather for each upcoming holiday.",
   sectionPtoTitle: "Long breaks with PTO",
+  sectionPtoSub: "Tap a break to see where to go.",
   sectionMonthTitle: "Which month are you traveling?",
-  sectionMonthSub: "Dry picks and rainy-season traps",
+  sectionMonthSub: "See where to go and where to skip.",
   monthWarnGood: "✓ Good to go",
-  monthWarnBad: "⚠ Too rainy this month",
+  monthWarnBad: "⚠ Rainier this month",
   monthWarnLine: (rain, bestMonth) => `${rain.toFixed(1)} rainy days/wk · Try ${bestMonth}`,
   showMore: "Show more",
   showLess: "Show less",
@@ -258,7 +261,7 @@ const EN: HomeCopy = {
   holidayAll: "All",
   holidayAllAria: "See every break this year",
   holidaySheetTitle: "Every break this year",
-  holidaySheetSub: "Pick one to see where it's driest",
+  holidaySheetSub: "Driest picks for the break you chose.",
   holidaySheetBase: (days) => (days === 3 ? "3-day weekend" : `${days}-day break`),
   holidaySheetMax: (days, leaveDays) =>
     leaveDays ? `up to ${days} days (+${leaveDays} ${leaveDays === 1 ? "day" : "days"} off)` : `up to ${days} days`,
@@ -284,9 +287,9 @@ const EN: HomeCopy = {
   vacationSentenceAfterMonth: "for",
   vacationSentenceTail: "",
   monthSheetTitle: "Which month?",
-  monthSheetSub: "Pick a month to see its dry picks and rainy-season traps",
+  monthSheetSub: "Pick any month to see.",
   tierSheetTitle: "Trip length",
-  tierSheetSub: "We match the reach to your days",
+  tierSheetSub: "Matched to your trip length.",
   vacationTiers: [
     { id: "short", label: "3–4 days", desc: "Short trips", hint: "Easy short trips nearby" },
     { id: "mid", label: "5–6 days", desc: "Medium-haul", hint: "Medium-haul spots open up" },

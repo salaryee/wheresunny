@@ -311,6 +311,9 @@ export function HolidayCard({
         >
           {copy.sectionHolidayTitle}
         </h2>
+        <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
+          {copy.sectionHolidaySub}
+        </p>
 
         <div role="group" aria-label={copy.holidayChoose} className="mt-[7px] flex flex-wrap items-center gap-[4px]">
           {pureTop.map((b) => {
@@ -415,6 +418,9 @@ export function HolidayCard({
         >
           {copy.sectionPtoTitle}
         </h2>
+        <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
+          {copy.sectionPtoSub}
+        </p>
 
         {/* one line at 360 px: 1일 · 4일+ / 2일 · 6일+ / 3일 · 8일+ */}
         <div role="group" aria-label={copy.ptoChoose} className="mt-[7px] flex items-center gap-[4px]">

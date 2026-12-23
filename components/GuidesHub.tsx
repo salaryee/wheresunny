@@ -54,8 +54,9 @@ export function GuidesHub({ lang }: { lang: Lang }) {
           ))}
         </ul>
 
-        <SiteFooter lang={lang} wide className="mt-8" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-4xl" />
     </div>
   );
 }

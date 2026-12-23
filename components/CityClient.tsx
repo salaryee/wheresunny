@@ -458,8 +458,9 @@ export function CityClient({
           </div>
         ) : null}
 
-        <SiteFooter lang={lang} wide className="mt-6" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-[680px]" />
 
       <OriginSheet open={originSheet} onClose={() => setOriginSheet(false)} lang={lang} value={originState.meta.slug} onPick={pickOrigin} />
 

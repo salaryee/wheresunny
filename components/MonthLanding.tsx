@@ -168,8 +168,9 @@ export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
           </Link>
         </section>
 
-        <SiteFooter lang={lang} wide className="mt-8" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-6xl" />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
     </div>

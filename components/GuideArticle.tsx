@@ -122,8 +122,9 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
           </p>
         </article>
 
-        <SiteFooter lang={lang} wide className="mt-6" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-3xl" />
     </div>
   );
 }

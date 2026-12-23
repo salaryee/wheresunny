@@ -193,7 +193,7 @@ export function HomeClient({
             {copy.heroTitleLead}
           </h1>
           <p className="m-0 mt-[2px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
-            {copy.heroTitleRest}
+            {copy.heroSub}
           </p>
 
           <div
@@ -275,12 +275,9 @@ export function HomeClient({
           originName={originName}
         />
 
-        <p className="m-0 mt-[18px] text-t12 font-semibold leading-[1.55] text-[#64748B] [word-break:keep-all]">
-          {copy.trustShort}
-        </p>
-
-        <SiteFooter lang={lang} wide note={false} className="mt-[12px]" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-[680px]" className="mt-[6px]" />
 
       <OriginSheet
         open={originSheet}

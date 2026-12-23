@@ -43,8 +43,9 @@ export function DocPage({
           ) : null}
           <div className="mt-[18px] sm:mt-[22px]">{children}</div>
         </main>
-        <SiteFooter lang={lang} note={false} className="mt-10" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-4xl" />
     </div>
   );
 }

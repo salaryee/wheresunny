@@ -138,7 +138,7 @@ export function FooterSettings({ lang }: { lang: Lang }) {
         aria-expanded={open}
         aria-label={c.rowAria(langLabel, unitLabel)}
         onClick={() => setOpen(true)}
-        className="inline-flex h-[40px] items-center gap-[5px] rounded-chip px-[8px] text-t12 font-bold leading-none text-[#475569] transition-colors hover:text-[#0F1728] active:bg-[#F2F4F6]"
+        className="inline-flex h-[40px] items-center gap-[5px] rounded-chip px-[8px] text-t12 font-bold leading-none text-[#4E5968] transition-colors hover:text-[#333D4B] active:bg-[#E5E8EB]"
       >
         <GlobeIcon />
         <span className="whitespace-nowrap">{langLabel}</span>

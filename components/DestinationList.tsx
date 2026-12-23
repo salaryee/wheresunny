@@ -310,8 +310,9 @@ export function DestinationList({
           </div>
         </section>
 
-        <SiteFooter lang={lang} wide className="mt-8" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-6xl" />
     </div>
   );
 }

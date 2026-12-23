@@ -566,8 +566,9 @@ export function CompareClient({
 
         {deep}
 
-        <SiteFooter lang={lang} wide className="mt-8" />
       </div>
+
+      <SiteFooter lang={lang} column="max-w-6xl" />
 
       <WeekSheet
         open={weekSheet}
