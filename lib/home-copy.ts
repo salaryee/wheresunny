@@ -55,21 +55,23 @@ export type HomeCopy = {
   /** each section's footer toggle: 5/6 by default → 12 */
   showMore: string;
   showLess: string;
-  /** 연휴 mode: 순수 연휴 칩 줄 */
-  holidayChoose: string;
+  /** 다가오는 연휴: 시간순 전체 연휴 아코디언 (2026-12-23 홀리데이 순위 막대 시안) */
+  holidayListAria: string;
+  /** 접힌 연휴 행의 날짜 줄: `12/25–27 · 3일` · `Dec 25–27 · 3d` */
+  holidayRowMeta: (span: string, days: number) => string;
+  /** 접힌 연휴 행 우측 1위 미리보기의 머리말: `1위` · `#1` */
+  holidayTopRank: string;
+  /** 펼친 연휴의 가로 막대 순위표 aria */
+  holidayBarsAria: (label: string) => string;
+  /** 막대 오른쪽의 날씨 점수: `93점` · `93` */
+  holidayScore: (score: number) => string;
+  /** 점수의 뜻을 알려주는 title/aria — 공식은 scripts/build_weekly_data.py의 clear_score */
+  holidayScoreTitle: (score: number) => string;
   holidayRain: (rain: number) => string;
   holidayHigh: (deg: number) => string;
   holidayDelta: (originName: string, rainDelta: number, hiDelta: number) => string;
   /** the per-city green badge beside the key numbers (맑음 · Sunny) */
   holidaySunny: string;
-  /** the last pill in the chip row that opens the year sheet (전체 · All) */
-  holidayAll: string;
-  holidayAllAria: string;
-  /** the bottom sheet listing every break in the next 12 months */
-  holidaySheetTitle: string;
-  holidaySheetSub: string;
-  holidaySheetBase: (days: number) => string;
-  holidaySheetMax: (days: number, leaveDays: number) => string;
   /** 황금연휴 mode: 연차 일수 칩 · 황금연휴 선택 줄 · 안내 */
   ptoChoose: string;
   /** the one-line leave-budget filter: `1일 · 4일+` · `+1d · 4d+` */
@@ -156,7 +158,12 @@ const KO: HomeCopy = {
   monthWarnNone: "이 달은 큰 우기 함정이 적어요",
   showMore: "더 보기",
   showLess: "접기",
-  holidayChoose: "연휴 선택",
+  holidayListAria: "다가오는 연휴 전체 목록",
+  holidayRowMeta: (span, days) => `${span} · ${days}일`,
+  holidayTopRank: "1위",
+  holidayBarsAria: (label) => `${label} 날씨 좋은 곳 순위`,
+  holidayScore: (score) => `${score}점`,
+  holidayScoreTitle: (score) => `날씨 점수 ${score}점 (강수 60% · 기온 27% · 습도 13%)`,
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
   holidayDelta: (originName, rainDelta, hiDelta) => {
@@ -166,12 +173,6 @@ const KO: HomeCopy = {
     return temp === "체감 비슷" ? temp : `체감 ${temp}`;
   },
   holidaySunny: "맑음",
-  holidayAll: "전체",
-  holidayAllAria: "남은 연휴 전체 보기",
-  holidaySheetTitle: "남은 연휴 한눈에 보기",
-  holidaySheetSub: "고른 연휴에 비 덜 오는 곳이에요.",
-  holidaySheetBase: (days) => `${days}일 연휴`,
-  holidaySheetMax: (days, leaveDays) => (leaveDays ? `최대 ${days}일(연차 ${leaveDays}일)` : `최대 ${days}일`),
   ptoChoose: "연차 일수 선택",
   ptoOptions: ["1일 · 4일+", "2일 · 6일+", "3일 · 8일+"],
   ptoBreakAria: "황금연휴 목록",
@@ -250,7 +251,12 @@ const EN: HomeCopy = {
   monthWarnNone: "Few rainy-season traps this month",
   showMore: "Show more",
   showLess: "Show less",
-  holidayChoose: "Choose a holiday",
+  holidayListAria: "All upcoming holidays",
+  holidayRowMeta: (span, days) => `${span} · ${days}d`,
+  holidayTopRank: "#1",
+  holidayBarsAria: (label) => `Best weather for ${label}`,
+  holidayScore: (score) => `${score}`,
+  holidayScoreTitle: (score) => `Weather score ${score}/100 (dryness 60% · temperature 27% · humidity 13%)`,
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayHigh: (deg) => `${deg}°`,
   // One line at 360 px: rain · temp · feels-like, each card the same shape as the Korean one.
@@ -266,13 +272,6 @@ const EN: HomeCopy = {
         : "about the same feel";
   },
   holidaySunny: "Sunny",
-  holidayAll: "All",
-  holidayAllAria: "See every break this year",
-  holidaySheetTitle: "Every break this year",
-  holidaySheetSub: "Driest picks for the break you chose.",
-  holidaySheetBase: (days) => (days === 3 ? "3-day weekend" : `${days}-day break`),
-  holidaySheetMax: (days, leaveDays) =>
-    leaveDays ? `up to ${days} days (+${leaveDays} ${leaveDays === 1 ? "day" : "days"} off)` : `up to ${days} days`,
   ptoChoose: "Choose days off",
   ptoOptions: ["+1d · 4d+", "+2d · 6d+", "+3d · 8d+"],
   ptoBreakAria: "Golden breaks",

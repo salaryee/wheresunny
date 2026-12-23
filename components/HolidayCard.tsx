@@ -43,11 +43,22 @@ import { useHolidayFile } from "./useHolidays";
  * "when should I go?" laid out as three Toss-securities style feed blocks instead of
  * one tabbed card. There is no tab bar and no `언제 가세요?` heading any more:
  *
- *   1. 다가오는 연휴 (`data-section="holiday"`) — the next pure days off (연차 0일):
- *      chips 크리스마스 · 새해 · 설 연휴 · 전체 (a bottom sheet with every break in the
- *      next 12 months). The departure is not chosen here: v5 (2026-12-23) removed the
- *      `서울 출발 ⌄` button beside this heading; the only departure picker on the page
- *      is the hero sentence card at the top.
+ *   1. 다가오는 연휴 (`data-section="holiday"`) — every pure days off break (연차 0일) in
+ *      the next 12 months, in calendar order, as one accordion (2026-12-23 holiday
+ *      ranking-bar design). The old chip row (크리스마스 · 새해 · 설 연휴 · 전체) and its
+ *      year sheet are gone: the whole list is already on screen, so the chips only said
+ *      it twice. The first break is open on entry and the rest are closed; a tap toggles
+ *      a row (one open at a time). A closed row reads `크리스마스` / `12/25–27 · 3일` on
+ *      the left and the week's no.1 `1위 🇹🇭 푸켓` with a chevron on the right. An open
+ *      break shows its top five cities as a ranked horizontal bar chart:
+ *      rank · flag · city (bold) · country / score (bold) · `비 X.X일 · 낮 Y°`, then a
+ *      6 px rounded bar whose length is the city's 0–100 weather score (`HolidayPick.score`,
+ *      the weekly `clear_score` comfort value the monthly section already calls 쾌적도):
+ *      track #F2F4F6, rank 1 gold #F59E0B, ranks 2–5 slate #CBD5E1, width `${score}%`.
+ *      The five are re-ranked by that score (highest first, so the bars always descend).
+ *      A row opens `/city/{slug}?w={week}&from={departure}`. The departure is not chosen
+ *      here: v5 (2026-12-23) removed the `서울 출발 ⌄` button beside this heading; the only
+ *      departure picker on the page is the hero sentence card at the top.
  *   2. 연차로 만드는 황금연휴 (`data-section="pto"`) — one line of leave-budget chips
  *      (`1일 · 4일+` · `2일 · 6일+` · `3일 · 8일+`) and every golden break that budget
  *      buys as a toss-securities style flat accordion list — closed on entry. Each
@@ -63,14 +74,16 @@ import { useHolidayFile } from "./useHolidays";
  *      rainy-season traps with `대신 M월 →`), two columns on PC (md: grid-cols-2 gap-6)
  *      and stacked tight on mobile. A month with no trap says so in one line.
  *
- * Each section is its own white block separated by the 10 px #F2F4F6 SectionDivider,
- * and each one shows:
+ * Section 2 keeps the 5/6 + `더 보기` pattern: each section is its own white block
+ * separated by the 10 px #F2F4F6 SectionDivider, and
  *    · mobile (360 px) — the first 5 rows;
  *    · PC (sm: 1280) — the first 6 tiles in a 3×2 grid, no gaps;
  *    · `더 보기` — a full-width border-t text button (same tone as `1년 날씨 타이밍`'s
  *      footer button) that expands the section to 12 picks and toggles back to `접기`.
  * The sixth row is hidden on mobile with `hidden sm:block` and picks 7–12 are hidden
  * until expanded, so the default view is 5 (mobile) / 6 (PC) without measuring JS.
+ * Section 1 no longer uses that pattern: every break is a row and an open break always
+ * shows exactly its top five bars (HOLIDAY_RANKING_SIZE).
  *
  * Every section re-ranks in place from the tables the page carries: the holiday table
  * now keeps HOLIDAY_TOP 10 per region and the monthly table VACATION_TOP 10, so
@@ -82,6 +95,8 @@ import { useHolidayFile } from "./useHolidays";
 
 /** how many cities the holiday / PTO lists hold at the most (default 5/6 + `더 보기`) */
 const SECTION_LIMIT = 12;
+/** 다가오는 연휴의 가로 막대 순위 — 고정 5위 (2026-12-23 holiday ranking-bar design) */
+const HOLIDAY_RANKING_SIZE = 5;
 /** the monthly section's picks: 3 shown (three list rows), 6 after the heading's `더 보기` link */
 const MONTH_PICKS = 3;
 const MONTH_LIMIT = 6;
@@ -124,10 +139,11 @@ export function HolidayCard({
   const [allChips, setAllChips] = useState<HolidayChip[]>(
     initialAllChips && initialAllChips.length ? initialAllChips : initialChips
   );
-  // section 1 — 다가오는 연휴
-  const [pickedKey, setPickedKey] = useState<string>(initialChips[0]?.key ?? "");
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [expHoliday, setExpHoliday] = useState(false);
+  // section 1 — 다가오는 연휴 (time-ordered accordion: the first pure break opens on entry)
+  const [openHolidayKey, setOpenHolidayKey] = useState<string>(() => {
+    const first = initialChips.find((c) => !(c.options ?? []).length || (c.options ?? []).some((o) => o.leaveDays === 0));
+    return first?.key ?? initialChips[0]?.key ?? "";
+  });
   // section 2 — 연차로 만드는 황금연휴 (flat accordion: every golden break, the tapped one opens)
   const [ptoDays, setPtoDays] = useState<1 | 2 | 3>(1);
   const [openPtoKey, setOpenPtoKey] = useState<string>("");
@@ -183,23 +199,15 @@ export function HolidayCard({
     };
   }, [from, seriesBySlug]);
 
-  /** section 1: the pure (0-leave) breaks, nearest first */
+  /** section 1: every pure (0-leave) break in the next 12 months, in calendar order */
   const pureBreaks = useMemo(() => pureHolidayBreaks(allChips, lang), [allChips, lang]);
 
+  // another departure country's holiday file can replace the list — never leave the
+  // open key pointing at a break that is no longer there (an empty key = all closed)
   useEffect(() => {
     if (!pureBreaks.length) return;
-    if (!pureBreaks.some((b) => b.key === pickedKey)) setPickedKey(pureBreaks[0].key);
-  }, [pureBreaks, pickedKey]);
-
-  /** the nearest three pure breaks, or the nearest two + the selected one beyond them */
-  const pureTop = useMemo(() => {
-    const head = pureBreaks.slice(0, 3);
-    if (head.some((b) => b.key === pickedKey)) return head;
-    const picked = pureBreaks.find((b) => b.key === pickedKey);
-    return picked ? [...head.slice(0, 2), picked] : head;
-  }, [pureBreaks, pickedKey]);
-
-  const activePure = pureBreaks.find((b) => b.key === pickedKey) ?? pureBreaks[0] ?? null;
+    if (openHolidayKey && !pureBreaks.some((b) => b.key === openHolidayKey)) setOpenHolidayKey(pureBreaks[0].key);
+  }, [pureBreaks, openHolidayKey]);
 
   /** section 2: every golden break the chosen leave budget buys, in calendar order */
   const ptoList = useMemo(() => ptoBreakList(allChips, ptoDays, lang), [allChips, ptoDays, lang]);
@@ -226,9 +234,10 @@ export function HolidayCard({
     [vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion, vacPicks]
   );
 
-  const pureWeek = activePure?.chip.week ?? 0;
+  // every pure break's week (the accordion's 1위 previews) plus the open golden break
   const ptoWeek = openPto?.chip.week ?? 0;
-  const missingWeek = [pureWeek, ptoWeek].find((w) => w > 0 && !activeTable[w]) ?? 0;
+  const missingWeek =
+    [...pureBreaks.map((b) => b.chip.week), ptoWeek].find((w) => w > 0 && !activeTable[w]) ?? 0;
 
   useEffect(() => {
     if (!missingWeek || askedTable.current) return;
@@ -245,22 +254,37 @@ export function HolidayCard({
     };
   }, [missingWeek, activeTable, lang]);
 
-  const holidayPicks = useMemo(
-    () =>
-      pureWeek && originCity && activeTable[pureWeek]
-        ? pickHolidayCities(
-            activeTable,
-            pureWeek,
-            cityIndex,
-            lang,
-            from,
-            originRegion,
-            activePure?.option?.days,
-            SECTION_LIMIT
-          )
-        : [],
-    [pureWeek, activePure, activeTable, cityIndex, lang, from, originRegion, originCity]
-  );
+  /**
+   * section 1: each pure break's top five places by weather score.
+   *
+   * The week's picks come from the same picker as before (fewest rainy days → least
+   * rain → comfort, short-haul only inside a 3–4 day break); here the shortlist is
+   * re-ranked by the real 0–100 score it carries (`HolidayPick.score` = the weekly
+   * `clear_score`: 100 × (0.60 dryness + 0.27 temperature comfort + 0.13 humidity
+   * comfort)), so rank 1 is always the highest number and the bars descend. Ties keep
+   * the clearer week first. Eight candidates per break feed the top five.
+   */
+  const pureRanked = useMemo(() => {
+    const out: Record<string, HolidayPick[]> = {};
+    if (!originCity) return out;
+    for (const b of pureBreaks) {
+      const w = b.chip.week;
+      if (!w || !activeTable[w]) continue;
+      const picks = pickHolidayCities(activeTable, w, cityIndex, lang, from, originRegion, b.option?.days, SECTION_LIMIT);
+      picks.sort((a, z) => z.score - a.score || a.rain - z.rain || a.mm - z.mm || a.idx - z.idx);
+      out[b.key] = picks.slice(0, HOLIDAY_RANKING_SIZE);
+    }
+    return out;
+  }, [pureBreaks, activeTable, cityIndex, lang, from, originRegion, originCity]);
+
+  const toggleHoliday = (b: HolidayBreak) => {
+    const willOpen = openHolidayKey !== b.key;
+    setOpenHolidayKey(willOpen ? b.key : "");
+    if (willOpen) {
+      trackGaEvent("holiday_chip_click", { holiday: b.chip.key, week: b.chip.week, days: b.days, lang });
+    }
+  };
+
   const ptoPicks = useMemo(
     () =>
       ptoWeek && originCity && openPto && activeTable[ptoWeek]
@@ -316,97 +340,171 @@ export function HolidayCard({
           {copy.sectionHolidaySub}
         </p>
 
-        <div role="group" aria-label={copy.holidayChoose} className="mt-[7px] flex flex-wrap items-center gap-[4px]">
-          {pureTop.map((b) => {
-            const c = b.chip;
-            const on = c.key === activePure?.chip.key;
+        {/* 시간순 전체 연휴 아코디언 (2026-12-23): every pure break in the next 12 months, nearest
+            first. The first is open on entry and the others are closed; a tap toggles a row. */}
+        <ul aria-label={copy.holidayListAria} data-holiday-list className="m-0 mt-[8px] list-none p-0">
+          {pureBreaks.map((b) => {
+            const open = b.key === openHolidayKey;
+            const panelId = `holiday-panel-${b.chip.key}`;
+            const ranked = pureRanked[b.key] ?? [];
+            const top = ranked[0];
+            const topCity = top ? cityIndex[top.idx] : undefined;
+            const title = lang === "ko" ? b.chip.label : b.breakName;
             return (
-              <button
-                key={c.key}
-                type="button"
-                data-chip={c.key}
-                data-holiday-week={c.week}
-                aria-pressed={on}
-                title={c.name}
-                onClick={() => {
-                  setPickedKey(c.key);
-                  setExpHoliday(false);
-                  trackGaEvent("holiday_chip_click", { holiday: c.key, week: c.week, days: b.days, lang });
-                }}
-                className={`inline-flex h-[38px] max-w-full shrink-0 items-center justify-center rounded-chip border px-[10px] text-t12 leading-none transition-colors tnum ${
-                  on
-                    ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
-                    : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
-                }`}
+              <li
+                key={b.key}
+                data-holiday-break={b.chip.key}
+                data-holiday-week={b.chip.week}
+                data-days={b.days}
+                data-open={open ? "true" : "false"}
+                className="border-b border-[#F2F4F6] last:border-b-0"
               >
-                <span className="whitespace-nowrap font-extrabold">{c.short ?? c.label}</span>
-              </button>
+                <button
+                  type="button"
+                  data-holiday-row={b.chip.key}
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  title={b.detail}
+                  onClick={() => toggleHoliday(b)}
+                  className="flex w-full items-center justify-between gap-[8px] py-[11px] text-left transition-colors active:bg-[#F2F4F6]"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-t14 font-extrabold leading-[1.3] text-[#0F1728]">
+                      {title}
+                    </span>
+                    <span className="mt-[2px] block truncate text-t12 font-semibold leading-[1.35] text-[#64748B] tnum">
+                      {copy.holidayRowMeta(b.option?.span ?? b.chip.weekText, b.days)}
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-[5px]">
+                    {topCity ? (
+                      <span data-holiday-top={top.slug} className="flex items-center gap-[4px]">
+                        <span className="whitespace-nowrap text-t12 font-bold leading-none text-[#64748B]">
+                          {copy.holidayTopRank}
+                        </span>
+                        <CountryFlag cc={topCity.cc} className="shrink-0 text-[13px] leading-none" />
+                        <span className="max-w-[104px] truncate text-[13px] font-extrabold leading-none text-[#0F1728]">
+                          {placeOf(topCity, lang).name}
+                        </span>
+                      </span>
+                    ) : null}
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className={`shrink-0 text-[#64748B] transition-transform ${open ? "rotate-180" : ""}`}
+                    >
+                      <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+
+                {open ? (
+                  <div id={panelId} data-holiday-panel={b.chip.key} className="accordion-panel pb-[6px]">
+                    {ranked.length ? (
+                      <ol
+                        aria-label={copy.holidayBarsAria(title)}
+                        data-holiday-bars={b.chip.key}
+                        className="m-0 list-none p-0"
+                      >
+                        {ranked.map((p, i) => {
+                          const c = cityIndex[p.idx];
+                          if (!c) return null;
+                          const { name, country } = placeOf(c, lang);
+                          const href = mounted
+                            ? `${base}/city/${p.slug}?w=${b.chip.week}${from ? `&from=${from}` : ""}`
+                            : `${base}/city/${p.slug}`;
+                          const first = i === 0;
+                          const score = Math.max(0, Math.min(100, p.score));
+                          return (
+                            <li
+                              key={p.slug}
+                              data-slug={p.slug}
+                              data-rank={i + 1}
+                              data-score={p.score}
+                              className="border-b border-[#F2F4F6] last:border-b-0"
+                            >
+                              <Link
+                                href={href}
+                                onClick={() =>
+                                  trackGaEvent("holiday_city_click", {
+                                    city_slug: p.slug,
+                                    week: b.chip.week,
+                                    holiday: b.chip.key,
+                                    option: b.option?.key,
+                                    days: b.days,
+                                    rank: i + 1,
+                                    score: p.score,
+                                    mode: "holiday",
+                                    from,
+                                    segment: p.segment,
+                                    lang,
+                                  })
+                                }
+                                className="block rounded-control px-[2px] py-[9px] no-underline transition-colors hover:bg-[#F7F8FA] active:bg-[#F2F4F6]"
+                              >
+                                <span className="flex items-center gap-[8px]">
+                                  <span
+                                    className={`w-[12px] shrink-0 text-center text-t14 leading-none tnum ${
+                                      first ? "font-extrabold text-[#0F1728]" : "font-bold text-[#64748B]"
+                                    }`}
+                                  >
+                                    {i + 1}
+                                  </span>
+                                  <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
+                                  <span className="flex min-w-0 flex-1 items-baseline gap-[5px]">
+                                    <span className="truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
+                                      {name}
+                                    </span>
+                                    {country ? (
+                                      <span className="truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">
+                                        {country}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                  <span className="flex shrink-0 flex-col items-end">
+                                    <span
+                                      title={copy.holidayScoreTitle(p.score)}
+                                      className="whitespace-nowrap text-t14 font-extrabold leading-none text-[#0F1728] tnum"
+                                    >
+                                      {copy.holidayScore(p.score)}
+                                    </span>
+                                    <span className="mt-[3px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] tnum">
+                                      {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.tmax, unit))}
+                                    </span>
+                                  </span>
+                                </span>
+                                <span
+                                  data-holiday-bar
+                                  role="img"
+                                  aria-label={copy.holidayScoreTitle(p.score)}
+                                  className="mt-[8px] block h-[6px] w-full overflow-hidden rounded-full bg-[#F2F4F6]"
+                                >
+                                  <span
+                                    className="block h-full rounded-full"
+                                    style={{ width: `${score}%`, backgroundColor: first ? "#F59E0B" : "#CBD5E1" }}
+                                  />
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    ) : (
+                      <div aria-hidden="true">
+                        {[0, 1, 2, 3, 4].map((i) => (
+                          <div key={i} data-skeleton className="h-[58px] border-b border-[#F2F4F6] last:border-b-0" />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : null}
+              </li>
             );
           })}
-          <button
-            type="button"
-            data-holiday-all
-            aria-haspopup="dialog"
-            aria-expanded={sheetOpen}
-            title={copy.holidayAllAria}
-            onClick={() => {
-              setSheetOpen(true);
-              trackGaEvent("holiday_sheet_open", {
-                holiday: activePure?.chip.key,
-                count: pureBreaks.length,
-                lang,
-              });
-            }}
-            className="inline-flex h-[38px] shrink-0 items-center justify-center gap-[2px] rounded-chip border border-transparent bg-[#F2F4F6] px-[10px] text-t12 font-bold leading-none text-[#475569] transition-colors hover:text-[#0F1728]"
-          >
-            <span className="whitespace-nowrap">{copy.holidayAll}</span>
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-              <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#64748B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        </div>
-
-        {/* the one highlighted conclusion block of each holiday section */}
-        <p className="m-0 mt-[10px] text-t12 font-bold leading-[1.4] text-[#B45309] tnum [word-break:keep-all]">
-          {activePure?.detail}
-        </p>
-
-        <PlaceList
-          picks={holidayPicks}
-          expanded={expHoliday}
-          week={pureWeek}
-          cityIndex={cityIndex}
-          lang={lang}
-          unit={unit}
-          copy={copy}
-          base={base}
-          from={from}
-          mounted={mounted}
-          originSeries={originSeries}
-          originName={originName}
-          track={(p) => ({
-            city_slug: p.slug,
-            week: activePure?.chip.week,
-            holiday: activePure?.chip.key,
-            option: activePure?.option?.key,
-            days: activePure?.days,
-            mode: "holiday",
-            from,
-            segment: p.segment,
-            lang,
-          })}
-        />
-        {holidayPicks.length > 6 ? (
-          <MoreButton
-            section="holiday"
-            open={expHoliday}
-            copy={copy}
-            onToggle={() => {
-              setExpHoliday((v) => !v);
-              trackGaEvent("section_more_click", { section: "holiday", open: !expHoliday, lang });
-            }}
-          />
-        ) : null}
+        </ul>
       </section>
 
       <SectionDivider className="mt-[18px]" />
@@ -725,26 +823,6 @@ export function HolidayCard({
           </div>
         </div>
       </section>
-
-      <HolidaySheet
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        copy={copy}
-        breaks={pureBreaks}
-        pickedKey={activePure?.chip.key ?? ""}
-        onPick={(b) => {
-          setPickedKey(b.chip.key);
-          setExpHoliday(false);
-          setSheetOpen(false);
-          trackGaEvent("holiday_sheet_select", {
-            holiday: b.chip.key,
-            week: b.chip.week,
-            days: b.days,
-            leave_days: 0,
-            lang,
-          });
-        }}
-      />
 
       <MonthSheet
         open={monthSheetOpen}
@@ -1115,94 +1193,6 @@ function VacationWarnings({
         );
       })}
     </ul>
-  );
-}
-
-/**
- * 1년 전체 연휴 — the bottom sheet behind `전체` (`All`).
- *
- * Every pure break in the next 12 months, nearest first: the holiday's name, its base
- * date range and days off (연차 0일 기준), and the widest way to take it with leave
- * (`최대 9일(연차 3일)`). A tap selects the break, closes the sheet, and the section
- * switches to its clearest places; the selected break shows in the chip row, filled
- * gold.
- */
-function HolidaySheet({
-  open,
-  onClose,
-  copy,
-  breaks,
-  pickedKey,
-  onPick,
-}: {
-  open: boolean;
-  onClose: () => void;
-  copy: HomeCopy;
-  breaks: HolidayBreak[];
-  pickedKey: string;
-  onPick: (b: HolidayBreak) => void;
-}) {
-  return (
-    <Sheet open={open} onClose={onClose} title={copy.holidaySheetTitle} subtitle={copy.holidaySheetSub}>
-      <ul aria-label={copy.holidaySheetTitle} className="m-0 list-none p-0">
-        {breaks.map((b) => {
-          const c = b.chip;
-          // the widest way to take the break — the last option (fewest leave first)
-          const opts = c.options ?? [];
-          const widest = opts.length ? opts[opts.length - 1] : null;
-          const hasMax = Boolean(widest && b.option && widest.days > b.option.days);
-          const span = b.option?.span ?? c.weekText;
-          const on = c.key === pickedKey;
-          return (
-            <li key={c.key} className="border-b border-line-soft last:border-b-0">
-              <button
-                type="button"
-                data-holiday={c.key}
-                data-holiday-week={c.week}
-                aria-pressed={on}
-                title={b.detail}
-                onClick={() => onPick(b)}
-                className={`flex w-full items-center justify-between gap-3 rounded-control px-2 py-[8px] text-left transition-colors ${
-                  on ? "bg-[#F2F4F6]" : "hover:bg-[#F2F4F6]"
-                }`}
-              >
-                <span className="min-w-0">
-                  <span className="flex min-w-0 items-center gap-[6px]">
-                    <span className="truncate text-t14 font-extrabold leading-[1.3] text-[#0F1728]">
-                      {c.label}
-                    </span>
-                    {on ? <i aria-hidden="true" className="block h-[5px] w-[5px] shrink-0 rounded-full bg-[#F59E0B]" /> : null}
-                  </span>
-                  <span className="mt-[2px] block text-t12 font-semibold leading-[1.3] text-[#475569] tnum">
-                    {b.option
-                      ? `${span} · ${copy.holidaySheetBase(b.days)}${hasMax && widest ? ` · ${copy.holidaySheetMax(widest.days, widest.leaveDays)}` : ""}`
-                      : span}
-                  </span>
-                </span>
-                {on ? (
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#0F1728"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="shrink-0"
-                  >
-                    <path d="M4.6 12.4l4.6 4.6L19.4 6.8" />
-                  </svg>
-                ) : (
-                  <ArrowRight size={12} className="shrink-0 text-[#475569]" />
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </Sheet>
   );
 }
 

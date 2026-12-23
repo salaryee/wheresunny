@@ -35,9 +35,10 @@ import { useMounted } from "./use-mounted";
  *      the hero block.
  *   3. realtime strip: ✨ 인기 · 1 방콕 · 15명 확인 › (one 40 px row)
  *   4. 세 개의 독립 섹션 (2026-12-23, no tab bar, no `언제 가세요?`):
- *      · 다가오는 연휴 — gold-tint chips, 5 rows (mobile) / 3×2 tiles (PC 6),
- *        `더 보기` → 12; (its own `서울 출발 ⌄` button was removed — the departure
- *        lives only in the hero sentence card);
+ *      · 다가오는 연휴 — every pure break in the next 12 months as a time-ordered
+ *        accordion (the first open, the rest closed with a `1위 🇹🇭 방콕` preview); an
+ *        open break shows its top five cities as a 6 px horizontal bar ranking of the
+ *        0–100 weather score, gold for rank 1 (2026-12-23 holiday ranking-bar design);
  *      · 연차로 만드는 황금연휴 — `1일 · 4일+` / `2일 · 6일+` / `3일 · 8일+` filter and the
  *        flat accordion list of every golden break (closed; a tap opens its week's cities);
  *      · 몇 월에 떠나세요? — the one-line sentence selector `[1월 ⌄] 에 [3~4일 ⌄] 떠난다면`
