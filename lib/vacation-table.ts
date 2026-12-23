@@ -11,11 +11,17 @@ import type { Lang } from "./types";
  * The monthly candidate table behind the "월별" (By month) mode.
  *
  * Server-only: reads the 239-city dataset once per process and keeps, for each of the
- * twelve months and each of the ten regions, the clearest cities — ranked the way the
- * card ranks them (fewest rainy days per week, then least rain, then the highest
- * comfort score). VACATION_TOP is 10 since 2026-12-23: the monthly section shows 5
+ * twelve months and each of the ten regions, the clearest cities — the candidate pool
+ * the card's 60/25/15 ranker (lib/reco.ts) re-orders — bucketed in weather order
+ * (fewest rainy days per week, then least rain, then the highest comfort score).
+ * VACATION_TOP is 10 since 2026-12-23: the monthly section shows 5
  * rows (mobile) / 6 tiles (PC 3×2) by default and expands with `더 보기` to 12, with
  * slack for the departure city sitting on top of its own region.
+ *
+ * Each cell carries the month's comfort score twice: the rounded integer the section
+ * has always shown (`comfort`) and the one-decimal score × 10 (`w10`) the 60/25/15
+ * recommendation score weights as W (lib/reco.ts) — a month at 59.6 must not round
+ * up to 60 and slip past the guard.
  *
  * The candidates are the language's popularity pool, the same one the holiday card
  * draws (lib/holiday-table.ts: KO the well-known-outbound shortlist at fame >= 2.7,
@@ -57,8 +63,9 @@ export function vacationTable(lang: Lang = "ko"): VacationTable {
         const rain = Math.round(o.rain * 10);
         const mm = Math.round(o.mm * 10);
         const comfort = Math.round(o.score);
+        const w10 = Math.round(o.score * 10);
         rows.push({
-          cell: [i, rain, mm, Math.round(o.tmax * 10), comfort, clearestWeekInMonth(c, m)],
+          cell: [i, rain, mm, Math.round(o.tmax * 10), comfort, clearestWeekInMonth(c, m), w10],
           key: [rain, mm, -comfort, i],
         });
       });
@@ -75,7 +82,7 @@ export function vacationTable(lang: Lang = "ko"): VacationTable {
       const rain = Math.round(o.rain * 10);
       const mm = Math.round(o.mm * 10);
       safety.push({
-        cell: [i, rain, mm, Math.round(o.tmax * 10), comfort, clearestWeekInMonth(c, m)],
+        cell: [i, rain, mm, Math.round(o.tmax * 10), comfort, clearestWeekInMonth(c, m), Math.round(o.score * 10)],
         key: [-comfort, rain, mm, i],
       });
     });

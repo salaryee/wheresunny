@@ -1,3 +1,4 @@
+import type { CityStyle } from "./city-style";
 import type { Lang } from "./types";
 
 /**
@@ -86,10 +87,31 @@ export type HomeCopy = {
   holidayTopRank: string;
   /** 펼친 연휴의 가로 막대 순위표 aria */
   holidayBarsAria: (label: string) => string;
-  /** 막대 오른쪽의 날씨 점수: `93점` · `93` */
+  /** 막대 오른쪽의 추천 점수: `87점` · `87` (2026-12-23: 60/25/15 3축 점수) */
   holidayScore: (score: number) => string;
-  /** 점수의 뜻을 알려주는 title/aria — 공식은 scripts/build_weekly_data.py의 clear_score */
+  /** 점수의 뜻을 알려주는 title/aria — lib/reco.ts의 60/25/15 공식 */
   holidayScoreTitle: (score: number) => string;
+  /** 다가오는 연휴 1~5위 행 부제의 1줄 이유 태그: `비 0.2일 · 가까운 인기` · `0.2 rainy d · nearby pick` */
+  holidayReason: {
+    /** 날씨 앞부분 — ☀️인 날의 비 일수 */
+    rain: (rain: number) => string;
+    /** 날씨 앞부분 — 🌤️인 날 */
+    clear: string;
+    /** 가깝고 이름난 곳 (비행 3시간 이내 · fame 2.7+) */
+    nearPopular: string;
+    /** 가까운 곳 (비행 3시간 이내) */
+    nearby: string;
+    /** 이름난 곳 (fame 2.95+) */
+    popular: string;
+    /** 휴양지 (해변·리조트·섬) */
+    resort: string;
+    /** 비행시간이 순위를 만든 곳 */
+    flight: (hours: string) => string;
+    /** 유형 균형 슬롯으로 들어온 곳 */
+    balance: (style: CityStyle) => string;
+    /** 자격 통과가 5곳 미만일 때 날씨 점수 순 부족분 */
+    weather: (score: number) => string;
+  };
   holidayRain: (rain: number) => string;
   holidayHigh: (deg: number) => string;
   holidayDelta: (originName: string, rainDelta: number, hiDelta: number) => string;
@@ -203,7 +225,18 @@ const KO: HomeCopy = {
   holidayTopRank: "1위",
   holidayBarsAria: (label) => `${label} 날씨 좋은 곳 순위`,
   holidayScore: (score) => `${score}점`,
-  holidayScoreTitle: (score) => `날씨 점수 ${score}점 (강수 60% · 기온 27% · 습도 13%)`,
+  holidayScoreTitle: (score) => `추천 점수 ${score}점 (날씨 60% · 인기·접근성 25% · 유형 균형 15%)`,
+  holidayReason: {
+    rain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
+    clear: "맑음",
+    nearPopular: "가까운 인기",
+    nearby: "가까운 거리",
+    popular: "인기",
+    resort: "휴양 추천",
+    flight: (hours) => `비행 약 ${hours}시간`,
+    balance: (style) => `${style === "resort" ? "휴양" : "도시"} 균형`,
+    weather: (score) => `날씨 ${score}점`,
+  },
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayHigh: (deg) => `낮 ${deg}°`,
   holidayDelta: (originName, rainDelta, hiDelta) => {
@@ -267,7 +300,7 @@ const EN: HomeCopy = {
   whenSheetTitle: "When are you going?",
   whenSheetSub: "Pick a month — the picks below change at once.",
   whenUnset: "Not decided yet",
-  monthSummary: (month, good, warn) => `${month}: ${good} good picks · ${warn} rainy traps`,
+  monthSummary: (month, good, warn) => `${month}: ${good} good picks · ${warn} rainy spots`,
   verdictAria: "One-second verdict",
   verdictRainyTitle: (city, month) => `${city} · ${month} is rainy`,
   verdictGoodTitle: (city, month) => `${city} · ${month} is a great month`,
@@ -313,7 +346,18 @@ const EN: HomeCopy = {
   holidayTopRank: "#1",
   holidayBarsAria: (label) => `Best weather for ${label}`,
   holidayScore: (score) => `${score}`,
-  holidayScoreTitle: (score) => `Weather score ${score}/100 (dryness 60% · temperature 27% · humidity 13%)`,
+  holidayScoreTitle: (score) => `Recommendation score ${score}/100 (weather 60% · popularity & access 25% · style balance 15%)`,
+  holidayReason: {
+    rain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy d`,
+    clear: "Sunny",
+    nearPopular: "nearby pick",
+    nearby: "nearby",
+    popular: "popular",
+    resort: "beach pick",
+    flight: (hours) => `~${hours}h flight`,
+    balance: (style) => `${style} balance`,
+    weather: (score) => `weather ${score}`,
+  },
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayHigh: (deg) => `${deg}°`,
   // One line at 360 px: rain · temp · feels-like, each card the same shape as the Korean one.

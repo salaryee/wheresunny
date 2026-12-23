@@ -117,6 +117,8 @@ export type CityIndexEntry = {
   /** one of REGIONS — the holiday card reads it to pick a departure's short-haul set */
   region: string;
   lat: number;
+  /** longitude — the recommendation's access score measures great-circle km from the departure */
+  lon: number;
   best: number;
   /** first and last week of the driest run, for the `최적기` badge */
   dryA: number;

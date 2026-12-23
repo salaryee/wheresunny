@@ -88,6 +88,7 @@ export function cityIndex(): CityIndexEntry[] {
     cc: c.cc,
     region: c.region,
     lat: c.lat,
+    lon: c.lon,
     best: c.best[0][2],
     dryA: timingOf(c).dry.a,
     dryB: timingOf(c).dry.b,

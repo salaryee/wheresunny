@@ -1,5 +1,6 @@
 import { HOLIDAY_FALLBACK_INDEX, HOLIDAY_REGIONS, nearRegionsFor } from "./holiday-picks";
 import type { CityIndexEntry } from "./home-types";
+import { rankReco, RECO_TOP_N, type RecoCandidate, type RecoScore, type RecoSlot } from "./reco";
 import type { Lang } from "./types";
 
 /**
@@ -22,8 +23,8 @@ import type { Lang } from "./types";
 export const VACATION_TIERS = ["short", "mid", "long"] as const;
 export type VacationTier = (typeof VACATION_TIERS)[number];
 
-/** [cityIndex, rainy days/wk ×10, rain mm/wk ×10, daytime high ×10, comfort, clearest week of the month] */
-export type VacationCell = [number, number, number, number, number, number];
+/** [cityIndex, rainy days/wk ×10, rain mm/wk ×10, daytime high ×10, comfort, clearest week of the month, comfort ×10 (W for the 60/25/15 score)] */
+export type VacationCell = [number, number, number, number, number, number, number];
 
 /** [cityIndex, rainy days/wk ×10, rain mm/wk ×10, best month 0–11, clearest week of that best month] */
 export type VacationWarningCell = [number, number, number, number, number];
@@ -50,9 +51,18 @@ export type VacationPick = {
   rain: number;
   mm: number;
   hi: number;
+  /** the month's comfort score, rounded (the historical integer field; W is `weather`) */
   comfort: number;
   /** the clearest week of the chosen month — where the card opens */
   week: number;
+  /** W — the month's weekly-average clear_score, one decimal */
+  weather: number;
+  /** 60/25/15 recommendation score, 0–100 = (0.60 · W + 0.25 · P) / 0.85, one decimal */
+  score: number;
+  /** the score's full breakdown — grade, fame, access, qualification, style */
+  reco: RecoScore;
+  /** "balance" = brought into the top five by the style quota */
+  slot: RecoSlot;
 };
 
 /** a city to skip this month, with the clearer month the row recommends instead */
@@ -103,13 +113,24 @@ function byVacation(a: VacationCell, b: VacationCell): number {
 }
 
 /**
- * The clearest places for a month and trip length, up to `limit` (default 12: the
- * section shows 5/6 by default and 12 after `더 보기`). The departure city is never
- * offered, and the Korean home keeps its outbound promise (no Korean cities). The
- * tier's own reach always comes first — 3~4일 stays short-haul even when it returns
- * fewer than the limit; the next longer trip's reach is searched only when the tier
- * cannot fill the three-place minimum under the temperature guard, and if even that
- * leaves the list short, the month's whole-dataset safety bucket (comfort first) fills it.
+ * The recommended places for a month and trip length, up to `limit` (default 12: the
+ * section shows 5/6 by default and 12 after `더 보기`).
+ *
+ * Ranking is the 60/25/15 recommendation score (lib/reco.ts) over the whole reachable
+ * pool: weather W is the month's weekly-average clear_score, P is fame + access from
+ * the departure, and the top five passes the qualification guard (☀️/🌤️ and W ≥ 60,
+ * a shortfall filled in clear_score order) with the style quota (at most three of one
+ * style). Every candidate whose month passes the 5–35.5°C temperature guard is scored
+ * first — the old order (fewest rainy days → least rain → comfort) was replaced on
+ * 2026-12-23 — so a dry but cold month (January Tokyo 59, Osaka 54) no longer leads
+ * a warm clear one.
+ *
+ * The departure city is never offered, and the Korean home keeps its outbound promise
+ * (no Korean cities). The tier's own reach always comes first — 3~4일 stays short-haul
+ * even when it returns fewer than the limit; the next longer trip's reach is searched
+ * only when the tier cannot fill the three-place minimum under the temperature guard,
+ * and if even that leaves the list short, the month's whole-dataset safety bucket
+ * (comfort first) fills it.
  */
 export function pickVacationCities(
   table: VacationTable,
@@ -124,34 +145,29 @@ export function pickVacationCities(
 ): VacationPick[] {
   const monthTable = table[month];
   if (!monthTable) return [];
+  const origin = cityIndex.find((c) => c.slug === originSlug);
+  if (!origin) return [];
   const buckets = monthTable.picks;
   const excluded = (c: CityIndexEntry) => c.slug === originSlug || (lang === "ko" && c.cc === "KR");
 
   const seen = new Set<number>();
-  const picks: VacationPick[] = [];
-  const take = (cells: VacationCell[]) => {
+  const cands: RecoCandidate<VacationCell>[] = [];
+  const add = (cells: VacationCell[]) => {
     for (const cell of cells) {
-      if (picks.length >= limit) break;
       if (seen.has(cell[0])) continue;
-      seen.add(cell[0]);
       const c = cityIndex[cell[0]];
       if (!c || excluded(c)) continue;
-      picks.push({
-        slug: c.slug,
-        idx: cell[0],
-        rain: cell[1] / 10,
-        mm: cell[2] / 10,
-        hi: cell[3] / 10,
-        comfort: cell[4],
-        week: cell[5],
+      seen.add(cell[0]);
+      cands.push({
+        item: cell,
+        input: { slug: c.slug, weather: cell[6] / 10, rain: cell[1] / 10, mm: cell[2] / 10, lat: c.lat, lon: c.lon },
       });
     }
   };
   for (let s = 0; s < WIDEN[tier].length; s += 1) {
-    if (picks.length >= limit) break;
     // a wider reach only papers over a shortfall below the three-place minimum; the
     // chosen tier's own reach is the promise (3~4일 = short-haul only)
-    if (s > 0 && picks.length >= 3) break;
+    if (s > 0 && cands.length >= 3) break;
     const step = WIDEN[tier][s];
     const regions = new Set(vacationRegions(step, lang, originRegion));
     const cells: VacationCell[] = [];
@@ -159,11 +175,28 @@ export function pickVacationCities(
       if (regions.has(r) && buckets[i]) cells.push(...buckets[i]);
     });
     cells.sort(byVacation);
-    take(cells);
+    add(cells);
   }
   // never an empty row: the whole-dataset bucket built comfort-first when the reach is exhausted
-  if (picks.length < 3 && buckets[HOLIDAY_FALLBACK_INDEX]) take(buckets[HOLIDAY_FALLBACK_INDEX]);
-  return picks;
+  if (cands.length < 3 && buckets[HOLIDAY_FALLBACK_INDEX]) add(buckets[HOLIDAY_FALLBACK_INDEX]);
+
+  const ranked = rankReco(cands, { lat: origin.lat, lon: origin.lon }, RECO_TOP_N);
+  return ranked.slice(0, limit).map(({ item: cell, reco, slot }) => {
+    const c = cityIndex[cell[0]];
+    return {
+      slug: c.slug,
+      idx: cell[0],
+      rain: cell[1] / 10,
+      mm: cell[2] / 10,
+      hi: cell[3] / 10,
+      comfort: cell[4],
+      week: cell[5],
+      weather: reco.weather,
+      score: Math.round(reco.total * 10) / 10,
+      reco,
+      slot,
+    };
+  });
 }
 
 /**

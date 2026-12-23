@@ -20,6 +20,7 @@ import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
 import { heatIndexC, tempValue } from "@/lib/origin";
+import { reasonHours, recoReasonKind } from "@/lib/reco";
 import { monthName } from "@/lib/timing-words";
 import type { Lang, Series } from "@/lib/types";
 import {
@@ -51,10 +52,13 @@ import { useHolidayFile } from "./useHolidays";
  *      the left and the week's no.1 `1위 🇹🇭 푸켓` with a chevron on the right. An open
  *      break shows its top five cities as a ranked horizontal bar chart:
  *      rank · flag · city (bold) · country / score (bold) · `비 X.X일 · 낮 Y°`, then a
- *      6 px rounded bar whose length is the city's 0–100 weather score (`HolidayPick.score`,
- *      the weekly `clear_score` comfort value the monthly section already calls 쾌적도):
+ *      6 px rounded bar whose length is the city's 0–100 recommendation score
+ *      (`HolidayPick.score` = (0.60·W + 0.25·P) / 0.85, lib/reco.ts, 2026-12-23):
  *      track #F2F4F6, rank 1 gold #F59E0B, ranks 2–5 slate #CBD5E1, width `${score}%`.
- *      The five are re-ranked by that score (highest first, so the bars always descend).
+ *      The picker already returns the five in that order (qualification guard ☀️/🌤️ &
+ *      W ≥ 60 first, then the style quota — at most three of one style), so the bars
+ *      descend as served. Under the city name each row carries its one-line reason tag
+ *      (`비 0.2일 · 가까운 인기` · `0.7 rainy d · nearby pick`) built from the same score.
  *      A row opens `/city/{slug}?w={week}&from={departure}`. The departure is not chosen
  *      here: v5 (2026-12-23) removed the `서울 출발 ⌄` button beside this heading; the only
  *      departure picker on the page is the hero sentence card at the top.
@@ -105,6 +109,32 @@ const HOLIDAY_DEFAULT_VISIBLE = 3;
 /** the monthly section's picks: 3 shown (three list rows), 6 after the heading's `더 보기` link */
 export const MONTH_PICKS = 3;
 export const MONTH_LIMIT = 6;
+
+/**
+ * 다가오는 연휴 1~5위 행의 1줄 이유 태그 — 날씨 사실(☀️는 비 일수, 🌤️는 `맑음`) +
+ * 왜 위인지(lib/reco.ts `recoReasonKind`). 실제 데이터 조건만 말한다: 가까운 인기,
+ * 가까운 거리, 인기, 휴양 추천, 비행시간, 유형 균형, 또는 자격 미달 부족분이면 날씨 점수.
+ */
+function reasonTag(p: HolidayPick, copy: HomeCopy): string {
+  if (!p.reco.qualified) return copy.holidayReason.weather(Math.round(p.reco.weather));
+  const lead = p.reco.tone === "ideal" ? copy.holidayReason.rain(p.rain) : copy.holidayReason.clear;
+  switch (recoReasonKind(p.reco, p.slot)) {
+    case "balance":
+      return `${lead} · ${copy.holidayReason.balance(p.reco.style)}`;
+    case "nearPopular":
+      return `${lead} · ${copy.holidayReason.nearPopular}`;
+    case "nearby":
+      return `${lead} · ${copy.holidayReason.nearby}`;
+    case "popular":
+      return `${lead} · ${copy.holidayReason.popular}`;
+    case "resort":
+      return `${lead} · ${copy.holidayReason.resort}`;
+    case "flight":
+      return `${lead} · ${copy.holidayReason.flight(reasonHours(p.reco.hours))}`;
+    default:
+      return lead;
+  }
+}
 
 export function HolidayCard({
   lang,
@@ -267,14 +297,13 @@ export function HolidayCard({
   }, [missingWeek, activeTable, lang]);
 
   /**
-   * section 1: each pure break's top five places by weather score.
+   * section 1: each pure break's top five places, in recommendation order.
    *
-   * The week's picks come from the same picker as before (fewest rainy days → least
-   * rain → comfort, short-haul only inside a 3–4 day break); here the shortlist is
-   * re-ranked by the real 0–100 score it carries (`HolidayPick.score` = the weekly
-   * `clear_score`: 100 × (0.60 dryness + 0.27 temperature comfort + 0.13 humidity
-   * comfort)), so rank 1 is always the highest number and the bars descend. Ties keep
-   * the clearer week first. Eight candidates per break feed the top five.
+   * `pickHolidayCities` now returns the whole reachable pool already ranked by the
+   * 60/25/15 score (lib/reco.ts): qualification guard (☀️/🌤️ and W ≥ 60) first, a
+   * shortfall filled in clear_score order, then the style quota (at most three of one
+   * style in the top five), the rest behind. The card no longer re-sorts — the five
+   * are the picker's first five and the bars descend with them.
    */
   const pureRanked = useMemo(() => {
     const out: Record<string, HolidayPick[]> = {};
@@ -283,7 +312,6 @@ export function HolidayCard({
       const w = b.chip.week;
       if (!w || !activeTable[w]) continue;
       const picks = pickHolidayCities(activeTable, w, cityIndex, lang, from, originRegion, b.option?.days, SECTION_LIMIT);
-      picks.sort((a, z) => z.score - a.score || a.rain - z.rain || a.mm - z.mm || a.idx - z.idx);
       out[b.key] = picks.slice(0, HOLIDAY_RANKING_SIZE);
     }
     return out;
@@ -436,6 +464,8 @@ export function HolidayCard({
                               data-slug={p.slug}
                               data-rank={i + 1}
                               data-score={p.score}
+                              data-weather={p.weather}
+                              data-reco-slot={p.slot}
                               className="border-b border-[#F2F4F6] last:border-b-0"
                             >
                               <Link
@@ -466,22 +496,30 @@ export function HolidayCard({
                                     {i + 1}
                                   </span>
                                   <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
-                                  <span className="flex min-w-0 flex-1 items-baseline gap-[5px]">
-                                    <span className="truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
-                                      {name}
-                                    </span>
-                                    {country ? (
-                                      <span className="truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">
-                                        {country}
+                                  <span className="flex min-w-0 flex-1 flex-col">
+                                    <span className="flex min-w-0 items-baseline gap-[5px]">
+                                      <span className="truncate text-t14 font-extrabold leading-[1.25] text-[#0F1728]">
+                                        {name}
                                       </span>
-                                    ) : null}
+                                      {country ? (
+                                        <span className="truncate text-t12 font-semibold leading-[1.2] text-[#64748B]">
+                                          {country}
+                                        </span>
+                                      ) : null}
+                                    </span>
+                                    <span
+                                      data-holiday-reason
+                                      className="mt-[2px] block truncate text-t12 font-semibold leading-[1.3] text-[#475569] tnum"
+                                    >
+                                      {reasonTag(p, copy)}
+                                    </span>
                                   </span>
                                   <span className="flex shrink-0 flex-col items-end">
                                     <span
-                                      title={copy.holidayScoreTitle(p.score)}
+                                      title={copy.holidayScoreTitle(Math.round(p.score))}
                                       className="whitespace-nowrap text-t14 font-extrabold leading-none text-[#0F1728] tnum"
                                     >
-                                      {copy.holidayScore(p.score)}
+                                      {copy.holidayScore(Math.round(p.score))}
                                     </span>
                                     <span className="mt-[3px] whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] tnum">
                                       {copy.holidayRain(p.rain)} · {copy.holidayHigh(tempValue(p.tmax, unit))}
@@ -491,7 +529,7 @@ export function HolidayCard({
                                 <span
                                   data-holiday-bar
                                   role="img"
-                                  aria-label={copy.holidayScoreTitle(p.score)}
+                                  aria-label={copy.holidayScoreTitle(Math.round(p.score))}
                                   className="mt-[8px] block h-[6px] w-full overflow-hidden rounded-full bg-[#F2F4F6]"
                                 >
                                   <span
