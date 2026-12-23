@@ -23,18 +23,13 @@ import { heatIndexC, tempValue } from "@/lib/origin";
 import { monthName } from "@/lib/timing-words";
 import type { Lang, Series } from "@/lib/types";
 import {
-  pickVacationCities,
-  pickVacationWarnings,
-  VACATION_TIERS,
   type VacationPick,
-  type VacationTable,
   type VacationTier,
   type VacationWarning,
 } from "@/lib/vacation-picks";
-import { ArrowRight } from "./ArrowRight";
 import { CountryFlag } from "./CountryFlag";
+import { MonthSheet, TierSheet } from "./MonthSheet";
 import { SectionDivider } from "./SectionDivider";
-import { Sheet } from "./Sheet";
 import { useUnit } from "./UnitProvider";
 import { useHolidayFile } from "./useHolidays";
 
@@ -45,7 +40,11 @@ import { useHolidayFile } from "./useHolidays";
  *
  *   1. 다가오는 연휴 (`data-section="holiday"`) — every pure days off break (연차 0일) in
  *      the next 12 months, in calendar order, as one accordion (2026-12-23 holiday
- *      ranking-bar design). The old chip row (크리스마스 · 새해 · 설 연휴 · 전체) and its
+ *      ranking-bar design). v6 (2026-12-23): only the NEAREST THREE are listed by
+ *      default (KO: 크리스마스·새해·설 연휴 / EN: Christmas·New Year's·MLK Day) — the
+ *      screen is cut almost in half — and a full-width `나머지 연휴 7개 보기 ⌄` button
+ *      under the list toggles the remaining seven (`접기` to fold back). The old chip
+ *      row (크리스마스 · 새해 · 설 연휴 · 전체) and its
  *      year sheet are gone: the whole list is already on screen, so the chips only said
  *      it twice. The first break is open on entry and the rest are closed; a tap toggles
  *      a row (one open at a time). A closed row reads `크리스마스` / `12/25–27 · 3일` on
@@ -73,6 +72,10 @@ import { useHolidayFile } from "./useHolidays";
  *      link in the heading line) and right `⚠ 이 달은 비가 잦아요` (up to three
  *      rainy-season traps with `대신 M월 →`), two columns on PC (md: grid-cols-2 gap-6)
  *      and stacked tight on mobile. A month with no trap says so in one line.
+ *      v6 (2026-12-23): the month and the trip length are OWNED by HomeClient — the
+ *      hero's `언제` chip writes the same month state, and the hero summary reads the
+ *      same picks/warnings — and each `가기 좋은 달` row drops the repeated `쾌적도 N점`,
+ *      leaving just `비 X.X일 · 낮 Y°` (14 px bold) over the mint `맑음` badge (12 px):
  *
  * Section 2 keeps the 5/6 + `더 보기` pattern: each section is its own white block
  * separated by the 10 px #F2F4F6 SectionDivider, and
@@ -97,9 +100,11 @@ import { useHolidayFile } from "./useHolidays";
 const SECTION_LIMIT = 12;
 /** 다가오는 연휴의 가로 막대 순위 — 고정 5위 (2026-12-23 holiday ranking-bar design) */
 const HOLIDAY_RANKING_SIZE = 5;
+/** 다가오는 연휴: 가까운 3개만 기본 노출, `나머지 연휴 7개 보기`로 펼침 (v6, 2026-12-23) */
+const HOLIDAY_DEFAULT_VISIBLE = 3;
 /** the monthly section's picks: 3 shown (three list rows), 6 after the heading's `더 보기` link */
-const MONTH_PICKS = 3;
-const MONTH_LIMIT = 6;
+export const MONTH_PICKS = 3;
+export const MONTH_LIMIT = 6;
 
 export function HolidayCard({
   lang,
@@ -112,8 +117,12 @@ export function HolidayCard({
   initialAllChips,
   table,
   initialOrigin,
-  vacationTable,
   month,
+  onMonthPick,
+  tier,
+  onTierPick,
+  picks,
+  warnings,
   originName,
 }: {
   lang: Lang;
@@ -128,10 +137,15 @@ export function HolidayCard({
   initialAllChips?: HolidayChip[];
   table: HolidayTable;
   initialOrigin: { slug: string; series: Series };
-  /** month × region → the clearest cities (월별 section) */
-  vacationTable: VacationTable;
-  /** next month in Korea, 0–11 — where the month grid opens */
+  /** the shared month (v6): the hero's `언제` chip and this section read one state */
   month: number;
+  onMonthPick: (m: number) => void;
+  /** the shared trip length (v6) — the hero summary counts the same picks */
+  tier: VacationTier;
+  onTierPick: (t: VacationTier) => void;
+  /** the month's clearest picks and rainy-season traps, computed in HomeClient for the shared month */
+  picks: VacationPick[];
+  warnings: VacationWarning[];
   /** the chosen departure city's name, printed in the `…보다 비 덜 오고` delta line */
   originName: string;
 }) {
@@ -139,7 +153,9 @@ export function HolidayCard({
   const [allChips, setAllChips] = useState<HolidayChip[]>(
     initialAllChips && initialAllChips.length ? initialAllChips : initialChips
   );
-  // section 1 — 다가오는 연휴 (time-ordered accordion: the first pure break opens on entry)
+  // section 1 — 다가오는 연휴 (time-ordered accordion: the first pure break opens on entry;
+  // only the nearest three are listed until `나머지 연휴 7개 보기` is tapped, v6)
+  const [showAllHolidays, setShowAllHolidays] = useState(false);
   const [openHolidayKey, setOpenHolidayKey] = useState<string>(() => {
     const first = initialChips.find((c) => !(c.options ?? []).length || (c.options ?? []).some((o) => o.leaveDays === 0));
     return first?.key ?? initialChips[0]?.key ?? "";
@@ -148,14 +164,16 @@ export function HolidayCard({
   const [ptoDays, setPtoDays] = useState<1 | 2 | 3>(1);
   const [openPtoKey, setOpenPtoKey] = useState<string>("");
   const [expPto, setExpPto] = useState(false);
-  // section 3 — 월별 날씨 좋은 곳
-  const [lenTier, setLenTier] = useState<VacationTier>("short");
-  const [lenMonth, setLenMonth] = useState<number>(month);
+  // section 3 — 월별 날씨 좋은 곳 (month and tier are shared with the hero, v6)
   const [expVac, setExpVac] = useState(false);
   // the one-line sentence's two bottom sheets: month grid and trip length
   const [monthSheetOpen, setMonthSheetOpen] = useState(false);
   const [tierSheetOpen, setTierSheetOpen] = useState(false);
-  const activeTier = copy.vacationTiers.find((x) => x.id === lenTier) ?? copy.vacationTiers[0];
+  const activeTier = copy.vacationTiers.find((x) => x.id === tier) ?? copy.vacationTiers[0];
+  // a month change from the hero closes the monthly `더 보기` expansion too
+  useEffect(() => {
+    setExpVac(false);
+  }, [month]);
 
   const [seriesBySlug, setSeriesBySlug] = useState<Record<string, Series>>({
     [initialOrigin.slug]: initialOrigin.series,
@@ -213,26 +231,20 @@ export function HolidayCard({
   const ptoList = useMemo(() => ptoBreakList(allChips, ptoDays, lang), [allChips, ptoDays, lang]);
   const openPto = ptoList.find((b) => b.key === openPtoKey) ?? null;
 
-  /** section 3: the clearest places for the chosen month and trip length (3 shown, 6 after `더 보기`) */
-  const vacPicks = useMemo(
-    () => pickVacationCities(vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion, MONTH_LIMIT),
-    [vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion]
-  );
-  /** section 3: the month's rainy-season traps in the same reach, never a city already picked */
-  const vacWarnings = useMemo(
-    () =>
-      pickVacationWarnings(
-        vacationTable,
-        lenMonth,
-        lenTier,
-        cityIndex,
-        lang,
-        from,
-        originRegion,
-        new Set(vacPicks.map((p) => p.idx))
-      ),
-    [vacationTable, lenMonth, lenTier, cityIndex, lang, from, originRegion, vacPicks]
-  );
+  /** section 1: the breaks on screen — the nearest three by default, all after `나머지 연휴 N개 보기` */
+  const visibleBreaks = showAllHolidays ? pureBreaks : pureBreaks.slice(0, HOLIDAY_DEFAULT_VISIBLE);
+  const hiddenBreaks = Math.max(0, pureBreaks.length - HOLIDAY_DEFAULT_VISIBLE);
+  const toggleAllHolidays = () => {
+    setShowAllHolidays((v) => {
+      const next = !v;
+      if (!next && !pureBreaks.slice(0, HOLIDAY_DEFAULT_VISIBLE).some((b) => b.key === openHolidayKey)) {
+        // collapsing hides the open row — open the first nearest one instead of nothing
+        setOpenHolidayKey(pureBreaks[0]?.key ?? "");
+      }
+      return next;
+    });
+    trackGaEvent("holiday_more_click", { open: !showAllHolidays, total: pureBreaks.length, lang });
+  };
 
   // every pure break's week (the accordion's 1위 previews) plus the open golden break
   const ptoWeek = openPto?.chip.week ?? 0;
@@ -343,7 +355,7 @@ export function HolidayCard({
         {/* 시간순 전체 연휴 아코디언 (2026-12-23): every pure break in the next 12 months, nearest
             first. The first is open on entry and the others are closed; a tap toggles a row. */}
         <ul aria-label={copy.holidayListAria} data-holiday-list className="m-0 mt-[8px] list-none p-0">
-          {pureBreaks.map((b) => {
+          {visibleBreaks.map((b) => {
             const open = b.key === openHolidayKey;
             const panelId = `holiday-panel-${b.chip.key}`;
             const ranked = pureRanked[b.key] ?? [];
@@ -505,6 +517,15 @@ export function HolidayCard({
             );
           })}
         </ul>
+        {hiddenBreaks > 0 ? (
+          <MoreButton
+            section="holiday"
+            open={showAllHolidays}
+            copy={copy}
+            label={showAllHolidays ? copy.showLess : copy.holidayShowMore(hiddenBreaks)}
+            onToggle={toggleAllHolidays}
+          />
+        ) : null}
       </section>
 
       <SectionDivider className="mt-[18px]" />
@@ -686,11 +707,11 @@ export function HolidayCard({
             title={copy.vacationChooseMonth}
             onClick={() => {
               setMonthSheetOpen(true);
-              trackGaEvent("month_sheet_open", { month: lenMonth + 1, lang });
+              trackGaEvent("month_sheet_open", { month: month + 1, lang });
             }}
             className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
           >
-            <span className="whitespace-nowrap tnum">{monthName(lenMonth, lang)}</span>
+            <span className="whitespace-nowrap tnum">{monthName(month, lang)}</span>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
               <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -706,7 +727,7 @@ export function HolidayCard({
             title={activeTier.hint}
             onClick={() => {
               setTierSheetOpen(true);
-              trackGaEvent("duration_sheet_open", { duration: lenTier, month: lenMonth + 1, lang });
+              trackGaEvent("duration_sheet_open", { duration: tier, month: month + 1, lang });
             }}
             className="inline-flex h-[40px] shrink-0 items-center justify-center gap-[2px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t16 font-bold leading-none text-[#B45309] transition-colors hover:bg-[#FEF3C7] active:bg-[#FEF3C7]"
           >
@@ -736,7 +757,7 @@ export function HolidayCard({
               <h3 className="m-0 flex items-center text-[13px] font-extrabold leading-none text-[#047857]">
                 {copy.monthWarnGood}
               </h3>
-              {vacPicks.length > MONTH_PICKS ? (
+              {picks.length > MONTH_PICKS ? (
                 <button
                   type="button"
                   data-more="month"
@@ -762,7 +783,7 @@ export function HolidayCard({
               ) : null}
             </div>
             <VacationList
-              picks={vacPicks}
+              picks={picks}
               expanded={expVac}
               cityIndex={cityIndex}
               lang={lang}
@@ -775,8 +796,8 @@ export function HolidayCard({
               onTrack={(p) =>
                 trackGaEvent("vacation_city_click", {
                   city_slug: p.slug,
-                  month: lenMonth + 1,
-                  duration: lenTier,
+                  month: month + 1,
+                  duration: tier,
                   week: p.week,
                   from,
                   lang,
@@ -791,9 +812,9 @@ export function HolidayCard({
                 {copy.monthWarnBad}
               </h3>
             </div>
-            {vacWarnings.length > 0 ? (
+            {warnings.length > 0 ? (
               <VacationWarnings
-                warnings={vacWarnings}
+                warnings={warnings}
                 cityIndex={cityIndex}
                 lang={lang}
                 copy={copy}
@@ -803,8 +824,8 @@ export function HolidayCard({
                 onTrack={(w) =>
                   trackGaEvent("vacation_warn_click", {
                     city_slug: w.slug,
-                    month: lenMonth + 1,
-                    duration: lenTier,
+                    month: month + 1,
+                    duration: tier,
                     best_month: w.bestMonth + 1,
                     week: w.bestWeek,
                     from,
@@ -829,9 +850,10 @@ export function HolidayCard({
         onClose={() => setMonthSheetOpen(false)}
         copy={copy}
         lang={lang}
-        month={lenMonth}
+        month={month}
         onPick={(m) => {
-          setLenMonth(m);
+          if (m === null) return;
+          onMonthPick(m);
           setExpVac(false);
           setMonthSheetOpen(false);
           trackGaEvent("month_chip_click", { month: m + 1, lang });
@@ -842,12 +864,12 @@ export function HolidayCard({
         open={tierSheetOpen}
         onClose={() => setTierSheetOpen(false)}
         copy={copy}
-        tier={lenTier}
+        tier={tier}
         onPick={(id) => {
-          setLenTier(id);
+          onTierPick(id);
           setExpVac(false);
           setTierSheetOpen(false);
-          trackGaEvent("vacation_duration_click", { duration: id, month: lenMonth + 1, lang });
+          trackGaEvent("vacation_duration_click", { duration: id, month: month + 1, lang });
         }}
       />
     </>
@@ -865,11 +887,14 @@ function MoreButton({
   open,
   copy,
   onToggle,
+  label,
 }: {
   section: "holiday" | "pto" | "month";
   open: boolean;
   copy: HomeCopy;
   onToggle: () => void;
+  /** override the default `더 보기` / `접기` wording (the holiday list says `나머지 연휴 7개 보기`) */
+  label?: string;
 }) {
   return (
     <button
@@ -879,7 +904,7 @@ function MoreButton({
       onClick={onToggle}
       className="mt-[4px] flex h-[46px] w-full items-center justify-center gap-[3px] border-t border-[#F2F4F6] text-t14 font-bold text-[#475569] transition-colors hover:text-[#0F1728]"
     >
-      <span>{open ? copy.showLess : copy.showMore}</span>
+      <span>{label ?? (open ? copy.showLess : copy.showMore)}</span>
       <svg
         width="11"
         height="11"
@@ -1026,8 +1051,9 @@ function monthItemClass(i: number, expanded: boolean): string {
 /**
  * 月별 추천 rows — the shared Toss-securities list row of the `몇 월에 떠나세요?` contrast:
  * flag + city (bold) + country (light) on the left, the one key figure line
- * `비 X일 · 낮 Y°` on the right, a mint `맑음` badge and the comfort score as quiet
- * secondary text beneath. White background, thin #F2F4F6 divider, same 54 px rhythm as
+ * `비 X일 · 낮 Y°` on the right (14 px bold) over a mint `맑음` badge (12 px) — v6
+ * (2026-12-23) dropped the repeated `쾌적도 N점` so the row answers the warning row
+ * beside it 1:1. White background, thin #F2F4F6 divider, same 54 px rhythm as
  * the warning rows beside it.
  */
 function VacationList({
@@ -1105,9 +1131,6 @@ function VacationList({
                 <span className="mt-[3px] flex h-[16px] items-center gap-[5px]">
                   <span className="inline-flex shrink-0 items-center rounded-full bg-[#ECFDF3] px-[6px] py-[2px] text-t12 font-bold leading-none text-[#027A48]">
                     {copy.holidaySunny}
-                  </span>
-                  <span className="whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B] tnum">
-                    {copy.vacationComfort(p.comfort)}
                   </span>
                 </span>
               </span>
@@ -1193,131 +1216,5 @@ function VacationWarnings({
         );
       })}
     </ul>
-  );
-}
-
-/**
- * `1월 ⌄` — the month bottom sheet behind the sentence's first chip.
- *
- * A clean 4×3 grid of the twelve months. A tap selects the month, closes the sheet,
- * and the sentence and both blocks below re-rank for that month at once.
- */
-function MonthSheet({
-  open,
-  onClose,
-  copy,
-  lang,
-  month,
-  onPick,
-}: {
-  open: boolean;
-  onClose: () => void;
-  copy: HomeCopy;
-  lang: Lang;
-  month: number;
-  onPick: (m: number) => void;
-}) {
-  return (
-    <Sheet open={open} onClose={onClose} title={copy.monthSheetTitle} subtitle={copy.monthSheetSub}>
-      <div role="group" aria-label={copy.vacationChooseMonth} className="grid grid-cols-4 gap-[8px] pb-[2px]">
-        {Array.from({ length: 12 }, (_, m) => {
-          const on = m === month;
-          return (
-            <button
-              key={m}
-              type="button"
-              data-month-option={m + 1}
-              aria-pressed={on}
-              onClick={() => onPick(m)}
-              className={`inline-flex h-[48px] items-center justify-center rounded-control border text-t16 leading-none transition-colors tnum ${
-                on
-                  ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
-                  : "border-transparent bg-[#F2F4F6] font-bold text-[#334155] hover:bg-[#E5E8EB] active:bg-[#E5E8EB]"
-              }`}
-            >
-              {monthName(m, lang)}
-            </button>
-          );
-        })}
-      </div>
-    </Sheet>
-  );
-}
-
-/**
- * `3~4일 ⌄` — the trip-length bottom sheet behind the sentence's second chip.
- *
- * Three large selectable rows: `3~4일 (단거리 추천)` · `5~6일 (근·중거리)` ·
- * `7일+ (장거리 포함)` with the existing hint line. A tap selects, closes, and the
- * sentence and picks update immediately.
- */
-function TierSheet({
-  open,
-  onClose,
-  copy,
-  tier,
-  onPick,
-}: {
-  open: boolean;
-  onClose: () => void;
-  copy: HomeCopy;
-  tier: VacationTier;
-  onPick: (id: VacationTier) => void;
-}) {
-  return (
-    <Sheet open={open} onClose={onClose} title={copy.tierSheetTitle} subtitle={copy.tierSheetSub}>
-      <ul aria-label={copy.vacationChooseLength} className="m-0 list-none p-0">
-        {VACATION_TIERS.map((id) => {
-          const t = copy.vacationTiers.find((x) => x.id === id) ?? copy.vacationTiers[0];
-          const on = id === tier;
-          return (
-            <li key={id} className="border-b border-line-soft last:border-b-0">
-              <button
-                type="button"
-                data-duration-option={id}
-                aria-pressed={on}
-                title={t.hint}
-                onClick={() => onPick(id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-control px-[10px] py-[12px] text-left transition-colors ${
-                  on ? "bg-[#FFFBEB]" : "hover:bg-[#F2F4F6] active:bg-[#F2F4F6]"
-                }`}
-              >
-                <span className="min-w-0">
-                  <span className="flex min-w-0 flex-wrap items-baseline gap-x-[4px]">
-                    <span className="text-t16 font-extrabold leading-[1.3] text-[#0F1728]">
-                      {t.label}
-                    </span>
-                    <span className={`text-t14 font-bold leading-[1.3] ${on ? "text-[#B45309]" : "text-[#64748B]"}`}>
-                      ({t.desc})
-                    </span>
-                  </span>
-                  <span className="mt-[2px] block text-t12 font-semibold leading-[1.35] text-[#475569]">
-                    {t.hint}
-                  </span>
-                </span>
-                {on ? (
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#B45309"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="shrink-0"
-                  >
-                    <path d="M4.6 12.4l4.6 4.6L19.4 6.8" />
-                  </svg>
-                ) : (
-                  <ArrowRight size={12} className="shrink-0 text-[#475569]" />
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </Sheet>
   );
 }

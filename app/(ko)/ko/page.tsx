@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
 import { cityIndex, homeData } from "@/lib/home-data";
 import { holidaySeed } from "@/lib/holiday-seed";
+import { verdictFacts } from "@/lib/home-verdict";
 import { vacationTable } from "@/lib/vacation-table";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
@@ -59,6 +60,7 @@ export default async function Page() {
         trending={trending}
         initialFrom={from}
         holiday={holiday}
+        verdictFacts={verdictFacts()}
       />
       {/* 영문 홈과 같은 Organization + WebSite @graph를 /ko에도 낸다 — 한국어 페이지가
           검색 결과에서 브랜드 이름으로 묶이는 근거가 여기에 있다. */}

@@ -87,6 +87,25 @@ export type ReverseMonth = {
   rows: ReverseRow[];
 };
 
+/**
+ * One city's 12-month averages for the hero's `1초 판정` card (v6, 2026-12-23).
+ *
+ * Every figure is the same NASA POWER weekly average the rest of the site draws
+ * (`monthOutlook`): rainy days per week, daytime high and the clearest week of the
+ * month. Packed into two integers per month by `packVerdictMonth` (lib/hero-verdict.ts) so
+ * all 239 cities ride in the prerendered page without bloating the HTML.
+ */
+export type VerdictFact = {
+  /** 0–11: the clearest month (fewest rainy days → least rain → highest comfort, 5–35.5°C guard) */
+  best: number;
+  /** clearest week of the best month — where `대신 {M}월 추천 →` opens */
+  bestWeek: number;
+  /** weekly rainy days ×10 in the best month (printed as `(비 1.3일)`) */
+  bestRain10: number;
+  /** 12 months × [rainHi, weekCls] — see lib/hero-verdict.ts */
+  m: number[];
+};
+
 /** the search index entry, small enough to preload whole */
 export type CityIndexEntry = {
   slug: string;

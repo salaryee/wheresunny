@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { aliasHit, normalize } from "@/lib/aliases";
 import { trackGaEvent } from "@/lib/ga";
@@ -20,7 +19,10 @@ import { CountryFlag } from "./CountryFlag";
  * One underline field at the top, the hint below it, then borderless rows:
  * `순위 · 국기 · 도시/국가` on the left and `최적기 · 주간` (plain text, no green
  * capsule) on the right. An empty query lists the popular cities from the home copy.
- * ↑ ↓ move, Enter opens, Esc closes. A tap opens `/city/{slug}?from={from}`.
+ * ↑ ↓ move, Enter opens, Esc closes. A tap hands the slug to `onPick`: the home
+ * decides what it means (v6, 2026-12-23) — with no month chosen yet it still goes
+ * straight to `/city/{slug}?from={from}`; with a month chosen (`언제`) it stays on the
+ * page and shows the hero's 1-second verdict card for that city and month.
  */
 export function HomeSearchOverlay({
   open,
@@ -28,18 +30,15 @@ export function HomeSearchOverlay({
   lang,
   copy,
   cityIndex,
-  base,
-  from,
+  onPick,
 }: {
   open: boolean;
   onClose: () => void;
   lang: Lang;
   copy: HomeCopy;
   cityIndex: CityIndexEntry[];
-  base: string;
-  from: string;
+  onPick: (slug: string) => void;
 }) {
-  const router = useRouter();
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -96,10 +95,9 @@ export function HomeSearchOverlay({
     (slug: string, source: "search" | "popular") => {
       const term = source === "search" ? q.trim() : "";
       trackGaEvent("select_city", { search_term: term, city_slug: slug, lang, source });
-      onClose();
-      router.push(`${base}/city/${slug}?from=${from}`);
+      onPick(slug);
     },
-    [q, lang, onClose, router, base, from]
+    [q, lang, onPick]
   );
 
   if (!open) return null;

@@ -470,8 +470,10 @@ export function CityClient({
         lang={lang}
         copy={homeCopy(lang)}
         cityIndex={cityIndex}
-        base={base}
-        from={originState.meta.slug}
+        onPick={(slug) => {
+          setSearchOpen(false);
+          router.push(`${base}/city/${slug}?from=${originState.meta.slug}`);
+        }}
       />
 
       <CityPicker

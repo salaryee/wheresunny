@@ -24,6 +24,29 @@ export type HomeCopy = {
   /** the gold destination chip's label (`도시 검색` · `Search city`) */
   destSearchLabel: string;
   destSearchAria: string;
+  /** v6 hero sentence (2026-12-23): `[서울 ⌄] 에서 [언제 ⌄] [어디로 ⌄] 떠난다면` — the two new chips */
+  whenChipLabel: string;
+  whereChipLabel: string;
+  whenAria: string;
+  whereAria: string;
+  /** the `언제` bottom sheet: `미정 / 1월~12월` 4×3 */
+  whenSheetTitle: string;
+  whenSheetSub: string;
+  whenUnset: string;
+  /** ② 언제만 정해진 사람: `{M}월 가기 좋은 곳 {n}곳 · 비 잦은 곳 {m}곳 보기` */
+  monthSummary: (month: string, good: number, warn: number) => string;
+  /** ③ 1초 판정 카드 — one line of title, one line of real figures, one link */
+  verdictAria: string;
+  verdictRainyTitle: (city: string, month: string) => string;
+  verdictGoodTitle: (city: string, month: string) => string;
+  verdictMidTitle: (city: string, month: string) => string;
+  verdictStats: (rain: string, hi: string) => string;
+  verdictRainyAlt: (bestMonth: string, bestRain: string) => string;
+  verdictGoodLink: (month: string) => string;
+  verdictMidLink: (bestMonth: string) => string;
+  verdictReset: string;
+  /** 다가오는 연휴: 가까운 3개만 보이고 `나머지 연휴 7개 보기`로 나머지를 펼침 */
+  holidayShowMore: (n: number) => string;
   searchPlaceholder: string;
   searchHint: string;
   searchEmpty: string;
@@ -109,7 +132,6 @@ export type HomeCopy = {
   tierSheetSub: string;
   /** label + desc: `3~4일 (단거리 추천)` */
   vacationTiers: { id: "short" | "mid" | "long"; label: string; desc: string; hint: string }[];
-  vacationComfort: (score: number) => string;
   /** 하단 월별 전체 순위 보기 링크 칩 줄 */
   monthRankTitle: string;
   monthRankSub: string;
@@ -122,12 +144,30 @@ export type HomeCopy = {
 const KO: HomeCopy = {
   heroTitleLead: "어디로 떠나세요?",
   heroSub: "비 덜 오는 주간부터 찾아드려요.",
-  destSentenceAria: "출발지와 목적지 선택",
+  destSentenceAria: "출발지와 떠나는 달, 목적지 선택",
   destSentenceFrom: "",
   destSentenceThen: "에서",
   destSentenceTail: "떠난다면",
   destSearchLabel: "도시 검색",
   destSearchAria: "목적지 도시 검색",
+  whenChipLabel: "언제",
+  whereChipLabel: "어디로",
+  whenAria: "떠나는 달 선택",
+  whereAria: "목적지 도시 검색",
+  whenSheetTitle: "언제 떠나세요?",
+  whenSheetSub: "달을 고르면 추천이 바로 바뀌어요.",
+  whenUnset: "아직 미정",
+  monthSummary: (month, good, warn) => `${month} 가기 좋은 곳 ${good}곳 · 비 잦은 곳 ${warn}곳 보기`,
+  verdictAria: "1초 판정 결과",
+  verdictRainyTitle: (city, month) => `${city} · ${month}은 비가 잦아요`,
+  verdictGoodTitle: (city, month) => `${city} · ${month}은 가기 좋아요`,
+  verdictMidTitle: (city, month) => `${city} · ${month}은 무난해요`,
+  verdictStats: (rain, hi) => `주당 비 ${rain}일 · 낮 ${hi}°`,
+  verdictRainyAlt: (bestMonth, bestRain) => `대신 ${bestMonth} 추천 (비 ${bestRain}일)`,
+  verdictGoodLink: (month) => `${month} 상세 보기`,
+  verdictMidLink: (bestMonth) => `가장 맑은 ${bestMonth} 비교`,
+  verdictReset: "다시 고르기",
+  holidayShowMore: (n) => `나머지 연휴 ${n}개 보기`,
   searchPlaceholder: "도시나 나라 검색 (예: 다낭, 방콕, 발리, 도쿄)",
   searchHint: "도시 이름 일부만 쳐도 바로 찾아드려요",
   searchEmpty: "찾는 도시가 없어요. 다른 이름으로 검색해 보세요.",
@@ -203,7 +243,6 @@ const KO: HomeCopy = {
     { id: "mid", label: "5~6일", desc: "근·중거리", hint: "오세아니아·중동까지 여유 있게 좋아요" },
     { id: "long", label: "7일+", desc: "장거리 포함", hint: "멀리 유럽·미주까지 떠나기 좋아요" },
   ],
-  vacationComfort: (score) => `쾌적도 ${score}점`,
   monthRankTitle: "월별 비 덜 오는 도시 보기",
   monthRankSub: "1월부터 12월까지, 달마다 비가 덜 오는 도시 순위예요",
   trust:
@@ -215,12 +254,30 @@ const KO: HomeCopy = {
 const EN: HomeCopy = {
   heroTitleLead: "Where are you headed?",
   heroSub: "Start with the driest weeks.",
-  destSentenceAria: "Choose departure and destination",
+  destSentenceAria: "Choose departure, travel month and destination",
   destSentenceFrom: "From",
   destSentenceThen: "to",
   destSentenceTail: "",
   destSearchLabel: "Search city",
   destSearchAria: "Search destination city",
+  whenChipLabel: "When",
+  whereChipLabel: "Where",
+  whenAria: "Choose travel month",
+  whereAria: "Search destination city",
+  whenSheetTitle: "When are you going?",
+  whenSheetSub: "Pick a month — the picks below change at once.",
+  whenUnset: "Not decided yet",
+  monthSummary: (month, good, warn) => `${month}: ${good} good picks · ${warn} rainy traps`,
+  verdictAria: "One-second verdict",
+  verdictRainyTitle: (city, month) => `${city} · ${month} is rainy`,
+  verdictGoodTitle: (city, month) => `${city} · ${month} is a great month`,
+  verdictMidTitle: (city, month) => `${city} · ${month} is okay`,
+  verdictStats: (rain, hi) => `${rain} rainy days/wk · high ${hi}°`,
+  verdictRainyAlt: (bestMonth, bestRain) => `Try ${bestMonth} instead (rain ${bestRain}d)`,
+  verdictGoodLink: (month) => `See ${month} details`,
+  verdictMidLink: (bestMonth) => `Compare the clearest month (${bestMonth})`,
+  verdictReset: "Pick again",
+  holidayShowMore: (n) => `Show ${n} more holidays`,
   searchPlaceholder: "Search a city or country (e.g., Bangkok, Bali, Tokyo)",
   searchHint: "Part of a name is enough",
   searchEmpty: "No destination matches that. Try another name.",
@@ -302,7 +359,6 @@ const EN: HomeCopy = {
     { id: "mid", label: "5–6 days", desc: "Medium-haul", hint: "Medium-haul spots open up" },
     { id: "long", label: "7+ days", desc: "Long-haul included", hint: "Anywhere, long-haul included" },
   ],
-  vacationComfort: (score) => `Comfort ${score}`,
   monthRankTitle: "Driest cities by month",
   monthRankSub: "The driest cities for every month, January to December",
   trust:
