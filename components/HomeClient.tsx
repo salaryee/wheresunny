@@ -272,7 +272,10 @@ export function HomeClient({
     if (searchIntent === "where" && pickMonth !== null) {
       setDestSlug(slug);
       const idx = idxBySlug.get(slug);
-      const cls = idx !== undefined ? verdictOf(verdictFacts[idx], pickMonth).cls : -1;
+      // the verdict table and cityIndex walk the same CITIES list, but a pick must
+      // never crash the page if the table is ever short (a missing fact reads as -1)
+      const fact = idx !== undefined ? verdictFacts[idx] : undefined;
+      const cls = fact ? verdictOf(fact, pickMonth).cls : -1;
       trackGaEvent("hero_verdict_shown", {
         city_slug: slug,
         month: pickMonth + 1,
