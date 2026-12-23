@@ -11,14 +11,23 @@ import type { Lang } from "@/lib/types";
 import { CountryFlag } from "./CountryFlag";
 
 /**
- * The v9 global home's one search field (2026-12-24) — the Sunlit Sky capsule cut
- * down to its single job: `🔍 어디로 떠나세요?` · `🔍 Where to?`.
+ * The v9.1 global home's asymmetric one-line capsule (2026-12-24) — a pure white
+ * rounded-full pill split by one thin hairline into two unequal parts:
  *
- * v8 carried three things inside the capsule (`어디로 | 언제 (선택) | 확인 →`). The
- * month moved out to the one-line chip row right under the field (components/
- * MonthChips) and the `확인 →` button is gone: a pick reacts on the spot.
+ *   `서울 ⌄`  │  `🔍 어디로 떠나세요?`          (EN `New York ⌄` │ `🔍 Where to?`)
+ *   ~24 %        ~76 %
+ *   (mobile      (the main search field: zero-latency over the 239 cities in
+ *    76 px)        memory; no `확인 →` button, only the `×` clear when typed)
  *
- *   PC · 모바일  the same one-field white pill (rounded-full, soft shadow, 56/60 px)
+ * v9 made the field one job (`어디로`); v9.1 folds the departure (`출발: 서울 ⌄`, the
+ * row that used to sit under the quick chips) into the capsule's left segment, so the
+ * 1-second verdict always knows where the reader leaves from and the hero is one
+ * clean block: title → capsule → month chips → answer.
+ *
+ *   PC 1280 · mobile 360  always ONE line (h 56/60 px, rounded-full, soft shadow)
+ *
+ * The left segment is a prefilled select button — a click opens the origin sheet
+ * (components/OriginSheet, owned by HomeClient).
  *
  * The search is the same zero-latency index the header sheet uses — all 239 cities
  * ride in the page, so typing filters memory (no request, no spinner). A row says
@@ -39,6 +48,9 @@ export function HeroSearchCapsule({
   cityIndex,
   destSlug,
   destCityName,
+  originName,
+  originOpen,
+  onOpenOrigin,
   resetSignal,
   onPickCity,
   onClearDest,
@@ -48,6 +60,11 @@ export function HeroSearchCapsule({
   cityIndex: CityIndexEntry[];
   destSlug: string | null;
   destCityName: string | null;
+  /** the departure city's display name for the capsule's left segment (`서울` · `New York`) */
+  originName: string;
+  /** true while the origin sheet is open (aria-expanded on the left segment) */
+  originOpen: boolean;
+  onOpenOrigin: () => void;
   /** bumped by the parent's `다시 고르기` so the typed text clears too */
   resetSignal: number;
   onPickCity: (slug: string) => void;
@@ -145,11 +162,37 @@ export function HeroSearchCapsule({
     <div ref={boxRef} className="relative" data-hero-capsule>
       <div
         data-capsule-bar
-        className="rounded-full border border-[#E2E8F0] bg-white shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition-colors focus-within:border-[#CBD5E1]"
+        className="flex h-[56px] items-center rounded-full border border-[#E2E8F0] bg-white shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition-colors focus-within:border-[#CBD5E1] sm:h-[60px]"
       >
-        {/* 어디로 — the only field (zero-latency, 239 cities in memory) */}
-        <div className="flex h-[56px] min-w-0 items-center gap-[10px] pl-[18px] pr-[14px] sm:h-[60px] sm:pl-[22px] sm:pr-[18px]">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+        {/* 좌측 ~24% (모바일 76px 고정): 출발지 — 값이 채워진 보조 선택 버튼, 누르면 출발지 시트 */}
+        <button
+          type="button"
+          data-origin-trigger
+          data-capsule-origin
+          aria-haspopup="dialog"
+          aria-expanded={originOpen}
+          aria-label={copy.originAria}
+          onClick={onOpenOrigin}
+          className="flex h-full shrink-0 basis-[76px] items-center justify-center gap-[2px] rounded-l-full pl-[6px] pr-[3px] text-[13px] font-bold leading-none text-[#0F1728] transition-colors hover:bg-[#F7F8FA] sm:basis-[24%] sm:gap-[4px] sm:pl-[16px] sm:pr-[10px] sm:text-t14"
+        >
+          <span data-capsule-origin-name className="min-w-0 truncate whitespace-nowrap">
+            {originName}
+          </span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 text-[#64748B]">
+            <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        {/* 얇은 세로선 — 비대칭 분할 */}
+        <span
+          aria-hidden="true"
+          data-capsule-divider
+          className="h-[20px] w-px shrink-0 self-center bg-[#E2E8F0] sm:h-[24px]"
+        />
+
+        {/* 우측 ~76%: 메인 검색 입력창 (zero-latency, 239 cities in memory) */}
+        <div data-capsule-search className="flex h-full min-w-0 flex-1 items-center gap-[7px] pl-[9px] pr-[10px] sm:gap-[10px] sm:pl-[14px] sm:pr-[16px]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
             <circle cx="10.8" cy="10.8" r="6.4" stroke="#64748B" strokeWidth="2" />
             <path d="M15.6 15.6 20 20" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
           </svg>

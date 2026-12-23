@@ -21,10 +21,8 @@ export type HomeCopy = {
   monthAll: string;
   /** 월 칩 줄의 aria-label: `떠나는 달 선택` · `Choose a travel month` */
   monthChipsAria: string;
-  /** 캡슐 아래 작은 출발지 버튼: `출발: 서울 ⌄` · `From: New York ⌄` */
-  originShort: (name: string) => string;
-  /** 캡슐 바로 아래 빠른 선택 칩 (v8: 방콕·다낭·발리 스미냑·도쿄 / Bangkok·Tokyo·Bali·Paris) */
-  quickChips: Chip[];
+  /** 캡슐 왼쪽 출발지 버튼의 aria-label: `출발지 선택` · `Choose departure city` */
+  originAria: string;
   /** 인기 티커 아래·연휴 섹션 위 구분 라벨: `아직 갈 곳을 못 정하셨나요?` */
   heroSkyDivider: string;
   /** 비 잦은 주간 판정 카드의 보조 링크: `상세 보기` · `See details` */
@@ -69,7 +67,6 @@ export type HomeCopy = {
   /** `☀️ 최적기: 2월 3주 ~ 4월 2주` */
   bestTime: string;
   originPrefix: string;
-  originAria: string;
   /** the three standalone sections' headings and one-line subtitles (2026-12-23: no tabs, no `언제 가세요?`) */
   sectionHolidayTitle: string;
   sectionHolidaySub: string;
@@ -192,13 +189,7 @@ const KO: HomeCopy = {
   wherePlaceholder: "어디로 떠나세요?",
   monthAll: "전체",
   monthChipsAria: "떠나는 달 선택",
-  originShort: (name) => `출발: ${name}`,
-  quickChips: [
-    { slug: "bangkok", label: "방콕" },
-    { slug: "da-nang", label: "다낭" },
-    { slug: "bali-seminyak", label: "발리 스미냑" },
-    { slug: "tokyo", label: "도쿄" },
-  ],
+  originAria: "출발지 선택",
   heroSkyDivider: "아직 갈 곳을 못 정하셨나요?",
   verdictDetailLink: "상세 보기",
   destSentenceAria: "출발지와 떠나는 달, 목적지 선택",
@@ -239,7 +230,6 @@ const KO: HomeCopy = {
   ],
   bestTime: "최적기",
   originPrefix: "출발",
-  originAria: "출발지 선택",
   sectionHolidayTitle: "다가오는 연휴",
   sectionHolidaySub: "날씨·인기·거리를 종합해 순위를 매겼어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
@@ -329,13 +319,7 @@ const EN: HomeCopy = {
   wherePlaceholder: "Where to?",
   monthAll: "All",
   monthChipsAria: "Choose a travel month",
-  originShort: (name) => `From: ${name}`,
-  quickChips: [
-    { slug: "bangkok", label: "Bangkok" },
-    { slug: "tokyo", label: "Tokyo" },
-    { slug: "bali-seminyak", label: "Bali" },
-    { slug: "paris", label: "Paris" },
-  ],
+  originAria: "Choose departure city",
   heroSkyDivider: "Still deciding where to go?",
   verdictDetailLink: "See details",
   destSentenceAria: "Choose departure, travel month and destination",
@@ -376,7 +360,6 @@ const EN: HomeCopy = {
   ],
   bestTime: "Best time",
   originPrefix: "From",
-  originAria: "Choose departure city",
   sectionHolidayTitle: "Upcoming holidays",
   sectionHolidaySub: "Ranked by weather, popularity, and flight time.",
   sectionPtoTitle: "Long breaks with PTO",

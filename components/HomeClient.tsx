@@ -31,18 +31,19 @@ import { readFromParam } from "./visit";
 import { useMounted } from "./use-mounted";
 
 /**
- * The home screen — global v9 `instant` (2026-12-24), on top of v8 `Sunlit Sky`.
+ * The home screen — global v9.1 `asymmetric capsule` (2026-12-24), on top of v9 `instant`.
  *
  * One white column (#FFFFFF), sections separated only by a 10 px #F2F4F6 band:
  *
  *   1. header: WhereSunny · search icon, full-bleed sticky so the sky canvas runs behind it
  *   2. hero — the Sunlit Sky band only (linear #EFF6FF → #FFFFFF + one soft top-right glow):
  *      the two-line headline (`비 오는 주간 피해, / 가장 맑을 때 떠나요.`), the one-line
- *      promise, then ONE field: the white search bar (components/HeroSearchCapsule,
- *      `🔍 어디로 떠나세요?` · `🔍 Where to?`) — no `언제 (선택)` dropdown and no `확인 →`
- *      button any more (v9). Right under the field one horizontal line of month chips
- *      (components/MonthChips: `전체` · `1월` … `12월`, scrollbar hidden). Zero buttons,
- *      0 ms reactions:
+ *      promise, then ONE asymmetric white capsule (components/HeroSearchCapsule):
+ *      left ~24 % `서울 ⌄` (EN `New York ⌄`, mobile fixed 76 px) — a prefilled select
+ *      button that opens the origin sheet; a thin hairline `│`; right ~76 % the search
+ *      field (`🔍 어디로 떠나세요?` · `🔍 Where to?`) — no `확인 →` button, only `×`.
+ *      Right under the capsule one horizontal line of month chips (components/MonthChips:
+ *      `전체` · `1월` … `12월`, scrollbar hidden). Zero buttons, 0 ms reactions:
  *        · city only (chips on `전체`) — straight to `/city/{slug}?from={from}`;
  *        · month chip only (e.g. `2월`) — the month's two-column contrast (components/
  *          MonthContrast: `✓ 지금 가기 좋아요` 3곳 | `⚠ 이 달은 비가 잦아요` 최대 3곳)
@@ -50,11 +51,10 @@ import { useMounted } from "./use-mounted";
  *        · month chip + city (e.g. `2월` + `발리 스미냑`) — the `1초 판정` card (components/
  *          HeroVerdict, rainy amber · good mint · ordinary grey) replaces the contrast right
  *          there, with the city's real monthly average.
- *      Under the answer: the four quick city chips (`방콕 · 다낭 · 발리 스미냑 · 도쿄` /
- *      `Bangkok · Tokyo · Bali · Paris`), the small `출발: 서울 ⌄` (`From: New York ⌄`)
- *      origin button, then the popular ticker in its DOM slot (`[data-hero-ticker]`).
- *      A hairline divider labelled `아직 갈 곳을 못 정하셨나요?` separates the hero from
- *      the exploration below.
+ *      The v9 quick city pills and the `출발: 서울 ⌄` row are gone (v9.1): the departure
+ *      lives in the capsule's left segment, so the hero ends cleanly after the answer.
+ *      A hairline divider labelled `아직 갈 곳을 못 정하셨나요?` closes the hero; right
+ *      under it (directly above `다가오는 연휴`) sits the popular ticker (`[data-hero-ticker]`).
  *   3. 두 개의 독립 섹션 (no tab bar): 다가오는 연휴 (nearest 3 open-by-list + `나머지 연휴
  *      7개 보기 ⌄`) and 연차로 만드는 황금연휴. The old bottom `몇 월에 떠나세요?` section is
  *      gone (v9): the month chip row above absorbed it 100%.
@@ -355,7 +355,7 @@ export function HomeClient({
               {copy.heroSub}
             </p>
 
-            {/* v9: ONE white search field — `🔍 어디로 떠나세요?` · `🔍 Where to?` (no when, no 확인) */}
+            {/* v9.1: ONE asymmetric white capsule — left `서울 ⌄` (opens origin sheet) │ right `🔍 어디로 떠나세요?` */}
             <div className="mt-[18px]" role="group" aria-label={copy.capsuleAria}>
               <HeroSearchCapsule
                 lang={lang}
@@ -363,6 +363,12 @@ export function HomeClient({
                 cityIndex={cityIndex}
                 destSlug={destSlug}
                 destCityName={destCityName}
+                originName={originName}
+                originOpen={originSheet}
+                onOpenOrigin={() => {
+                  setOriginSheet(true);
+                  trackGaEvent("origin_sheet_open", { from, lang, source: "hero" });
+                }}
                 resetSignal={resetSignal}
                 onPickCity={chooseCity}
                 onClearDest={() => setDestSlug(null)}
@@ -410,63 +416,6 @@ export function HomeClient({
                 warnings={vacWarnings}
               />
             ) : null}
-
-            {/* 빠른 선택 칩 — one line right under the chips, a tap picks the city */}
-            <div data-quick-chips className="mt-[14px] flex flex-wrap items-center justify-center gap-[6px]">
-              {copy.quickChips.map((chip) => {
-                const on = destSlug === chip.slug;
-                return (
-                  <button
-                    key={chip.slug}
-                    type="button"
-                    data-quick-chip={chip.slug}
-                    aria-pressed={on}
-                    onClick={() => {
-                      trackGaEvent("quick_chip_click", {
-                        city_slug: chip.slug,
-                        month: pickMonth === null ? 0 : pickMonth + 1,
-                        from,
-                        lang,
-                      });
-                      chooseCity(chip.slug);
-                    }}
-                    className={`inline-flex h-[36px] items-center rounded-full border px-[14px] text-t14 font-bold leading-none transition-colors ${
-                      on
-                        ? "border-[#0F1728] bg-[#0F1728] text-white"
-                        : "border-[#E2E8F0] bg-white/80 text-[#334155] hover:border-[#CBD5E1] hover:text-[#0F1728]"
-                    }`}
-                  >
-                    {chip.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* the departure city lives here — a small button under the chips */}
-            <div className="mt-[10px] flex justify-center">
-              <button
-                type="button"
-                data-origin-trigger
-                aria-haspopup="dialog"
-                aria-expanded={originSheet}
-                aria-label={copy.originAria}
-                onClick={() => {
-                  setOriginSheet(true);
-                  trackGaEvent("origin_sheet_open", { from, lang, source: "hero" });
-                }}
-                className="inline-flex h-[32px] max-w-full items-center gap-[4px] rounded-full px-[12px] text-t12 font-bold leading-none text-[#475569] transition-colors hover:bg-white hover:text-[#0F1728]"
-              >
-                <span className="min-w-0 truncate whitespace-nowrap tnum">{copy.originShort(originName)}</span>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
-                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </div>
-
-            {/* 2. realtime strip — ✨ 인기 · 1 방콕 · 15명 확인했어요 › (DB empty locally: kept in the same DOM spot) */}
-            <div data-hero-ticker>
-              <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
-            </div>
           </section>
         </div>
       </div>
@@ -479,6 +428,11 @@ export function HomeClient({
             {copy.heroSkyDivider}
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-[#E2E8F0]" />
+        </div>
+
+        {/* v9.1: realtime strip moved here — right under the divider, directly above `다가오는 연휴` */}
+        <div data-hero-ticker>
+          <TrendingTicker lang={lang} items={tickerItems} base={base} from={from} mounted={mounted} />
         </div>
 
         {/* 3. 두 개의 독립 섹션 — 다가오는 연휴 · 연차로 만드는 황금연휴 (v9: 몇 월에 떠나세요? 삭제) */}
