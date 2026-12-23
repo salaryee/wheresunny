@@ -405,7 +405,8 @@ export function HolidayCard({
             const ranked = pureRanked[b.key] ?? [];
             const top = ranked[0];
             const topCity = top ? cityIndex[top.idx] : undefined;
-            const title = lang === "ko" ? b.chip.label : b.breakName;
+            // KO: the name of the window this row actually takes (`노동절` 5/1–3 · `어린이날 연휴` 5/1–5/5)
+            const title = lang === "ko" ? b.label : b.breakName;
             return (
               <li
                 key={b.key}

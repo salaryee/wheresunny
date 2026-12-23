@@ -107,6 +107,10 @@ export type HolidayOption = {
   pill: string;
   /** the full line, for the pill's title/aria: "설날 · 2/6–14 · 2/10–12 연차 시 9일" */
   detail: string;
+  /** the KO title of this one window — what the 다가오는 연휴 row shows when this option
+   *  is the one listed: `노동절` (5/1–3) · `어린이날 연휴` (5/1–5/5) · `설 연휴` (2/6–9).
+   *  Absent on EN (the chip's `breakName` is used there). */
+  title?: string;
 };
 
 export type HolidayChip = {
@@ -564,7 +568,57 @@ const EN_BREAK_NAME: Record<string, string> = {
   Labour: "Labour Day",
 };
 
-/** the full line of one option, for its title/aria: `설날 · 2/6–14 · 2/10–12 연차 시 9일` */
+/**
+ * When one window holds several different holidays (노동절 + 어린이날 in May), the break
+ * is named after the holiday a Korean reader actually calls it by instead of the bare
+ * month (`5월 연휴` · `5월 · 5일 휴가` → `어린이날 연휴` · `어린이날 · 5일 휴가`, 2026-12-23).
+ * First listed wins; an unlisted name falls back to the latest holiday of the window.
+ */
+const KO_BREAK_REPRESENTATIVE = [
+  "어린이날",
+  "설날",
+  "추석",
+  "부처님 오신 날",
+  "크리스마스",
+  "3·1절",
+  "광복절",
+  "개천절",
+  "한글날",
+  "현충일",
+  "제헌절",
+  "새해",
+  "노동절",
+];
+
+/** the KO name a window's holidays read as: a repeated name (`설날`), or the representative one */
+function koWindowName(rows: { day: HolidayDay }[]): { name: string; repeated: boolean; distinct: number } {
+  const counts = new Map<string, number>();
+  for (const r of rows) counts.set(r.day.local, (counts.get(r.day.local) ?? 0) + 1);
+  const names = [...counts.keys()];
+  let repeated: string | null = null;
+  for (const [n, c] of counts) {
+    if (c >= 2 && (!repeated || c > (counts.get(repeated) ?? 0))) repeated = n;
+  }
+  if (repeated) return { name: repeated, repeated: true, distinct: names.length };
+  if (names.length === 1) return { name: names[0], repeated: false, distinct: 1 };
+  const rank = (n: string) => {
+    const i = KO_BREAK_REPRESENTATIVE.indexOf(n);
+    return i === -1 ? KO_BREAK_REPRESENTATIVE.length : i;
+  };
+  let pick = names[names.length - 1];
+  for (const n of names) if (rank(n) < rank(pick)) pick = n;
+  return { name: pick, repeated: false, distinct: names.length };
+}
+
+/** the KO title of one window: `설 연휴` · `어린이날 연휴` · `노동절` */
+function koWindowTitle(rows: { day: HolidayDay }[]): string {
+  const w = koWindowName(rows);
+  if (w.repeated) return `${w.name === "설날" ? "설" : w.name} 연휴`;
+  if (w.distinct >= 2) return `${w.name} 연휴`;
+  return w.name;
+}
+
+/** the full line of one option, for its title/aria: `설날 · 2/6–14 · 2/10–14 연차 시 9일` */
 function optionDetail(hols: Map<number, HolidayDay>, w: BreakWindow, lang: Lang): string {
   const rows = holidaysIn(hols, w);
   const nameOf = (d: HolidayDay) => (lang === "ko" ? d.local : d.en || d.local);
@@ -614,10 +668,10 @@ function chipFromCluster(hols: Map<number, HolidayDay>, c: HolidayCluster, lang:
       label = `${mainName === "설날" ? "설" : mainName} 연휴`;
       breakName = mainName;
     } else if (names.length >= 2) {
-      // two different holidays in one break (노동절 + 어린이날) read as that month's break
-      const month = anchorDate.getUTCMonth() + 1;
-      label = `${month}월 연휴`;
-      breakName = `${month}월`;
+      // two different holidays in one break (노동절 + 어린이날) are named after the
+      // representative holiday, never the bare month (`5월 연휴` → `어린이날 연휴`)
+      breakName = koWindowName(rows).name;
+      label = `${breakName} 연휴`;
     } else {
       label = mainName;
       // 부처님 오신 날 → 부처님오신날 (the PTO chip writes it as one word)
@@ -639,6 +693,7 @@ function chipFromCluster(hols: Map<number, HolidayDay>, c: HolidayCluster, lang:
     span: spanText(w.start, w.end, lang),
     pill: optionPill(w, lang),
     detail: optionDetail(hols, w, lang),
+    title: lang === "ko" ? koWindowTitle(holidaysIn(hols, w)) : undefined,
   }));
   const first = options[0];
 
@@ -725,7 +780,9 @@ export function pureHolidayBreaks(chips: HolidayChip[], lang: Lang): HolidayBrea
       chip,
       option: zero,
       breakName: chip.breakName ?? chip.label,
-      label: chip.short ?? chip.label,
+      // KO: the row is named for the window it actually takes (`노동절` for 5/1–3, not the
+      // whole cluster's `어린이날`); EN keeps the chip's pill label
+      label: lang === "ko" ? zero.title ?? chip.label : chip.short ?? chip.label,
       detail,
       days: zero.days,
       leaveDays: 0,
