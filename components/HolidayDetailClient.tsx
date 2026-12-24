@@ -173,7 +173,7 @@ export function HolidayDetailClient({ lang, data, initialLeaveDays, initialPicks
           </div>
 
           {/* 1. 한 줄 요약 + 지금 고른 연차 옵션 */}
-          <section data-holiday-detail-head className="mt-[8px] border-l-[3px] border-[#F59E0B] pl-[12px]">
+          <section data-holiday-detail-head className="mt-[8px]">
             <p
               data-holiday-detail-active
               className="m-0 text-t12 font-extrabold leading-[1.4] text-[#B45309] tnum [word-break:keep-all]"
