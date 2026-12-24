@@ -1,4 +1,5 @@
 import type { Lang, WeekCell } from "./types";
+import { gradeOf } from "./comfort";
 import {
   MONTHS_EN,
   MONTHS_KO,
@@ -29,11 +30,39 @@ export function weekShort(w: number, lang: Lang, year: number): string {
   return lang === "ko" ? `${MONTHS_KO[m]} ${k}주` : `${MONTHS_EN[m]} W${k}`;
 }
 
-/** "2월 3주 (8주차)" · "Feb W3 (Week 8)" — the panel title, with the grid number */
+/** "2월 3주" · "Feb W3" — the panel's week name; v10.2 dropped the grid number `(8주차)` */
 export function weekTitle(w: number, lang: Lang, year: number): string {
   const m = monthIndex(w, year);
   const k = weekOfMonth(w, year);
-  return lang === "ko" ? `${MONTHS_KO[m]} ${k}주 (${w}주차)` : `${MONTHS_EN[m]} W${k} (Week ${w})`;
+  return lang === "ko" ? `${MONTHS_KO[m]} ${k}주` : `${MONTHS_EN[m]} W${k}`;
+}
+
+/** a daytime–nighttime gap of this many °C (or more) is worth packing for */
+export const SWING_PACK_C = 8;
+
+/**
+ * v10.2 (2026-12-24) the selected week's value-first heading — what the week asks of
+ * the traveller, from the week's own grade and diurnal swing:
+ *
+ *   ☀️/🌤️ + swing < 8°  → `2월 1주, 가볍게 떠나셔도 돼요`
+ *   ☀️/🌤️ + swing ≥ 8°  → `2월 1주, 비는 적고 일교차만 챙기세요`
+ *   ⛅ mixed            → `2월 1주, 접이식 우산 정도만 챙기세요`
+ *   🌧️ wet              → `2월 1주, 우산과 방수 신발 챙기세요`
+ *
+ * The grid week number (`(6주차)`) is never printed anywhere on the screen.
+ */
+export function weekHeading(k: WeekCell, w: number, lang: Lang, year: number): string {
+  const label = weekTitle(w, lang, year);
+  const tone = gradeOf(k.rain, k.mm, k.tmax).tone;
+  const swing = k.tmax - k.tmin;
+  if (lang === "ko") {
+    if (tone === "wet") return `${label}, 우산과 방수 신발 챙기세요`;
+    if (tone === "mixed") return `${label}, 접이식 우산 정도만 챙기세요`;
+    return swing >= SWING_PACK_C ? `${label}, 비는 적고 일교차만 챙기세요` : `${label}, 가볍게 떠나셔도 돼요`;
+  }
+  if (tone === "wet") return `${label}: bring an umbrella and waterproof shoes`;
+  if (tone === "mixed") return `${label}: a packable umbrella is enough`;
+  return swing >= SWING_PACK_C ? `${label}: little rain, pack for the day–night swing` : `${label}: pack light and go`;
 }
 
 /** "2027년 2월 19일(금) ~ 2월 25일(목)" · "Fri, Feb 19 – Thu, Feb 25, 2027" */

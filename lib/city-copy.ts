@@ -68,7 +68,7 @@ const COPY = {
     panelNote: "10년 평균값이에요 · 비 오는 날은 하루 1mm 이상 온 날",
     openWeek: "이 주간 자세히",
     // ±1~2주 이동 손익 (TOP 1)
-    shiftTitle: "1~2주 옮기면 달라지는 것",
+    shiftTitle: "날짜를 조금 옮기면 더 맑을까요?",
     shiftSub: "선택한 주 기준 · 공휴일·성수기 반영",
     shiftOffset: (off: number) => (off === 0 ? "현재 주" : off < 0 ? `${-off}주 전` : `${off}주 뒤`),
     shiftMove: (dir: string, rain: string, temp: string) => `${dir} 옮기면 비 ${rain} · 낮 ${temp}`,
@@ -149,7 +149,7 @@ const COPY = {
     panelNote: "10-year weekly normals · a rainy day has 1 mm or more",
     openWeek: "This week in detail",
     // ±1–2 week shift (TOP 1)
-    shiftTitle: "Shifting a week or two",
+    shiftTitle: "Would nearby dates be clearer?",
     shiftSub: "Around the selected week · holidays & peak season",
     shiftOffset: (off: number) => (off === 0 ? "This week" : off < 0 ? `${-off} wk before` : `${off} wk after`),
     shiftMove: (dir: string, rain: string, temp: string) => `Move ${dir}: rain ${rain}, high ${temp}`,

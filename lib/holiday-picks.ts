@@ -1052,6 +1052,32 @@ function spanWithWeekday(startIso: string, endIso: string, lang: Lang): string {
 }
 
 /**
+ * v10.2 (2026-12-24) the home card's one-line date range: `2/6(토)–9(화)` ·
+ * `2/6(토)–14(일)` · `Feb 6 (Sat)–9 (Tue)`. The end repeats its month only when it
+ * falls in the next month (`4/30(금)–5/2(일)`), and both ends carry their real weekday.
+ */
+export function spanWeekdayShort(startIso: string, endIso: string, lang: Lang): string {
+  const s = dayNum(startIso);
+  const e = dayNum(endIso);
+  const sd = new Date(s * DAY_MS);
+  const ed = new Date(e * DAY_MS);
+  const sm = sd.getUTCMonth() + 1;
+  const em = ed.getUTCMonth() + 1;
+  if (lang === "ko") {
+    const head = `${sm}/${sd.getUTCDate()}(${WEEKDAY_KO[weekdayOf(s)]})`;
+    const tail =
+      sm === em ? `${ed.getUTCDate()}(${WEEKDAY_KO[weekdayOf(e)]})` : `${em}/${ed.getUTCDate()}(${WEEKDAY_KO[weekdayOf(e)]})`;
+    return `${head}–${tail}`;
+  }
+  const head = `${MONTHS_EN[sm - 1]} ${sd.getUTCDate()} (${WEEKDAY_EN[weekdayOf(s)]})`;
+  const tail =
+    sm === em
+      ? `${ed.getUTCDate()} (${WEEKDAY_EN[weekdayOf(e)]})`
+      : `${MONTHS_EN[em - 1]} ${ed.getUTCDate()} (${WEEKDAY_EN[weekdayOf(e)]})`;
+  return `${head}–${tail}`;
+}
+
+/**
  * The `연차로 만드는 황금연휴` full list (2026-12-23) — every break the chosen leave
  * budget turns into a golden holiday, in calendar order (earliest start first).
  *

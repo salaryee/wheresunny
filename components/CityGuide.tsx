@@ -12,8 +12,11 @@ import { ToneMiniIcon } from "./ToneMiniIcon";
  * v10.1 (2026-12-24) 도시 상세 상단 — 토스식 정보 위계로 다시 쓴 세 조각.
  *
  *   · CityGuideSummary — 지금 화면의 한 줄 답 + 근거(`비 X일 · 낮 XX° · 등급`) + 순위.
- *       모드 A (목적지+월): `도쿄 2월, 여행하기 딱 좋아요` · `12개월 중 3위`
- *       모드 B (목적지만):  `도쿄는 1월이 가장 좋아요` · `가장 좋은 달 1위`
+ *       v10.2 (2026-12-24) 가치 중심 문구:
+ *       모드 A (목적지+월): 아주 맑음/대체로 맑음 `도쿄 2월, 비 걱정 없이 다녀오기 좋아요`
+ *                          맑다 흐렸다 `… , 대체로 무난하게 다녀올 수 있어요`
+ *                          비 잦음/우기 `… , 비가 잦아 다른 곳을 추천해요`
+ *       모드 B (목적지만):  `도쿄는 1월에 가야 가장 맑아요`
  *   · CityMonthRanking — 1~12월 여행하기 좋은 달 순위. 한 줄을 누르면 그 달로 즉시 전환.
  *   · CityWeekRanking — 고른 달의 주차 순위. 한 줄을 누르면 아래 주간 상세가 그 주로 바뀐다.
  *
@@ -41,26 +44,23 @@ function monthLabel(m: number, lang: Lang): string {
   return lang === "ko" ? KO_MONTHS[m] : EN_MONTHS[m];
 }
 
-/** the one-line verdict of a month */
+/** the one-line verdict of a month — v10.2 value-first sentences, by the month's grade */
 function verdictLine(cityName: string, row: MonthRankRow, lang: Lang): string {
+  const head = lang === "ko" ? `${cityName} ${monthLabel(row.m, lang)}` : `${cityName} in ${monthLabel(row.m, lang)}`;
   if (lang === "ko") {
-    if (row.tmax < 5) return `${cityName} ${monthLabel(row.m, lang)}, 추운 달이에요`;
-    if (row.tone === "ideal") return `${cityName} ${monthLabel(row.m, lang)}, 여행하기 딱 좋아요`;
-    if (row.tone === "clear") return `${cityName} ${monthLabel(row.m, lang)}, 여행하기 좋아요`;
-    if (row.tone === "wet") return `${cityName} ${monthLabel(row.m, lang)}, 비가 잦아요`;
-    return `${cityName} ${monthLabel(row.m, lang)}, 무난해요`;
+    if (row.tone === "wet") return `${head}, 비가 잦아 다른 곳을 추천해요`;
+    if (row.tone === "mixed") return `${head}, 대체로 무난하게 다녀올 수 있어요`;
+    return `${head}, 비 걱정 없이 다녀오기 좋아요`;
   }
-  if (row.tmax < 5) return `${cityName} in ${monthLabel(row.m, lang)} is cold`;
-  if (row.tone === "ideal") return `${cityName} in ${monthLabel(row.m, lang)} is ideal`;
-  if (row.tone === "clear") return `${cityName} in ${monthLabel(row.m, lang)} is a great month`;
-  if (row.tone === "wet") return `${cityName} in ${monthLabel(row.m, lang)} is rainy`;
-  return `${cityName} in ${monthLabel(row.m, lang)} is okay`;
+  if (row.tone === "wet") return `${head}: often rainy, try somewhere else`;
+  if (row.tone === "mixed") return `${head}: mostly an easy trip`;
+  return `${head}: go without rain worries`;
 }
 
 function yearLine(cityName: string, best: MonthRankRow, lang: Lang): string {
   return lang === "ko"
-    ? `${cityName}는 ${monthLabel(best.m, lang)}이 가장 좋아요`
-    : `Best month in ${cityName}: ${monthLabel(best.m, lang)}`;
+    ? `${cityName}는 ${monthLabel(best.m, lang)}에 가야 가장 맑아요`
+    : `${cityName} is clearest in ${monthLabel(best.m, lang)}`;
 }
 
 function rainText(rain: number, lang: Lang): string {
@@ -154,7 +154,7 @@ export function CityMonthRanking({
     <div data-month-rank-block className={className}>
       <div className="flex items-baseline justify-between gap-[8px]">
         <h2 className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
-          {ko ? "여행하기 좋은 달 순위" : "Best months to visit"}
+          {ko ? "언제 가면 가장 맑을까요?" : "When is it clearest?"}
         </h2>
         <span className="shrink-0 whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B]">
           {ko ? "1~12월 · 눌러서 전환" : "1–12 · tap to switch"}
@@ -233,7 +233,7 @@ export function CityWeekRanking({
           data-week-rank-title
           className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
         >
-          {ko ? `${monthLabel(current.m, lang)} 주차 순위` : `${monthLabel(current.m, lang)} week ranking`}
+          {ko ? `${monthLabel(current.m, lang)}엔 이 주가 가장 맑아요` : `Clearest week in ${monthLabel(current.m, lang)}`}
         </h2>
         <span className="shrink-0 whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B]">
           {ko ? "일정 잡기 좋은 주부터" : "Clearest week first"}

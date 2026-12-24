@@ -3,7 +3,7 @@
 import { toUnit, weekStart, WEEKDAYS_EN, WEEKDAYS_KO } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
 import { heatIndexC, outfitTransition, tempDelta } from "@/lib/origin";
-import { packTips, weekDates, weekTitle } from "@/lib/city-week";
+import { packTips, weekDates, weekHeading, weekTitle } from "@/lib/city-week";
 import { holidayNotice, holidaysInWeek, type HolidayFile } from "@/lib/holidays";
 import type { CityTexts } from "@/lib/city-copy";
 import type { City, Lang, Series } from "@/lib/types";
@@ -115,18 +115,17 @@ export function WeekPanel({
       aria-label={`${weekTitle(week, lang, year)} ${lang === "ko" ? "날씨" : "weather"}`}
       className="pt-[16px]"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-t12 font-extrabold uppercase text-[#B45309]">{s.panelTag}</span>
-        <span className="whitespace-nowrap text-t12 font-bold text-[#64748B]">
-          {s.decade} · {s.notDaily}
+      <div className="flex items-center justify-end">
+        <span data-week-note className="whitespace-nowrap text-t12 font-bold text-[#64748B]">
+          {s.notDaily}
         </span>
       </div>
 
-      <h2 data-week-title className="m-0 mt-[5px] text-t18 font-extrabold leading-[1.3] text-[#0F1728]">
-        {weekTitle(week, lang, year)}
+      <h2 data-week-title className="m-0 mt-[2px] text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
+        {weekHeading(k, week, lang, year)}
       </h2>
       <p className="mb-0 mt-[3px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
-        {weekDates(week, lang, year)}
+        {weekDates(week, lang, year)} · {s.decade}
       </p>
 
       {/* the week's seven real dates in a soft amber strip — no per-day icon: the

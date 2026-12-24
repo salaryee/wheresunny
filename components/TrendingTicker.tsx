@@ -10,18 +10,23 @@ import type { Lang } from "@/lib/types";
  * The one-line strip under the home title: the destinations readers opened most in
  * the last seven days, one at a time, rising from below every three seconds.
  *
- * toss-flat (2026-12-22): a single 40 px light strip (`#F7F8FA`, radius 10) — a gold
- * sparkle + 인기 / Hot label on the left, then `1 🇹🇭 방콕 · 최근 15명이 확인했어요 ›`
- * on the right. No black rank pills, no borders: the rank is a tabular number, the city
- * is bold ink and the count is muted. The animation and the 180 ms server-refresh swap
- * are unchanged.
+ * toss-flat (2026-12-22): a single light strip (`#F7F8FA`, radius 10) — a gold
+ * sparkle + 인기 / Hot label on the left, then `1 🇹🇭 방콕 · 15명 확인 ›` on the right.
+ * No black rank pills, no borders: the rank is a tabular number, the city is bold ink
+ * and the count is muted. The animation and the 180 ms server-refresh swap are unchanged.
  *
- * v2 (2026-12-22): in English the ticker says `Hot` (the label sits in a 360 px row
- * next to the city, country and count) and the count is the short `15 checked` instead
- * of `15 checked recently`; the city/country is the part that truncates while
- * `· 15 checked` stays whole — before, the row showed `15 check...`. With the shorter
- * label and tighter gaps `Bangkok, Thailand` and even `Bali · Seminyak, Indonesia` fit
- * at 360 px with no ellipsis.
+ * v2 (2026-12-22): in English the ticker says `Hot` and the count is the short
+ * `15 checked`; the city/country is the part that truncates while `· 15 checked` stays
+ * whole.
+ *
+ * v10.2 (2026-12-24, 필님 확정) — readability pass:
+ *   · the bar is 46 px tall (was 40); the `인기` / `Hot` tag is 13 px and the row
+ *     (rank · flag · city · count · chevron) is 14 px;
+ *   · Korean drops the country in front of the city and shortens the tail to
+ *     `${views}명 확인` → `1 🇹🇭 방콕 · 15명 확인 ›`, which fits a 360 px phone whole;
+ *   · English keeps `${views} checked` at the same 14 px; the `, Country` part only
+ *     shows from sm (640 px) up, so `Bangkok · 15 checked` fits a 360 px phone whole
+ *     (`Bangkok, Thailand · 15 checked` was 123 px in a 118 px slot at 14 px).
  */
 
 export type TickerItem = {
@@ -106,7 +111,7 @@ export function TrendingTicker({
 
   return (
     <div
-      className="mt-[14px] flex h-[40px] w-full items-center gap-[5px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[10px] pr-[4px]"
+      className="mt-[14px] flex h-[46px] w-full items-center gap-[6px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[12px] pr-[6px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -114,15 +119,15 @@ export function TrendingTicker({
       aria-label={label}
       role="group"
     >
-      <span className="inline-flex shrink-0 items-center gap-[3px] text-t12 font-extrabold leading-none text-[#0F1728]">
+      <span className="inline-flex shrink-0 items-center gap-[4px] text-[13px] font-extrabold leading-none text-[#0F1728]">
         {/* the sparkle is drawn, not the ✨ emoji: some systems print emoji as a box */}
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true" className="shrink-0">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true" className="shrink-0">
           <path d="M12 1.8l1.9 6.6 6.6 1.9-6.6 1.9L12 18.8l-1.9-6.6L3.5 10.3l6.6-1.9z" />
           <path d="M19.4 15.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" opacity=".75" />
         </svg>
         {tag}
       </span>
-      <span aria-hidden="true" className="h-[12px] w-px shrink-0 bg-[#DDE2E8]" />
+      <span aria-hidden="true" className="h-[14px] w-px shrink-0 bg-[#DDE2E8]" />
       <div className="relative h-full min-w-0 flex-1 overflow-hidden">
         {swap && swap.from[cur % swap.from.length] ? (
           <Row
@@ -165,7 +170,7 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  const tail = lang === "ko" ? `최근 ${views}명이 확인했어요` : `${views} checked`;
+  const tail = lang === "ko" ? `${views}명 확인` : `${views} checked`;
   const hasCountry = Boolean(country) && country !== city;
   const top = item.rank === 1;
   return (
@@ -184,22 +189,21 @@ function Row({
                 lang,
               })
       }
-      className={`absolute inset-0 flex items-center gap-[3px] no-underline ${className ?? ""}`}
+      className={`absolute inset-0 flex items-center gap-[5px] no-underline ${className ?? ""}`}
     >
       <span className={`shrink-0 text-t14 font-extrabold leading-none tnum ${top ? "text-[#B45309]" : "text-[#0F1728]"}`}>
         {item.rank}
       </span>
       <CountryFlag cc={item.cc} className="shrink-0 text-t14" />
-      {/* v2: the place is the part that truncates; the count stays whole */}
-      <span className="flex min-w-0 flex-1 items-baseline gap-[3px] whitespace-nowrap text-t12 leading-[1.2]">
+      {/* v10.2: Korean names the city only (`방콕 · 15명 확인`); the place truncates, the count stays whole */}
+      <span className="flex min-w-0 flex-1 items-baseline gap-[4px] whitespace-nowrap text-t14 leading-[1.2]">
         <span className="min-w-0 truncate">
-          {hasCountry && lang === "ko" ? <span className="font-semibold text-[#5A6678]">{`${country} `}</span> : null}
           <span className="font-extrabold text-[#0F1728]">{city}</span>
-          {hasCountry && lang === "en" ? <span className="font-semibold text-[#5A6678]">{`, ${country}`}</span> : null}
+          {hasCountry && lang === "en" ? <span className="hidden font-semibold text-[#5A6678] sm:inline">{`, ${country}`}</span> : null}
         </span>
         <span className="shrink-0 font-medium text-[#475569]">{`· ${tail}`}</span>
       </span>
-      <svg className="shrink-0 text-[#5A6678]" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg className="shrink-0 text-[#5A6678]" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M9.5 5.5 16 12l-6.5 6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </Link>

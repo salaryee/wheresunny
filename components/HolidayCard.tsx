@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { trackGaEvent } from "@/lib/ga";
 import {
   fallbackHolidayChips,
   holidayChipsFromFile,
   holidayChipsSignature,
   holidayLines,
-  pickHolidayCitiesSpan,
+  spanWeekdayShort,
   type HolidayChip,
   type HolidayLine,
   type HolidayTable,
@@ -16,9 +16,7 @@ import {
 import { HOLIDAY_FILE_MISSING } from "@/lib/holidays";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
-import { placeOf } from "@/lib/labels";
 import type { Lang } from "@/lib/types";
-import { CountryFlag } from "./CountryFlag";
 import { Sheet } from "./Sheet";
 import { useHolidayFile } from "./useHolidays";
 
@@ -42,13 +40,18 @@ import { useHolidayFile } from "./useHolidays";
  *     round-trip flight share of the break.
  *   · the first 5 clusters are listed on a phone (the 6th joins on sm+), and the
  *     full-width `1년치 전체 보기` toggle under the list opens the rest of the year.
- *   · the right end of every line is the no.1 preview (`1위 🇹🇭 치앙마이`), and since
- *     v10.1 it comes from the SAME calculation as the holiday detail page
- *     (`lib/holiday-detail.ts` `computeHolidayPicks`: 239 cities, the span mean over
- *     every week the window touches, the round-trip flight-share penalty). The server
- *     seed carries the default departure's tops (`computeHolidayTops`); another
- *     departure fetches /api/holiday-tops. A line's top therefore matches the first
- *     row of the detail page its link opens.
+ *   · v10.2 (2026-12-24) — the no.1 city preview at the right end of every line is
+ *     gone (it spoiled and repeated a city name on every row). Each row is now ONE
+ *     line of what the break is worth:
+ *        left  `2/6(토)–9(화)` · `2/6(토)–14(일) · 연차 3일` · `5/1(토)–3(월) · 노동절`
+ *        right `4일` · `9일` · `3일` — the days off, in 16 px extrabold; a 5+ day
+ *              (long-haul-capable) break gets a soft amber badge.
+ *     A natural line whose window holds a different holiday than the cluster name
+ *     carries it after a dot (`어린이날 연휴` 안의 `노동절` 5/1–3). The subtitle says
+ *     what the tap opens: `연휴를 누르면 비 걱정 없는 20곳을 보여줘요.`
+ *   · the detail page a line opens (`/ko/holiday/{key}?leave={0..3}`) still ranks up
+ *     to 20 cities from the whole 239-city set by the span mean and the round-trip
+ *     flight share — the card itself simply no longer prints its no.1.
  *   · `기준 ⓘ` at the heading opens the thin bottom sheet with the three axes.
  *
  * Toss-flat rules are unchanged: rank/ink type, hairline #F2F4F6 dividers, no
@@ -69,8 +72,8 @@ function clustersOf(chips: HolidayChip[]): HolidayCluster[] {
   return chips.map((chip) => ({ chip, lines: holidayLines(chip) }));
 }
 
-/** the no.1 preview city a line shows: only the slug and its cityIndex position */
-type TopPreview = { slug: string; idx: number };
+/** v10.2: a break of this many days can justify a long-haul flight — amber badge */
+const LONG_HAUL_DAYS = 5;
 
 export function HolidayCard({
   lang,
@@ -81,9 +84,6 @@ export function HolidayCard({
   cityIndex,
   initialChips,
   initialAllChips,
-  table,
-  tops,
-  seedFrom,
 }: {
   lang: Lang;
   copy: HomeCopy;
@@ -107,44 +107,8 @@ export function HolidayCard({
   const [showAll, setShowAll] = useState(false);
   const [criteriaOpen, setCriteriaOpen] = useState(false);
 
-  // the page carries only its first weeks; any other week asks /api/holiday-picks once
-  const [fullTable, setFullTable] = useState<HolidayTable | null>(null);
-  const askedTable = useRef(false);
-  const activeTable = fullTable ?? table;
-
-  // v10.1: another departure than the seed's asks /api/holiday-tops — the same
-  // computeHolidayPicks the detail page runs, so the preview stays in agreement
-  const [remoteTops, setRemoteTops] = useState<Record<string, string> | null>(null);
-  const remoteFrom = useRef<string | null>(null);
-  useEffect(() => {
-    if (!seedFrom || from === seedFrom) {
-      setRemoteTops(null);
-      remoteFrom.current = null;
-      return;
-    }
-    if (remoteFrom.current === from) return;
-    let live = true;
-    fetch(`/api/holiday-tops?lang=${lang}&from=${encodeURIComponent(from)}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ ok: boolean; from: string; tops?: Record<string, string> }>) : null))
-      .then((d) => {
-        if (!live || !d?.tops) return;
-        remoteFrom.current = d.from;
-        setRemoteTops(d.tops);
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [from, lang, seedFrom]);
-  /** the tops for this departure: the seed's, the fetched ones, or null while they load */
-  const activeTops: Record<string, string> | null = useMemo(() => {
-    if (!seedFrom || from === seedFrom) return tops ?? {};
-    return remoteFrom.current === from ? remoteTops : null;
-  }, [from, seedFrom, tops, remoteTops]);
-
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const originCity = bySlug.get(from);
-  const originRegion = originCity?.region ?? "";
   const originCc = originCity?.cc ?? null;
 
   // English chips follow the departure country's public holidays (Korean ones are fixed)
@@ -163,66 +127,8 @@ export function HolidayCard({
   /** every cluster in the next 12 months, in calendar order, at most 2 lines each */
   const clusters = useMemo(() => clustersOf(allChips), [allChips]);
 
-  /** every week the visible lines touch — one missing week fetches the full table */
-  const missingWeek =
-    clusters
-      .flatMap((c) => c.lines.flatMap((l) => l.weeks))
-      .find((w) => w > 0 && !activeTable[w]) ?? 0;
-
-  useEffect(() => {
-    if (!missingWeek || askedTable.current) return;
-    askedTable.current = true;
-    let live = true;
-    fetch(`/api/holiday-picks?lang=${lang}`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ table: HolidayTable }>) : null))
-      .then((d) => {
-        if (live && d?.table) setFullTable(d.table);
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, [missingWeek, activeTable, lang]);
-
-  /**
-   * each line's no.1 preview city — v10.1: the detail page's own calculation
-   * (`computeHolidayTops`, keyed by the link's `leaveDays`). Only while another
-   * departure's tops are in flight (or for a fallback chip with no option) does the
-   * older table picker stand in.
-   */
-  const previews = useMemo(() => {
-    const out: Record<string, TopPreview | undefined> = {};
-    if (!originCity) return out;
-    for (const c of clusters) {
-      for (const line of c.lines) {
-        const key = `${c.chip.key}|${line.leaveDays}`;
-        const slug = activeTops?.[key];
-        if (slug) {
-          const idx = cityIndex.findIndex((x) => x.slug === slug);
-          if (idx >= 0) {
-            out[key] = { slug, idx };
-            continue;
-          }
-        }
-        // the tops for this departure are in hand: a missing key is a fallback chip
-        if (activeTops && line.option) continue;
-        if (!line.weeks.length) continue;
-        const picks = pickHolidayCitiesSpan(
-          activeTable,
-          line.weeks,
-          cityIndex,
-          lang,
-          from,
-          originRegion,
-          line.days || undefined,
-          1
-        );
-        const p = picks[0];
-        if (p) out[key] = { slug: p.slug, idx: p.idx };
-      }
-    }
-    return out;
-  }, [clusters, activeTable, activeTops, cityIndex, lang, from, originRegion, originCity]);
+  // v10.2: the card no longer prints a no.1 city, so it no longer needs the weekly
+  // table fetch (/api/holiday-picks) or another departure's tops (/api/holiday-tops).
 
   const hiddenCount = Math.max(0, clusters.length - HOLIDAY_DEFAULT_CLUSTERS);
   const toggleAll = () => {
@@ -287,20 +193,23 @@ export function HolidayCard({
                 <ul data-holiday-lines className="m-0 list-none p-0">
                   {c.lines.map((line) => {
                     const option = line.option;
-                    const top = previews[`${c.chip.key}|${line.leaveDays}`];
-                    const topCity = top ? cityIndex[top.idx] : undefined;
-                    const naturalTitle =
-                      option?.title && option.title !== c.chip.label
-                        ? option.title
-                        : line.days
-                          ? copy.holidayBreakDays(line.days)
-                          : c.chip.short ?? c.chip.label;
-                    const title = line.kind === "natural" ? naturalTitle : copy.holidayBridgeLine(line.leaveDays, line.days);
-                    const meta = option
+                    // v10.2 — one line per row: the dates (with weekdays) on the left,
+                    // the days off on the right. A natural window that holds a holiday
+                    // other than the cluster's own name (`어린이날 연휴` → `노동절`
+                    // 5/1–3) names it after a dot; a bridge adds its leave days.
+                    const span = option ? spanWeekdayShort(option.start, option.end, lang) : "";
+                    const mergedTitle =
+                      line.kind === "natural" && option?.title && option.title !== c.chip.label ? option.title : "";
+                    const leaveText = lang === "ko" ? `연차 ${line.leaveDays}일` : `+${line.leaveDays}d off`;
+                    const main = option
                       ? line.kind === "natural"
-                        ? copy.holidayRowMeta(option.span, line.days)
-                        : copy.holidayBridgeMeta(option.span, line.leaveDays)
-                      : c.chip.detail ?? c.chip.weekText;
+                        ? mergedTitle
+                          ? `${span} · ${mergedTitle}`
+                          : span
+                        : `${span} · ${leaveText}`
+                      : c.chip.weekText;
+                    const daysText = line.days ? (lang === "ko" ? `${line.days}일` : `${line.days}d`) : "";
+                    const amber = line.days >= LONG_HAUL_DAYS;
                     const href = mounted
                       ? `${base}/holiday/${c.chip.key}?leave=${line.leaveDays}${from ? `&from=${from}` : ""}`
                       : `${base}/holiday/${c.chip.key}?leave=${line.leaveDays}`;
@@ -325,30 +234,24 @@ export function HolidayCard({
                           title={option?.detail ?? c.chip.detail}
                           className="flex w-full items-center justify-between gap-[8px] rounded-control px-[2px] py-[8px] text-left no-underline transition-colors hover:bg-[#F7F8FA] active:bg-[#F2F4F6]"
                         >
-                          <span className="flex min-w-0 flex-1 flex-col">
-                            <span
-                              data-holiday-line-title
-                              className="block truncate text-t14 font-bold leading-[1.3] text-[#0F1728]"
-                            >
-                              {title}
-                            </span>
-                            <span
-                              data-holiday-line-meta
-                              className="mt-[2px] block truncate text-t12 font-semibold leading-[1.35] text-[#64748B] tnum"
-                            >
-                              {meta}
-                            </span>
+                          <span
+                            data-holiday-line-main
+                            className="min-w-0 flex-1 truncate whitespace-nowrap text-t14 font-bold leading-[1.3] text-[#0F1728] tnum"
+                          >
+                            {main}
                           </span>
-                          <span className="flex shrink-0 items-center gap-[5px]">
-                            {topCity ? (
-                              <span data-holiday-top={top?.slug} className="flex items-center gap-[4px]">
-                                <span className="whitespace-nowrap text-t12 font-bold leading-none text-[#64748B]">
-                                  {copy.holidayTopRank}
-                                </span>
-                                <CountryFlag cc={topCity.cc} className="shrink-0 text-[13px] leading-none" />
-                                <span className="max-w-[104px] truncate text-[13px] font-extrabold leading-none text-[#0F1728]">
-                                  {placeOf(topCity, lang).name}
-                                </span>
+                          <span className="flex shrink-0 items-center gap-[6px]">
+                            {daysText ? (
+                              <span
+                                data-holiday-line-days={line.days}
+                                data-amber={amber ? "1" : "0"}
+                                className={
+                                  amber
+                                    ? "inline-flex h-[28px] items-center whitespace-nowrap rounded-full bg-[#FFF4D6] px-[10px] text-t16 font-extrabold leading-none text-[#B45309] tnum"
+                                    : "inline-flex h-[28px] items-center whitespace-nowrap px-[2px] text-t16 font-extrabold leading-none text-[#0F1728] tnum"
+                                }
+                              >
+                                {daysText}
                               </span>
                             ) : null}
                             <svg
@@ -357,7 +260,7 @@ export function HolidayCard({
                               viewBox="0 0 24 24"
                               fill="none"
                               aria-hidden="true"
-                              className="shrink-0 text-[#64748B]"
+                              className="shrink-0 text-[#94A3B8]"
                             >
                               <path d="M9 5.5 15.5 12 9 18.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
