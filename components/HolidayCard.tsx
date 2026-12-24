@@ -156,6 +156,7 @@ export function HolidayCard({
   // table fetch (/api/holiday-picks) or another departure's tops (/api/holiday-tops).
 
   const hiddenCount = Math.max(0, clusters.length - HOLIDAY_DEFAULT_CLUSTERS);
+  const hasToggle = clusters.length > HOLIDAY_DEFAULT_CLUSTERS;
   const toggleAll = () => {
     setShowAll((v) => !v);
     trackGaEvent("holiday_more_click", { open: !showAll, total: clusters.length, lang });
@@ -210,6 +211,20 @@ export function HolidayCard({
             // the year divider's own line replaces the hairline above it
             const nextStartsNewYear = !!year && !!nextYear && nextYear !== year;
             const keepsBottomBorder = ci + 1 < clusters.length && !nextStartsNewYear;
+            // v10.4 fix: when collapsed, the last visible row hands its hairline over to the
+            // `1년치 전체 보기` button's border-t — otherwise two lines stack above the button.
+            const collapsedLastOnMobile = hasToggle && !showAll && ci === HOLIDAY_MOBILE_CLUSTERS - 1;
+            const collapsedLastOnDesktop = hasToggle && !showAll && ci === HOLIDAY_DEFAULT_CLUSTERS - 1;
+            const mobileBorder = keepsBottomBorder && !collapsedLastOnMobile;
+            const desktopBorder = keepsBottomBorder && !collapsedLastOnDesktop;
+            const rowBorder =
+              mobileBorder && desktopBorder
+                ? "border-b border-[#F2F4F6]"
+                : mobileBorder
+                  ? "border-b border-[#F2F4F6] sm:border-b-0"
+                  : desktopBorder
+                    ? "border-[#F2F4F6] sm:border-b"
+                    : "";
             const startIso = clusterStartOf(c);
             const daysLeft = startIso ? daysFromKstToday(startIso, todayKst) : -1;
             const soon = !!startIso && daysLeft >= 0 && daysLeft <= HOLIDAY_SOON_DAYS;
@@ -220,7 +235,7 @@ export function HolidayCard({
                 data-lines={c.lines.length}
                 data-week={c.chip.week}
                 data-year={year || undefined}
-                className={`${keepsBottomBorder ? "border-b border-[#F2F4F6]" : ""} pb-[2px] ${showYearDivider ? "pt-0" : "pt-[9px]"} last:border-b-0 ${hiddenWhenCollapsed}`}
+                className={`${rowBorder} pb-[2px] ${showYearDivider ? "pt-0" : "pt-[9px]"} last:border-b-0 ${hiddenWhenCollapsed}`}
               >
                 {showYearDivider ? (
                   <div data-holiday-year-divider={year} className="flex items-center gap-[8px] pb-[4px] pt-[10px]">
@@ -346,7 +361,7 @@ export function HolidayCard({
           })}
         </ul>
 
-        {clusters.length > HOLIDAY_DEFAULT_CLUSTERS ? (
+        {hasToggle ? (
           <button
             type="button"
             data-more="holiday"
