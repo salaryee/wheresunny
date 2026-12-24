@@ -6,12 +6,15 @@ import { shortCityName } from "./v3";
  *
  * The dataset stores a city-state's own name as its country ("싱가포르 / Singapore"),
  * so a plain `도시 · 국가` line printed the flag alone and the country vanished. These
- * four places get the region qualifier a traveller expects instead of a repeated name:
+ * two places get the region qualifier a traveller expects instead of a repeated name:
  *
  *   🇸🇬 싱가포르 · 도시국가          Singapore · City-State
  *   🇬🇺 괌 · 미국령                  Guam · US Territory
- *   🇭🇰 홍콩 · 중국 특별행정구        Hong Kong · SAR
- *   🇲🇴 마카오 · 중국 특별행정구      Macau · SAR
+ *
+ * v10.5 (2026-12-24): Hong Kong and Macau no longer carry `중국 특별행정구` / `SAR` —
+ * the dataset already names both city and country the same (홍콩 / Hong Kong), so
+ * `placeOf` now prints the city alone: `홍콩` · `Hong Kong`. Shorter rows for a spot
+ * the Korean detail list shows often.
  *
  * Taiwan is not special-cased: its cities already carry `대만 / Taiwan` as the country,
  * which is exactly the `타이베이 · 대만` / `Taipei · Taiwan` the brief asks for.
@@ -34,8 +37,6 @@ export type PlaceLike = {
 const COUNTRY_QUALIFIER: Record<string, { ko: string; en: string }> = {
   SG: { ko: "도시국가", en: "City-State" },
   GU: { ko: "미국령", en: "US Territory" },
-  HK: { ko: "중국 특별행정구", en: "SAR" },
-  MO: { ko: "중국 특별행정구", en: "SAR" },
 };
 
 /**

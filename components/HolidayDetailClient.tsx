@@ -137,16 +137,19 @@ export function HolidayDetailClient({ lang, data, initialLeaveDays, initialPicks
         ? `${o.span} (${o.days}d)`
         : `${o.span} (+${o.leaveDays}d · ${o.days}d)`;
 
+  // v10.5 (2026-12-24): year comes from option.start (_not_ hardcoded), and the header
+  // drops the repeated `N일` — the headline right below already carries the day count.
+  const optionYear = option ? option.start.slice(0, 4) : "";
   const activeText = option
     ? ko
-      ? `${option.span} · ${option.leaveDays === 0 ? `연차 없이 ${option.days}일` : `연차 ${option.leaveDays}일 쓰면 ${option.days}일`}`
-      : `${option.span} · ${option.leaveDays === 0 ? `${option.days} days off` : `${option.days} days with ${option.leaveDays}d off`}`
+      ? `${optionYear}년 ${option.span} · ${option.leaveDays === 0 ? "연차 없이" : `연차 ${option.leaveDays}일`}`
+      : `${optionYear} ${option.span} · ${option.leaveDays === 0 ? "No PTO" : `+${option.leaveDays}d PTO`}`
     : "";
 
   const originName = origin ? placeOf(origin, lang).name : originSlug;
   const headline = ko
-    ? `${originName}에서 ${option?.days ?? 0}일, 비 걱정 없는 곳 ${picks.length}곳을 골랐어요`
-    : `${picks.length} sunny picks for ${option?.days ?? 0} days from ${originName}`;
+    ? `${originName} 출발 ${option?.days ?? 0}일, 비 걱정 없는 ${picks.length}곳`
+    : `${option?.days ?? 0} days from ${originName}, ${picks.length} sunny picks`;
 
   return (
     <div className="home-bg min-h-screen">
@@ -201,38 +204,42 @@ export function HolidayDetailClient({ lang, data, initialLeaveDays, initialPicks
             </div>
           </section>
 
-          {/* 2. 연차 옵션 탭 — 0일 / 1일 / 2일 / 3일 (그 클러스터에 있는 만큼) */}
-          <section aria-label={ko ? "연차 옵션" : "Leave options"} className="mt-[14px]">
-            <div
-              role="group"
-              aria-label={ko ? "연차 옵션 선택" : "Choose leave days"}
-              data-leave-tabs
-              className="flex flex-wrap gap-[6px]"
-            >
-              {data.options.map((o) => {
-                const on = o.leaveDays === leaveDays;
-                return (
-                  <button
-                    key={o.key}
-                    type="button"
-                    data-leave-tab={o.leaveDays}
-                    aria-pressed={on}
-                    onClick={() => chooseLeave(o.leaveDays)}
-                    className={`inline-flex h-[36px] shrink-0 items-center whitespace-nowrap rounded-chip border px-[11px] text-t12 leading-none tracking-[-0.01em] transition-colors tnum ${
-                      on
-                        ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
-                        : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
-                    }`}
-                  >
-                    {optionPill(o)}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+          {/* 2. 연차 옵션 탭 — 0일 / 1일 / 2일 / 3일 (그 클러스터에 있는 만큼).
+              v10.5: an option-less holiday (a single way to take the break, e.g. 3·1절) hides
+              the pill row — there is nothing to choose, so the page reads straight down. */}
+          {data.options.length > 1 ? (
+            <section aria-label={ko ? "연차 옵션" : "Leave options"} className="mt-[14px]">
+              <div
+                role="group"
+                aria-label={ko ? "연차 옵션 선택" : "Choose leave days"}
+                data-leave-tabs
+                className="flex flex-wrap gap-[6px]"
+              >
+                {data.options.map((o) => {
+                  const on = o.leaveDays === leaveDays;
+                  return (
+                    <button
+                      key={o.key}
+                      type="button"
+                      data-leave-tab={o.leaveDays}
+                      aria-pressed={on}
+                      onClick={() => chooseLeave(o.leaveDays)}
+                      className={`inline-flex h-[36px] shrink-0 items-center whitespace-nowrap rounded-chip border px-[11px] text-t12 leading-none tracking-[-0.01em] transition-colors tnum ${
+                        on
+                          ? "border-[#FDE68A] bg-[#FFFBEB] font-extrabold text-[#B45309]"
+                          : "border-transparent bg-[#F2F4F6] font-bold text-[#475569] hover:text-[#0F1728]"
+                      }`}
+                    >
+                      {optionPill(o)}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
 
           {/* 3. 추천 순위 — 최대 20곳 */}
-          <section aria-labelledby="holiday-detail-picks" className="mt-[16px]">
+          <section aria-labelledby="holiday-detail-picks" className={data.options.length > 1 ? "mt-[16px]" : "mt-[14px]"}>
             <div className="flex items-center justify-between gap-[8px]">
               <h2
                 id="holiday-detail-picks"
@@ -257,10 +264,13 @@ export function HolidayDetailClient({ lang, data, initialLeaveDays, initialPicks
                 </svg>
               </button>
             </div>
-            <p className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]">
+            <p
+              data-holiday-detail-sub
+              className="m-0 mt-[4px] text-[13px] font-semibold leading-[1.45] text-[#64748B] [word-break:keep-all]"
+            >
               {ko
-                ? "왕복 비행시간이 연휴에서 차지하는 비중까지 따졌어요."
-                : "Ranked by weather, popularity and how much of the break is spent flying."}
+                ? "왕복 비행시간 비중을 반영했어요 · 비 N일은 주당(7일) 평균이에요."
+                : "Factored in round-trip flight share · Rainy days are weekly (7-day) averages."}
             </p>
 
             <ol
@@ -282,8 +292,8 @@ export function HolidayDetailClient({ lang, data, initialLeaveDays, initialPicks
                   ? `비 ${p.rain.toFixed(1).replace(/\.0$/, "")}일`
                   : `${p.rain.toFixed(1).replace(/\.0$/, "")}d rain`;
                 const sub = ko
-                  ? `비행 ${reasonHours(p.hours)}시간 · 왕복 비중 ${p.sharePct}% · ${tempValue(p.tmax, unit)}°`
-                  : `${reasonHours(p.hours)}h flight · ${p.sharePct}% round trip · ${tempValue(p.tmax, unit)}°`;
+                  ? `비행 ${reasonHours(p.hours)}시간 · 왕복 비중 ${p.sharePct}% · 낮 ${tempValue(p.tmax, unit)}°`
+                  : `${reasonHours(p.hours)}h flight · ${p.sharePct}% round trip · High ${tempValue(p.tmax, unit)}°`;
                 return (
                   <li
                     key={p.slug}

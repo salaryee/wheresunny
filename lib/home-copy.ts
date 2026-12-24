@@ -253,9 +253,12 @@ const KO: HomeCopy = {
   holidayCriteriaAxes: [
     {
       title: "날씨 60% + 인기·접근성 25%",
-      desc: "점수 = (날씨 60% + 인기·접근성 25%) ÷ 0.85. 비 잦은 곳·극한 기온은 제외해요.",
+      desc: "점수 = (날씨 60% + 인기·접근성 25%) ÷ 0.85. 비 N일은 주당(7일) 평균 기준이에요. 비 잦은 곳·극한 기온은 제외해요.",
     },
-    { title: "거리 보정", desc: "왕복 비행시간이 연휴 길이의 6%를 넘으면 1%p당 2% 감점해요 (최대 50%)." },
+    {
+      title: "거리 보정",
+      desc: "왕복 비중 = 왕복 비행시간 ÷ 전체 연휴시간(일수×24h). 왕복 비중이 6%를 넘으면 넘은 1%p당 2% 감점해요 (최대 50%).",
+    },
     {
       title: "공휴일 기준",
       desc: "대한민국 관공서 공휴일·대체공휴일 기준이에요. 노동절 5/1·제헌절 7/17 재지정을 반영했어요.",
@@ -388,11 +391,11 @@ const EN: HomeCopy = {
   holidayCriteriaAxes: [
     {
       title: "Weather 60% + Popularity & access 25%",
-      desc: "Score = (weather 60% + popularity & access 25%) ÷ 0.85. Rainy spots and extreme temperatures are excluded.",
+      desc: "Score = (weather 60% + popularity & access 25%) ÷ 0.85. Rainy days are weekly (7-day) averages. Rainy spots and extreme temperatures are excluded.",
     },
     {
       title: "Distance adjustment",
-      desc: "If the round-trip flight is over 6% of the break, the score drops 2% per extra 1%p (capped at 50%).",
+      desc: "Round-trip share = round-trip flight hours ÷ total break hours (days × 24h). If the share is over 6%, the score drops 2% per extra 1%p (capped at 50%).",
     },
     {
       title: "Holiday basis",
