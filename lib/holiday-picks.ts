@@ -315,6 +315,79 @@ export function pickHolidayCities(
   return picks;
 }
 
+/* ------------------------------------------------ v10 span helpers (2026-12-24) */
+
+/**
+ * Every week (1–52) that a date range touches: 12/30–1/2 → [52, 1], 5/1–5 → [18].
+ * The bin is the same Jan 1–7 = week 1 rule the holiday file and the weekly data use,
+ * so a 5–9 day break that straddles two weeks averages exactly the weeks it spends
+ * its days in.
+ */
+export function weeksOfSpan(start: string, end: string): number[] {
+  const a = dayNum(start);
+  const b = dayNum(end);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return [];
+  const out: number[] = [];
+  for (let n = a; n <= b; n += 1) {
+    const w = weekOfIso(isoOfDay(n));
+    if (!out.includes(w)) out.push(w);
+  }
+  return out;
+}
+
+/** the synthetic key a merged span table is stored under — never a real week number */
+export const HOLIDAY_SPAN_KEY = -1;
+
+/**
+ * Merge the compact candidate table over several weeks (a long break that spans
+ * w06 + w07, for example): each city's rainy days, mm, high, low, humidity and
+ * comfort are averaged over the weeks it appears in, and each bucket is re-sorted in
+ * the same weather order the table was built with. Returns null when none of the
+ * weeks is in the table.
+ */
+export function spanHolidayTable(table: HolidayTable, weeks: number[]): HolidayTable | null {
+  const hit = weeks.filter((w) => table[w]);
+  if (!hit.length) return null;
+  const buckets: HolidayCell[][] = [];
+  for (let b = 0; b <= HOLIDAY_FALLBACK_INDEX; b += 1) {
+    const acc = new Map<number, { sum: number[]; n: number }>();
+    for (const w of hit) {
+      for (const cell of table[w]?.[b] ?? []) {
+        const row = acc.get(cell[0]) ?? { sum: [0, 0, 0, 0, 0, 0], n: 0 };
+        for (let k = 1; k <= 6; k += 1) row.sum[k - 1] += cell[k];
+        row.n += 1;
+        acc.set(cell[0], row);
+      }
+    }
+    const cells: HolidayCell[] = [...acc.entries()].map(([idx, { sum, n }]) => {
+      const avg = (k: number) => Math.round(sum[k] / n);
+      return [idx, avg(0), avg(1), avg(2), avg(3), avg(4), avg(5)];
+    });
+    cells.sort(byWeather);
+    buckets.push(cells);
+  }
+  return { [HOLIDAY_SPAN_KEY]: buckets };
+}
+
+/**
+ * The rows for a break that may span several weeks — the table is merged over the
+ * span first (`spanHolidayTable`), then ranked by the same picker as a single week.
+ */
+export function pickHolidayCitiesSpan(
+  table: HolidayTable,
+  weeks: number[],
+  cityIndex: CityIndexEntry[],
+  lang: Lang,
+  originSlug: string,
+  originRegion: string,
+  days?: number,
+  limit = 12
+): HolidayPick[] {
+  const merged = spanHolidayTable(table, weeks);
+  if (!merged) return [];
+  return pickHolidayCities(merged, HOLIDAY_SPAN_KEY, cityIndex, lang, originSlug, originRegion, days, limit);
+}
+
 /* ------------------------------------------------------------------ calendar */
 
 const DAY_MS = 86400000;

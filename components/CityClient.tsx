@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { toUnit, weekYear } from "@/lib/format";
+import { monthIndex, toUnit, weekYear } from "@/lib/format";
+import { monthRanking } from "@/lib/month-rank";
 import { bestPlan } from "@/lib/best";
 import { timingOf } from "@/lib/timing";
 import { placeOf } from "@/lib/labels";
 import { inRun, rainValue } from "@/lib/city-week";
 import { cityCopy } from "@/lib/city-copy";
-import { runLabel } from "@/lib/timing-words";
+import { runLabel, TIMING_YEAR } from "@/lib/timing-words";
 import { WeekChart } from "./WeekChart";
 import { WeekPanel } from "./WeekPanel";
 import { WeekShiftCard } from "./WeekShiftCard";
@@ -27,7 +28,7 @@ import type { CityIndexEntry } from "@/lib/home-types";
 import { trackCityView } from "@/lib/view-track";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-import { CityConclusionCard } from "./CityConclusionCard";
+import { CityGuide } from "./CityGuide";
 import { CityCrossLinks } from "./CityCrossLinks";
 import { SectionDivider } from "./SectionDivider";
 import type { CityCrossLinks as CrossLinks } from "@/lib/cross-links";
@@ -73,6 +74,8 @@ export function CityClient({
   city,
   lang,
   initialWeek,
+  initialMonth,
+  initialMode,
   origin,
   originSeries,
   crossLinks,
@@ -83,6 +86,10 @@ export function CityClient({
   city: City;
   lang: Lang;
   initialWeek: number;
+  /** v10: 0–11 — the month the guide opens on (mode A: the month chosen; mode B: the best month) */
+  initialMonth: number;
+  /** v10: "month" = 목적지+월 진입(모드 A) · "year" = 목적지만 진입(모드 B) */
+  initialMode: "month" | "year";
   origin: CityMetaLite;
   originSeries: Series;
   /** the three comparisons and the region's sunny neighbours, built on the server */
@@ -101,6 +108,9 @@ export function CityClient({
   const base = lang === "ko" ? "/ko" : "";
 
   const [week, setWeek] = useState(initialWeek);
+  /** v10 city guide — the month and entry mode the top ranking board shows */
+  const [month, setMonth] = useState(initialMonth);
+  const [mode, setMode] = useState<"month" | "year">(initialMode);
   const [picker, setPicker] = useState(false);
   const [originSheet, setOriginSheet] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -137,6 +147,29 @@ export function CityClient({
   useEffect(() => {
     setWeek(initialWeek);
   }, [initialWeek]);
+
+  useEffect(() => {
+    setMonth(initialMonth);
+    setMode(initialMode);
+  }, [initialMonth, initialMode]);
+
+  // v10 모드 A — `/ko/city/{slug}?m=2`: the overview page stays static (the CDN keeps
+  // one copy per city), and the month in the address bar is applied here on mount.
+  useEffect(() => {
+    try {
+      const raw = new URLSearchParams(window.location.search).get("m");
+      if (!raw || !/^(1[0-2]|[1-9])$/.test(raw)) return;
+      const m = Number(raw) - 1;
+      const row = monthRanking(city).find((r) => r.m === m);
+      if (!row) return;
+      setMonth(m);
+      setMode("month");
+      setWeek(row.week);
+    } catch {
+      /* private mode */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city.slug]);
 
   // every route into a city lands here, so one look at the screen is one view
   useEffect(() => {
@@ -193,7 +226,7 @@ export function CityClient({
    */
   const changeWeek = (
     w: number,
-    source?: "timing_card" | "shift_row",
+    source?: "timing_card" | "shift_row" | "week_rank",
     extra?: Record<string, string | number>
   ) => {
     if (w === week) return;
@@ -201,15 +234,44 @@ export function CityClient({
       trackGaEvent("timing_card_click", { city: city.slug, week_from: week, week_to: w, lang, ...extra });
     } else if (source === "shift_row") {
       trackGaEvent("week_shift_click", { city: city.slug, week_from: week, week_to: w, lang, ...extra });
+    } else if (source === "week_rank") {
+      trackGaEvent("city_week_rank_click", { city: city.slug, month: month + 1, week_to: w, lang, ...extra });
     }
     setWeek(w);
+    // v10: the guide's month follows the week (a shift row can cross a month edge)
+    setMonth(monthIndex(w, TIMING_YEAR));
+    setMode("month");
     try {
       const url = new URL(window.location.href);
-      url.pathname = url.pathname.replace(/\/w\/\w+\/?$/, "") || url.pathname;
+      url.pathname = url.pathname.replace(/\/(w|m)\/[^/]+\/?$/, "") || url.pathname;
+      url.searchParams.delete("m");
       url.searchParams.set("w", String(w));
       window.history.replaceState(null, "", url.toString());
     } catch {
       /* an address bar the browser will not let us edit keeps the old URL */
+    }
+  };
+
+  /**
+   * v10: pick a month from the 12-month ranking — the summary and the week ranking
+   * above the week panel switch at once, and the panel below opens on the month's
+   * clearest week. The address bar keeps `?m={month}` (middleware rewrites it to the
+   * cached `/m/{month}` page on reload).
+   */
+  const pickMonth = (m: number, clearestWeek: number) => {
+    if (m === month && mode === "month") return;
+    trackGaEvent("city_month_click", { city: city.slug, month_from: month + 1, month_to: m + 1, lang });
+    setMonth(m);
+    setMode("month");
+    setWeek(clearestWeek);
+    try {
+      const url = new URL(window.location.href);
+      url.pathname = url.pathname.replace(/\/(w|m)\/[^/]+\/?$/, "") || url.pathname;
+      url.searchParams.delete("w");
+      url.searchParams.set("m", String(m + 1));
+      window.history.replaceState(null, "", url.toString());
+    } catch {
+      /* private mode */
     }
   };
 
@@ -288,8 +350,19 @@ export function CityClient({
             </div>
           </div>
 
-          {/* 2. the three-second answer, directly under the name — flat, amber left bar */}
-          <CityConclusionCard city={city} lang={lang} compares={crossLinks?.compares} base={base} week={week} />
+          {/* 2. v10 city guide — one block for both entry modes:
+              mode A (destination + month) / mode B (destination only):
+              the one-line answer + 12-month ranking + the chosen month's week ranking */}
+          <CityGuide
+            city={city}
+            lang={lang}
+            unit={unit}
+            month={month}
+            mode={mode}
+            week={week}
+            onPickMonth={pickMonth}
+            onPickWeek={(w) => changeWeek(w, "week_rank")}
+          />
         </div>
 
         <SectionDivider className="mt-[16px]" />

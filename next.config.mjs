@@ -44,6 +44,9 @@ const nextConfig = {
       // one week of one city, where a `?w=` link lands (middleware rewrites it here)
       { source: "/city/:slug/w/:week", headers: cache(3600, 604800, 2592000) },
       { source: "/ko/city/:slug/w/:week", headers: cache(3600, 604800, 2592000) },
+      // v10 mode A — destination + month (same on-demand ISR rule as the week page)
+      { source: "/city/:slug/m/:month", headers: cache(3600, 604800, 2592000) },
+      { source: "/ko/city/:slug/m/:month", headers: cache(3600, 604800, 2592000) },
       // a head-to-head of two cities in one week never changes
       { source: "/compare/:pair/:week", headers: cache(3600, 604800, 2592000) },
       { source: "/ko/compare/:pair/:week", headers: cache(3600, 604800, 2592000) },

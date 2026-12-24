@@ -6,7 +6,7 @@ import { getGeo } from "@/lib/geo-client";
 import { trackGaEvent } from "@/lib/ga";
 import { homeCopy } from "@/lib/home-copy";
 import type { HolidaySeed } from "@/lib/holiday-seed";
-import type { CityIndexEntry, VerdictFact } from "@/lib/home-types";
+import type { CityIndexEntry } from "@/lib/home-types";
 import { placeOf } from "@/lib/labels";
 import type { Lang } from "@/lib/types";
 import {
@@ -15,10 +15,8 @@ import {
   type VacationTier,
 } from "@/lib/vacation-picks";
 import type { VacationTable } from "@/lib/vacation-picks";
-import { bestOf, verdictOf } from "@/lib/hero-verdict";
 import { HolidayCard } from "./HolidayCard";
 import { HeroSearchCapsule } from "./HeroSearchCapsule";
-import { HeroVerdict, type HeroVerdictData } from "./HeroVerdict";
 import { MonthChips } from "./MonthChips";
 import { MonthContrast } from "./MonthContrast";
 import { OriginSheet } from "./OriginSheet";
@@ -107,7 +105,6 @@ export function HomeClient({
   trending,
   initialFrom,
   holiday,
-  verdictFacts,
 }: {
   lang: Lang;
   /** next month in Korea, 0–11 — kept for the page contract; v9 opens on the `전체` chip */
@@ -120,8 +117,6 @@ export function HomeClient({
   initialFrom: string;
   /** the holiday card's first render: chips, weekly candidate table and the default departure */
   holiday: HolidaySeed;
-  /** per city (same order as cityIndex): 12-month averages for the hero's 1초 판정 */
-  verdictFacts: VerdictFact[];
 }) {
   const copy = homeCopy(lang);
   const ko = lang === "ko";
@@ -132,14 +127,12 @@ export function HomeClient({
   const { unit } = useUnit();
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
-  const idxBySlug = useMemo(() => new Map(cityIndex.map((c, i) => [c.slug, i])), [cityIndex]);
   const [from, setFrom] = useState(initialFrom);
   const [originSheet, setOriginSheet] = useState(false);
   const picked = useRef(false);
 
   // v9: `전체` (null) on entry — no month picked, so a city tap navigates straight to its page
   const [pickMonth, setPickMonth] = useState<number | null>(null);
-  const [destSlug, setDestSlug] = useState<string | null>(null);
   /** bumped by `다시 고르기` so the capsule clears its typed city too */
   const [resetSignal, setResetSignal] = useState(0);
 
@@ -241,29 +234,22 @@ export function HomeClient({
     [vacationTable, pickMonth, cityIndex, lang, from, originRegion, vacPicks]
   );
 
-  /** ③ both chosen — the 1-second verdict for the destination + month, from real averages */
-  const verdict = useMemo<HeroVerdictData | null>(() => {
-    if (pickMonth === null || !destSlug) return null;
-    const idx = idxBySlug.get(destSlug);
-    if (idx === undefined) return null;
-    const c = cityIndex[idx];
-    const fact = verdictFacts[idx];
-    if (!c || !fact) return null;
-    const v = verdictOf(fact, pickMonth);
-    return {
-      slug: c.slug,
-      name: placeOf(c, lang).name,
-      month: pickMonth,
-      cls: v.cls,
-      rain: v.rain,
-      hi: v.hi,
-      week: v.week,
-      best: bestOf(fact),
-    };
-  }, [pickMonth, destSlug, idxBySlug, cityIndex, verdictFacts, lang]);
-
-  const destCityName =
-    destSlug && bySlug.has(destSlug) ? placeOf(bySlug.get(destSlug)!, lang).name : null;
+  /**
+   * v10 (2026-12-24): a city picked from the capsule / header search always lands on
+   * the city screen's unified guide —
+   *   · month chosen (`2월`) → mode A `/ko/city/{slug}?m={2}&from={from}` (that month's
+   *     verdict, its rank among 12 months and its week ranking);
+   *   · no month (`전체`) → mode B `/ko/city/{slug}?from={from}` (the #1 month's guide).
+   */
+  const chooseCity = (slug: string) => {
+    const fromQ = from ? `&from=${from}` : "";
+    if (pickMonth !== null) {
+      trackGaEvent("select_city_month_flow", { city_slug: slug, month: pickMonth + 1, from, lang });
+      router.push(`${base}/city/${slug}?m=${pickMonth + 1}${fromQ}`);
+    } else {
+      router.push(`${base}/city/${slug}?from=${from}`);
+    }
+  };
 
   /**
    * v9 month chip — zero buttons:
@@ -274,38 +260,6 @@ export function HomeClient({
   const chooseMonth = (m: number | null) => {
     setPickMonth(m);
     trackGaEvent("month_chip_click", { month: m === null ? 0 : m + 1, from, lang });
-  };
-
-  /**
-   * v9 search-field / quick-chip pick — the only two behaviours:
-   *   · month chip picked → stay and show the 1-second verdict card right under the chips;
-   *   · no month (`전체`) → go straight to the city page at the reader's departure.
-   */
-  const chooseCity = (slug: string) => {
-    if (pickMonth !== null) {
-      setDestSlug(slug);
-      const idx = idxBySlug.get(slug);
-      // the verdict table and cityIndex walk the same CITIES list, but a pick must
-      // never crash the page if the table is ever short (a missing fact reads as -1)
-      const fact = idx !== undefined ? verdictFacts[idx] : undefined;
-      const cls = fact ? verdictOf(fact, pickMonth).cls : -1;
-      trackGaEvent("hero_verdict_shown", {
-        city_slug: slug,
-        month: pickMonth + 1,
-        verdict: cls === 2 ? "rainy" : cls === 1 ? "good" : "mid",
-        from,
-        lang,
-      });
-    } else {
-      router.push(`${base}/city/${slug}?from=${from}`);
-    }
-  };
-
-  const resetVerdict = () => {
-    trackGaEvent("hero_verdict_reset", { from, len: destSlug ? 1 : 0, month: pickMonth === null ? 0 : pickMonth + 1, lang });
-    setDestSlug(null);
-    setPickMonth(null);
-    setResetSignal((n) => n + 1);
   };
 
   return (
@@ -352,8 +306,8 @@ export function HomeClient({
                 lang={lang}
                 copy={copy}
                 cityIndex={cityIndex}
-                destSlug={destSlug}
-                destCityName={destCityName}
+                destSlug={null}
+                destCityName={null}
                 originName={originName}
                 originOpen={originSheet}
                 onOpenOrigin={() => {
@@ -362,7 +316,7 @@ export function HomeClient({
                 }}
                 resetSignal={resetSignal}
                 onPickCity={chooseCity}
-                onClearDest={() => setDestSlug(null)}
+                onClearDest={() => undefined}
               />
             </div>
 
@@ -372,27 +326,7 @@ export function HomeClient({
             {/* the chip's answer, right under the chips:
                 · month + city → 1-second verdict card (rainy amber · good mint · mid grey)
                 · month only   → the two-column contrast (가기 좋아요 3곳 | 비가 잦아요 최대 3곳) */}
-            {verdict ? (
-              <HeroVerdict
-                lang={lang}
-                copy={copy}
-                base={base}
-                from={from}
-                mounted={mounted}
-                unit={unit}
-                data={verdict}
-                onReset={resetVerdict}
-                onTrack={(kind) =>
-                  trackGaEvent("hero_verdict_click", {
-                    city_slug: verdict.slug,
-                    month: verdict.month + 1,
-                    verdict: kind,
-                    from,
-                    lang,
-                  })
-                }
-              />
-            ) : pickMonth !== null ? (
+            {pickMonth !== null ? (
               <MonthContrast
                 lang={lang}
                 copy={copy}

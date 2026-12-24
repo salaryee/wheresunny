@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { HomeClient } from "@/components/HomeClient";
 import { cityIndex, homeData } from "@/lib/home-data";
 import { holidaySeed } from "@/lib/holiday-seed";
-import { verdictFacts } from "@/lib/home-verdict";
 import { vacationTable } from "@/lib/vacation-table";
 import { trendingCities } from "@/lib/trending";
 import { defaultOrigin } from "@/lib/origin";
@@ -60,7 +59,6 @@ export default async function Page() {
         trending={trending}
         initialFrom={from}
         holiday={holiday}
-        verdictFacts={verdictFacts()}
       />
       {/* Organization + WebSite in one @graph: the brand name, the mark and the
           three accounts that answer at their own URL (lib/site-schema.ts). */}

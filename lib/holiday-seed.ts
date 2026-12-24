@@ -1,7 +1,7 @@
 import krJson from "@/public/data/holidays/KR.json";
 import usJson from "@/public/data/holidays/US.json";
 import { CITIES } from "./data";
-import { holidayChipsFromFile, type HolidayChip, type HolidayTable } from "./holiday-picks";
+import { holidayChipsFromFile, weeksOfSpan, type HolidayChip, type HolidayTable } from "./holiday-picks";
 import { holidayTableFor } from "./holiday-table";
 import type { HolidayFile } from "./holidays";
 import { defaultOrigin, seriesOf } from "./origin";
@@ -39,8 +39,14 @@ export function holidaySeed(lang: Lang, now: Date = new Date()): HolidaySeed {
   const file = (lang === "ko" ? krJson : usJson) as unknown as HolidayFile;
   const allChips = holidayChipsFromFile(file, lang, now);
   const chips = allChips.slice(0, 3);
-  // every break week (the accordion's previews + every PTO budget's break)
+  // every break week, plus every week a multi-week option touches (v10: a 5–9 day
+  // bridge averages the weeks it spans, so the unified card previews need both)
   const weeks = new Set<number>(allChips.map((c) => c.week));
+  for (const chip of allChips) {
+    for (const opt of chip.options ?? []) {
+      for (const w of weeksOfSpan(opt.start, opt.end)) weeks.add(w);
+    }
+  }
   const table = holidayTableFor([...weeks], lang);
   return { chips, allChips, table, origin: { slug, series: seriesOf(originCity) } };
 }

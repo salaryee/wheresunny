@@ -56,6 +56,14 @@ export type HomeCopy = {
   verdictGoodLink: (month: string) => string;
   verdictMidLink: (bestMonth: string) => string;
   verdictReset: string;
+  /** v10 연휴 통합 카드: `1년치 전체 보기` 토글 */
+  holidayShowAllYear: string;
+  /** 자연 연휴 한 줄의 제목: `3일 연휴` · `3-day weekend` */
+  holidayBreakDays: (days: number) => string;
+  /** 최장 징검다리 한 줄의 제목: `연차 3일 → 9일` · `+3d off → 9d` */
+  holidayBridgeLine: (leaveDays: number, days: number) => string;
+  /** 최장 징검다리 한 줄의 날짜 보조줄: `2/6–14 · 연차 3일` · `Feb 6–14 · +3d off` */
+  holidayBridgeMeta: (span: string, leaveDays: number) => string;
   /** 다가오는 연휴: 가까운 3개만 보이고 `나머지 연휴 7개 보기`로 나머지를 펼침 */
   holidayShowMore: (n: number) => string;
   searchPlaceholder: string;
@@ -193,6 +201,10 @@ const KO: HomeCopy = {
   verdictGoodLink: (month) => `${month} 상세 보기`,
   verdictMidLink: (bestMonth) => `가장 맑은 ${bestMonth} 비교`,
   verdictReset: "다시 고르기",
+  holidayShowAllYear: "1년치 전체 보기",
+  holidayBreakDays: (days) => `${days}일 연휴`,
+  holidayBridgeLine: (leaveDays, days) => `연차 ${leaveDays}일 → ${days}일`,
+  holidayBridgeMeta: (span, leaveDays) => `${span} · 연차 ${leaveDays}일`,
   holidayShowMore: (n) => `나머지 연휴 ${n}개 보기`,
   searchPlaceholder: "도시나 나라 검색 (예: 다낭, 방콕, 발리, 도쿄)",
   searchHint: "도시 이름 일부만 쳐도 바로 찾아드려요",
@@ -210,8 +222,8 @@ const KO: HomeCopy = {
   ],
   bestTime: "최적기",
   originPrefix: "출발",
-  sectionHolidayTitle: "다가오는 연휴",
-  sectionHolidaySub: "비 걱정 없이 떠날 곳만 골랐어요.",
+  sectionHolidayTitle: "연휴엔 어디로 갈까요?",
+  sectionHolidaySub: "지금부터 1년, 비 걱정 없이 떠날 곳만 골랐어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
   sectionPtoSub: "연휴를 누르면 가장 맑은 도시가 나와요.",
   sectionMonthTitle: "몇 월에 떠나세요?",
@@ -316,6 +328,10 @@ const EN: HomeCopy = {
   verdictGoodLink: (month) => `See ${month} details`,
   verdictMidLink: (bestMonth) => `Compare the clearest month (${bestMonth})`,
   verdictReset: "Pick again",
+  holidayShowAllYear: "See all holidays this year",
+  holidayBreakDays: (days) => (days === 3 ? "3-day weekend" : `${days}-day break`),
+  holidayBridgeLine: (leaveDays, days) => `+${leaveDays}d off → ${days}d`,
+  holidayBridgeMeta: (span, leaveDays) => `${span} · +${leaveDays}d off`,
   holidayShowMore: (n) => `Show ${n} more holidays`,
   searchPlaceholder: "Search a city or country (e.g., Bangkok, Bali, Tokyo)",
   searchHint: "Part of a name is enough",
@@ -333,8 +349,8 @@ const EN: HomeCopy = {
   ],
   bestTime: "Best time",
   originPrefix: "From",
-  sectionHolidayTitle: "Upcoming holidays",
-  sectionHolidaySub: "Only sunny picks with low rain risk.",
+  sectionHolidayTitle: "Where to go for the holidays?",
+  sectionHolidaySub: "Only sunny picks for the next 12 months.",
   sectionPtoTitle: "Long breaks with PTO",
   sectionPtoSub: "Tap a break to see the sunniest places.",
   sectionMonthTitle: "Which month are you traveling?",

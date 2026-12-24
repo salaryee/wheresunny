@@ -81,6 +81,7 @@ export function MonthContrast({
             from={from}
             mounted={mounted}
             ariaLabel={copy.monthWarnGood}
+            month={month}
             onTrack={(p) =>
               trackGaEvent("vacation_city_click", {
                 city_slug: p.slug,
@@ -142,6 +143,7 @@ export function MonthContrast({
  * White background, thin #F2F4F6 divider, 54 px rhythm shared with the warning rows.
  */
 function VacationList({
+  month,
   picks,
   cityIndex,
   lang,
@@ -153,6 +155,8 @@ function VacationList({
   ariaLabel,
   onTrack,
 }: {
+  /** v10: a pick opens the city guide in mode A (destination + month) */
+  month: number;
   picks: VacationPick[];
   cityIndex: CityIndexEntry[];
   lang: Lang;
@@ -176,7 +180,7 @@ function VacationList({
         const c = cityIndex[p.idx];
         if (!c) return null;
         const { name, country } = placeOf(c, lang);
-        const href = mounted ? `${base}/city/${p.slug}?w=${p.week}&from=${from}` : `${base}/city/${p.slug}`;
+        const href = mounted ? `${base}/city/${p.slug}?m=${month + 1}&from=${from}` : `${base}/city/${p.slug}`;
         return (
           <li key={p.slug} data-slug={p.slug} data-week={p.week} data-region={c.region} className="border-b border-[#F2F4F6] last:border-b-0">
             <Link
@@ -242,7 +246,7 @@ function VacationWarnings({
         const c = cityIndex[w.idx];
         if (!c) return null;
         const { name, country } = placeOf(c, lang);
-        const href = mounted ? `${base}/city/${w.slug}?w=${w.bestWeek}&from=${from}` : `${base}/city/${w.slug}`;
+        const href = mounted ? `${base}/city/${w.slug}?m=${w.bestMonth + 1}&from=${from}` : `${base}/city/${w.slug}`;
         return (
           <li
             key={w.slug}
