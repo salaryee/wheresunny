@@ -393,9 +393,17 @@ export function pickHolidayCitiesSpan(
 const DAY_MS = 86400000;
 
 /** the reader's calendar day in Korea, as YYYY-MM-DD */
-function kstDay(now: Date): string {
+export function kstDay(now: Date = new Date()): string {
   return new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 }
+
+/** days from the KST today to a date: 0 = today, 7 = a week away, negative = past */
+export function daysFromKstToday(iso: string, todayKst: string): number {
+  return dayNum(iso) - dayNum(todayKst);
+}
+
+/** v10.4 — a break this many days away or fewer carries the `임박` (Soon) tag */
+export const HOLIDAY_SOON_DAYS = 7;
 
 /** a day as a whole number of days since 1970-01-01 (UTC) */
 function dayNum(iso: string): number {
@@ -683,11 +691,17 @@ function koWindowName(rows: { day: HolidayDay }[]): { name: string; repeated: bo
   return { name: pick, repeated: false, distinct: names.length };
 }
 
-/** the KO title of one window: `설 연휴` · `어린이날 연휴` · `노동절` */
+/** the KO title of one window: `설 연휴` · `노동절·어린이날` · `노동절` */
 function koWindowTitle(rows: { day: HolidayDay }[]): string {
   const w = koWindowName(rows);
   if (w.repeated) return `${w.name === "설날" ? "설" : w.name} 연휴`;
-  if (w.distinct >= 2) return `${w.name} 연휴`;
+  if (w.distinct >= 2) {
+    // two holidays in one window (노동절 + 어린이날) are named together in calendar order
+    // — `노동절·어린이날` (v10.4, 2026-12-24; was `어린이날 연휴`)
+    const order: string[] = [];
+    for (const r of rows) if (!order.includes(r.day.local)) order.push(r.day.local);
+    return order.join("·");
+  }
   return w.name;
 }
 
@@ -741,10 +755,11 @@ function chipFromCluster(hols: Map<number, HolidayDay>, c: HolidayCluster, lang:
       label = `${mainName === "설날" ? "설" : mainName} 연휴`;
       breakName = mainName;
     } else if (names.length >= 2) {
-      // two different holidays in one break (노동절 + 어린이날) are named after the
-      // representative holiday, never the bare month (`5월 연휴` → `어린이날 연휴`)
-      breakName = koWindowName(rows).name;
-      label = `${breakName} 연휴`;
+      // two different holidays in one break (노동절 + 어린이날) are named together in
+      // calendar order, never the bare month nor one holiday alone — `노동절·어린이날`
+      // (v10.4, 2026-12-24; was `어린이날 연휴`)
+      breakName = names.join("·");
+      label = breakName;
     } else {
       label = mainName;
       // 부처님 오신 날 → 부처님오신날 (the PTO chip writes it as one word)

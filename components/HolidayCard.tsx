@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { trackGaEvent } from "@/lib/ga";
 import {
+  daysFromKstToday,
   fallbackHolidayChips,
   holidayChipsFromFile,
   holidayChipsSignature,
   holidayLines,
+  HOLIDAY_SOON_DAYS,
   spanWeekdayShort,
   type HolidayChip,
   type HolidayLine,
@@ -47,12 +49,23 @@ import { useHolidayFile } from "./useHolidays";
  *        right `4일` · `9일` · `3일` — the days off, in 16 px extrabold; a 5+ day
  *              (long-haul-capable) break gets a soft amber badge.
  *     A natural line whose window holds a different holiday than the cluster name
- *     carries it after a dot (`어린이날 연휴` 안의 `노동절` 5/1–3). The subtitle says
- *     what the tap opens: `연휴를 누르면 비 걱정 없는 20곳을 보여줘요.`
+ *     carries it after a dot (`노동절·어린이날` 안의 `노동절` 5/1–3). The subtitle says
+ *     what the tap opens: `비 걱정 없이 떠날 20곳을 골랐어요.`
  *   · the detail page a line opens (`/ko/holiday/{key}?leave={0..3}`) still ranks up
  *     to 20 cities from the whole 239-city set by the span mean and the round-trip
  *     flight share — the card itself simply no longer prints its no.1.
  *   · `기준 ⓘ` at the heading opens the thin bottom sheet with the three axes.
+ *   · v10.4 (2026-12-24) polish:
+ *       - a hairline + small year label (`2027년` · `2027`) opens the first break of a
+ *         new year — derived from the dates, never hard-coded; it sits inside that
+ *         break's row, so it folds and unfolds with `1년치 전체 보기`;
+ *       - the May multi-holiday break is named `노동절·어린이날` (was `어린이날 연휴`);
+ *       - the `연차 N일` (`+Nd off`) on a bridge line is a soft blue badge;
+ *       - a break starting within 0–7 days (KST) carries a small `임박` (`Soon`) tag
+ *         beside its name, read from the server's KST day so SSR and hydration agree;
+ *       - the subtitle is `비 걱정 없이 떠날 20곳을 골랐어요.` and the criteria sheet
+ *         explains the real 60/25 base score, the flight-share adjustment and the
+ *         public-holiday basis.
  *
  * Toss-flat rules are unchanged: rank/ink type, hairline #F2F4F6 dividers, no
  * score, no bar, no OS emoji.
@@ -72,6 +85,13 @@ function clustersOf(chips: HolidayChip[]): HolidayCluster[] {
   return chips.map((chip) => ({ chip, lines: holidayLines(chip) }));
 }
 
+/** the earliest option start (YYYY-MM-DD) of a break — the day the `임박` tag counts to */
+function clusterStartOf(c: HolidayCluster): string {
+  const opts = c.chip.options ?? [];
+  if (!opts.length) return "";
+  return opts.reduce((min, o) => (o.start < min ? o.start : min), opts[0].start);
+}
+
 /** v10.2: a break of this many days can justify a long-haul flight — amber badge */
 const LONG_HAUL_DAYS = 5;
 
@@ -84,6 +104,7 @@ export function HolidayCard({
   cityIndex,
   initialChips,
   initialAllChips,
+  todayKst,
 }: {
   lang: Lang;
   copy: HomeCopy;
@@ -95,6 +116,8 @@ export function HolidayCard({
   initialChips: HolidayChip[];
   /** every break in the next 12 months */
   initialAllChips?: HolidayChip[];
+  /** v10.4: the server's KST calendar day (YYYY-MM-DD) — the single date the `임박` tag reads */
+  todayKst: string;
   table: HolidayTable;
   /** v10.1: `${chip.key}|${leaveDays}` → no.1 slug from the seed's departure (`seedFrom`) */
   tops?: Record<string, string>;
@@ -126,6 +149,8 @@ export function HolidayCard({
 
   /** every cluster in the next 12 months, in calendar order, at most 2 lines each */
   const clusters = useMemo(() => clustersOf(allChips), [allChips]);
+  /** the start year of every cluster — a change of year opens a year divider */
+  const years = useMemo(() => clusters.map((c) => clusterStartOf(c).slice(0, 4)), [clusters]);
 
   // v10.2: the card no longer prints a no.1 city, so it no longer needs the weekly
   // table fetch (/api/holiday-picks) or another departure's tops (/api/holiday-tops).
@@ -176,20 +201,52 @@ export function HolidayCard({
             const hiddenWhenCollapsed =
               showAll ? "" : ci >= HOLIDAY_DEFAULT_CLUSTERS ? "hidden" : ci === HOLIDAY_DEFAULT_CLUSTERS - 1 ? "hidden sm:block" : "";
             const chipTitle = lang === "ko" ? c.chip.label : c.chip.label;
+            const year = years[ci] ?? "";
+            const prevYear = ci > 0 ? years[ci - 1] ?? "" : "";
+            const nextYear = ci + 1 < clusters.length ? years[ci + 1] ?? "" : "";
+            // v10.4: a new year opens with a hairline + small year label, inside the row
+            // so the `1년치 전체 보기` collapse/expand boundary carries it naturally
+            const showYearDivider = !!year && !!prevYear && year !== prevYear;
+            // the year divider's own line replaces the hairline above it
+            const nextStartsNewYear = !!year && !!nextYear && nextYear !== year;
+            const keepsBottomBorder = ci + 1 < clusters.length && !nextStartsNewYear;
+            const startIso = clusterStartOf(c);
+            const daysLeft = startIso ? daysFromKstToday(startIso, todayKst) : -1;
+            const soon = !!startIso && daysLeft >= 0 && daysLeft <= HOLIDAY_SOON_DAYS;
             return (
               <li
                 key={c.chip.key}
                 data-holiday-cluster={c.chip.key}
                 data-lines={c.lines.length}
                 data-week={c.chip.week}
-                className={`border-b border-[#F2F4F6] pb-[2px] pt-[9px] last:border-b-0 ${hiddenWhenCollapsed}`}
+                data-year={year || undefined}
+                className={`${keepsBottomBorder ? "border-b border-[#F2F4F6]" : ""} pb-[2px] ${showYearDivider ? "pt-0" : "pt-[9px]"} last:border-b-0 ${hiddenWhenCollapsed}`}
               >
-                <h3
-                  data-holiday-cluster-title
-                  className="m-0 px-[2px] text-[15px] font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]"
-                >
-                  {chipTitle}
-                </h3>
+                {showYearDivider ? (
+                  <div data-holiday-year-divider={year} className="flex items-center gap-[8px] pb-[4px] pt-[10px]">
+                    <span data-holiday-year-label className="shrink-0 text-[12px] font-bold leading-none text-[#94A3B8] tnum">
+                      {copy.holidayYearLabel(year)}
+                    </span>
+                    <span aria-hidden="true" className="h-px flex-1 bg-[#E2E8F0]" />
+                  </div>
+                ) : null}
+                <div className="flex items-center gap-[6px] px-[2px]">
+                  <h3
+                    data-holiday-cluster-title
+                    className="m-0 text-[15px] font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]"
+                  >
+                    {chipTitle}
+                  </h3>
+                  {soon ? (
+                    <span
+                      data-holiday-soon
+                      data-days-left={daysLeft}
+                      className="inline-flex h-[18px] shrink-0 items-center whitespace-nowrap rounded-[5px] bg-[#FFECEE] px-[5px] text-[11px] font-bold leading-none text-[#D92D20]"
+                    >
+                      {copy.holidaySoonTag}
+                    </span>
+                  ) : null}
+                </div>
                 <ul data-holiday-lines className="m-0 list-none p-0">
                   {c.lines.map((line) => {
                     const option = line.option;
@@ -201,12 +258,13 @@ export function HolidayCard({
                     const mergedTitle =
                       line.kind === "natural" && option?.title && option.title !== c.chip.label ? option.title : "";
                     const leaveText = lang === "ko" ? `연차 ${line.leaveDays}일` : `+${line.leaveDays}d off`;
+                    const showLeaveBadge = !!option && line.kind === "bridge";
                     const main = option
                       ? line.kind === "natural"
                         ? mergedTitle
                           ? `${span} · ${mergedTitle}`
                           : span
-                        : `${span} · ${leaveText}`
+                        : span
                       : c.chip.weekText;
                     const daysText = line.days ? (lang === "ko" ? `${line.days}일` : `${line.days}d`) : "";
                     const amber = line.days >= LONG_HAUL_DAYS;
@@ -236,9 +294,22 @@ export function HolidayCard({
                         >
                           <span
                             data-holiday-line-main
-                            className="min-w-0 flex-1 truncate whitespace-nowrap text-t14 font-normal leading-[1.35] text-[#4E5968] tnum"
+                            className="flex min-w-0 flex-1 items-center gap-[5px] whitespace-nowrap text-t14 font-normal leading-[1.35] text-[#4E5968] tnum"
                           >
-                            {main}
+                            <span className="min-w-0 truncate">{main}</span>
+                            {showLeaveBadge ? (
+                              <>
+                                <span aria-hidden="true" className="shrink-0 text-[#CBD5E1]">
+                                  ·
+                                </span>
+                                <span
+                                  data-holiday-leave-badge
+                                  className="inline-flex h-[20px] shrink-0 items-center whitespace-nowrap rounded-[6px] bg-[#EDF4FF] px-[6px] text-[12px] font-bold leading-none text-[#1B64DA] tnum"
+                                >
+                                  {leaveText}
+                                </span>
+                              </>
+                            ) : null}
                           </span>
                           <span className="flex shrink-0 items-center gap-[6px]">
                             {daysText ? (
@@ -301,7 +372,7 @@ export function HolidayCard({
         </span>
       </section>
 
-      {/* `기준 ⓘ` — 얇은 바텀시트: 가중치 · 자격 가드 · 비행시간 추정 3줄 (닫기 × · 바깥 클릭 · Esc) */}
+      {/* `기준 ⓘ` — 얇은 바텀시트: 기본 점수(60/25 ÷ 0.85) · 거리 보정 · 공휴일 기준 3줄 (닫기 × · 바깥 클릭 · Esc) */}
       <Sheet open={criteriaOpen} onClose={() => setCriteriaOpen(false)} title={copy.holidayCriteriaTitle}>
         <ul data-holiday-criteria-list className="m-0 list-none p-0 pb-[6px]">
           {copy.holidayCriteriaAxes.map((axis) => (

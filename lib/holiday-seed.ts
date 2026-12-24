@@ -1,7 +1,7 @@
 import krJson from "@/public/data/holidays/KR.json";
 import usJson from "@/public/data/holidays/US.json";
 import { CITIES } from "./data";
-import { holidayChipsFromFile, weeksOfSpan, type HolidayChip, type HolidayTable } from "./holiday-picks";
+import { holidayChipsFromFile, kstDay, weeksOfSpan, type HolidayChip, type HolidayTable } from "./holiday-picks";
 import { computeHolidayTops } from "./holiday-detail";
 import { holidayTableFor } from "./holiday-table";
 import type { HolidayFile } from "./holidays";
@@ -39,6 +39,9 @@ export type HolidaySeed = {
   /** v10.1: `${chip.key}|${leaveDays}` → no.1 city slug from the default departure */
   tops: Record<string, string>;
   origin: { slug: string; series: Series };
+  /** v10.4: the server's KST calendar day (YYYY-MM-DD) — the one date the `임박` tag
+   *  reads on both the server and the browser, so hydration can never disagree */
+  todayKst: string;
 };
 
 export function holidaySeed(lang: Lang, now: Date = new Date()): HolidaySeed {
@@ -57,5 +60,5 @@ export function holidaySeed(lang: Lang, now: Date = new Date()): HolidaySeed {
   }
   const table = holidayTableFor([...weeks], lang);
   const tops = computeHolidayTops(allChips, slug, lang);
-  return { chips, allChips, table, tops, origin: { slug, series: seriesOf(originCity) } };
+  return { chips, allChips, table, tops, origin: { slug, series: seriesOf(originCity) }, todayKst: kstDay(now) };
 }

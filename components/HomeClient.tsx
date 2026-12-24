@@ -370,6 +370,7 @@ export function HomeClient({
           cityIndex={cityIndex}
           initialChips={holiday.chips}
           initialAllChips={holiday.allChips}
+          todayKst={holiday.todayKst}
           table={holiday.table}
           tops={holiday.tops}
           seedFrom={holiday.origin.slug}

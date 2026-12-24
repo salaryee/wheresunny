@@ -109,13 +109,17 @@ export type HomeCopy = {
   holidayFlightMeta: (hours: string, kind: "city" | "resort", deg: number) => string;
   /** 행 오른쪽 아래 — 미니 SVG 옆 한 단어 날씨 상태 (`아주 맑음` · `대체로 맑음` · `맑다 흐렸다` · `비 잦음`) */
   holidayTone: Record<"ideal" | "clear" | "mixed" | "wet", string>;
+  /** v10.4: 연휴 시작까지 7일 이내일 때 연휴명 옆에 붙는 작은 태그: `임박` · `Soon` */
+  holidaySoonTag: string;
+  /** v10.4: 해가 바뀌는 지점의 연도 라벨: `2027년` · `2027` */
+  holidayYearLabel: (year: string) => string;
   /** `다가오는 연휴` 제목 오른쪽 끝의 점진적 공개 버튼 글자: `기준` · `Ranking` (ⓘ 아이콘은 버튼이 그린다) */
   holidayCriteriaButton: string;
   /** 기준 버튼의 title/aria: `추천 기준 보기` · `See how places are ranked` */
   holidayCriteriaAria: string;
   /** 기준 바텀시트의 제목: `추천 기준` · `Ranking criteria` */
   holidayCriteriaTitle: string;
-  /** 기준 바텀시트 3축 — 제목(`날씨 60%`)과 한 줄 설명 */
+  /** 기준 바텀시트 3축 — 제목과 한 줄 설명 (v10.4: 60/25 기본 점수 · 거리 보정 · 공휴일 기준) */
   holidayCriteriaAxes: { title: string; desc: string }[];
   holidayRain: (rain: number) => string;
   /** 순위 행 오른쪽 위의 핵심 사실(굵게): `비 0.2일` · `0.2d rain` (v7, 2026-12-23) */
@@ -223,7 +227,7 @@ const KO: HomeCopy = {
   bestTime: "최적기",
   originPrefix: "출발",
   sectionHolidayTitle: "연휴엔 어디로 갈까요?",
-  sectionHolidaySub: "연휴를 누르면 비 걱정 없는 20곳을 보여줘요.",
+  sectionHolidaySub: "비 걱정 없이 떠날 20곳을 골랐어요.",
   sectionPtoTitle: "연차로 만드는 황금연휴",
   sectionPtoSub: "연휴를 누르면 가장 맑은 도시가 나와요.",
   sectionMonthTitle: "몇 월에 떠나세요?",
@@ -241,13 +245,21 @@ const KO: HomeCopy = {
   holidayBarsAria: (label) => `${label} 날씨 좋은 곳 순위`,
   holidayFlightMeta: (hours, kind, deg) => `비행 ${hours}시간 · ${kind === "resort" ? "휴양" : "도시"} · ${deg}°`,
   holidayTone: { ideal: "아주 맑음", clear: "대체로 맑음", mixed: "맑다 흐렸다", wet: "비 잦음" },
+  holidaySoonTag: "임박",
+  holidayYearLabel: (year) => `${year}년`,
   holidayCriteriaButton: "기준",
   holidayCriteriaAria: "추천 기준 보기",
   holidayCriteriaTitle: "추천 기준",
   holidayCriteriaAxes: [
-    { title: "날씨 60%", desc: "비 오는 날이 적고 쾌적한 곳 (비 잦은 곳 제외)" },
-    { title: "인기 25%", desc: "검증된 대표 도시·휴양지" },
-    { title: "거리 15%", desc: "연휴 길이에 맞는 비행시간" },
+    {
+      title: "날씨 60% + 인기·접근성 25%",
+      desc: "점수 = (날씨 60% + 인기·접근성 25%) ÷ 0.85. 비 잦은 곳·극한 기온은 제외해요.",
+    },
+    { title: "거리 보정", desc: "왕복 비행시간이 연휴 길이의 6%를 넘으면 1%p당 2% 감점해요 (최대 50%)." },
+    {
+      title: "공휴일 기준",
+      desc: "대한민국 관공서 공휴일·대체공휴일 기준이에요. 노동절 5/1·제헌절 7/17 재지정을 반영했어요.",
+    },
   ],
   holidayRain: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
   holidayRainShort: (rain) => `비 ${rain.toFixed(1).replace(/\.0$/, "")}일`,
@@ -350,7 +362,7 @@ const EN: HomeCopy = {
   bestTime: "Best time",
   originPrefix: "From",
   sectionHolidayTitle: "Where to go for the holidays?",
-  sectionHolidaySub: "Tap a holiday to see 20 places without rain worries.",
+  sectionHolidaySub: "20 sunny picks without rain worries.",
   sectionPtoTitle: "Long breaks with PTO",
   sectionPtoSub: "Tap a break to see the sunniest places.",
   sectionMonthTitle: "Which month are you traveling?",
@@ -368,13 +380,24 @@ const EN: HomeCopy = {
   holidayBarsAria: (label) => `Best weather for ${label}`,
   holidayFlightMeta: (hours, kind, deg) => `${hours}h flight · ${kind === "resort" ? "Beach" : "City"} · ${deg}°`,
   holidayTone: { ideal: "Very sunny", clear: "Mostly sunny", mixed: "Mixed", wet: "Rainy" },
+  holidaySoonTag: "Soon",
+  holidayYearLabel: (year) => year,
   holidayCriteriaButton: "Ranking",
   holidayCriteriaAria: "See how places are ranked",
   holidayCriteriaTitle: "Ranking criteria",
   holidayCriteriaAxes: [
-    { title: "Weather 60%", desc: "Fewer rainy days and comfortable (rainy spots excluded)" },
-    { title: "Popularity 25%", desc: "Proven cities and beach getaways" },
-    { title: "Distance 15%", desc: "Flight time that fits the break" },
+    {
+      title: "Weather 60% + Popularity & access 25%",
+      desc: "Score = (weather 60% + popularity & access 25%) ÷ 0.85. Rainy spots and extreme temperatures are excluded.",
+    },
+    {
+      title: "Distance adjustment",
+      desc: "If the round-trip flight is over 6% of the break, the score drops 2% per extra 1%p (capped at 50%).",
+    },
+    {
+      title: "Holiday basis",
+      desc: "Public holidays follow your departure country's official holiday calendar.",
+    },
   ],
   holidayRain: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")} rainy ${rain.toFixed(1).replace(/\.0$/, "") === "1" ? "day" : "days"}`,
   holidayRainShort: (rain) => `${rain.toFixed(1).replace(/\.0$/, "")}d rain`,
