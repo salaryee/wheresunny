@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getGeo } from "@/lib/geo-client";
+import { homeCopy } from "@/lib/home-copy";
 import { trackGaEvent } from "@/lib/ga";
 import type { HolidayDetailData, HolidayDetailPick } from "@/lib/holiday-detail";
 import type { CityIndexEntry } from "@/lib/home-types";
@@ -377,20 +378,10 @@ export function HolidayDetailClient({ lang, data, initialLeaveDays, initialPicks
         onPick={chooseOrigin}
       />
 
-      <Sheet open={criteriaOpen} onClose={() => setCriteriaOpen(false)} title={ko ? "추천 기준" : "Ranking criteria"}>
+      {/* v10.4: the same 3 axes as the home card — one source (`homeCopy(lang).holidayCriteriaAxes`) */}
+      <Sheet open={criteriaOpen} onClose={() => setCriteriaOpen(false)} title={homeCopy(lang).holidayCriteriaTitle}>
         <ul data-holiday-criteria-list className="m-0 list-none p-0 pb-[6px]">
-          {(ko
-            ? [
-                { title: "날씨 60%", desc: "연휴가 걸친 주들의 평균 날씨 (비 오는 날이 적고 쾌적한 곳, 비 잦은 곳 제외)" },
-                { title: "인기 25%", desc: "검증된 대표 도시·휴양지" },
-                { title: "이동 15%", desc: "왕복 비행시간이 연휴 전체에서 차지하는 비중 — 짧은 연휴의 장거리는 제외해요" },
-              ]
-            : [
-                { title: "Weather 60%", desc: "Average of the weeks the break touches (fewer rainy days, comfortable; rainy spots excluded)" },
-                { title: "Popularity 25%", desc: "Proven cities and beach getaways" },
-                { title: "Travel 15%", desc: "Round-trip flight hours as a share of the whole break — long flights are dropped from short breaks" },
-              ]
-          ).map((axis) => (
+          {homeCopy(lang).holidayCriteriaAxes.map((axis) => (
             <li key={axis.title} className="border-b border-[#F2F4F6] py-[12px] last:border-b-0 [word-break:keep-all]">
               <span className="block text-t14 font-extrabold leading-[1.4] text-[#0F1728]">{axis.title}</span>
               <span className="mt-[2px] block text-t12 font-semibold leading-[1.45] text-[#475569]">{axis.desc}</span>
