@@ -7,11 +7,10 @@ import {
   fallbackHolidayChips,
   holidayChipsFromFile,
   holidayChipsSignature,
+  holidayLines,
   pickHolidayCitiesSpan,
-  weeksOfSpan,
   type HolidayChip,
-  type HolidayOption,
-  type HolidayPick,
+  type HolidayLine,
   type HolidayTable,
 } from "@/lib/holiday-picks";
 import { HOLIDAY_FILE_MISSING } from "@/lib/holidays";
@@ -43,9 +42,13 @@ import { useHolidayFile } from "./useHolidays";
  *     round-trip flight share of the break.
  *   · the first 5 clusters are listed on a phone (the 6th joins on sm+), and the
  *     full-width `1년치 전체 보기` toggle under the list opens the rest of the year.
- *   · the right end of every line is the same no.1 preview as v9 (`1위 🇹🇭 푸켓`),
- *     ranked by the 60/25/15 picker over the weeks the line's window touches (a
- *     multi-week bridge averages them — `pickHolidayCitiesSpan`).
+ *   · the right end of every line is the no.1 preview (`1위 🇹🇭 치앙마이`), and since
+ *     v10.1 it comes from the SAME calculation as the holiday detail page
+ *     (`lib/holiday-detail.ts` `computeHolidayPicks`: 239 cities, the span mean over
+ *     every week the window touches, the round-trip flight-share penalty). The server
+ *     seed carries the default departure's tops (`computeHolidayTops`); another
+ *     departure fetches /api/holiday-tops. A line's top therefore matches the first
+ *     row of the detail page its link opens.
  *   · `기준 ⓘ` at the heading opens the thin bottom sheet with the three axes.
  *
  * Toss-flat rules are unchanged: rank/ink type, hairline #F2F4F6 dividers, no
@@ -56,15 +59,6 @@ import { useHolidayFile } from "./useHolidays";
 const HOLIDAY_MOBILE_CLUSTERS = 5;
 const HOLIDAY_DEFAULT_CLUSTERS = 6;
 
-type HolidayLine = {
-  kind: "natural" | "bridge";
-  option: HolidayOption | null;
-  days: number;
-  leaveDays: number;
-  /** the weeks this line's window touches (1–52); empty for a fallback chip */
-  weeks: number[];
-};
-
 type HolidayCluster = {
   chip: HolidayChip;
   lines: HolidayLine[];
@@ -72,46 +66,11 @@ type HolidayCluster = {
 
 /** at most 2 lines per cluster: natural first, then the longest bridge that buys more days */
 function clustersOf(chips: HolidayChip[]): HolidayCluster[] {
-  const out: HolidayCluster[] = [];
-  for (const chip of chips) {
-    const opts = chip.options ?? [];
-    if (!opts.length) {
-      out.push({
-        chip,
-        lines: [{ kind: "natural", option: null, days: 0, leaveDays: 0, weeks: [chip.week].filter((w) => w > 0) }],
-      });
-      continue;
-    }
-    const natural = opts.find((o) => o.leaveDays === 0) ?? null;
-    const bridges = opts.filter((o) => o.leaveDays > 0).sort((a, b) => b.days - a.days || a.leaveDays - b.leaveDays);
-    const longestBridge = bridges[0] ?? null;
-    const lines: HolidayLine[] = [];
-    if (natural) {
-      lines.push({
-        kind: "natural",
-        option: natural,
-        days: natural.days,
-        leaveDays: 0,
-        weeks: weeksOfSpan(natural.start, natural.end),
-      });
-    }
-    if (longestBridge && (!natural || longestBridge.days > natural.days)) {
-      lines.push({
-        kind: "bridge",
-        option: longestBridge,
-        days: longestBridge.days,
-        leaveDays: longestBridge.leaveDays,
-        weeks: weeksOfSpan(longestBridge.start, longestBridge.end),
-      });
-    }
-    if (!lines.length) {
-      const o = opts[opts.length - 1];
-      lines.push({ kind: "bridge", option: o, days: o.days, leaveDays: o.leaveDays, weeks: weeksOfSpan(o.start, o.end) });
-    }
-    out.push({ chip, lines });
-  }
-  return out;
+  return chips.map((chip) => ({ chip, lines: holidayLines(chip) }));
 }
+
+/** the no.1 preview city a line shows: only the slug and its cityIndex position */
+type TopPreview = { slug: string; idx: number };
 
 export function HolidayCard({
   lang,
@@ -123,6 +82,8 @@ export function HolidayCard({
   initialChips,
   initialAllChips,
   table,
+  tops,
+  seedFrom,
 }: {
   lang: Lang;
   copy: HomeCopy;
@@ -135,6 +96,10 @@ export function HolidayCard({
   /** every break in the next 12 months */
   initialAllChips?: HolidayChip[];
   table: HolidayTable;
+  /** v10.1: `${chip.key}|${leaveDays}` → no.1 slug from the seed's departure (`seedFrom`) */
+  tops?: Record<string, string>;
+  /** the departure the server seed's tops were computed from */
+  seedFrom?: string;
 }) {
   const [allChips, setAllChips] = useState<HolidayChip[]>(
     initialAllChips && initialAllChips.length ? initialAllChips : initialChips
@@ -146,6 +111,36 @@ export function HolidayCard({
   const [fullTable, setFullTable] = useState<HolidayTable | null>(null);
   const askedTable = useRef(false);
   const activeTable = fullTable ?? table;
+
+  // v10.1: another departure than the seed's asks /api/holiday-tops — the same
+  // computeHolidayPicks the detail page runs, so the preview stays in agreement
+  const [remoteTops, setRemoteTops] = useState<Record<string, string> | null>(null);
+  const remoteFrom = useRef<string | null>(null);
+  useEffect(() => {
+    if (!seedFrom || from === seedFrom) {
+      setRemoteTops(null);
+      remoteFrom.current = null;
+      return;
+    }
+    if (remoteFrom.current === from) return;
+    let live = true;
+    fetch(`/api/holiday-tops?lang=${lang}&from=${encodeURIComponent(from)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ ok: boolean; from: string; tops?: Record<string, string> }>) : null))
+      .then((d) => {
+        if (!live || !d?.tops) return;
+        remoteFrom.current = d.from;
+        setRemoteTops(d.tops);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [from, lang, seedFrom]);
+  /** the tops for this departure: the seed's, the fetched ones, or null while they load */
+  const activeTops: Record<string, string> | null = useMemo(() => {
+    if (!seedFrom || from === seedFrom) return tops ?? {};
+    return remoteFrom.current === from ? remoteTops : null;
+  }, [from, seedFrom, tops, remoteTops]);
 
   const bySlug = useMemo(() => new Map(cityIndex.map((c) => [c.slug, c])), [cityIndex]);
   const originCity = bySlug.get(from);
@@ -189,14 +184,29 @@ export function HolidayCard({
     };
   }, [missingWeek, activeTable, lang]);
 
-  /** each line's no.1 preview city — the same picker over the weeks the line touches */
-  const tops = useMemo(() => {
-    const out: Record<string, HolidayPick | undefined> = {};
+  /**
+   * each line's no.1 preview city — v10.1: the detail page's own calculation
+   * (`computeHolidayTops`, keyed by the link's `leaveDays`). Only while another
+   * departure's tops are in flight (or for a fallback chip with no option) does the
+   * older table picker stand in.
+   */
+  const previews = useMemo(() => {
+    const out: Record<string, TopPreview | undefined> = {};
     if (!originCity) return out;
     for (const c of clusters) {
       for (const line of c.lines) {
+        const key = `${c.chip.key}|${line.leaveDays}`;
+        const slug = activeTops?.[key];
+        if (slug) {
+          const idx = cityIndex.findIndex((x) => x.slug === slug);
+          if (idx >= 0) {
+            out[key] = { slug, idx };
+            continue;
+          }
+        }
+        // the tops for this departure are in hand: a missing key is a fallback chip
+        if (activeTops && line.option) continue;
         if (!line.weeks.length) continue;
-        const key = `${c.chip.key}|${line.kind}`;
         const picks = pickHolidayCitiesSpan(
           activeTable,
           line.weeks,
@@ -207,11 +217,12 @@ export function HolidayCard({
           line.days || undefined,
           1
         );
-        out[key] = picks[0];
+        const p = picks[0];
+        if (p) out[key] = { slug: p.slug, idx: p.idx };
       }
     }
     return out;
-  }, [clusters, activeTable, cityIndex, lang, from, originRegion, originCity]);
+  }, [clusters, activeTable, activeTops, cityIndex, lang, from, originRegion, originCity]);
 
   const hiddenCount = Math.max(0, clusters.length - HOLIDAY_DEFAULT_CLUSTERS);
   const toggleAll = () => {
@@ -276,7 +287,7 @@ export function HolidayCard({
                 <ul data-holiday-lines className="m-0 list-none p-0">
                   {c.lines.map((line) => {
                     const option = line.option;
-                    const top = tops[`${c.chip.key}|${line.kind}`];
+                    const top = previews[`${c.chip.key}|${line.leaveDays}`];
                     const topCity = top ? cityIndex[top.idx] : undefined;
                     const naturalTitle =
                       option?.title && option.title !== c.chip.label

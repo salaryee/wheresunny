@@ -371,6 +371,8 @@ export function HomeClient({
           initialChips={holiday.chips}
           initialAllChips={holiday.allChips}
           table={holiday.table}
+          tops={holiday.tops}
+          seedFrom={holiday.origin.slug}
         />
       </div>
 

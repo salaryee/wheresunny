@@ -2,6 +2,7 @@ import krJson from "@/public/data/holidays/KR.json";
 import usJson from "@/public/data/holidays/US.json";
 import { CITIES } from "./data";
 import { holidayChipsFromFile, weeksOfSpan, type HolidayChip, type HolidayTable } from "./holiday-picks";
+import { computeHolidayTops } from "./holiday-detail";
 import { holidayTableFor } from "./holiday-table";
 import type { HolidayFile } from "./holidays";
 import { defaultOrigin, seriesOf } from "./origin";
@@ -25,11 +26,18 @@ import type { Lang, Series } from "./types";
  *    needs a week that is missing;
  *  · origin — the default departure's 52-week series, so the first screen already
  *    prints the feels-like delta; another departure is fetched from /api/series/:slug.
+ *  · tops (v10.1) — the no.1 preview city of every line of every break from the default
+ *    departure, computed by `computeHolidayTops` with the SAME calculation as the
+ *    holiday detail page (239 cities, span mean, flight-share penalty). Key:
+ *    `${chip.key}|${line.leaveDays}` — the `?leave=` the line's link opens on the
+ *    detail page, so the home's `1위` and the detail page's no.1 always agree.
  */
 export type HolidaySeed = {
   chips: HolidayChip[];
   allChips: HolidayChip[];
   table: HolidayTable;
+  /** v10.1: `${chip.key}|${leaveDays}` → no.1 city slug from the default departure */
+  tops: Record<string, string>;
   origin: { slug: string; series: Series };
 };
 
@@ -48,5 +56,6 @@ export function holidaySeed(lang: Lang, now: Date = new Date()): HolidaySeed {
     }
   }
   const table = holidayTableFor([...weeks], lang);
-  return { chips, allChips, table, origin: { slug, series: seriesOf(originCity) } };
+  const tops = computeHolidayTops(allChips, slug, lang);
+  return { chips, allChips, table, tops, origin: { slug, series: seriesOf(originCity) } };
 }

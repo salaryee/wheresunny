@@ -4,6 +4,7 @@ import { CITIES } from "./data";
 import { gradeRank, type Tone } from "./comfort";
 import {
   holidayChipsFromFile,
+  holidayLines,
   nearRegionsFor,
   weeksOfSpan,
   type HolidayChip,
@@ -302,4 +303,28 @@ export function computeHolidayPicks(
     week: r.week,
     weeks,
   }));
+}
+
+/**
+ * v10.1 (2026-12-24) 홈 미리보기용 1위 — the home card's right-hand `1위` for every
+ * line of every break, computed by the SAME function the detail page uses
+ * (`computeHolidayPicks`: 239 cities, the mean of the weeks the window touches, the
+ * round-trip flight-share penalty). Before this the home read the compact weekly
+ * table (`pickHolidayCitiesSpan`), which ranked the pool differently and could name
+ * another city (설 연휴 9일: 방콕 on the home vs 치앙마이 on the detail page).
+ *
+ * Key: `${chip.key}|${line.leaveDays}` — the exact `?leave=` the line's link opens
+ * on the detail page, so the preview and the page it leads to cannot disagree.
+ * Returns slug only; the card looks the city up in its own index.
+ */
+export function computeHolidayTops(chips: HolidayChip[], fromSlug: string, lang: Lang): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const chip of chips) {
+    for (const line of holidayLines(chip)) {
+      if (!line.option) continue;
+      const top = computeHolidayPicks(chip, line.option, fromSlug, lang, 1)[0];
+      if (top) out[`${chip.key}|${line.leaveDays}`] = top.slug;
+    }
+  }
+  return out;
 }

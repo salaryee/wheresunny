@@ -4,7 +4,6 @@ import { hasCityDeep } from "@/lib/phase2";
 import { getCity } from "@/lib/data";
 import { monthIndex } from "@/lib/format";
 import { cityIndex } from "@/lib/home-data";
-import { cityCrossLinks } from "@/lib/cross-links";
 import { monthRanking } from "@/lib/month-rank";
 import { defaultOrigin, seriesOf } from "@/lib/origin";
 import { TIMING_YEAR } from "@/lib/timing-words";
@@ -14,10 +13,11 @@ import type { City, Lang } from "@/lib/types";
 /**
  * The city screen's shell, shared by the routes that show it:
  *
- *   /city/bangkok        — mode B (v10): the 12-month ranking, opening on the #1 month
- *                          and that month's week ranking
- *   /city/bangkok?m=2    — mode A (v10, rewritten to `/city/bangkok/m/2` by middleware):
- *                          the chosen month's summary, its annual rank and its week ranking
+ *   /city/bangkok        — mode B (v10.1): the one-line verdict, the 12-month ranking,
+ *                          that month's week ranking and the selected week — in that order
+ *   /city/bangkok?m=2    — mode A (v10.1, rewritten to `/city/bangkok/m/2` by middleware):
+ *                          the chosen month's verdict, its week ranking, the selected week
+ *                          and the 12-month ranking below
  *   /city/bangkok/w/20   — the same screen with week 20 already selected and its month
  *                          (the week's start month) in the guide
  *                          (`?w=20` is rewritten to it in middleware)
@@ -76,7 +76,6 @@ export function CityScreen({
         cc: origin.cc,
       }}
       originSeries={seriesOf(origin)}
-      crossLinks={cityCrossLinks(city)}
       weekAlts={weekAltTable(city, lang)}
       deep={hasCityDeep(city.slug) ? <CityDeep slug={city.slug} lang={lang} /> : undefined}
       cityIndex={cityIndex()}

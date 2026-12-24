@@ -785,6 +785,63 @@ function chipFromCluster(hols: Map<number, HolidayDay>, c: HolidayCluster, lang:
   };
 }
 
+/* ------------------------------------------- v10.1 holiday lines (2026-12-24) */
+
+export type HolidayLineKind = "natural" | "bridge";
+
+export type HolidayLine = {
+  kind: HolidayLineKind;
+  option: HolidayOption | null;
+  days: number;
+  leaveDays: number;
+  /** the weeks this line's window touches (1–52); empty for a fallback chip */
+  weeks: number[];
+};
+
+/**
+ * The at most two lines the home's unified holiday card shows for one break:
+ *   1. the longest natural window (no leave) — `3일 연휴 · 2/6–9`
+ *   2. the longest bridge (leave 1–3 days) that buys more days — `연차 3일 → 9일 · 2/6–14`
+ * A cluster with no natural window keeps its longest bridge as its single line; a
+ * country with no holiday file keeps its one season week.
+ *
+ * Shared by the home card and the server-side no.1 preview (`computeHolidayTops`), so
+ * a line's `leaveDays` is exactly the `?leave=` its link opens on the detail page.
+ */
+export function holidayLines(chip: HolidayChip): HolidayLine[] {
+  const opts = chip.options ?? [];
+  if (!opts.length) {
+    return [{ kind: "natural", option: null, days: 0, leaveDays: 0, weeks: [chip.week].filter((w) => w > 0) }];
+  }
+  const natural = opts.find((o) => o.leaveDays === 0) ?? null;
+  const bridges = opts.filter((o) => o.leaveDays > 0).sort((a, b) => b.days - a.days || a.leaveDays - b.leaveDays);
+  const longestBridge = bridges[0] ?? null;
+  const lines: HolidayLine[] = [];
+  if (natural) {
+    lines.push({
+      kind: "natural",
+      option: natural,
+      days: natural.days,
+      leaveDays: 0,
+      weeks: weeksOfSpan(natural.start, natural.end),
+    });
+  }
+  if (longestBridge && (!natural || longestBridge.days > natural.days)) {
+    lines.push({
+      kind: "bridge",
+      option: longestBridge,
+      days: longestBridge.days,
+      leaveDays: longestBridge.leaveDays,
+      weeks: weeksOfSpan(longestBridge.start, longestBridge.end),
+    });
+  }
+  if (!lines.length) {
+    const o = opts[opts.length - 1];
+    lines.push({ kind: "bridge", option: o, days: o.days, leaveDays: o.leaveDays, weeks: weeksOfSpan(o.start, o.end) });
+  }
+  return lines;
+}
+
 /* ------------------------------------------------------------ unified 3-mode card */
 
 /**
