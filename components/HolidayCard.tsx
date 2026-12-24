@@ -186,7 +186,7 @@ export function HolidayCard({
               >
                 <h3
                   data-holiday-cluster-title
-                  className="m-0 px-[2px] text-t14 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]"
+                  className="m-0 px-[2px] text-[15px] font-bold leading-[1.35] text-[#0F1728] [word-break:keep-all]"
                 >
                   {chipTitle}
                 </h3>
@@ -236,7 +236,7 @@ export function HolidayCard({
                         >
                           <span
                             data-holiday-line-main
-                            className="min-w-0 flex-1 truncate whitespace-nowrap text-t14 font-bold leading-[1.3] text-[#0F1728] tnum"
+                            className="min-w-0 flex-1 truncate whitespace-nowrap text-t14 font-normal leading-[1.35] text-[#4E5968] tnum"
                           >
                             {main}
                           </span>
@@ -247,8 +247,8 @@ export function HolidayCard({
                                 data-amber={amber ? "1" : "0"}
                                 className={
                                   amber
-                                    ? "inline-flex h-[28px] items-center whitespace-nowrap rounded-full bg-[#FFF4D6] px-[10px] text-t16 font-extrabold leading-none text-[#B45309] tnum"
-                                    : "inline-flex h-[28px] items-center whitespace-nowrap px-[2px] text-t16 font-extrabold leading-none text-[#0F1728] tnum"
+                                    ? "inline-flex h-[24px] items-center whitespace-nowrap rounded-full bg-[#FFF4D6] px-[8px] text-[13px] font-semibold leading-none text-[#B45309] tnum"
+                                    : "inline-flex h-[24px] items-center whitespace-nowrap px-[2px] text-t14 font-semibold leading-none text-[#64748B] tnum"
                                 }
                               >
                                 {daysText}
