@@ -15,7 +15,7 @@ import type { City, Lang } from "./types";
  * For each of the 52 weeks where the city's own week is a rainy week
  * (`weekIsRainy`: rainy days ≥ 3.0 or grade 🌧️) it picks up to two places that
  * are drier THAT SAME WEEK, from the language's popularity pool
- * (`holidayPool(lang)`: KO fame ≥ 2.7, EN the Tier 1 city set), never the city
+ * (`holidayPool(lang)`: KO fame ≥ 2.3 (the 4-tier table's S and A), EN the Tier 1 city set), never the city
  * itself and never the reader's departure city.
  *
  * How a candidate is chosen (all from the same 52 weekly cells — nothing is
@@ -82,7 +82,7 @@ export function weekAltTable(city: City, lang: Lang): WeekAltTable {
           hi: Math.round(kk.tmax),
           pair,
         },
-        key: [clear, sameStyle, sameRegion, fameOf(c.slug), -kk.rain],
+        key: [clear, sameStyle, sameRegion, fameOf(c.slug, lang), -kk.rain],
       });
     }
     rows.sort(

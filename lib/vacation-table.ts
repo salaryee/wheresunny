@@ -24,7 +24,7 @@ import type { Lang } from "./types";
  * up to 60 and slip past the guard.
  *
  * The candidates are the language's popularity pool, the same one the holiday card
- * draws (lib/holiday-table.ts: KO the well-known-outbound shortlist at fame >= 2.7,
+ * draws (lib/holiday-table.ts: KO the well-known-outbound shortlist at fame >= 2.3,
  * EN the 52 Tier 1 cities) — a weather ranking over all 239 kept returning obscure
  * places that repeat on every month chip. Each month also carries a whole-dataset
  * safety bucket at HOLIDAY_FALLBACK_INDEX (the highest-comfort cities of all 239), read

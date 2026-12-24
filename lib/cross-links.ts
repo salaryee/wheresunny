@@ -4,7 +4,7 @@ import { timingOf } from "./timing";
 import { fameOf } from "./region-board";
 import { shortCityName } from "./v3";
 import { COMPARE_WHITELIST, pairsOfCity, pairWeek } from "./compare-pairs";
-import type { City } from "./types";
+import type { City, Lang } from "./types";
 
 /**
  * The two link blocks at the foot of a city screen.
@@ -70,14 +70,14 @@ function clearWeeks(city: City): number {
  * The ranking is the block's subtitle, in order: fewest rainy days inside the city's
  * own dry run first, then how many weeks of the year are clear under the same
  * two-axis grade the 52-week grid paints (`lib/comfort`), then how well known the
- * place is (`fameOf`) — so the block cannot promise a sky the city's own page would
+ * place is (`fameOf`, this language's 4-tier table) — so the block cannot promise a sky the city's own page would
  * not show, and a reader still meets names they know. A frozen-but-dry city is held
  * back to the fill, because "sunny" must not mean "−5°C".
  */
-export function sunnyCitiesInRegion(city: City, n = 4): SunnyCityLink[] {
+export function sunnyCitiesInRegion(city: City, n = 4, lang: Lang = "ko"): SunnyCityLink[] {
   const scored = CITIES.filter((c) => c.slug !== city.slug && c.region === city.region).map((c) => {
     const dry = timingOf(c).dry;
-    return { city: c, dry, clears: clearWeeks(c), fame: fameOf(c.slug) };
+    return { city: c, dry, clears: clearWeeks(c), fame: fameOf(c.slug, lang) };
   });
   scored.sort(
     (x, y) =>
@@ -144,10 +144,10 @@ export function comparesForCity(city: City, n = 3): CompareLink[] {
   return picked.map(compareLink).filter((l): l is CompareLink => l !== null);
 }
 
-export function cityCrossLinks(city: City): CityCrossLinks {
+export function cityCrossLinks(city: City, lang: Lang = "ko"): CityCrossLinks {
   return {
     region: city.region,
-    cities: sunnyCitiesInRegion(city, 4),
+    cities: sunnyCitiesInRegion(city, 4, lang),
     compares: comparesForCity(city, 3),
   };
 }

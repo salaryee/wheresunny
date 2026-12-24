@@ -289,7 +289,7 @@ export function pickHolidayCities(
     const cands: RecoCandidate<Item>[] = [];
     add(cands, collect(true), "near", Infinity);
     if (cands.length < limit) add(cands, safetyCells("near"), "near", limit);
-    return rankReco(cands, originLL, RECO_TOP_N)
+    return rankReco(cands, originLL, RECO_TOP_N, lang)
       .slice(0, limit)
       .map(toPick);
   }
@@ -304,13 +304,13 @@ export function pickHolidayCities(
   add(farCands, collect(false), "far", Infinity);
   if (farCands.length < farWant) add(farCands, safetyCells("far"), "far", farWant);
   const picks = [
-    ...rankReco(nearCands, originLL, RECO_TOP_N).slice(0, nearWant),
-    ...rankReco(farCands, originLL, RECO_TOP_N).slice(0, farWant),
+    ...rankReco(nearCands, originLL, RECO_TOP_N, lang).slice(0, nearWant),
+    ...rankReco(farCands, originLL, RECO_TOP_N, lang).slice(0, farWant),
   ].map(toPick);
   if (picks.length < limit) {
     const extra: RecoCandidate<Item>[] = [];
     add(extra, safetyCells("far"), "far", limit - picks.length);
-    picks.push(...rankReco(extra, originLL, RECO_TOP_N).slice(0, limit - picks.length).map(toPick));
+    picks.push(...rankReco(extra, originLL, RECO_TOP_N, lang).slice(0, limit - picks.length).map(toPick));
   }
   return picks;
 }

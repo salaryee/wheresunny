@@ -9,7 +9,7 @@ export const runtime = "nodejs";
  * (lib/holiday-table.ts).
  *
  * The table is per language — the Korean home ranks the well-known-outbound pool
- * (`popularPool(2.7)`) and the English home the 52 Tier 1 cities — so the card asks
+ * (`popularPool(2.3)`) and the English home the 52 Tier 1 cities — so the card asks
  * for its own language: `/api/holiday-picks?lang=en` or `?lang=ko` (missing → ko).
  *
  * The home ships only the weeks its first render needs; the browser asks for this

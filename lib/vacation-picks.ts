@@ -180,7 +180,7 @@ export function pickVacationCities(
   // never an empty row: the whole-dataset bucket built comfort-first when the reach is exhausted
   if (cands.length < 3 && buckets[HOLIDAY_FALLBACK_INDEX]) add(buckets[HOLIDAY_FALLBACK_INDEX]);
 
-  const ranked = rankReco(cands, { lat: origin.lat, lon: origin.lon }, RECO_TOP_N);
+  const ranked = rankReco(cands, { lat: origin.lat, lon: origin.lon }, RECO_TOP_N, lang);
   return ranked.slice(0, limit).map(({ item: cell, reco, slot }) => {
     const c = cityIndex[cell[0]];
     return {

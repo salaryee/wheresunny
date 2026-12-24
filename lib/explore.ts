@@ -4,6 +4,7 @@ import { monthOutlook } from "./signal";
 import { clearestWeekInMonth, fameOf } from "./region-board";
 import { timingOf } from "./timing";
 import { shortCityName } from "./v3";
+import type { Lang } from "./types";
 
 /**
  * The compact explorer index for /destinations: one row per city with the 12 monthly
@@ -50,13 +51,13 @@ export type ExploreItem = {
   rain: number;
   hi: number;
   lo: number;
-  /** the booking weight of the popular pool (0 for a city outside it) */
+  /** the city's fame tier in this language's 4-tier table (lib/fame.ts; 0 outside it) */
   fame: number;
   /** index 0 = January */
   months: ExploreMonth[];
 };
 
-export function exploreItems(): ExploreItem[] {
+export function exploreItems(lang: Lang = "ko"): ExploreItem[] {
   return CITIES.map((city) => {
     const months: ExploreMonth[] = Array.from({ length: 12 }, (_, m) => {
       const o = monthOutlook(city, m);
@@ -90,7 +91,7 @@ export function exploreItems(): ExploreItem[] {
       rain: Math.round(dry.rain * 10) / 10,
       hi: Math.round(dry.hi),
       lo: Math.round(dry.lo),
-      fame: fameOf(city.slug),
+      fame: fameOf(city.slug, lang),
       months,
     };
   });

@@ -14,7 +14,7 @@ import {
  *
  * Everything here is read from the same NASA POWER monthly averages as the rest of the
  * site (`monthOutlook` over the 52 weekly cells); nothing is a hand-picked list:
- *   · candidates — the language's popular pool (`holidayPool`: KO fame ≥ 2.7, EN Tier 1),
+ *   · candidates — the language's popular pool (`holidayPool`: KO fame ≥ 2.3, EN Tier 1),
  *     under the same 5°C–35.5°C guard the picks use, so a frozen month is not sold as rain;
  *   · the bar — a city enters only when its weekly rainy days, rounded to the one decimal
  *     the row prints, reach 3.0 (VACATION_WARN_MIN_RAIN). A month where nobody clears it

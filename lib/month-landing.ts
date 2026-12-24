@@ -112,7 +112,7 @@ export function cityLabel(city: City, lang: Lang): string {
 
 /* ------------------------------------------------------------------ the ranking */
 
-function rankMonth(month: number): MonthCity[] {
+function rankMonth(month: number, lang: Lang): MonthCity[] {
   const out: MonthCity[] = [];
   for (const city of CITIES) {
     if (city.cc === "KR") continue; // the reader travels outbound; the home board says the same
@@ -133,7 +133,7 @@ function rankMonth(month: number): MonthCity[] {
     (a, b) =>
       a.rain - b.rain ||
       a.mm - b.mm ||
-      fameOf(b.city.slug) - fameOf(a.city.slug) ||
+      fameOf(b.city.slug, lang) - fameOf(a.city.slug, lang) ||
       a.city.slug.localeCompare(b.city.slug)
   );
 }
@@ -143,26 +143,27 @@ function mild(rows: MonthCity[]): MonthCity[] {
   return rows.filter((r) => r.hi >= COLD_HI && r.hi < HOT_HI);
 }
 
-const RANK_CACHE = new Map<number, MonthCity[]>();
-const MILD_CACHE = new Map<number, MonthCity[]>();
+const RANK_CACHE = new Map<string, MonthCity[]>();
+const MILD_CACHE = new Map<string, MonthCity[]>();
 
-function ranked(month: number): MonthCity[] {
-  const hit = RANK_CACHE.get(month);
+function ranked(month: number, lang: Lang): MonthCity[] {
+  const key = `${lang}:${month}`;
+  const hit = RANK_CACHE.get(key);
   if (hit) return hit;
-  const rows = rankMonth(month);
-  RANK_CACHE.set(month, rows);
-  MILD_CACHE.set(month, mild(rows));
+  const rows = rankMonth(month, lang);
+  RANK_CACHE.set(key, rows);
+  MILD_CACHE.set(key, mild(rows));
   return rows;
 }
 
-function mildOf(month: number): MonthCity[] {
-  ranked(month);
-  return MILD_CACHE.get(month)!;
+function mildOf(month: number, lang: Lang): MonthCity[] {
+  ranked(month, lang);
+  return MILD_CACHE.get(`${lang}:${month}`)!;
 }
 
-/** the twenty rows the page prints */
-export function monthRows(month: number): MonthCity[] {
-  return mildOf(month).slice(0, TOP_N);
+/** the twenty rows the page prints — `lang` picks the language's fame tie-break */
+export function monthRows(month: number, lang: Lang = "ko"): MonthCity[] {
+  return mildOf(month, lang).slice(0, TOP_N);
 }
 
 /* ------------------------------------------------------------------ regional notes */
@@ -202,7 +203,7 @@ export type RegionNote = {
  * dataset.
  */
 export function regionNotes(month: number, lang: Lang): RegionNote[] {
-  const rows = mildOf(month);
+  const rows = mildOf(month, lang);
   const ko = lang === "ko";
   const m = monthName(month, lang);
 
@@ -333,8 +334,8 @@ export function monthSeo(month: number, lang: Lang): { title: string; descriptio
 export function monthCopy(month: number, lang: Lang): MonthCopy {
   const ko = lang === "ko";
   const m = monthName(month, lang);
-  const rows = ranked(month);
-  const good = mildOf(month);
+  const rows = ranked(month, lang);
+  const good = mildOf(month, lang);
   const dryCount = good.filter((r) => r.rain <= DRY_RAIN).length;
   const driest = good[0];
   const wettest = rows[rows.length - 1];

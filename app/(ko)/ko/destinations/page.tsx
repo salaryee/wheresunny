@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <DestinationList lang="ko" initialFrom={defaultOrigin("ko")} items={exploreItems()} month={kstMonth()} />;
+  return <DestinationList lang="ko" initialFrom={defaultOrigin("ko")} items={exploreItems("ko")} month={kstMonth()} />;
 }

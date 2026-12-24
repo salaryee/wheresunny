@@ -35,7 +35,7 @@ import {
 export function MonthLanding({ lang, month }: { lang: Lang; month: number }) {
   const ko = lang === "ko";
   const c = monthCopy(month, lang);
-  const rows = monthRows(month);
+  const rows = monthRows(month, lang);
   const notes = regionNotes(month, lang);
   const base = ko ? "/ko" : "";
   const months = monthNav(lang);

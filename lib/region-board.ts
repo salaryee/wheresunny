@@ -1,5 +1,5 @@
 import { CITIES } from "./data";
-import { FAME, PRIORITY } from "./fame";
+import { fameOf, POPULAR_EN, PRIORITY } from "./fame";
 import { monthIndex } from "./format";
 import { monthOutlook, roundTemp } from "./signal";
 import { gradeOf, gradeRank, type Tone } from "./comfort";
@@ -18,9 +18,12 @@ import type { City, Lang } from "./types";
  * The candidate pool is a curated list of representative leisure destinations, not
  * every one of the 246 — a "popular" board has to be a shortlist, not a ranking of
  * the whole catalogue. Within that pool fame decides the order, and the month's
- * season index nudges it by at most ±0.15: a famous city in its quiet season can be
- * passed by a slightly less famous one at its peak, but fame still leads, so the
- * list never fills up with places nobody is actually booking.
+ * season index nudges it by at most ±0.15. Since 2026-12-24 fame is the 4-tier table
+ * (lib/fame.ts: S 3.0 · A 2.3 · B 1.6 · C 1.0, separate per language) with 0.7 between
+ * tiers, so the nudge can no longer cross a tier boundary — it only reorders cities
+ * inside one tier. The order is therefore tier first, then the month's season, then
+ * the language's own table order (priorityIn) — the list never fills up with places
+ * nobody is actually booking.
  */
 
 /** demand state of the month, with the wording the row badge shows */
@@ -104,7 +107,7 @@ function demandOf(city: City, month: number, lang: Lang): DemandBadge {
   return { ko: `${m}은 보통`, en: "Average", tone: "normal" };
 }
 
-/** fame leads; the month's season index only nudges it, by at most half a fame step */
+/** fame leads; the month's season index only nudges it, by at most ±0.15 — well under the 0.7 gap between fame tiers */
 function demandBonus(months: number[] | null, month: number): number {
   if (!months) return 0;
   const index = months[month];
@@ -115,37 +118,47 @@ export type Entry = { city: City; score: number; order: number };
 
 export { fameOf } from "./fame";
 
+/** the EN table's own order inside a tier — the KO one is PRIORITY in lib/fame.ts */
+const PRIORITY_EN = new Map<string, number>(POPULAR_EN.map(([slug], i) => [slug, i]));
+
+/** the language's table order for a slug (lower = earlier); unknown → last */
+function priorityIn(slug: string, lang: Lang): number {
+  return (lang === "en" ? PRIORITY_EN : PRIORITY).get(slug) ?? 999;
+}
+
 /**
  * The curated leisure pool, fame-first, outbound only (a reader departs from Korea).
  * Exported because the home timing feed and the reverse-destination board both draw
  * from the same shortlist the popular board does — one definition, three screens.
  *
- * `minFame` narrows the pool to the fame tiers at or above the cut. The full pool is
- * 233 of the 239 cities (POPULAR lists every city outside Korea — everything from a 3.0
- * global icon down to a 1.6 secondary stop), which is fine for the boards that sort by
- * fame but is no shortlist for a screen that ranks by weather alone (the holiday card).
- * A caller that needs "the places people actually book" passes the tier cut:
- * 3.0 global icon · 2.7 well-known holiday name · 2.3 recognised name · 1.9 secondary.
+ * `minFame` narrows the pool to the fame tiers at or above the cut, and `lang` picks
+ * the language's 4-tier table (lib/fame.ts, 2026-12-24) and its own tie-break order.
+ * The full pool is 233 of the 239 cities (the table carries every city outside Korea —
+ * everything from the 3.0 global icon down to the 1.0 niche tail), which is fine for
+ * the boards that sort by fame but is no shortlist for a screen that ranks by weather
+ * alone (the holiday card). A caller that needs "the places people actually book"
+ * passes the tier cut: 3.0 S global icon · 2.3 A well-known leisure destination ·
+ * 1.6 B recognised secondary · 1.0 C niche.
  */
-export function popularPool(minFame = 0): Entry[] {
+export function popularPool(minFame = 0, lang: Lang = "ko"): Entry[] {
   const out: Entry[] = [];
   for (const city of CITIES) {
-    const fame = FAME.get(city.slug);
-    if (fame === undefined || fame <= 0) continue;
+    const fame = fameOf(city.slug, lang);
+    if (fame <= 0) continue;
     if (fame < minFame) continue;
     if (city.cc === "KR") continue; // the reader departs from here; keep the board outbound
-    out.push({ city, score: fame, order: PRIORITY.get(city.slug) ?? 999 });
+    out.push({ city, score: fame, order: priorityIn(city.slug, lang) });
   }
   return out;
 }
 
-function poolFor(regions: string[] | null): Entry[] {
-  const all = popularPool();
+function poolFor(regions: string[] | null, lang: Lang): Entry[] {
+  const all = popularPool(0, lang);
   return regions ? all.filter((e) => regions.includes(e.city.region)) : all;
 }
 
 export function regionBoard(lang: Lang, month: number): BoardTab[] {
-  const pools = TABS.map((tab) => poolFor(tab.regions));
+  const pools = TABS.map((tab) => poolFor(tab.regions, lang));
 
   return TABS.map((tab, i) => {
     const ranked = pools[i]
