@@ -241,7 +241,8 @@ export function computeHolidayPicks(
     const weather = Math.max(0, Math.min(100, Math.round(w.score * 10) / 10));
     const reco = recoScore(
       { slug: c.slug, weather, rain: w.rain, mm: w.mm, lat: c.lat, lon: c.lon },
-      originLL
+      originLL,
+      lang
     );
     // 2 × (1 + km / 800) hours of flying against the whole break's hours
     const roundtripHours = Math.round(reco.hours * 2 * 10) / 10;

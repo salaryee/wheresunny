@@ -1,6 +1,7 @@
 import { cityStyleOf, type CityStyle } from "./city-style";
 import { toneOf, type Tone } from "./comfort";
 import { fameOf } from "./fame";
+import type { Lang } from "./types";
 
 /**
  * The home recommendation score — 60 / 25 / 15 (2026-12-23).
@@ -13,7 +14,8 @@ import { fameOf } from "./fame";
  *   · 날씨 60%  — W = clear_score (0–100). A holiday week's own score; a month's
  *                 weekly average (one decimal).
  *   · 인기·접근성 25% — P = 0.5 · fame_norm + 0.5 · access
- *       fame_norm = clamp(((fame − 1.5) / 1.6) · 100, 0, 100)   (POPULAR, lib/fame.ts)
+ *       fame_norm = clamp(((fame − 1.0) / 2.0) · 100, 0, 100)   (4단계 티어 S100·A65·B30·C0, lib/fame.ts)
+ *       — 언어별(KO/EN) 티어를 쓴다. 언어를 넘기지 않으면 KO.
  *       access    = great-circle distance from the departure → approximate flight
  *                   time h = 1 + km / 800; h ≤ 2 → 100, h ≥ 9.5 → 0, linear between
  *   · 유형 균형 15% — a slot quota, not a bonus: inside the top five at most three
@@ -48,9 +50,9 @@ export const RECO_TOP_N = 5;
 export const RECO_STYLE_CAP = 3;
 /** W below this never qualifies as a recommendation */
 export const RECO_MIN_WEATHER = 60;
-/** fame scale → 0–100: 1.5 (bottom of POPULAR) to 3.1 (above the 3.05 icon) */
-export const RECO_FAME_MIN = 1.5;
-export const RECO_FAME_SPAN = 1.6;
+/** fame tier → 0–100: C 1.0 = 0, B 1.6 = 30, A 2.3 = 65, S 3.0 = 100 */
+export const RECO_FAME_MIN = 1.0;
+export const RECO_FAME_SPAN = 2.0;
 /** approximate flight time h = 1 + km / 800 — access is full inside 2 h, zero at 9.5 h */
 export const RECO_CRUISE_KMH = 800;
 export const RECO_ACCESS_FULL_H = 2;
@@ -83,7 +85,7 @@ export function accessScore(km: number): number {
   return Math.max(0, (100 * (RECO_ACCESS_ZERO_H - h)) / (RECO_ACCESS_ZERO_H - RECO_ACCESS_FULL_H));
 }
 
-/** fame on the site's own scale → 0–100 */
+/** fame tier (1.0–3.0) → 0–100 */
 export function fameNorm(fame: number): number {
   return Math.max(0, Math.min(100, ((fame - RECO_FAME_MIN) / RECO_FAME_SPAN) * 100));
 }
@@ -106,7 +108,7 @@ export type RecoScore = {
   /** site grade of the period before the temperature guard (candidates already passed it) */
   tone: Tone;
   style: CityStyle;
-  /** raw fame from POPULAR (0 outside the pool) */
+  /** raw fame from the language's tier table (0 outside the table) */
   fame: number;
   fameNorm: number;
   /** great-circle km from the departure */
@@ -122,12 +124,12 @@ export type RecoScore = {
   qualified: boolean;
 };
 
-/** score one candidate from a departure city */
-export function recoScore(input: RecoInput, origin: LatLon): RecoScore {
+/** score one candidate from a departure city — `lang` picks the KO or EN fame tier */
+export function recoScore(input: RecoInput, origin: LatLon, lang: Lang = "ko"): RecoScore {
   const km = haversineKm(origin, input);
   const hours = flightHours(km);
   const access = accessScore(km);
-  const fame = fameOf(input.slug);
+  const fame = fameOf(input.slug, lang);
   const fn = fameNorm(fame);
   const popularity = 0.5 * fn + 0.5 * access;
   const total = (RECO_WEIGHT_WEATHER * input.weather + RECO_WEIGHT_POPULAR * popularity) / RECO_WEIGHT_TOTAL;
@@ -182,11 +184,16 @@ function axisScore(r: RecoScore): number {
  * The first RECO_TOP_N entries are the ranked top five; `slot` marks the entries the
  * quota brought in.
  */
-export function rankReco<T>(candidates: RecoCandidate<T>[], origin: LatLon, topN = RECO_TOP_N): RecoRanked<T>[] {
+export function rankReco<T>(
+  candidates: RecoCandidate<T>[],
+  origin: LatLon,
+  topN = RECO_TOP_N,
+  lang: Lang = "ko"
+): RecoRanked<T>[] {
   const scored = candidates.map((c) => ({
     item: c.item,
     slug: c.input.slug,
-    reco: recoScore(c.input, origin),
+    reco: recoScore(c.input, origin, lang),
   }));
   const good = scored
     .filter((s) => s.reco.qualified)
@@ -256,9 +263,9 @@ export function reasonHours(hours: number): string {
 export function recoReasonKind(reco: RecoScore, slot: RecoSlot): RecoReasonKind {
   if (!reco.qualified) return "weather";
   if (slot === "balance") return "balance";
-  if (reco.hours <= 3 && reco.fame >= 2.7) return "nearPopular";
+  if (reco.hours <= 3 && reco.fame >= 2.3) return "nearPopular";
   if (reco.hours <= 3) return "nearby";
-  if (reco.fame >= 2.95) return "popular";
+  if (reco.fame >= 3.0) return "popular";
   if (reco.style === "resort") return "resort";
   return "flight";
 }

@@ -19,11 +19,12 @@ import type { Lang } from "./types";
  * (2026-12-23). Ranking by weather alone over the whole catalogue kept returning the
  * same obscure names (`치앙마이·방콕·리장` · `Santiago·Mexico City·Lima`) whichever tab
  * or chip was chosen — a 3-row card is a shortlist of places people actually book:
- *   · ko — `popularPool()` at the `fame >= 2.7` cut, the fame scale's "well-known
- *     holiday name" tier (39 cities). The bare pool is not a shortlist: its POPULAR
- *     list carries 233 of the 239 cities (every city outside Korea, a 1.6 secondary
- *     stop like 리장 2.1 included), which is fine for the boards that sort by fame
- *     and no filter at all for a weather-ranked card;
+ *   · ko — `popularPool()` at the `fame >= 2.3` cut, the 4-tier table's S and A
+ *     tiers (69 cities — global icons plus well-known leisure destinations). The bare
+ *     pool is not a shortlist: POPULAR_KO carries all 239 cities (C 1.0 like 리장 or
+ *     치앙라이 included), which is fine for the boards that sort by fame and no filter
+ *     at all for a weather-ranked card; (2026-12-24: cut lowered from 2.7 to 2.3 with
+ *     the 4-tier fame table — A is the new "well-known" line);
  *   · en — the 52 Tier 1 city overviews (`TIER1_CITY_SLUGS`).
  *
  * When the pool cannot fill a region's list under the temperature guard, the week
@@ -40,8 +41,8 @@ import type { Lang } from "./types";
 const COLD_GUARD = 5;
 const HOT_GUARD = 35.5;
 
-/** KO pool cut: the fame scale's "well-known holiday name" line (region-board.ts) */
-export const KO_POOL_MIN_FAME = 2.7;
+/** KO pool cut: S and A of the 4-tier fame table (lib/fame.ts, 2026-12-24) */
+export const KO_POOL_MIN_FAME = 2.3;
 /** whole-dataset safety candidates each week keeps (comfort first) */
 export const HOLIDAY_SAFETY_TOP = 8;
 
