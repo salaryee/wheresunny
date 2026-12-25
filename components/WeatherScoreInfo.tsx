@@ -107,7 +107,7 @@ export function WeatherScoreSheet({ open, onClose, lang }: { open: boolean; onCl
       ]
     : [
         { name: "Dryness", sub: "Days without rain · 1 − rain probability", pct: "60%" },
-        { name: "Temperature", sub: "Daily mean 23.5°C · closest is best", pct: "27%" },
+        { name: "Temperature", sub: "Daily mean 23.5°C (74°F) · closest is best", pct: "27%" },
         { name: "Humidity", sub: "55% or below is full marks", pct: "13%" },
       ];
 
@@ -139,7 +139,7 @@ export function WeatherScoreSheet({ open, onClose, lang }: { open: boolean; onCl
         </ul>
 
         <p className="mb-0 mt-[14px] text-t12 font-bold leading-[1.3] text-[#64748B]">
-          {ko ? "점수 색상" : "Score colour"}
+          {ko ? "점수 색상" : "Score color"}
         </p>
         <ul className="m-0 mt-[8px] list-none rounded-control border border-[#E5E8EB] p-0">
           {BANDS.map((b, i) => (
