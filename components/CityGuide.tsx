@@ -22,6 +22,7 @@ import { ToneMiniIcon } from "./ToneMiniIcon";
  *       절대 스케일 `max = 7일/주` 고정 — 도시를 바꿔도 같은 높이가 같은 비의 양이라는 뜻이고,
  *       달력순 1→12월 고정(순위순/월순 토글과 무관). 현재 선택 달은 맑은 달(ideal·clear)이면 앰버,
  *       비 잦은 달(wet)이면 슬레이트 `#475569`, 나머지는 슬레이트.
+ *       막대 영역 안 `1.5일/주` 위치에 가로 점선 참고선 1줄(라벨 없음, 막대 뒤).
  *       막대 하나(컬럼 전체)가 `<button>` 하나라 탭하면 그 달로 전환된다.
  *   · CityWeekRanking — 고른 달의 주차 순위. 한 줄을 누르면 아래 주간 상세가 그 주로 바뀐다.
  *
@@ -81,6 +82,9 @@ function rainWeekText(rain: number, lang: Lang): string {
 
 /** v10.3 rain minibar — absolute scale: 7 rainy days/week fills the bar, every city on the same ruler */
 const RAIN_BAR_MAX = 7;
+/** v10.3.1 참고선 — 1.5일/주(비 적음 참고선) 위치. 보장선이 아니라 가이드라 순수 점선만 둔다 */
+const RAIN_LOW_GUIDE_DAYS = 1.5;
+const RAIN_LOW_GUIDE_PCT = (RAIN_LOW_GUIDE_DAYS / RAIN_BAR_MAX) * 100;
 
 /** compact grade word for a ranking row — EN long labels (`Mostly clear`) clip at 360px */
 function gradeWord(tone: MonthRankRow["tone"], lang: Lang, full: string): string {
@@ -202,7 +206,11 @@ export function CityMonthRanking({
       </div>
       <div
         role="group"
-        aria-label={ko ? "1~12월 주당 비 오는 날 막대 그래프" : "Rainy days per week by month"}
+        aria-label={
+          ko
+            ? "1~12월 주당 비 오는 날 막대 그래프 · 비 적음 참고선: 주 1.5일"
+            : "Rainy days per week by month · low-rain guide: 1.5d/wk"
+        }
         data-rain-minibar
         className="mt-[8px] flex items-stretch"
       >
@@ -224,10 +232,17 @@ export function CityMonthRanking({
               onClick={() => onPickMonth(r.m, r.week)}
               className="group flex h-[56px] min-w-0 flex-1 flex-col items-stretch pt-[2px]"
             >
-              <span className="flex h-[36px] w-full shrink-0 items-end justify-center border-b border-[#E5E8EB]">
+              <span className="relative flex h-[36px] w-full shrink-0 items-end justify-center border-b border-[#E5E8EB]">
+                {/* 1.5일/주 참고선 — 막대 뒤(z-0) 1px 점선, 라벨 없음 */}
+                <span
+                  aria-hidden="true"
+                  data-rain-guide
+                  className="pointer-events-none absolute inset-x-0 z-0 border-t border-dashed border-[#CBD5E1]"
+                  style={{ bottom: `${RAIN_LOW_GUIDE_PCT}%` }}
+                />
                 <span
                   data-rain-bar-fill
-                  className={`block w-[56%] max-w-[14px] rounded-[4px] transition-colors ${
+                  className={`relative z-[1] block w-[56%] max-w-[14px] rounded-[4px] transition-colors ${
                     on ? (rainy ? "bg-[#475569]" : "bg-[#F59E0B]") : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
                   }`}
                   style={{ height: `${barH(r.rain)}%`, minHeight: 3 }}
