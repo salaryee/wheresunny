@@ -64,7 +64,7 @@ export default function About() {
               month*, not the deserts that are dry all year.
             </li>
             <li>
-              <b>Compare two cities week for week</b> — rainy days, temperature and comfort side by side, on the same seven
+              <b>Compare two cities week for week</b> — rainy days, temperature and the weather score side by side, on the same seven
               days.
             </li>
             <li>
@@ -79,7 +79,7 @@ export default function About() {
           Rainy-day levels come from the WMO 1991–2020 climate normals (days with ≥ 1 mm, submitted by national weather
           services and distributed by NOAA NCEI); week-to-week shape, temperature and humidity are weekly averages of NASA
           POWER daily data from 2016–2025. The two rain axes — how often it rains and how much falls — decide the four
-          grades, and a 0–100 trip comfort score ranks the weeks. The full method, the thresholds, the comfort formula and
+          grades, and a 0–100 weather score ranks the weeks. The full method, the thresholds, the score formula and
           the update schedule are on the <InLink href="/data">data page</InLink>.
         </P>
       </DocSection>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { toUnit, weekStart, WEEKDAYS_EN, WEEKDAYS_KO } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
 import { heatIndexC, outfitTransition, tempDelta } from "@/lib/origin";
@@ -9,6 +10,7 @@ import type { CityTexts } from "@/lib/city-copy";
 import type { City, Lang, Series } from "@/lib/types";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
+import { WeatherScoreSheet, WeatherScoreTrigger } from "./WeatherScoreInfo";
 
 /**
  * The selected week — toss-flat + a 7-day calendar strip + three compact figures
@@ -69,6 +71,7 @@ export function WeekPanel({
   texts: CityTexts;
   onOriginClick: () => void;
 }) {
+  const [scoreInfo, setScoreInfo] = useState(false);
   const k = city.weeks[week - 1];
   const band = gradeOf(k.rain, k.mm, k.tmax);
   const originMax = originSeries.tmax[week - 1];
@@ -183,7 +186,10 @@ export function WeekPanel({
         <div className="grid grid-cols-3">
           <span className="px-[4px] text-t12 font-semibold leading-[1.25] text-[#475569]">{s.rainFreq}</span>
           <span className="px-[4px] text-t12 font-semibold leading-[1.25] text-[#475569]">{s.tempRange}</span>
-          <span className="px-[4px] text-t12 font-semibold leading-[1.25] text-[#475569]">{s.comfort}</span>
+          {/* `날씨 점수 ⓘ` — the ⓘ opens the score explanation sheet */}
+          <span className="flex items-center justify-center px-[2px] text-t12 font-semibold leading-[1.25] text-[#475569]">
+            <WeatherScoreTrigger lang={lang} onOpen={() => setScoreInfo(true)} />
+          </span>
         </div>
 
         {/* row 2 — values at 16 px extrabold, one line each at 360 px */}
@@ -329,6 +335,7 @@ export function WeekPanel({
         ) : null}
       </div>
 
+      <WeatherScoreSheet open={scoreInfo} onClose={() => setScoreInfo(false)} lang={lang} />
     </section>
   );
 }

@@ -20,6 +20,7 @@ import { SectionDivider } from "./SectionDivider";
 import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { WeekSheet } from "./WeekSheet";
+import { WeatherScoreSheet, WeatherScoreTrigger } from "./WeatherScoreInfo";
 import { CityPicker } from "./CityPicker";
 import { useUnit } from "./UnitProvider";
 import { canNativeShare, shareLink } from "./share";
@@ -278,6 +279,7 @@ export function CompareClient({
   const { unit } = useUnit();
   const [week, setWeek] = useState(initialWeek);
   const [weekSheet, setWeekSheet] = useState(false);
+  const [scoreInfo, setScoreInfo] = useState(false);
   const [picker, setPicker] = useState<"a" | "b" | null>(null);
   const year = weekYear(week);
   const base = ko ? "/ko" : "";
@@ -724,9 +726,11 @@ export function CompareClient({
               })}
             </div>
 
-            {/* row 4 — trip comfort gauge */}
+            {/* row 4 — weather score gauge (`날씨 점수 ⓘ` opens the formula sheet) */}
             <div className="flex items-center py-[12px]">
-              <div className={rowLabel}>{c.rowComfort}</div>
+              <div className={`${rowLabel} flex items-center`}>
+                <WeatherScoreTrigger lang={lang} wrap onOpen={() => setScoreInfo(true)} />
+              </div>
               {sides.map(({ side, k }) => {
                 const scorePct = Math.max(0, Math.min(100, k.score));
                 return (
@@ -831,6 +835,8 @@ export function CompareClient({
         note={ko ? `${nameA} 날씨 기준` : `${nameA}'s weather`}
         onPick={(w) => changeWeek(w)}
       />
+
+      <WeatherScoreSheet open={scoreInfo} onClose={() => setScoreInfo(false)} lang={lang} />
 
       <CityPicker
         open={picker !== null}

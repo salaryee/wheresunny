@@ -5,7 +5,7 @@ import { DocCard, DocPage, DocSection, InLink, OutLink, P, StatRow, UL } from "@
 export const metadata: Metadata = {
   title: "데이터와 출처 — NASA POWER·WMO 평년값·TourismAPI",
   description:
-    `${CITY_COUNT}개 여행지 52주의 근거: NASA POWER 일별 자료(2016–2025), WMO 1991–2020 기후평년값, 1.0mm 강수일 기준, 일수×강수량(mm) 복합 판정, 여행 쾌적도 점수, 연 1회 갱신 주기를 정리했습니다.`,
+    `${CITY_COUNT}개 여행지 52주의 근거: NASA POWER 일별 자료(2016–2025), WMO 1991–2020 기후평년값, 1.0mm 강수일 기준, 일수×강수량(mm) 복합 판정, 날씨 점수, 연 1회 갱신 주기를 정리했습니다.`,
   alternates: { canonical: "/ko/data", languages: { en: "/data", ko: "/ko/data", "x-default": "/data" } },
 };
 
@@ -14,7 +14,7 @@ export default function DataKo() {
     <DocPage
       lang="ko"
       title="데이터와 출처"
-      lede="WhereSunny의 모든 숫자는 공개 기후 자료에서 나와요. 어떤 자료를 쓰고, 한 주를 어떻게 계산하고, 등급과 쾌적도 점수가 무엇을 뜻하며, 언제 새로 고치는지 이 페이지에 정리했어요."
+      lede="WhereSunny의 모든 숫자는 공개 기후 자료에서 나와요. 어떤 자료를 쓰고, 한 주를 어떻게 계산하고, 등급과 날씨 점수가 무엇을 뜻하며, 언제 새로 고치는지 이 페이지에 정리했어요."
       meta="2026년 1월 갱신 · 2027년 1월 재계산 예정"
     >
       <StatRow
@@ -80,7 +80,7 @@ export default function DataKo() {
         </P>
       </DocSection>
 
-      <DocSection id="comfort" title="4. 여행 쾌적도 점수(0~100)">
+      <DocSection id="comfort" title="4. 날씨 점수(0~100)">
         <P>
           주마다 점수 하나를 함께 계산해요. 주의 순위를 정하고, 달별 “어디가 맑을까” 순위를 매기는 데 써요. 여행자가
           실제로 느끼는 세 가지를 섞은 값이에요.

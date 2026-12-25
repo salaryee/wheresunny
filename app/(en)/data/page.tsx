@@ -6,7 +6,7 @@ import { ArrowRight } from "@/components/ArrowRight";
 export const metadata: Metadata = {
   title: "Data & sources — NASA POWER, WMO normals, TourismAPI",
   description:
-    `Where the ${CITY_COUNT} destinations' 52 weeks come from: NASA POWER daily data (2016–2025), WMO 1991–2020 climate normals, the 1.0 mm rainy-day rule, the days × millimetres grade, the trip comfort score, and the yearly update cycle.`,
+    `Where the ${CITY_COUNT} destinations' 52 weeks come from: NASA POWER daily data (2016–2025), WMO 1991–2020 climate normals, the 1.0 mm rainy-day rule, the days × millimetres grade, the weather score, and the yearly update cycle.`,
   alternates: { canonical: "/data", languages: { en: "/data", ko: "/ko/data", "x-default": "/data" } },
 };
 
@@ -15,7 +15,7 @@ export default function DataPage() {
     <DocPage
       lang="en"
       title="Data & sources"
-      lede="Every number on WhereSunny comes from public climate data. This page says exactly which datasets, how a week is calculated, what the grades and the comfort score mean, and when it is refreshed."
+      lede="Every number on WhereSunny comes from public climate data. This page says exactly which datasets, how a week is calculated, what the grades and the weather score mean, and when it is refreshed."
       meta="Updated January 2026 · next scheduled rebuild January 2027"
     >
       <StatRow
@@ -82,7 +82,7 @@ export default function DataPage() {
         </P>
       </DocSection>
 
-      <DocSection id="comfort" title="4. The trip comfort score (0–100)">
+      <DocSection id="comfort" title="4. The weather score (0–100)">
         <P>
           Each week also carries one score, used to rank weeks and to order the monthly “where is it dry” board. It is a
           weighted blend of three things a traveller feels:

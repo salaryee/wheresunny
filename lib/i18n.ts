@@ -205,7 +205,7 @@ export const STR = {
       rowWet: "Rainy season",
       rowWeekRain: "Your week's rain",
       rowWeekTemp: "Your week's high / low",
-      rowComfort: "Trip comfort",
+      rowComfort: "Weather score",
       /* compare v2 (toss-flat) — the at-a-glance table and thin share row */
       glanceTitle: "At a glance",
       rowTimeline: "Best time · rainy",
@@ -430,7 +430,7 @@ export const STR = {
       rowWet: "비 잦은 우기",
       rowWeekRain: "선택 주간 강수",
       rowWeekTemp: "선택 주간 낮·밤",
-      rowComfort: "여행 쾌적도",
+      rowComfort: "날씨 점수",
       /* 비교 v2 (토스 플랫) — 한눈에 비교표와 얇은 공유 줄 */
       glanceTitle: "한눈에 비교",
       rowTimeline: "1년 최적기 · 비 잦음",
