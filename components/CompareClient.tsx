@@ -397,9 +397,10 @@ export function CompareClient({
     ].join("\n");
   };
 
+  // NBSP keeps the figure pair ('2.2 vs Marseille 1.3') on one line; the card lets the rest wrap
   const preview = ko
-    ? `${headline} · ${nameA} ${rA}일 vs ${nameB} ${rB}일`
-    : `${headline} · ${nameA} ${rA} vs ${nameB} ${rB} rainy days`;
+    ? `${headline} · ${nameA} ${rA}일\u00A0vs\u00A0${nameB}\u00A0${rB}일`
+    : `${headline} · ${nameA} ${rA}\u00A0vs\u00A0${nameB}\u00A0${rB} rainy days`;
 
   const onShare = async () => {
     const outcome = await shareLink({
@@ -810,7 +811,7 @@ export function CompareClient({
           <p
             data-share-preview
             title={preview}
-            className="m-0 mt-[6px] truncate text-t12 font-semibold leading-[1.4] text-[#8A6413] tnum"
+            className="m-0 mt-[6px] text-pretty text-t12 font-semibold leading-[1.35] text-[#8A6413] tnum [word-break:keep-all]"
           >
             {preview}
           </p>
