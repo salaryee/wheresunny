@@ -1,6 +1,4 @@
 import { CityClient } from "./CityClient";
-import { CityDeep } from "./CityDeep";
-import { hasCityDeep } from "@/lib/phase2";
 import { getCity } from "@/lib/data";
 import { monthIndex } from "@/lib/format";
 import { cityIndex } from "@/lib/home-data";
@@ -77,7 +75,6 @@ export function CityScreen({
       }}
       originSeries={seriesOf(origin)}
       weekAlts={weekAltTable(city, lang)}
-      deep={hasCityDeep(city.slug) ? <CityDeep slug={city.slug} lang={lang} /> : undefined}
       cityIndex={cityIndex()}
     />
   );

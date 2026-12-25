@@ -49,9 +49,11 @@ type OriginState = { meta: CityMetaLite; series: Series };
  *      mode B (목적지만, `/ko/city/{slug}`):
  *        1~12월 달 순위 → 주차 순위 → 선택한 주간 → (비 잦은 주만) 같은 주 대안 도시 →
  *        1~2주 이동
- *   4. deep body (key numbers, guides, dates) — same SSR DOM, folded in a closed
- *      <details> `자세한 기후 데이터 보기` so a reader scrolls past less
- *   5. full-bleed #F2F4F6 footer
+ *   4. full-bleed #F2F4F6 footer
+ *
+ * The folded `자세한 기후 데이터 보기` (See detailed climate data) deep body at the
+ * foot of the screen was removed on 2026-12-26 — the page ends at the rankings and
+ * the selected week.
  *
  * Every black pill and every nested bordered card is gone; every interactive value
  * (week, month, departure, unit) still works exactly as before.
@@ -64,7 +66,6 @@ export function CityClient({
   initialMode,
   origin,
   originSeries,
-  deep,
   cityIndex,
   weekAlts,
 }: {
@@ -77,8 +78,6 @@ export function CityClient({
   initialMode: "month" | "year";
   origin: CityMetaLite;
   originSeries: Series;
-  /** Phase 2 SSR deep body for Tier 1 cities (key numbers, guides, data dates) */
-  deep?: React.ReactNode;
   /** every city, for the search overlay behind the header's 🔍 */
   cityIndex: CityIndexEntry[];
   /** wet-week alternatives per week (v8) — rows only where the city's week is rainy */
@@ -438,36 +437,6 @@ export function CityClient({
             {weekBlocks}
           </>
         )}
-
-        {deep ? (
-          <>
-            <SectionDivider className="mt-[16px]" />
-            {/* the Phase 2 deep body stays in the server HTML exactly as before (SEO and
-                AdSense crawl it) but is folded away, closed by default, for a reader who
-                came for the week */}
-            <details data-deep-details className="group/deep pt-[2px]">
-              <summary
-                data-deep-summary
-                className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-2 py-[14px] text-t16 font-extrabold leading-[1.35] text-[#0F1728] [word-break:keep-all] [&::-webkit-details-marker]:hidden"
-              >
-                <span className="min-w-0">{lang === "ko" ? "자세한 기후 데이터 보기" : "See detailed climate data"}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className="shrink-0 text-[#475569] transition-transform group-open/deep:rotate-180"
-                >
-                  <path d="M5.5 9.5 12 16l6.5-6.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </summary>
-              <div data-deep-body>
-                {deep}
-              </div>
-            </details>
-          </>
-        ) : null}
 
       </div>
 
