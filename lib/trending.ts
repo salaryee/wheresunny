@@ -11,11 +11,19 @@ import { topCityViews, viewsDbConfigured } from "./views-db";
  * sits beside each city is therefore a weekly one, and a city that was read a fortnight
  * ago has left the row.
  *
- * A single view is enough for a seat: the ten most-opened cities are taken by rank,
- * and every one of them prints its number, however small. A seat borrowed from a
- * popularity list would dress up a guess as a measurement, so a city with no view at
- * all simply does not appear. When nothing has been opened yet, the list is empty and
- * the ticker is not drawn at all — no empty row under the search box.
+ * A single view is enough for a seat: the ten most-opened cities are taken by rank.
+ * A seat borrowed from a popularity list would dress up a guess as a measurement, so
+ * a city with no view at all simply does not appear. When nothing has been opened yet,
+ * the list is empty and the ticker is not drawn at all — no empty row under the search
+ * box.
+ *
+ * v10.6 (2026-12-25) — a count is only printed once it reads like a count:
+ * `showCount` is true from TRENDING_MIN_COUNT_SHOWN (10) views up (`1 🇹🇭 방콕 · 15명 확인`).
+ * Below ten the seat is kept (the city really was opened) but the row says
+ * `· 맑은 시기 보기` (EN `· See best time`) instead of `· 3명 확인` — a single-digit
+ * figure reads like a mistake rather than a count. The view number still rides on the
+ * item for the click event. TRENDING_MIN_SHOWN stays 1: it is the seat's condition,
+ * not the count's.
  *
  * The Neon read sits behind a 5-minute Data Cache entry: the table is asked at most
  * once per region per five minutes no matter how many page views arrive, which keeps
@@ -34,6 +42,8 @@ export const TRENDING_SIZE = 10;
 export const TRENDING_REVALIDATE = 300;
 /** one look is already a reading; only a city nobody opened is left out */
 export const TRENDING_MIN_SHOWN = 1;
+/** v10.6: below this many weekly views the ticker keeps the seat but hides the figure */
+export const TRENDING_MIN_COUNT_SHOWN = 10;
 
 export type TrendingCity = {
   slug: string;
@@ -70,7 +80,12 @@ export async function trendingCities(size = TRENDING_SIZE): Promise<TrendingCity
     if (out.length >= size) break;
     if (!CITY_BY_SLUG.has(row.slug)) continue;
     if (row.views < TRENDING_MIN_SHOWN) continue;
-    out.push({ slug: row.slug, rank: out.length + 1, views: row.views, showCount: true });
+    out.push({
+      slug: row.slug,
+      rank: out.length + 1,
+      views: row.views,
+      showCount: row.views >= TRENDING_MIN_COUNT_SHOWN,
+    });
   }
   return out;
 }

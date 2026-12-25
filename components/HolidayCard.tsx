@@ -8,6 +8,7 @@ import {
   fallbackHolidayChips,
   holidayChipsFromFile,
   holidayChipsSignature,
+  holidayDayState,
   holidayLines,
   HOLIDAY_SOON_DAYS,
   spanWeekdayShort,
@@ -66,6 +67,12 @@ import { useHolidayFile } from "./useHolidays";
  *       - the subtitle is `비 걱정 없이 떠날 20곳을 골랐어요.` and the criteria sheet
  *         explains the real 60/25 base score, the flight-share adjustment and the
  *         public-holiday basis.
+ *   · v10.6 (2026-12-25) — the one `임박` tag becomes three states over the cluster's
+ *     earliest start – latest end (v10.4's `data-holiday-soon` / `data-days-left`
+ *     kept for compatibility; `data-holiday-tag` names the state):
+ *       `오늘 출발` (Today) on the first day — solid red pill;
+ *       `진행 중` (Now) while today is inside the break — amber tint;
+ *       `임박` (Soon) 1–7 days before it — the soft red, unchanged.
  *
  * Toss-flat rules are unchanged: rank/ink type, hairline #F2F4F6 dividers, no
  * score, no bar, no OS emoji.
@@ -85,11 +92,18 @@ function clustersOf(chips: HolidayChip[]): HolidayCluster[] {
   return chips.map((chip) => ({ chip, lines: holidayLines(chip) }));
 }
 
-/** the earliest option start (YYYY-MM-DD) of a break — the day the `임박` tag counts to */
+/** the earliest option start (YYYY-MM-DD) of a break — the day its tag counts to */
 function clusterStartOf(c: HolidayCluster): string {
   const opts = c.chip.options ?? [];
   if (!opts.length) return "";
   return opts.reduce((min, o) => (o.start < min ? o.start : min), opts[0].start);
+}
+
+/** the latest option end (YYYY-MM-DD) of a break — while today is on or before it, the break is under way */
+function clusterEndOf(c: HolidayCluster): string {
+  const opts = c.chip.options ?? [];
+  if (!opts.length) return "";
+  return opts.reduce((max, o) => (o.end > max ? o.end : max), opts[0].end);
 }
 
 /** v10.2: a break of this many days can justify a long-haul flight — amber badge */
@@ -226,8 +240,17 @@ export function HolidayCard({
                     ? "border-[#F2F4F6] sm:border-b"
                     : "";
             const startIso = clusterStartOf(c);
+            const endIso = clusterEndOf(c);
             const daysLeft = startIso ? daysFromKstToday(startIso, todayKst) : -1;
-            const soon = !!startIso && daysLeft >= 0 && daysLeft <= HOLIDAY_SOON_DAYS;
+            const dayState = holidayDayState(startIso, endIso, todayKst);
+            const dayTag = dayState === "today" ? copy.holidayTodayTag : dayState === "now" ? copy.holidayNowTag : dayState === "soon" ? copy.holidaySoonTag : "";
+            // today is a solid red pill (the loudest), now an amber tint, soon the soft red it has been since v10.4
+            const dayTagClass =
+              dayState === "today"
+                ? "bg-[#D92D20] text-white"
+                : dayState === "now"
+                  ? "bg-[#FFF4D6] text-[#B45309]"
+                  : "bg-[#FFECEE] text-[#D92D20]";
             return (
               <li
                 key={c.chip.key}
@@ -252,13 +275,14 @@ export function HolidayCard({
                   >
                     {chipTitle}
                   </h3>
-                  {soon ? (
+                  {dayState ? (
                     <span
                       data-holiday-soon
+                      data-holiday-tag={dayState}
                       data-days-left={daysLeft}
-                      className="inline-flex h-[18px] shrink-0 items-center whitespace-nowrap rounded-[5px] bg-[#FFECEE] px-[5px] text-[11px] font-bold leading-none text-[#D92D20]"
+                      className={`inline-flex h-[18px] shrink-0 items-center whitespace-nowrap rounded-[5px] px-[5px] text-[11px] font-bold leading-none ${dayTagClass}`}
                     >
-                      {copy.holidaySoonTag}
+                      {dayTag}
                     </span>
                   ) : null}
                 </div>

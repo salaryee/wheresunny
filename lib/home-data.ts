@@ -1,4 +1,5 @@
 import { CITIES } from "./data";
+import { fameOf } from "./fame";
 import { nextMonth } from "./signal";
 import { popularPool } from "./region-board";
 import { placeOf } from "./labels";
@@ -77,7 +78,10 @@ export function homeData(lang: Lang) {
   };
 }
 
-/** the preloaded search index: identity, the `최적기` week pair, and a fame tie-break */
+/**
+ * the preloaded search index: identity, the `최적기` week pair, and the language's fame
+ * score (v10.6, 2026-12-25 — the shared search ranker sorts by it inside a match tier)
+ */
 export function cityIndex(): CityIndexEntry[] {
   return CITIES.map((c) => ({
     slug: c.slug,
@@ -92,5 +96,7 @@ export function cityIndex(): CityIndexEntry[] {
     best: c.best[0][2],
     dryA: timingOf(c).dry.a,
     dryB: timingOf(c).dry.b,
+    fameKo: fameOf(c.slug, "ko"),
+    fameEn: fameOf(c.slug, "en"),
   }));
 }

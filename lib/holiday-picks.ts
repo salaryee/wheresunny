@@ -405,6 +405,24 @@ export function daysFromKstToday(iso: string, todayKst: string): number {
 /** v10.4 — a break this many days away or fewer carries the `임박` (Soon) tag */
 export const HOLIDAY_SOON_DAYS = 7;
 
+/**
+ * v10.6 (2026-12-25) — where today sits in a break (server's KST day, YYYY-MM-DD):
+ *   · `today` — today IS the first day of the cluster (earliest option start)
+ *   · `now`   — the cluster began and has not ended (today ≤ latest option end)
+ *   · `soon`  — begins within HOLIDAY_SOON_DAYS (1–7 days away)
+ *   · null    — anything else, no tag
+ */
+export type HolidayDayState = "today" | "now" | "soon" | null;
+
+export function holidayDayState(startIso: string, endIso: string, todayKst: string): HolidayDayState {
+  if (!startIso) return null;
+  const daysLeft = daysFromKstToday(startIso, todayKst);
+  if (daysLeft === 0) return "today";
+  if (daysLeft < 0 && !!endIso && daysFromKstToday(endIso, todayKst) >= 0) return "now";
+  if (daysLeft >= 1 && daysLeft <= HOLIDAY_SOON_DAYS) return "soon";
+  return null;
+}
+
 /** a day as a whole number of days since 1970-01-01 (UTC) */
 function dayNum(iso: string): number {
   return Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY_MS);

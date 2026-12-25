@@ -9,7 +9,7 @@ import type { Lang } from "./types";
 export type Chip = { slug: string; label: string };
 
 export type HomeCopy = {
-  /** the two-line hero headline: `비 오는 주간 피해,` / `가장 맑을 때 떠나요.` (v7, 2026-12-23) */
+  /** the two-line hero headline: `비 오는 주간 피해,` / `가장 맑을 때 떠나요` (v7, 2026-12-23; v10.6 no period) */
   heroTitleLine1: string;
   heroTitleLine2: string;
   /** the one-line promise under the title: `지난 10년 날씨로 고른 여행 최적기` */
@@ -111,6 +111,12 @@ export type HomeCopy = {
   holidayTone: Record<"ideal" | "clear" | "mixed" | "wet", string>;
   /** v10.4: 연휴 시작까지 7일 이내일 때 연휴명 옆에 붙는 작은 태그: `임박` · `Soon` */
   holidaySoonTag: string;
+  /** v10.6: 연휴 첫날 당일: `오늘 출발` · `Today` */
+  holidayTodayTag: string;
+  /** v10.6: 연휴 기간 안(첫날 지나 마지막 날까지): `진행 중` · `Now` */
+  holidayNowTag: string;
+  /** v10.6: 검색 드롭다운 1줄 헤더 왼쪽 칸 — 도시명: `도시` · `City` (오른쪽은 bestTime) */
+  searchColCity: string;
   /** v10.4: 해가 바뀌는 지점의 연도 라벨: `2027년` · `2027` */
   holidayYearLabel: (year: string) => string;
   /** `다가오는 연휴` 제목 오른쪽 끝의 점진적 공개 버튼 글자: `기준` · `Ranking` (ⓘ 아이콘은 버튼이 그린다) */
@@ -175,7 +181,7 @@ export type HomeCopy = {
 
 const KO: HomeCopy = {
   heroTitleLine1: "비 오는 주간 피해,",
-  heroTitleLine2: "가장 맑을 때 떠나요.",
+  heroTitleLine2: "가장 맑을 때 떠나요",
   heroSub: "지난 10년 날씨로 고른 여행 최적기",
   capsuleAria: "도시 검색 — 239개 도시를 바로 찾아요",
   wherePlaceholder: "어디로 떠나세요?",
@@ -246,6 +252,9 @@ const KO: HomeCopy = {
   holidayFlightMeta: (hours, kind, deg) => `비행 ${hours}시간 · ${kind === "resort" ? "휴양" : "도시"} · ${deg}°`,
   holidayTone: { ideal: "아주 맑음", clear: "대체로 맑음", mixed: "맑다 흐렸다", wet: "비 잦음" },
   holidaySoonTag: "임박",
+  holidayTodayTag: "오늘 출발",
+  holidayNowTag: "진행 중",
+  searchColCity: "도시",
   holidayYearLabel: (year) => `${year}년`,
   holidayCriteriaButton: "기준",
   holidayCriteriaAria: "추천 기준 보기",
@@ -313,7 +322,7 @@ const KO: HomeCopy = {
 
 const EN: HomeCopy = {
   heroTitleLine1: "Skip the rainy weeks.",
-  heroTitleLine2: "Travel when it’s clearest.",
+  heroTitleLine2: "Travel when it’s clearest",
   heroSub: "10 years of weather data, one clear answer",
   capsuleAria: "Search destinations — find any of 239 cities at once",
   wherePlaceholder: "Where to?",
@@ -384,6 +393,9 @@ const EN: HomeCopy = {
   holidayFlightMeta: (hours, kind, deg) => `${hours}h flight · ${kind === "resort" ? "Beach" : "City"} · ${deg}°`,
   holidayTone: { ideal: "Very sunny", clear: "Mostly sunny", mixed: "Mixed", wet: "Rainy" },
   holidaySoonTag: "Soon",
+  holidayTodayTag: "Today",
+  holidayNowTag: "Now",
+  searchColCity: "City",
   holidayYearLabel: (year) => year,
   holidayCriteriaButton: "Ranking",
   holidayCriteriaAria: "See how places are ranked",

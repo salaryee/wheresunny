@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { aliasHit, normalize } from "@/lib/aliases";
 import { trackGaEvent } from "@/lib/ga";
 import { placeOf } from "@/lib/labels";
+import { prepareCitySearch, searchCities } from "@/lib/search-cities";
 import { runLabel } from "@/lib/timing-words";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import type { Lang } from "@/lib/types";
 import { CountryFlag } from "./CountryFlag";
+import { SearchHighlight } from "./SearchHighlight";
 
 /**
  * The v9.1 global home's asymmetric one-line capsule (2026-12-24) — a pure white
@@ -33,6 +34,16 @@ import { CountryFlag } from "./CountryFlag";
  * ride in the page, so typing filters memory (no request, no spinner). A row says
  * its own answer (`최적기: 2월 3주 ~ 4월 2주`).
  *
+ * v10.6 (2026-12-25) — the dropdown reads like a small table:
+ *   · one faint header line at the top (`도시` / `최적기`, EN `City` / `Best time`) labels
+ *     the two columns once — the per-row `최적기` caption is gone and the week range
+ *     sits right-aligned on the row's single line;
+ *   · the typed part of the city and country name is lit in amber (#B45309, extrabold);
+ *   · rows are `py-[9px]` and the panel is opaque white with a deeper
+ *     `0 16px 40px rgba(15,23,42,0.16)` shadow, so six results end on a clean edge;
+ *   · the order comes from lib/search-cities.ts (prefix → fame → weather score),
+ *     shared with the header sheet and the old hero box: `프` → 파리 first.
+ *
  * What a pick does is decided by the parent (HomeClient):
  *   · no month chip picked — straight to `/city/{slug}?from={from}`;
  *   · a month chip picked — stay and show the 1-second verdict card right under the
@@ -40,7 +51,8 @@ import { CountryFlag } from "./CountryFlag";
  *     button to press.
  */
 
-type Row = { c: CityIndexEntry; start: boolean };
+/** v10.6: the capsule shows six rows — one per finding, under the `도시 · 최적기` header */
+const MAX_RESULTS = 6;
 
 export function HeroSearchCapsule({
   lang,
@@ -76,23 +88,9 @@ export function HeroSearchCapsule({
   const inputRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  const index = useMemo(
-    () => cityIndex.map((c) => ({ c, hay: [c.ko, c.en, c.cKo, c.cEn].map(normalize) })),
-    [cityIndex]
-  );
+  const index = useMemo(() => prepareCitySearch(cityIndex), [cityIndex]);
 
-  const results = useMemo<Row[]>(() => {
-    const needle = normalize(q);
-    if (!needle) return [];
-    const hits: Row[] = [];
-    for (const { c, hay } of index) {
-      const inName = hay.some((h) => h.includes(needle));
-      if (!inName && !aliasHit(c.slug, needle)) continue;
-      hits.push({ c, start: hay.some((h) => h.startsWith(needle)) });
-    }
-    hits.sort((a, b) => Number(b.start) - Number(a.start) || b.c.best - a.c.best);
-    return hits.slice(0, 6);
-  }, [q, index]);
+  const results = useMemo<CityIndexEntry[]>(() => searchCities(index, q, MAX_RESULTS, lang), [q, index, lang]);
 
   useEffect(() => setActive(0), [q]);
 
@@ -151,7 +149,7 @@ export function HeroSearchCapsule({
     if (e.key === "Enter") {
       e.preventDefault();
       if (results.length > 0 && q.trim()) {
-        pick((results[active] ?? results[0]).c.slug, "enter");
+        pick((results[active] ?? results[0]).slug, "enter");
       }
     }
   };
@@ -241,40 +239,52 @@ export function HeroSearchCapsule({
         <div
           id="ws-capsule-results"
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[58vh] overflow-y-auto rounded-[18px] border border-[#E5E8EB] bg-white py-1 shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[58vh] overflow-y-auto rounded-[18px] border border-[#E5E8EB] bg-white py-1 shadow-[0_16px_40px_rgba(15,23,42,0.16)]"
         >
           {results.length === 0 ? (
             <p className="m-0 px-4 py-6 text-center text-t14 font-semibold text-[#64748B]">{copy.searchEmpty}</p>
           ) : (
-            results.map((r, i) => {
-              const { name, country } = placeOf(r.c, lang);
-              return (
-                <button
-                  key={r.c.slug}
-                  type="button"
-                  role="option"
-                  data-capsule-result={r.c.slug}
-                  aria-selected={i === active}
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => pick(r.c.slug, "search")}
-                  className={`flex w-full items-center gap-[8px] px-[14px] py-[11px] text-left ${i === active ? "bg-[#F7F8FA]" : "bg-white"}`}
-                >
-                  <CountryFlag cc={r.c.cc} className="shrink-0 text-t16 leading-none" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-t16 font-extrabold leading-[1.25] text-[#0F1728]">{name}</span>
-                    {country ? (
-                      <span className="block truncate text-t12 font-semibold leading-[1.3] text-[#5A6678]">{country}</span>
-                    ) : null}
-                  </span>
-                  <span className="shrink-0 text-right">
-                    <span className="block text-t12 font-semibold leading-[1.25] text-[#5A6678]">{copy.bestTime}</span>
-                    <span className="block whitespace-nowrap text-t12 font-bold leading-[1.3] text-[#0F1728] tnum">
-                      {runLabel(r.c.dryA, r.c.dryB, lang)}
+            <>
+              {/* v10.6: one header line labels both columns once — `도시` | `최적기` */}
+              <div
+                data-capsule-header
+                aria-hidden="true"
+                className="flex items-center justify-between gap-[8px] px-[14px] pb-[4px] pt-[6px] text-[11px] font-bold leading-none text-[#94A3B8]"
+              >
+                <span>{copy.searchColCity}</span>
+                <span>{copy.bestTime}</span>
+              </div>
+              {results.map((c, i) => {
+                const { name, country } = placeOf(c, lang);
+                return (
+                  <button
+                    key={c.slug}
+                    type="button"
+                    role="option"
+                    data-capsule-result={c.slug}
+                    aria-selected={i === active}
+                    onMouseEnter={() => setActive(i)}
+                    onClick={() => pick(c.slug, "search")}
+                    className={`flex w-full items-center gap-[8px] px-[14px] py-[9px] text-left ${i === active ? "bg-[#F7F8FA]" : "bg-white"}`}
+                  >
+                    <CountryFlag cc={c.cc} className="shrink-0 text-t16 leading-none" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-t16 font-extrabold leading-[1.25] text-[#0F1728]">
+                        <SearchHighlight text={name} query={q} />
+                      </span>
+                      {country ? (
+                        <span className="block truncate text-t12 font-semibold leading-[1.3] text-[#5A6678]">
+                          <SearchHighlight text={country} query={q} />
+                        </span>
+                      ) : null}
                     </span>
-                  </span>
-                </button>
-              );
-            })
+                    <span className="shrink-0 whitespace-nowrap text-right text-t12 font-bold leading-[1.3] text-[#0F1728] tnum">
+                      {runLabel(c.dryA, c.dryB, lang)}
+                    </span>
+                  </button>
+                );
+              })}
+            </>
           )}
         </div>
       ) : null}

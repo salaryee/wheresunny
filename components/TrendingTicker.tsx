@@ -27,6 +27,8 @@ import type { Lang } from "@/lib/types";
  *   · English keeps `${views} checked` at the same 14 px; the `, Country` part only
  *     shows from sm (640 px) up, so `Bangkok · 15 checked` fits a 360 px phone whole
  *     (`Bangkok, Thailand · 15 checked` was 123 px in a 118 px slot at 14 px).
+ * v10.6 (2026-12-25): a weekly count under 10 is not printed — the tail reads
+ * `· 맑은 시기 보기` / `· See best time` instead (`showCount` from lib/trending.ts).
  */
 
 export type TickerItem = {
@@ -111,7 +113,7 @@ export function TrendingTicker({
 
   return (
     <div
-      className="mt-[14px] flex h-[46px] w-full items-center gap-[6px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[12px] pr-[6px]"
+      className="mt-[12px] flex h-[46px] w-full items-center gap-[6px] overflow-hidden rounded-chip bg-[#F7F8FA] pl-[12px] pr-[6px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -170,7 +172,15 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  const tail = lang === "ko" ? `${views}명 확인` : `${views} checked`;
+  // v10.6 (2026-12-25): from 10 weekly views the row prints the count (`15명 확인`);
+  // under 10 the seat stays but the tail becomes what the tap is for instead.
+  const tail = item.showCount
+    ? lang === "ko"
+      ? `${views}명 확인`
+      : `${views} checked`
+    : lang === "ko"
+      ? "맑은 시기 보기"
+      : "See best time";
   const hasCountry = Boolean(country) && country !== city;
   const top = item.rank === 1;
   return (

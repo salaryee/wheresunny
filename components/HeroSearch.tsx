@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { aliasHit, normalize } from "@/lib/aliases";
 import { trackGaEvent } from "@/lib/ga";
 import { placeOf } from "@/lib/labels";
+import { prepareCitySearch, searchCities } from "@/lib/search-cities";
 import { runLabel } from "@/lib/timing-words";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
@@ -23,9 +23,11 @@ import { WeatherGlyph } from "./WeatherGlyph";
  *
  * Keyboard: ↑ ↓ move, Enter opens, Esc closes. On a desktop `/` puts the caret here
  * from anywhere on the page.
+ *
+ * v10.6 (2026-12-25): the match order is the shared `searchCities` ranker
+ * (lib/search-cities.ts — prefix → fame → weather score) the hero capsule and the
+ * header sheet use; this box keeps its own green `최적기` pill layout.
  */
-
-type Row = { c: CityIndexEntry; hay: string[]; start: boolean };
 
 export function HeroSearch({
   lang,
@@ -48,27 +50,9 @@ export function HeroSearch({
   const boxRef = useRef<HTMLDivElement>(null);
 
   // normalised once per page, not once per keystroke
-  const index = useMemo(
-    () =>
-      cityIndex.map((c) => ({
-        c,
-        hay: [c.ko, c.en, c.cKo, c.cEn].map(normalize),
-      })),
-    [cityIndex]
-  );
+  const index = useMemo(() => prepareCitySearch(cityIndex), [cityIndex]);
 
-  const results = useMemo(() => {
-    const needle = normalize(q);
-    if (!needle) return [];
-    const hits: Row[] = [];
-    for (const { c, hay } of index) {
-      const inName = hay.some((h) => h.includes(needle));
-      if (!inName && !aliasHit(c.slug, needle)) continue;
-      hits.push({ c, hay, start: hay.some((h) => h.startsWith(needle)) });
-    }
-    hits.sort((a, b) => Number(b.start) - Number(a.start) || b.c.best - a.c.best);
-    return hits.slice(0, 8);
-  }, [q, index]);
+  const results = useMemo(() => searchCities(index, q, 8, lang), [q, index, lang]);
 
   useEffect(() => setActive(0), [q]);
 
@@ -131,28 +115,28 @@ export function HeroSearch({
       const hit = results[active] ?? results[0];
       if (hit) {
         e.preventDefault();
-        pick(hit.c.slug, "search");
+        pick(hit.slug, "search");
       }
     }
   };
 
-  const row = (r: Row, i: number) => {
-    const { name, country } = placeOf(r.c, lang);
+  const row = (r: CityIndexEntry, i: number) => {
+    const { name, country } = placeOf(r, lang);
     return (
       <button
-        key={r.c.slug}
+        key={r.slug}
         type="button"
         role="option"
         aria-selected={i === active}
         onMouseEnter={() => setActive(i)}
-        onClick={() => pick(r.c.slug, "search")}
+        onClick={() => pick(r.slug, "search")}
         className={`flex w-full items-center gap-2 px-3 py-[12px] text-left ${
           i === active ? "bg-[#F2F4F6]" : "bg-white"
         }`}
       >
         <span className="min-w-0 flex-1">
           <span className="flex min-w-0 items-center gap-[5px]">
-            <CountryFlag cc={r.c.cc} className="shrink-0 text-t14 leading-none" />
+            <CountryFlag cc={r.cc} className="shrink-0 text-t14 leading-none" />
             <span className="truncate text-t16 font-extrabold leading-[1.25] text-[#0F1728]">
               {name}
             </span>
@@ -166,7 +150,7 @@ export function HeroSearch({
         <span className="inline-flex shrink-0 items-center gap-[3px] rounded-chip bg-[#ECFDF3] px-[7px] py-[3px] text-t12 font-bold leading-none text-[#027A48]">
           <WeatherGlyph tone="ideal" size={11} />
           <span className="whitespace-nowrap">
-            {copy.bestTime}: {runLabel(r.c.dryA, r.c.dryB, lang)}
+            {copy.bestTime}: {runLabel(r.dryA, r.dryB, lang)}
           </span>
         </span>
       </button>

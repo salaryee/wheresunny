@@ -123,4 +123,12 @@ export type CityIndexEntry = {
   /** first and last week of the driest run, for the `최적기` badge */
   dryA: number;
   dryB: number;
+  /**
+   * v10.6 (2026-12-25): how well known the place is as a leisure booking, per
+   * language (lib/fame.ts — 3.0 icon · 2.3 well known · 1.6 secondary · 1.0 niche).
+   * The shared search ranker (lib/search-cities.ts) sorts inside a match tier by
+   * this before the weather score, so `프` puts Paris ahead of the rest of France.
+   */
+  fameKo: number;
+  fameEn: number;
 };

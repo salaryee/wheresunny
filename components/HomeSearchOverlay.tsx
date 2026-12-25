@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { aliasHit, normalize } from "@/lib/aliases";
 import { trackGaEvent } from "@/lib/ga";
 import { placeOf } from "@/lib/labels";
+import { prepareCitySearch, searchCities } from "@/lib/search-cities";
 import { runLabel } from "@/lib/timing-words";
 import type { HomeCopy } from "@/lib/home-copy";
 import type { CityIndexEntry } from "@/lib/home-types";
 import type { Lang } from "@/lib/types";
 import { CountryFlag } from "./CountryFlag";
+import { SearchHighlight } from "./SearchHighlight";
 
 /**
  * The home's search, opened by the plain magnifier in the header (toss-flat,
@@ -23,6 +24,11 @@ import { CountryFlag } from "./CountryFlag";
  * decides what it means (v6, 2026-12-23) — with no month chosen yet it still goes
  * straight to `/city/{slug}?from={from}`; with a month chosen (`언제`) it stays on the
  * page and shows the hero's 1-second verdict card for that city and month.
+ *
+ * v10.6 (2026-12-25) — same table as the hero capsule: the order comes from the
+ * shared ranker (lib/search-cities.ts: prefix → fame → weather score), the typed
+ * part of the city and country name is lit in amber, and the per-row `최적기`
+ * caption moved to one `도시` / `최적기` header line above the results.
  */
 export function HomeSearchOverlay({
   open,
@@ -43,23 +49,9 @@ export function HomeSearchOverlay({
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const index = useMemo(
-    () => cityIndex.map((c) => ({ c, hay: [c.ko, c.en, c.cKo, c.cEn].map(normalize) })),
-    [cityIndex]
-  );
+  const index = useMemo(() => prepareCitySearch(cityIndex), [cityIndex]);
 
-  const results = useMemo(() => {
-    const needle = normalize(q);
-    if (!needle) return [];
-    const hits: { c: CityIndexEntry; start: boolean }[] = [];
-    for (const { c, hay } of index) {
-      const inName = hay.some((h) => h.includes(needle));
-      if (!inName && !aliasHit(c.slug, needle)) continue;
-      hits.push({ c, start: hay.some((h) => h.startsWith(needle)) });
-    }
-    hits.sort((a, b) => Number(b.start) - Number(a.start) || b.c.best - a.c.best);
-    return hits.slice(0, 8).map((h) => h.c);
-  }, [q, index]);
+  const results = useMemo(() => searchCities(index, q, 8, lang), [q, index, lang]);
 
   const popular = useMemo(
     () =>
@@ -179,7 +171,17 @@ export function HomeSearchOverlay({
               <li className="border-0 pb-[2px] pt-[8px] text-t12 font-extrabold text-[#475569]">
                 {lang === "ko" ? "인기 도시" : "Popular cities"}
               </li>
-            ) : null}
+            ) : (
+              /* v10.6: one header line labels both columns once — `도시` | `최적기` */
+              <li
+                data-overlay-header
+                aria-hidden="true"
+                className="flex items-center justify-between gap-[8px] border-0 pb-[4px] pt-[8px] text-[11px] font-bold leading-none text-[#94A3B8]"
+              >
+                <span className="pl-[52px]">{copy.searchColCity}</span>
+                <span>{copy.bestTime}</span>
+              </li>
+            )}
             {list.map((c, i) => {
               const { name, country } = placeOf(c, lang);
               return (
@@ -197,16 +199,17 @@ export function HomeSearchOverlay({
                     </span>
                     <CountryFlag cc={c.cc} className="shrink-0 text-t18 leading-none" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-t16 font-extrabold leading-[1.25] text-[#0F1728]">{name}</span>
+                      <span className="block truncate text-t16 font-extrabold leading-[1.25] text-[#0F1728]">
+                        <SearchHighlight text={name} query={q} />
+                      </span>
                       {country ? (
-                        <span className="block truncate text-t12 font-semibold leading-[1.3] text-[#5A6678]">{country}</span>
+                        <span className="block truncate text-t12 font-semibold leading-[1.3] text-[#5A6678]">
+                          <SearchHighlight text={country} query={q} />
+                        </span>
                       ) : null}
                     </span>
-                    <span className="shrink-0 text-right">
-                      <span className="block text-t12 font-semibold leading-[1.25] text-[#5A6678]">{copy.bestTime}</span>
-                      <span className="block whitespace-nowrap text-t12 font-bold leading-[1.3] text-[#0F1728] tnum">
-                        {runLabel(c.dryA, c.dryB, lang)}
-                      </span>
+                    <span className="shrink-0 whitespace-nowrap text-right text-t12 font-bold leading-[1.3] text-[#0F1728] tnum">
+                      {runLabel(c.dryA, c.dryB, lang)}
                     </span>
                   </button>
                 </li>

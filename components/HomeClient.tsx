@@ -37,7 +37,7 @@ import { useMounted } from "./use-mounted";
  *      already is the search, so the header search would be a duplicate. Subpage headers
  *      (city, compare) keep theirs.
  *   2. hero — the Sunlit Sky band only (linear #EFF6FF → #FFFFFF + one soft top-right glow):
- *      the two-line headline (`비 오는 주간 피해, / 가장 맑을 때 떠나요.`), the one-line
+ *      the two-line headline (`비 오는 주간 피해, / 가장 맑을 때 떠나요`), the one-line
  *      promise, then ONE asymmetric white capsule (components/HeroSearchCapsule):
  *      left ~24 % `서울 ⌄` (EN `New York ⌄`, mobile fixed 76 px) — a prefilled select
  *      button that opens the origin sheet; a thin hairline `│`; right ~76 % the search
@@ -301,7 +301,8 @@ export function HomeClient({
             </p>
 
             {/* v9.1: ONE asymmetric white capsule — left `서울 ⌄` (opens origin sheet) │ right `🔍 어디로 떠나세요?` */}
-            <div className="mt-[18px]" role="group" aria-label={copy.capsuleAria}>
+            {/* v10.6: 18→16 px — with the divider (−4) and ticker (−2) the first fold is 8 px tighter, so the third break (`설 연휴`, 9일) lands whole inside 360×800 */}
+            <div className="mt-[16px]" role="group" aria-label={copy.capsuleAria}>
               <HeroSearchCapsule
                 lang={lang}
                 copy={copy}
@@ -347,7 +348,7 @@ export function HomeClient({
 
       {/* the rest of the page: pure white, the secondary exploration under the labelled divider */}
       <div className="mx-auto w-full max-w-[680px] px-4 pb-8 sm:px-6">
-        <div data-hero-divider className="flex items-center gap-[10px] pt-[18px]">
+        <div data-hero-divider className="flex items-center gap-[10px] pt-[14px]">
           <span aria-hidden="true" className="h-px flex-1 bg-[#E2E8F0]" />
           <span className="shrink-0 text-t12 font-bold leading-none text-[#64748B] [word-break:keep-all]">
             {copy.heroSkyDivider}
