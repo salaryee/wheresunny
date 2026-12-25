@@ -39,8 +39,10 @@ import { SearchHighlight } from "./SearchHighlight";
  *     the two columns once — the per-row `최적기` caption is gone and the week range
  *     sits right-aligned on the row's single line;
  *   · the typed part of the city and country name is lit in amber (#B45309, extrabold);
- *   · rows are `py-[9px]` and the panel is opaque white with a deeper
- *     `0 16px 40px rgba(15,23,42,0.16)` shadow, so six results end on a clean edge;
+ *   · rows are `py-[10.5px]` and the panel is opaque white with a deeper
+ *     `0 16px 40px rgba(15,23,42,0.16)` shadow, so six results end on a clean edge —
+ *     the panel bottom (~602 px) clears the `새해` date line behind it and lands in the
+ *     white band above `설 연휴` (v10.6.1 follow-up);
  *   · the order comes from lib/search-cities.ts (prefix → fame → weather score),
  *     shared with the header sheet and the old hero box: `프` → 파리 first.
  *
@@ -265,7 +267,7 @@ export function HeroSearchCapsule({
                     aria-selected={i === active}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => pick(c.slug, "search")}
-                    className={`flex w-full items-center gap-[8px] px-[14px] py-[9px] text-left ${i === active ? "bg-[#F7F8FA]" : "bg-white"}`}
+                    className={`flex w-full items-center gap-[8px] px-[14px] py-[10.5px] text-left ${i === active ? "bg-[#F7F8FA]" : "bg-white"}`}
                   >
                     <CountryFlag cc={c.cc} className="shrink-0 text-t16 leading-none" />
                     <span className="min-w-0 flex-1">

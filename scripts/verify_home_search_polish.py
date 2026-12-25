@@ -132,7 +132,24 @@ SEARCH_JS = r"""
   });
   const hdr = box.querySelector('[data-capsule-header], [data-overlay-header]');
   const last = rowEls.length ? rowEls[rowEls.length - 1].getBoundingClientRect() : null;
+  // v10.6.1: what sits right behind the panel's bottom edge — the `새해` date line must be
+  // fully covered and the panel must stop in the white band above the `설 연휴` title
+  const cl = Array.from(document.querySelectorAll('[data-holiday-cluster]'));
+  const titleOf = (li) => { const t = li.querySelector('[data-holiday-cluster-title]'); return t ? t.innerText.replace(/\s+/g, ' ').trim() : ''; };
+  const ny = cl.find((li) => titleOf(li) === '새해');
+  const seol = cl.find((li) => titleOf(li) === '설 연휴');
+  const nyLines = ny ? Array.from(ny.querySelectorAll('[data-holiday-line]')) : [];
+  const nyLineBottom = nyLines.length ? Math.max(...nyLines.map((l) => l.getBoundingClientRect().bottom)) : null;
+  const seolTitleEl = seol ? seol.querySelector('[data-holiday-cluster-title]') : null;
+  const seolTitleTop = seolTitleEl ? seolTitleEl.getBoundingClientRect().top : null;
+  const behind = sel === 'ws-capsule-results' && nyLineBottom != null && seolTitleTop != null ? {
+    newYearLineBottom: +nyLineBottom.toFixed(1),
+    seolTitleTop: +seolTitleTop.toFixed(1),
+    covered: r.bottom >= nyLineBottom + 2,
+    clean: r.bottom <= seolTitleTop - 1,
+  } : null;
   return {
+    behind,
     header: hdr ? hdr.innerText.replace(/\s+/g, ' ').trim() : null,
     rows,
     background: cs.backgroundColor,
@@ -357,7 +374,13 @@ def main() -> int:
             check("B-5: 배경 완전 불투명 흰색", s is not None and s["background"] == "rgb(255, 255, 255)", str(s["background"] if s else None))
             check("B-5: 6개 모두 스크롤 없이 표시·하단 경계 정리(패널 padding 4px)", s is not None and s["scrollH"] <= s["clientH"] + 1 and abs(s["bottomPad"] - 4) <= 1.0, f"scroll {s['scrollH'] if s else None}/{s['clientH'] if s else None} bottomPad {s['bottomPad'] if s else None}")
             check("B-5: 드롭다운이 360×800 뷰포트 안에 전체 표시", s is not None and s["inViewport"], str(s["box"] if s else None))
-            check("B-5: 행 높이 52~60px (py 9~10)", s is not None and all(52 <= r["h"] <= 60 for r in s["rows"]), str([r["h"] for r in s["rows"]] if s else None))
+            check("B-5: 행 높이 52~60px (py 10.5)", s is not None and all(52 <= r["h"] <= 60 for r in s["rows"]), str([r["h"] for r in s["rows"]] if s else None))
+            bh = s["behind"] if s else None
+            check(
+                "B-5: 드롭다운 하단이 뒤쪽 `새해 1/1` 줄을 완전히 덮고 `설 연휴` 제목 위 흰 여백에 떨어짐",
+                bh is not None and bh["covered"] and bh["clean"],
+                json.dumps(bh, ensure_ascii=False) + (f" boxBottom {s['box']['b']}" if s else ""),
+            )
             check("ko search: 가로 넘침 0", ov["docW"] == ov["W"] and ov["overCount"] == 0, f"{ov['docW']} vs {ov['W']}")
             page.screenshot(path=str(OUT / "ko-search-fr-360.png"))
             print("shot ko-search-fr-360.png")
