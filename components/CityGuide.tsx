@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { toUnit } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
 import { placeOf } from "@/lib/labels";
@@ -68,6 +68,12 @@ function rainText(rain: number, lang: Lang): string {
   return lang === "ko" ? `비 ${n}일` : `${n}d rain`;
 }
 
+/** the summary's weekly figure — `비 0.5일/주` · `0.5d/wk` — so the per-week unit is explicit */
+function rainWeekText(rain: number, lang: Lang): string {
+  const n = rain.toFixed(1).replace(/\.0$/, "");
+  return lang === "ko" ? `비 ${n}일/주` : `${n}d/wk`;
+}
+
 /** compact grade word for a ranking row — EN long labels (`Mostly clear`) clip at 360px */
 function gradeWord(tone: MonthRankRow["tone"], lang: Lang, full: string): string {
   if (lang === "ko") return full;
@@ -92,7 +98,7 @@ export function CityGuideSummary({
   const best = ranking[0];
   const current = ranking.find((r) => r.m === month) ?? best;
   const band = gradeOf(current.rain, current.mm, current.tmax);
-  const facts = `${rainText(current.rain, lang)} · ${ko ? "낮" : "High"} ${toUnit(current.tmax, unit)}° · ${ko ? band.ko : band.en}`;
+  const facts = `${rainWeekText(current.rain, lang)} · ${ko ? "낮" : "High"} ${toUnit(current.tmax, unit)}° · ${ko ? band.ko : band.en}`;
 
   return (
     <section
@@ -102,7 +108,6 @@ export function CityGuideSummary({
       data-guide-month={current.m + 1}
       data-guide-best={best.m + 1}
       data-guide-rank={current.rank}
-      className="border-l-[3px] border-[#F59E0B] pl-[12px]"
     >
       <p
         data-city-guide-summary
@@ -124,7 +129,7 @@ export function CityGuideSummary({
         className="m-0 mt-[6px] text-t12 font-semibold leading-[1.4] text-[#64748B] [word-break:keep-all] tnum"
       >
         {mode === "year" ? (
-          <b className="font-extrabold text-[#B45309]">{ko ? "가장 좋은 달 1위" : "#1 best month"}</b>
+          <b className="font-extrabold text-[#B45309]">{ko ? "연중 가장 맑은 달 1위" : "#1 clearest month"}</b>
         ) : (
           <b className="font-extrabold text-[#B45309]">{ko ? `12개월 중 ${current.rank}위` : `#${current.rank} of 12`}</b>
         )}
@@ -149,19 +154,48 @@ export function CityMonthRanking({
   const ko = lang === "ko";
   const ranking = useMemo(() => monthRanking(city), [city]);
   const current = ranking.find((r) => r.m === month) ?? ranking[0];
+  /* [순위순] default (clearest month first) · [월순] January → December */
+  const [order, setOrder] = useState<"rank" | "month">("rank");
+  const rows = order === "month" ? [...ranking].sort((a, b) => a.m - b.m) : ranking;
 
   return (
     <div data-month-rank-block className={className}>
-      <div className="flex items-baseline justify-between gap-[8px]">
-        <h2 className="m-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
+      <div className="flex items-center justify-between gap-[8px]">
+        <h2 className="m-0 min-w-0 text-t18 font-extrabold leading-[1.3] text-[#0F1728] [word-break:keep-all]">
           {ko ? "언제 가면 가장 맑을까요?" : "When is it clearest?"}
         </h2>
-        <span className="shrink-0 whitespace-nowrap text-t12 font-semibold leading-none text-[#64748B]">
-          {ko ? "1~12월 · 눌러서 전환" : "1–12 · tap to switch"}
-        </span>
+        <div
+          role="group"
+          aria-label={ko ? "월별 정렬" : "Sort months"}
+          data-month-rank-sort={order}
+          className="inline-flex shrink-0 items-center gap-[2px] rounded-chip border border-[#E5E8EB] bg-[#F2F4F6] p-[2px]"
+        >
+          {(["rank", "month"] as const).map((key) => {
+            const on = order === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                data-month-sort-tab={key}
+                aria-pressed={on}
+                onClick={() => setOrder(key)}
+                className={`inline-flex h-[26px] items-center rounded-[8px] px-[8px] text-t12 leading-none transition-colors ${
+                  on ? "bg-white font-extrabold text-[#0F1728] shadow-[0_1px_1px_rgba(15,23,40,.06)]" : "font-bold text-[#64748B]"
+                }`}
+              >
+                {key === "rank" ? (ko ? "순위순" : "Rank") : ko ? "월순" : "Month"}
+              </button>
+            );
+          })}
+        </div>
       </div>
-      <ol aria-label={ko ? "12개월 순위" : "12-month ranking"} data-month-rank className="m-0 mt-[4px] list-none p-0">
-        {ranking.map((r) => {
+      <ol
+        aria-label={ko ? "12개월 순위" : "12-month ranking"}
+        data-month-rank
+        data-month-rank-order={order}
+        className="m-0 mt-[4px] list-none p-0"
+      >
+        {rows.map((r) => {
           const on = r.m === current.m;
           const rb = gradeOf(r.rain, r.mm, r.tmax);
           return (

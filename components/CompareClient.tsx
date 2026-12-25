@@ -522,7 +522,7 @@ export function CompareClient({
         <section
           data-cmp-conclusion
           aria-label={c.sub}
-          className="mt-[14px] border-l-[3px] border-[#F59E0B] pl-[12px]"
+          className="mt-[14px]"
         >
           <span data-cmp-tag className="block text-t12 font-extrabold leading-none text-[#B45309]">
             {c.sameWeek(label)}

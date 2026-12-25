@@ -258,15 +258,21 @@ export function WeekShiftCard({
               </span>
 
               {r.originHol || r.destHol ? (
-                <span className="mt-[2px] flex flex-wrap items-center gap-[4px]">
+                <span data-shift-hol-row={r.off} className="mt-[3px] flex flex-wrap items-center gap-[4px]">
                   {r.originHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] text-t12 font-bold leading-[1.25] text-[#B45309]">
+                    <span
+                      data-shift-hol="origin"
+                      className="inline-flex max-w-full items-center gap-[3px] rounded-chip border border-[#FDE68A] bg-[#FFFBEB] px-[6px] py-[2px] text-t12 font-bold leading-[1.25] text-[#B45309]"
+                    >
                       {originCode ? <CountryFlag cc={originCode} className="shrink-0 text-t12 leading-none" /> : null}
                       <span className="min-w-0 [word-break:keep-all]">{r.originHol.name}</span>
                     </span>
                   ) : null}
                   {r.destHol ? (
-                    <span className="inline-flex max-w-full items-center gap-[3px] text-t12 font-bold leading-[1.25] text-[#475569]">
+                    <span
+                      data-shift-hol="dest"
+                      className="inline-flex max-w-full items-center gap-[3px] rounded-chip border border-[#E5E8EB] bg-[#F7F8FA] px-[6px] py-[2px] text-t12 font-bold leading-[1.25] text-[#475569]"
+                    >
                       <CountryFlag cc={destCode} className="shrink-0 text-t12 leading-none" />
                       <span className="min-w-0 [word-break:keep-all]">
                         {s.shiftLocal} · {r.destHol.name}

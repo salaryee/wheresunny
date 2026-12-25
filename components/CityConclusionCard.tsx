@@ -88,7 +88,7 @@ export function CityConclusionCard({
   const markerPct = ((Math.min(52, Math.max(1, week)) - 0.5) / 52) * 100;
 
   return (
-    <section aria-label={s.conclusionTag} className="mt-[14px] border-l-[3px] border-[#F59E0B] pl-[12px]">
+    <section aria-label={s.conclusionTag} className="mt-[14px]">
       <span className="block text-t12 font-extrabold leading-none text-[#B45309]">
         {place.country ? `${place.country} · ` : ""}
         {s.conclusionTag}
