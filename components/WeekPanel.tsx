@@ -125,7 +125,7 @@ export function WeekPanel({
         {weekHeading(k, week, lang, year)}
       </h2>
       <p className="mb-0 mt-[3px] text-t14 font-semibold leading-[1.4] text-[#475569] tnum">
-        {weekDates(week, lang, year)} · {s.decade}
+        {weekDates(week, lang, year)}
       </p>
 
       {/* the week's seven real dates in a soft amber strip — no per-day icon: the

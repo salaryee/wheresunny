@@ -213,7 +213,7 @@ export function WeekShiftCard({
               aria-pressed={active}
               aria-label={active ? undefined : s.shiftAria(`${s.shiftOffset(r.off)} · ${weekShort(r.w, lang, r.year)}`)}
               className={`block w-full px-[8px] py-[7px] text-left ${
-                active ? "rounded-[8px] bg-[#F2F4F6]" : "bg-white"
+                active ? "rounded-[8px] bg-[#FFFBEB]" : "bg-white"
               }`}
             >
               <span className="flex items-center justify-between gap-2">
@@ -221,7 +221,7 @@ export function WeekShiftCard({
                   <span
                     className={`inline-flex h-[20px] shrink-0 items-center whitespace-nowrap text-t12 leading-none ${
                       ko ? "w-[42px]" : "w-[68px]"
-                    } ${active ? "font-extrabold text-[#0F1728]" : "font-bold text-[#5A6678]"}`}
+                    } ${active ? "font-bold text-[#B45309]" : "font-bold text-[#5A6678]"}`}
                   >
                     {s.shiftOffset(r.off)}
                   </span>
