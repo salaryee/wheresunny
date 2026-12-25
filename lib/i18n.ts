@@ -209,7 +209,7 @@ export const STR = {
       /* compare v2 (toss-flat) — the at-a-glance table and thin share row */
       glanceTitle: "At a glance",
       rowTimeline: "Best time · rainy",
-      winner: "Better",
+      winner: "Less rain",
       linkCopy: "Copy link",
       linkShare: "Share",
       linkCopied: "Copied",
@@ -434,7 +434,7 @@ export const STR = {
       /* 비교 v2 (토스 플랫) — 한눈에 비교표와 얇은 공유 줄 */
       glanceTitle: "한눈에 비교",
       rowTimeline: "1년 최적기 · 비 잦음",
-      winner: "우세",
+      winner: "비 적음",
       linkCopy: "링크 복사",
       linkShare: "공유",
       linkCopied: "복사됨",

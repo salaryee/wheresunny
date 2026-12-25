@@ -5,12 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { currentWeek, monthIndex, weekLabel, weekYear } from "@/lib/format";
-import { weekName } from "@/lib/v3";
 import { gradeOf } from "@/lib/comfort";
 import { rainMmShort } from "@/lib/rain";
 import { compareHeadline, compareVerdict } from "@/lib/compare-verdict";
-import { timingOf } from "@/lib/timing";
-import { TIMING_YEAR, monthName, runLabel } from "@/lib/timing-words";
+import { weekShort } from "@/lib/city-week";
+import { TIMING_YEAR, monthName } from "@/lib/timing-words";
 import { tempValue } from "@/lib/origin";
 import { cityConclusion, type ConclusionTimelineTone } from "@/lib/conclusion";
 import { cityCopy } from "@/lib/city-copy";
@@ -99,7 +98,8 @@ function junePctOf(city: City): number {
  *
  * It is drawn in CSS pixels, not in a fixed 720-unit viewBox, so the month names and
  * axis figures keep their 12 px on a 328 px phone card instead of shrinking to six.
- * The two panels—rain above, temperature below—are split by a labelled band, so the
+ * The two panels—rain above, temperature below—each name themselves in a left-aligned
+ * 12 px label right above their own lines (rain solid · temperature dashed), so the
  * temperature lines can never read as values below a rain zero.
  */
 function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number; lang: Lang }) {
@@ -123,12 +123,12 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
 
   const W = Math.max(280, Math.round(cssW));
   const narrow = W < 520;
-  const H = narrow ? 272 : 304;
+  const H = narrow ? 286 : 318;
   const padL = 28;
   const padR = 40;
-  const padT = 14;
+  const padT = 24; // room for the rain panel's own label above the 7 tick
   const padB = 32;
-  const gap = 26; // the labelled divider between the rain panel and the temperature panel
+  const gap = 30; // whitespace between the rain panel and the temperature panel's label
   const plotH = H - padT - padB;
   const rainH = Math.round((plotH - gap) * 0.6);
   const tempH = plotH - gap - rainH;
@@ -216,15 +216,15 @@ function YearCompareChart({ a, b, week, lang }: { a: City; b: City; week: number
         <rect x={x(week) - 3} y={padT} width={6} height={tempH + (tempTop - padT)} fill="#0F1728" opacity={0.06} rx={2} />
         <line x1={x(week)} x2={x(week)} y1={padT} y2={tempTop + tempH} stroke="#0F1728" strokeWidth={1.4} strokeDasharray="3 3" opacity={0.5} />
 
-        {/* the divider: rain ends at 0 above it, the temperature scale starts below it */}
-        <rect x={padL} y={bandY} width={W - padL - padR} height={gap} fill="#F7F9FC" />
+        {/* rain ends at 0 here; the temperature panel below carries its own label */}
         <line x1={padL} x2={W - padR} y1={bandY} y2={bandY} stroke="#DCE4EE" strokeWidth={1} />
-        <line x1={padL} x2={W - padR} y1={tempTop} y2={tempTop} stroke="#DCE4EE" strokeWidth={1} />
-        <text x={padL + 2} y={bandY + gap / 2 + 4} {...axis} fill="#64748B">
-          {lang === "ko" ? "주당 비 오는 날" : "Rainy days / wk"}
+
+        {/* each graph names itself, left-aligned, right above its own lines */}
+        <text x={0} y={12} {...axis} fill="#64748B">
+          {lang === "ko" ? "주당 비 오는 날 (실선)" : "Rainy days / wk (solid)"}
         </text>
-        <text x={W - padR - 2} y={bandY + gap / 2 + 4} {...axis} fill="#64748B" textAnchor="end">
-          {lang === "ko" ? `낮 기온 °${unit.toUpperCase()}` : `Daytime high °${unit.toUpperCase()}`}
+        <text x={0} y={tempTop - 9} {...axis} fill="#64748B">
+          {lang === "ko" ? `낮 기온 °${unit.toUpperCase()} (점선)` : `Daytime high °${unit.toUpperCase()} (dashed)`}
         </text>
 
         {/* left axis: rainy days */}
@@ -333,11 +333,6 @@ export function CompareClient({
       /* an address bar the browser will not let us edit keeps the old URL */
     }
   };
-
-  const dryA = timingOf(a).dry;
-  const dryB = timingOf(b).dry;
-  const wetA = timingOf(a).wet;
-  const wetB = timingOf(b).wet;
 
   /** the sentence that decides the week — computed in this render, so the SSR HTML carries it */
   const verdict = compareVerdict(a, b, week, lang, year);
@@ -509,11 +504,10 @@ export function CompareClient({
             type="button"
             data-cmp-week
             onClick={() => setWeekSheet(true)}
-            aria-label={`${c.weekPick}: ${week}`}
+            aria-label={`${c.weekPick}: ${weekShort(week, lang, year)}`}
             className="inline-flex h-[40px] items-center gap-[6px] rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-[14px] text-t14 font-extrabold tracking-[-0.02em] text-[#B45309] transition-colors active:bg-[#FEF3C7]"
           >
-            <span className="tnum">{ko ? `${week}주차` : `W${week}`}</span>
-            <span className="text-t12 font-semibold text-[#8A6413]">{weekName(week, lang, year)}</span>
+            <span className="tnum">{weekShort(week, lang, year)}</span>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5.5 9.5 12 16l6.5-6.5" stroke="#B45309" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -762,7 +756,7 @@ export function CompareClient({
               <circle cx="12" cy="12" r="9" />
               <path d="M12 11v5.5M12 7.6v.6" strokeLinecap="round" />
             </svg>
-            <span>{c.insight(nameA, runLabel(dryA.a, dryA.b, lang), nameB, runLabel(dryB.a, dryB.b, lang))}</span>
+            <span>{c.insight(nameA, conclA.span, nameB, conclB.span)}</span>
           </p>
         </section>
 
