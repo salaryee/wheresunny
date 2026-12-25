@@ -18,6 +18,10 @@ import { ToneMiniIcon } from "./ToneMiniIcon";
  *                          비 잦음/우기 `… , 비가 잦아 다른 곳을 추천해요`
  *       모드 B (목적지만):  `도쿄는 1월에 가야 가장 맑아요`
  *   · CityMonthRanking — 1~12월 여행하기 좋은 달 순위. 한 줄을 누르면 그 달로 즉시 전환.
+ *       v10.3 (2026-12-25) 제목 행 아래 12개월 미니 세로 막대(`data-rain-minibar`).
+ *       절대 스케일 `max = 7일/주` 고정 — 도시를 바꿔도 같은 높이가 같은 비의 양이라는 뜻이고,
+ *       달력순 1→12월 고정(순위순/월순 토글과 무관). 현재 선택 달은 앰버, 나머지는 슬레이트.
+ *       막대 하나(컬럼 전체)가 `<button>` 하나라 탭하면 그 달로 전환된다.
  *   · CityWeekRanking — 고른 달의 주차 순위. 한 줄을 누르면 아래 주간 상세가 그 주로 바뀐다.
  *
  * 화면 순서는 진입 질문에 따라 CityClient가 조립한다:
@@ -73,6 +77,9 @@ function rainWeekText(rain: number, lang: Lang): string {
   const n = rain.toFixed(1).replace(/\.0$/, "");
   return lang === "ko" ? `비 ${n}일/주` : `${n}d/wk`;
 }
+
+/** v10.3 rain minibar — absolute scale: 7 rainy days/week fills the bar, every city on the same ruler */
+const RAIN_BAR_MAX = 7;
 
 /** compact grade word for a ranking row — EN long labels (`Mostly clear`) clip at 360px */
 function gradeWord(tone: MonthRankRow["tone"], lang: Lang, full: string): string {
@@ -157,6 +164,9 @@ export function CityMonthRanking({
   /* [순위순] default (clearest month first) · [월순] January → December */
   const [order, setOrder] = useState<"rank" | "month">("rank");
   const rows = order === "month" ? [...ranking].sort((a, b) => a.m - b.m) : ranking;
+  /* v10.3 rain minibar — always January → December, absolute scale (7 rainy days/week = full bar) */
+  const calendar = [...ranking].sort((a, b) => a.m - b.m);
+  const barH = (rain: number) => Math.min(100, Math.max(0, (rain / RAIN_BAR_MAX) * 100));
 
   return (
     <div data-month-rank-block className={className}>
@@ -188,6 +198,49 @@ export function CityMonthRanking({
             );
           })}
         </div>
+      </div>
+      <div
+        role="group"
+        aria-label={ko ? "1~12월 주당 비 오는 날 막대 그래프" : "Rainy days per week by month"}
+        data-rain-minibar
+        className="mt-[8px] flex items-stretch"
+      >
+        {calendar.map((r) => {
+          const on = r.m === current.m;
+          const label = `${monthLabel(r.m, lang)} · ${rainWeekText(r.rain, lang)}`;
+          return (
+            <button
+              key={r.m}
+              type="button"
+              data-rain-bar={r.m + 1}
+              data-rain-val={r.rain}
+              data-rain-on={on ? "1" : "0"}
+              aria-pressed={on}
+              aria-label={label}
+              title={label}
+              onClick={() => onPickMonth(r.m, r.week)}
+              className="group flex h-[56px] min-w-0 flex-1 flex-col items-stretch pt-[2px]"
+            >
+              <span className="flex h-[36px] w-full shrink-0 items-end justify-center border-b border-[#E5E8EB]">
+                <span
+                  data-rain-bar-fill
+                  className={`block w-[56%] max-w-[14px] rounded-[4px] transition-colors ${
+                    on ? "bg-[#F59E0B]" : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
+                  }`}
+                  style={{ height: `${barH(r.rain)}%`, minHeight: 3 }}
+                />
+              </span>
+              <span
+                data-rain-month
+                className={`mt-[4px] block h-[14px] shrink-0 text-center text-t12 leading-[14px] tnum ${
+                  on ? "font-extrabold text-[#B45309]" : "font-semibold text-[#64748B]"
+                }`}
+              >
+                {r.m + 1}
+              </span>
+            </button>
+          );
+        })}
       </div>
       <ol
         aria-label={ko ? "12개월 순위" : "12-month ranking"}
