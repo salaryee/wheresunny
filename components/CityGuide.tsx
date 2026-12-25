@@ -5,8 +5,10 @@ import { toUnit } from "@/lib/format";
 import { gradeOf } from "@/lib/comfort";
 import { placeOf } from "@/lib/labels";
 import { monthRanking, weekRanking, weekRangeCompact, type MonthRankRow } from "@/lib/month-rank";
+import { cityInsights } from "@/lib/city-insights";
 import type { City, Lang, Unit } from "@/lib/types";
 import { ToneMiniIcon } from "./ToneMiniIcon";
+import { InsightNote } from "./InsightNote";
 
 /**
  * v10.1 (2026-12-24) 도시 상세 상단 — 토스식 정보 위계로 다시 쓴 세 조각.
@@ -293,6 +295,8 @@ export function CityMonthRanking({
           );
         })}
       </div>
+      {/* '실질 판단 근거' — 1~12월 미니 막대 바로 아래, 조건이 맞을 때만 1~2문장 */}
+      <InsightNote lines={cityInsights(city, lang)} lang={lang} scope="city" className="mt-[10px]" />
       <ol
         aria-label={ko ? "12개월 순위" : "12-month ranking"}
         data-month-rank

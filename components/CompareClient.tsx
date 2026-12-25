@@ -12,6 +12,7 @@ import { weekShort } from "@/lib/city-week";
 import { TIMING_YEAR, monthName } from "@/lib/timing-words";
 import { tempValue } from "@/lib/origin";
 import { cityConclusion, type ConclusionTimelineTone } from "@/lib/conclusion";
+import { compareInsights } from "@/lib/city-insights";
 import { cityCopy } from "@/lib/city-copy";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -20,6 +21,7 @@ import { CountryFlag } from "./CountryFlag";
 import { WeatherGlyph } from "./WeatherGlyph";
 import { WeekSheet } from "./WeekSheet";
 import { WeatherScoreSheet, WeatherScoreTrigger } from "./WeatherScoreInfo";
+import { InsightNote } from "./InsightNote";
 import { CityPicker } from "./CityPicker";
 import { useUnit } from "./UnitProvider";
 import { canNativeShare, shareLink } from "./share";
@@ -343,6 +345,9 @@ export function CompareClient({
   /** the year's shape for each city — gold best window, grey ordinary, blue rainy week */
   const conclA = useMemo(() => cityConclusion(a, lang), [a, lang]);
   const conclB = useMemo(() => cityConclusion(b, lang), [b, lang]);
+
+  /** '실질 판단 근거' — 이 주의 트레이드오프와 두 도시의 최적기 차이 (조건 충족 시에만) */
+  const compareLines = useMemo(() => compareInsights(a, b, week, lang, unit), [a, b, week, lang, unit]);
 
   // the same-week figures, formatted once in the reader's unit
   const rA = n1(ka.rain);
@@ -770,6 +775,9 @@ export function CompareClient({
             <YearCompareChart a={a} b={b} week={week} lang={lang} />
           </div>
         </section>
+
+        {/* 52주 그래프 아래 · 공유 카드 위 — 조건이 맞을 때만 1~2문장 */}
+        <InsightNote lines={compareLines} lang={lang} scope="compare" className="mt-[12px]" />
 
         <SectionDivider className="mt-[16px]" />
 
