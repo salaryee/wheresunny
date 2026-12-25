@@ -172,8 +172,8 @@ function Row({
   const city = lang === "ko" ? item.ko : item.en;
   const country = lang === "ko" ? item.cKo : item.cEn;
   const views = item.views.toLocaleString(lang === "ko" ? "ko-KR" : "en-US");
-  // v10.6 (2026-12-25): from 10 weekly views the row prints the count (`15명 확인`);
-  // under 10 the seat stays but the tail becomes what the tap is for instead.
+  // v10.6 (2026-12-25): from 50 weekly views the row prints the count (`85명 확인`);
+  // under 50 the seat stays but the tail becomes what the tap is for instead.
   const tail = item.showCount
     ? lang === "ko"
       ? `${views}명 확인`

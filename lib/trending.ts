@@ -18,9 +18,9 @@ import { topCityViews, viewsDbConfigured } from "./views-db";
  * box.
  *
  * v10.6 (2026-12-25) — a count is only printed once it reads like a count:
- * `showCount` is true from TRENDING_MIN_COUNT_SHOWN (10) views up (`1 🇹🇭 방콕 · 15명 확인`).
- * Below ten the seat is kept (the city really was opened) but the row says
- * `· 맑은 시기 보기` (EN `· See best time`) instead of `· 3명 확인` — a single-digit
+ * `showCount` is true from TRENDING_MIN_COUNT_SHOWN (50) views up (`1 🇹🇭 방콕 · 85명 확인`).
+ * Below fifty the seat is kept (the city really was opened) but the row says
+ * `· 맑은 시기 보기` (EN `· See best time`) instead of `· 15명 확인` — a small
  * figure reads like a mistake rather than a count. The view number still rides on the
  * item for the click event. TRENDING_MIN_SHOWN stays 1: it is the seat's condition,
  * not the count's.
@@ -43,7 +43,7 @@ export const TRENDING_REVALIDATE = 300;
 /** one look is already a reading; only a city nobody opened is left out */
 export const TRENDING_MIN_SHOWN = 1;
 /** v10.6: below this many weekly views the ticker keeps the seat but hides the figure */
-export const TRENDING_MIN_COUNT_SHOWN = 10;
+export const TRENDING_MIN_COUNT_SHOWN = 50;
 
 export type TrendingCity = {
   slug: string;
