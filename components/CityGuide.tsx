@@ -20,7 +20,8 @@ import { ToneMiniIcon } from "./ToneMiniIcon";
  *   · CityMonthRanking — 1~12월 여행하기 좋은 달 순위. 한 줄을 누르면 그 달로 즉시 전환.
  *       v10.3 (2026-12-25) 제목 행 아래 12개월 미니 세로 막대(`data-rain-minibar`).
  *       절대 스케일 `max = 7일/주` 고정 — 도시를 바꿔도 같은 높이가 같은 비의 양이라는 뜻이고,
- *       달력순 1→12월 고정(순위순/월순 토글과 무관). 현재 선택 달은 앰버, 나머지는 슬레이트.
+ *       달력순 1→12월 고정(순위순/월순 토글과 무관). 현재 선택 달은 맑은 달(ideal·clear)이면 앰버,
+ *       비 잦은 달(wet)이면 슬레이트 `#475569`, 나머지는 슬레이트.
  *       막대 하나(컬럼 전체)가 `<button>` 하나라 탭하면 그 달로 전환된다.
  *   · CityWeekRanking — 고른 달의 주차 순위. 한 줄을 누르면 아래 주간 상세가 그 주로 바뀐다.
  *
@@ -207,6 +208,8 @@ export function CityMonthRanking({
       >
         {calendar.map((r) => {
           const on = r.m === current.m;
+          /* 맑은 달(ideal·clear)만 앰버 — 비 잦은 달(wet)을 고르면 앰버가 "추천 달"로 오해되지 않게 슬레이트 */
+          const rainy = gradeOf(r.rain, r.mm, r.tmax).tone === "wet";
           const label = `${monthLabel(r.m, lang)} · ${rainWeekText(r.rain, lang)}`;
           return (
             <button
@@ -225,7 +228,7 @@ export function CityMonthRanking({
                 <span
                   data-rain-bar-fill
                   className={`block w-[56%] max-w-[14px] rounded-[4px] transition-colors ${
-                    on ? "bg-[#F59E0B]" : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
+                    on ? (rainy ? "bg-[#475569]" : "bg-[#F59E0B]") : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
                   }`}
                   style={{ height: `${barH(r.rain)}%`, minHeight: 3 }}
                 />
@@ -233,7 +236,7 @@ export function CityMonthRanking({
               <span
                 data-rain-month
                 className={`mt-[4px] block h-[14px] shrink-0 text-center text-t12 leading-[14px] tnum ${
-                  on ? "font-extrabold text-[#B45309]" : "font-semibold text-[#64748B]"
+                  on ? (rainy ? "font-extrabold text-[#334155]" : "font-extrabold text-[#B45309]") : "font-semibold text-[#64748B]"
                 }`}
               >
                 {r.m + 1}
