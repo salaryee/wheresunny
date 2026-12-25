@@ -20,10 +20,15 @@ import { ToneMiniIcon } from "./ToneMiniIcon";
  *   · CityMonthRanking — 1~12월 여행하기 좋은 달 순위. 한 줄을 누르면 그 달로 즉시 전환.
  *       v10.3 (2026-12-25) 제목 행 아래 12개월 미니 세로 막대(`data-rain-minibar`).
  *       절대 스케일 `max = 7일/주` 고정 — 도시를 바꿔도 같은 높이가 같은 비의 양이라는 뜻이고,
- *       달력순 1→12월 고정(순위순/월순 토글과 무관). 현재 선택 달은 맑은 달(ideal·clear)이면 앰버,
- *       비 잦은 달(wet)이면 슬레이트 `#475569`, 나머지는 슬레이트.
+ *       달력순 1→12월 고정(순위순/월순 토글과 무관).
  *       막대 영역 안 `1.5일/주` 위치에 가로 점선 참고선 1줄(라벨 없음, 막대 뒤).
  *       막대 하나(컬럼 전체)가 `<button>` 하나라 탭하면 그 달로 전환된다.
+ *       v10.4 (2026-12-25) 미니 막대 v2 — 색은 '비의 양'만 뜻하고 선택과는 분리한다:
+ *       · 막대 위 한 줄 마이크로 라벨(`data-rain-minibar-meta`) — 좌측 캡션, 우측 1.5일 점선 범례.
+ *       · 막대 색 = 비 양 고정. 주 1.5일 이하 `#FCD34D`(연한 앰버) · 1.5일 초과 `#CBD5E1`(쿨 슬레이트).
+ *         클릭·선택 여부와 무관하게 바뀌지 않는다(호버로도 바뀌지 않음).
+ *       · 선택 달은 막대 색이 아니라 하단 월 숫자 `#191F28` extrabold + 2px 밑줄(`data-rain-sel-line`)로
+ *         표시한다. 비선택 숫자는 semibold `#64748B`, 밑줄 자리는 투명하게 남겨 세로 정렬을 유지한다.
  *   · CityWeekRanking — 고른 달의 주차 순위. 한 줄을 누르면 아래 주간 상세가 그 주로 바뀐다.
  *
  * 화면 순서는 진입 질문에 따라 CityClient가 조립한다:
@@ -204,20 +209,39 @@ export function CityMonthRanking({
           })}
         </div>
       </div>
+      {/* v10.4 마이크로 라벨 — 무엇을 보는 그래프인지 + 점선의 뜻(주 1.5일 이하 = 비 적음) */}
+      <div
+        data-rain-minibar-meta
+        className="mt-[8px] flex items-center justify-between gap-[8px]"
+      >
+        <span
+          data-rain-minibar-caption
+          className="whitespace-nowrap text-[11px] font-medium leading-none text-[#64748B]"
+        >
+          {ko ? "주당 비 오는 날 · 낮을수록 맑음" : "Rainy days/wk · Lower is clearer"}
+        </span>
+        <span
+          data-rain-minibar-legend
+          className="flex shrink-0 items-center gap-[4px] whitespace-nowrap text-[11px] leading-none text-[#64748B]"
+        >
+          <span aria-hidden="true" className="inline-block w-[12px] shrink-0 border-t border-dashed border-[#94A3B8]" />
+          {ko ? "비 적음 1.5일" : "Low 1.5d"}
+        </span>
+      </div>
       <div
         role="group"
         aria-label={
           ko
-            ? "1~12월 주당 비 오는 날 막대 그래프 · 비 적음 참고선: 주 1.5일"
-            : "Rainy days per week by month · low-rain guide: 1.5d/wk"
+            ? "1~12월 주당 비 오는 날 막대 그래프 · 연한 앰버=주 1.5일 이하 비 적음, 슬레이트=1.5일 초과 · 비 적음 참고선: 주 1.5일"
+            : "Rainy days per week by month · light amber = 1.5d/wk or less, slate = more · low-rain guide: 1.5d/wk"
         }
         data-rain-minibar
-        className="mt-[8px] flex items-stretch"
+        className="mt-[4px] flex items-stretch"
       >
         {calendar.map((r) => {
           const on = r.m === current.m;
-          /* 맑은 달(ideal·clear)만 앰버 — 비 잦은 달(wet)을 고르면 앰버가 "추천 달"로 오해되지 않게 슬레이트 */
-          const rainy = gradeOf(r.rain, r.mm, r.tmax).tone === "wet";
+          /* v10.4 막대 색 = 비의 양 고정(선택과 무관) — 1.5일/주 이하면 연한 앰버, 넘으면 쿨 슬레이트 */
+          const lowRain = r.rain <= RAIN_LOW_GUIDE_DAYS;
           const label = `${monthLabel(r.m, lang)} · ${rainWeekText(r.rain, lang)}`;
           return (
             <button
@@ -226,11 +250,12 @@ export function CityMonthRanking({
               data-rain-bar={r.m + 1}
               data-rain-val={r.rain}
               data-rain-on={on ? "1" : "0"}
+              data-rain-low={lowRain ? "1" : "0"}
               aria-pressed={on}
               aria-label={label}
               title={label}
               onClick={() => onPickMonth(r.m, r.week)}
-              className="group flex h-[56px] min-w-0 flex-1 flex-col items-stretch pt-[2px]"
+              className="flex h-[60px] min-w-0 flex-1 flex-col items-stretch pt-[2px]"
             >
               <span className="relative flex h-[36px] w-full shrink-0 items-end justify-center border-b border-[#E5E8EB]">
                 {/* 1.5일/주 참고선 — 막대 뒤(z-0) 1px 점선, 라벨 없음 */}
@@ -242,8 +267,8 @@ export function CityMonthRanking({
                 />
                 <span
                   data-rain-bar-fill
-                  className={`relative z-[1] block w-[56%] max-w-[14px] rounded-[4px] transition-colors ${
-                    on ? (rainy ? "bg-[#475569]" : "bg-[#F59E0B]") : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
+                  className={`relative z-[1] block w-[56%] max-w-[14px] rounded-[4px] ${
+                    lowRain ? "bg-[#FCD34D]" : "bg-[#CBD5E1]"
                   }`}
                   style={{ height: `${barH(r.rain)}%`, minHeight: 3 }}
                 />
@@ -251,11 +276,19 @@ export function CityMonthRanking({
               <span
                 data-rain-month
                 className={`mt-[4px] block h-[14px] shrink-0 text-center text-t12 leading-[14px] tnum ${
-                  on ? (rainy ? "font-extrabold text-[#334155]" : "font-extrabold text-[#B45309]") : "font-semibold text-[#64748B]"
+                  on ? "font-extrabold text-[#191F28]" : "font-semibold text-[#64748B]"
                 }`}
               >
                 {r.m + 1}
               </span>
+              {/* 선택 표시 — 숫자 아래 2px 밑줄. 비선택도 같은 자리를 투명하게 차지해 세로 정렬 유지 */}
+              <span
+                aria-hidden="true"
+                data-rain-sel-line={on ? "1" : "0"}
+                className={`mx-auto mt-[2px] block h-[2px] w-[10px] shrink-0 rounded-full ${
+                  on ? "bg-[#191F28]" : "bg-transparent"
+                }`}
+              />
             </button>
           );
         })}
